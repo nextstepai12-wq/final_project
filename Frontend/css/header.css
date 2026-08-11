@@ -23,18 +23,20 @@ header.site-header{
   isolation:isolate;
 }
 
+/* عند السكرول: الهيدر الشفاف (بصفحات زي الرئيسية) بيرجع static بدل fixed.
+   ملاحظة: صفحات auth (login/signup...) عندها استثناء خاص محدد بـ auth.css
+   عبر .site-header.header-solid.scrolled (specificity أعلى)، فبيضل fixed هناك فقط. */
 header.site-header.scrolled{
-position: static !important;   /* أهم سطر عشان يلغي الـ fixed/sticky */  transform:none;
-  box-shadow:none;
+  position: static !important;
+  transform: none;
+  box-shadow: none;
+  background: transparent;
+  padding-block: 0.35rem;
+  border-color: transparent;
 }
 header.site-header.ready{
   opacity:1;
   transform:translateY(0);
-}
-header.site-header.scrolled{
-  background:transparent;
-  padding-block:0.35rem;
-  border-color:transparent;
 }
 
 /* فاصل يمنع تغطية المحتوى — الارتفاع يُحدَّث ديناميكياً عبر header.js */
