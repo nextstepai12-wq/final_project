@@ -4,23 +4,26 @@ namespace App\Http\Controllers\University;
 
 use App\Http\Controllers\Controller;
 use App\Models\Major;
-use App\Models\DeanshipFaculty;
+use App\Models\Deanship;
+use App\Models\Faculty;
 use Illuminate\Http\Request;
 
 class MajorController extends Controller
 {
     public function Majors()
     {
-        $majors = Major::with('deanshipFaculty')->latest()->get();
-        $deanshipFaculties = DeanshipFaculty::latest()->get();
+        $majors = Major::with(['deanship', 'faculty'])->latest()->get();
+        $deanships = Deanship::latest()->get();
+        $faculties = Faculty::latest()->get();
 
-        return view('university.Majors', compact('majors', 'deanshipFaculties'));
+        return view('university.Majors', compact('majors', 'deanships', 'faculties'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'deanship_faculty_id' => ['required', 'exists:deanships_faculties,id'],
+            'deanship_id' => ['required', 'exists:deanships,id'],
+            'faculty_id' => ['nullable', 'exists:faculties,id'],
             'title' => ['required', 'string', 'max:255'],
             'min_high_school_score' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'credit_hour_fee' => ['nullable', 'numeric', 'min:0'],
@@ -28,8 +31,9 @@ class MajorController extends Controller
             'description' => ['nullable', 'string'],
             'career_opportunities' => ['nullable', 'string'],
         ], [
-            'deanship_faculty_id.required' => 'يجب اختيار الكلية أو العمادة.',
-            'deanship_faculty_id.exists' => 'الكلية أو العمادة المحددة غير موجودة.',
+            'deanship_id.required' => 'يجب اختيار العمادة.',
+            'deanship_id.exists' => 'العمادة المحددة غير موجودة.',
+            'faculty_id.exists' => 'الكلية المحددة غير موجودة.',
             'title.required' => 'اسم التخصص مطلوب.',
             'title.string' => 'اسم التخصص يجب أن يكون نصًا.',
             'title.max' => 'اسم التخصص يجب ألا يتجاوز 255 حرفًا.',
@@ -52,7 +56,8 @@ class MajorController extends Controller
     public function update(Request $request, Major $major)
     {
         $validated = $request->validate([
-            'deanship_faculty_id' => ['required', 'exists:deanships_faculties,id'],
+            'deanship_id' => ['required', 'exists:deanships,id'],
+            'faculty_id' => ['nullable', 'exists:faculties,id'],
             'title' => ['required', 'string', 'max:255'],
             'min_high_school_score' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'credit_hour_fee' => ['nullable', 'numeric', 'min:0'],
@@ -60,8 +65,9 @@ class MajorController extends Controller
             'description' => ['nullable', 'string'],
             'career_opportunities' => ['nullable', 'string'],
         ], [
-            'deanship_faculty_id.required' => 'يجب اختيار الكلية أو العمادة.',
-            'deanship_faculty_id.exists' => 'الكلية أو العمادة المحددة غير موجودة.',
+            'deanship_id.required' => 'يجب اختيار العمادة.',
+            'deanship_id.exists' => 'العمادة المحددة غير موجودة.',
+            'faculty_id.exists' => 'الكلية المحددة غير موجودة.',
             'title.required' => 'اسم التخصص مطلوب.',
             'title.string' => 'اسم التخصص يجب أن يكون نصًا.',
             'title.max' => 'اسم التخصص يجب ألا يتجاوز 255 حرفًا.',

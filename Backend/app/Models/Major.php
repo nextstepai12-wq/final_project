@@ -7,14 +7,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * نموذج التخصص الأكاديمي[cite: 2]
+ * نموذج التخصص الأكاديمي
  */
 class Major extends Model
 {
     protected $fillable = [
-        'deanship_faculty_id', // keeping as requested for old code
-        'faculty_id',
         'deanship_id',
+        'faculty_id',
         'title',
         'cover_image',
         'video_url',
@@ -33,31 +32,25 @@ class Major extends Model
         'total_credit_hours' => 'integer',
     ];
 
-    // علاقة التبعية للكلية
-    public function faculty(): BelongsTo
-    {
-        return $this->belongsTo(Faculty::class, 'faculty_id');
-    }
-
-    // علاقة التبعية للعمادة
+    // علاقة التبعية للعمادة (مطلوبة لكل تخصص)
     public function deanship(): BelongsTo
     {
-        return $this->belongsTo(Deanship::class, 'deanship_id');
+        return $this->belongsTo(Deanship::class);
     }
 
-    // علاقة التبعية للكلية / العمادة (القديمة، تم الإبقاء عليها كما طلبت)
-    public function deanshipFaculty(): BelongsTo
+    // علاقة التبعية للكلية (اختيارية، مش كل جامعة عندها كليات)
+    public function faculty(): BelongsTo
     {
-        return $this->belongsTo(DeanshipFaculty::class, 'deanship_faculty_id');
+        return $this->belongsTo(Faculty::class);
     }
 
-    // علاقة (واحد لمتعدد) مع المنح المتاحة لهذا التخصص[cite: 2]
+    // علاقة (واحد لمتعدد) مع المنح المتاحة لهذا التخصص
     public function scholarships(): HasMany
     {
         return $this->hasMany(Scholarship::class);
     }
 
-    // علاقة (واحد لمتعدد) مع نتائج التوصيات التابعة للتخصص[cite: 2]
+    // علاقة (واحد لمتعدد) مع نتائج التوصيات التابعة للتخصص
     public function recommendationResults(): HasMany
     {
         return $this->hasMany(RecommendationResult::class);

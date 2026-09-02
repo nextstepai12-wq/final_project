@@ -48,7 +48,7 @@ class Deanship extends Model
      */
     public function departments(): HasMany
     {
-        return $this->hasMany(Department::class);
+        return $this->hasMany(Major::class);
     }
     public function majors(): HasMany
 {

@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use App\Models\University;
 use App\Models\Major;
 use App\Models\User;
-use App\Models\DeanshipFaculty;
 
 class HomeController extends Controller
 {
@@ -22,20 +21,35 @@ class HomeController extends Controller
     public function universities()
     {
         // جلب جميع الجامعات من قاعدة البيانات
-        $universities = University::all(); 
-        
+        $universities = University::all();
+
         return view('universities', compact('universities'));
     }
 
     public function showUniversity(University $university)
     {
-        // تحميل العمادات/الكليات مع التخصصات التابعة لها — eager loading لتجنب N+1
-        $university->load(['deanshipsFaculties.majors', 'scholarships']);
+        // 1. تحميل الكليات والعمادات مع تخصصاتها والمنح الدراسية
+        $university->load([
+            'faculties.majors',
+            'deanships.majors',
+            'scholarships'
+        ]);
 
-        // حساب الإحصائيات في Controller وليس في Blade
-        $deanshipsCount = $university->deanshipsFaculties->count();
-        $majorsCount = $university->deanshipsFaculties->sum(fn($d) => $d->majors->count());
+        // 2. حساب عدد الكليات والعمادات
+        $facultiesCount = $university->faculties->count();
+        $deanshipsCount = $university->deanships->count();
 
-        return view('university-details', compact('university', 'deanshipsCount', 'majorsCount'));
+        // 3. حساب إجمالي التخصصات (مجموع تخصصات الكليات + مجموع تخصصات العمادات)
+        $facultiesMajorsCount = $university->faculties->sum(fn($faculty) => $faculty->majors->count());
+        $deanshipsMajorsCount = $university->deanships->sum(fn($deanship) => $deanship->majors->count());
+
+        $totalMajorsCount = $facultiesMajorsCount + $deanshipsMajorsCount;
+
+        return view('university-details', compact(
+            'university',
+            'facultiesCount',
+            'deanshipsCount',
+            'totalMajorsCount'
+        ));
     }
 }

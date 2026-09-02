@@ -26,7 +26,7 @@
         </form>
       @else
         <a href="{{ route('login') }}" class="btn-ghost">تسجيل دخول</a>
-        <a href="{{ route('register') }}" class="btn-nav-primary">
+        <a href="{{ route('signup') }}" class="btn-nav-primary">
           ابدأ الآن
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
