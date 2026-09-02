@@ -58,7 +58,7 @@ Route::post('/test-ai-extraction', function (\Illuminate\Http\Request $request, 
     ]);
 
     $major = \App\Models\Major::findOrFail($request->major_id);
-    
+
     // محاكاة مستخدم
     $user = \App\Models\User::first();
     if (!$user) {
@@ -76,7 +76,7 @@ Route::post('/test-ai-extraction', function (\Illuminate\Http\Request $request, 
             academicYear: (int) $request->academic_year,
             strict: (bool) $request->boolean('strict')
         );
-        
+
         return response()->json([
             'status' => 'success',
             'study_plan_id' => $studyPlan->id,
@@ -111,7 +111,7 @@ Route::post('/test-ai-extraction', function (Request $request, \App\Services\Stu
 
     // جلب التخصص
     $major = \App\Models\Major::findOrFail($request->major_id);
-    
+
     // محاكاة مستخدم (إن لم يكن هناك مستخدم مسجل الدخول)
     // هذا مهم لأن الـ Service تتطلب User كـ uploader
     $user = \App\Models\User::first();
@@ -131,7 +131,7 @@ Route::post('/test-ai-extraction', function (Request $request, \App\Services\Stu
             academicYear: (int) $request->academic_year,
             strict: (bool) $request->boolean('strict')
         );
-        
+
         return response()->json([
             'status' => 'success',
             'study_plan_id' => $studyPlan->id,
@@ -146,4 +146,23 @@ Route::post('/test-ai-extraction', function (Request $request, \App\Services\Stu
             'trace' => $e->getTraceAsString()
         ], 500);
     }
+});
+
+
+
+
+
+
+
+use App\Http\Controllers\API\UniversityAdmin\StudentController;
+use App\Http\Controllers\API\UniversityAdmin\UniversityAdminLookupController;
+
+Route::prefix('university-admin')->group(function () {
+    Route::get('/students', [StudentController::class, 'index']);
+
+    Route::prefix('lookup')->group(function () {
+        Route::get('/faculties', [UniversityAdminLookupController::class, 'faculties']);
+        Route::get('/deanships', [UniversityAdminLookupController::class, 'deanships']);
+        Route::get('/majors', [UniversityAdminLookupController::class, 'majors']);
+    });
 });
