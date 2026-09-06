@@ -369,6 +369,7 @@ button, input { font-family: inherit; }
     overflow: hidden;
     flex-wrap: wrap;
     gap: 16px;
+    height: 173px;
 }
 
 .notification-summary::before {
@@ -397,13 +398,15 @@ button, input { font-family: inherit; }
 }
 
 .summary-main span { display: block; color: var(--text-muted); font-size: 11px; }
-.summary-main strong { display: block; color: var(--navy); font-size: 18px; margin-top: -2px; font-weight: 800; }
+.summary-main strong { display: block; color: var(--navy); font-size: 18px; margin-top: -2px; font-weight: 800; 
+font-size: 23px;}
 .summary-main p { color: var(--text-muted); font-size: 10px; margin-top: 3px; }
 
 .summary-stats { display: flex; gap: 34px; position: relative; }
 .summary-stats div { text-align: center; }
 .summary-stats strong { display: block; color: var(--blue); font-size: 20px; font-weight: 800; }
-.summary-stats span { color: var(--text-muted); font-size: 9px; font-weight: 600; }
+.summary-stats span { color: var(--text-muted); font-size: 9px; font-weight: 600;
+font-size: 15px; }
 
 /* =========================================================
    FILTERS
@@ -472,6 +475,8 @@ margin: -21px 2px 10px;
     position: relative;
     transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     cursor: pointer;
+    width: 840px;
+  height: 146px;
 }
 .notification:hover {
     transform: translateY(-2px);
@@ -479,7 +484,13 @@ margin: -21px 2px 10px;
     box-shadow: 0 10px 30px rgba(23, 55, 107, 0.08);
 }
 
-.notification.unread { background: linear-gradient(90deg, #F8FBFF, #FFFFFF); border-color: #C7E0FF; }
+.notification.unread { background: linear-gradient(90deg, #F8FBFF, #FFFFFF); border-color: #C7E0FF; 
+ width: 840px;
+  height: 197px;
+  padding: 28px 30px;
+
+}
+
 .notification.unread::after {
     content: "";
     width: 4px;
@@ -500,18 +511,19 @@ margin: -21px 2px 10px;
     place-items: center;
     font-size: 18px;
 }
-.notification-icon.blue { color: var(--blue); background: var(--blue-soft); }
-.notification-icon.mint { color: var(--mint); background: var(--mint-soft); }
-.notification-icon.cyan { color: #159AB9; background: var(--cyan-soft); }
-.notification-icon.navy { color: var(--navy); background: var(--navy-soft); }
-.notification-icon.gray { color: var(--text-muted); background: var(--gray-soft); }
+.notification-icon.blue { color: var(--blue); background: var( --border); }
+.notification-icon.mint { color: var(--mint); background: var( --border); }
+.notification-icon.cyan { color: #159AB9; background: var( --border);}
+.notification-icon.navy { color: var(--navy); background: var( --border);}
+.notification-icon.gray { color: var(--text-muted); background: var( --border);}
 
-.notification-content { flex: 1; min-width: 0; }
+.notification-content { flex: 1; min-width: 0; 
+padding: 27px 29px;}
 
 .notification-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .notification-top > div { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 
-.notification h3 { color: var(--navy); font-size: 13px; font-weight: 700; }
+.notification h3 { color: var(--navy); font-size: 18px; font-weight: 700; }
 .notification p { color: var(--text-muted); font-size: 10.5px; line-height: 1.8; margin-top: 5px; max-width: 700px; }
 
 .badge { border-radius: 20px; padding: 4px 10px; font-size: 8px; font-weight: 700; white-space: nowrap; }
@@ -812,4 +824,63 @@ margin-left: 416px;}
 }
 .sidebar{
   height: 861px;
+  .float-btn.ai-guide-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--sky, #2E8FE6), var(--navy, #0E2A4A));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(14, 42, 74, 0.3);
+  z-index: 1000;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  padding: 3px; /* لإعطاء إطار جمالي متدرج حول الصورة */
+  margin: 93px 10px;
 }
+
+/* تنسيق الصورة داخل الزر */
+.float-btn.ai-guide-btn .ai-guide-avatar {
+  width: 100%;
+  height: 100%;
+  
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+/* تأثير التحويم (Hover) */
+.float-btn.ai-guide-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(46, 143, 230, 0.45);
+}
+
+/* تنسيق التلميح النصي (Tooltip) */
+
+
+.float-btn.ai-guide-btn:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* التجاوب مع الشاشات الصغيرة (الجوال) */
+@media (max-width: 480px) {
+  .float-btn.ai-guide-btn {
+    bottom: 16px;
+    left: 16px;
+    width: 52px;
+    height: 52px;
+  }
+  .float-btn.ai-guide-btn .tooltip {
+    display: none; /* إخفاء التلميح على الموبايل لعدم إعاقة الشاشة */
+  }
+}
+}
+.notification-icon{
+    background: var( --border);
+}
+.sidebar{
+height: 791px;}

@@ -3200,4 +3200,17 @@ body.modal-open {
   margin-top: 39px;
   max-height: 250px;
   }
-  
+  /* إخفاء النص افتراضياً وجعله يظهر بسلاسة عند التحويم أو اللمس */
+.nav-container .back-text {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  margin-right: 5px; /* مسافة بسيطة بين السهم والنص */
+}
+
+/* إظهار النص عند لمس أو تمرير الماوس على الحاوية */
+.nav-container:hover .back-text,
+.nav-container:active .back-text {
+  opacity: 1;
+  visibility: visible;
+}

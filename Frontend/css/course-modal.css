@@ -50,6 +50,7 @@ body {
   letter-spacing: 0.5px;
   text-align: right;
   font-family: var(--font-arabic);
+  margin-bottom: -13px;
 }
 
 .sidebar nav {

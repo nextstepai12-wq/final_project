@@ -36,7 +36,12 @@
         <div class="profile-photo-section">
           <div class="profile-photo-wrap">
             <img id="profileImage" src="https://i.pravatar.cc/150?img=13" alt="صورة أحمد محمد">
-            <button class="photo-edit-btn" id="photoEditBtn" title="تغيير الصورة">📷</button>
+            <button class="photo-edit-btn" id="photoEditBtn" title="تغيير الصورة">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+    <path d="M4 8a2 2 0 0 1 2-2h1l1.5-2h7L17 6h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
+    <circle cx="12" cy="13" r="3.5"/>
+  </svg>
+            </button>
             <input type="file" id="photoInput" accept="image/png, image/jpeg">
           </div>
           <div class="photo-info">
@@ -83,29 +88,32 @@
               <input value="فلسطين" readonly>
             </label>
             <button class="password-trigger-btn" id="openPasswordModal">
-              <span class="icon">🔑</span>
+              <span class="icon">🔑
+                
+              </span>
               تغيير كلمة المرور
             </button>
           </div>
         </div>
-
+          <a href="../student/student-profile.html">
         <button class="primary-btn">حفظ التغييرات</button>
+          </a>
       </section>
 
     </div>
   </main>
 
   <!-- ===== Sidebar ===== -->
- <aside class="sidebar">
+     <aside class="sidebar">
     <div class="group-label">القائمة الرئيسية</div>
     <nav>
         <a href="../student/student-dashboard.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
             لوحة الطالب
         </a>
-        <a href="#" class="nav-item">
+        <a href="../../fronted/student/course-modal.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            النتائج والتوصيات
+          التوصيات
         </a>
         <a href="../../fronted/quiz.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
@@ -132,10 +140,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
             المفضلة
         </a>
-        <a href="#" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            المقارنات
-        </a>
+       
     </nav>
 
     <div class="group-label">حسابي</div>
@@ -195,13 +200,10 @@
 </div>
 <div class="floating-widgets">
   <!-- أيقونة المرشد الذكي -->
-  <a href="../Frontend/fronted/auth/login.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M12 2a10 10 0 0 1 7.54 16.6l1.46 3.4-3.4-1.46A10 10 0 1 1 12 2z"/>
-      <path d="M8 12h8M12 8v8"/>
-    </svg>
+ <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+    <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
     <span class="tooltip">المرشد الذكي</span>
-  </a>
+</a>
 
   <!-- أيقونة واتساب -->
   <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">

@@ -114,12 +114,8 @@
 
                             <template x-if="item.progress !== null">
                                 <div class="match-wrap">
-                                    <div class="match-row">
-                                        <span>نسبة التوافق</span>
-                                        <b x-text="item.progress + '%'"></b>
-                                    </div>
+                                    
                                     <div class="match-bar">
-                                        <div class="match-fill" :style="'width:' + item.progress + '%'"></div>
                                     </div>
                                 </div>
                             </template>
@@ -152,16 +148,16 @@
 </main>
 
 <!-- ================= SIDEBAR ================= -->
- <aside class="sidebar">
+  <aside class="sidebar">
     <div class="group-label">القائمة الرئيسية</div>
     <nav>
         <a href="../student/student-dashboard.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
             لوحة الطالب
         </a>
-        <a href="#" class="nav-item">
+        <a href="../../fronted/student/course-modal.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            النتائج والتوصيات
+          التوصيات
         </a>
         <a href="../../fronted/quiz.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
@@ -188,10 +184,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
             المفضلة
         </a>
-        <a href="#" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            المقارنات
-        </a>
+       
     </nav>
 
     <div class="group-label">حسابي</div>
@@ -221,13 +214,10 @@
 </div>
 <div class="floating-widgets">
   <!-- أيقونة المرشد الذكي -->
-  <a href="../Frontend/fronted/auth/login.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M12 2a10 10 0 0 1 7.54 16.6l1.46 3.4-3.4-1.46A10 10 0 1 1 12 2z"/>
-      <path d="M8 12h8M12 8v8"/>
-    </svg>
+  <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+    <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
     <span class="tooltip">المرشد الذكي</span>
-  </a>
+</a>
 
   <!-- أيقونة واتساب -->
   <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
@@ -253,13 +243,7 @@ function notificationsApp() {
         ],
 
         notifications: [
-            {
-                id: 1, type: 'admission', group: 'today', unread: true, color: 'mint',
-                icon: 'fa-award', badge: 'القبول', time: 'منذ 15 دقيقة',
-                title: 'تم قبولك في جامعة النجاح الوطنية 🎉',
-                excerpt: 'تمت الموافقة على طلبك في تخصص هندسة الحاسوب بناءً على معدلك ومعايير القبول الحالية.',
-                progress: null, action: 'عرض التفاصيل'
-            },
+            
             {
                 id: 2, type: 'ai_recommendation', group: 'today', unread: true, color: 'blue',
                 icon: 'fa-wand-magic-sparkles', badge: 'توصيات الذكاء الاصطناعي', time: 'منذ 40 دقيقة',
@@ -286,7 +270,6 @@ function notificationsApp() {
                 icon: 'fa-wand-magic-sparkles', badge: 'توصيات الذكاء الاصطناعي', time: 'أمس، 6:20 م',
                 title: 'تخصص "علم البيانات" قد يهمك',
                 excerpt: 'مهاراتك التحليلية في الاختبار الذكي تتماشى بشكل جيد مع متطلبات هذا التخصص.',
-                progress: 76, action: 'لماذا هذا التخصص؟'
             },
             {
                 id: 6, type: 'document', group: 'yesterday', unread: true, color: 'navy',
