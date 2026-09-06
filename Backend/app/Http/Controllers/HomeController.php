@@ -1,22 +1,24 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use App\Models\University;
 use App\Models\Major;
 use App\Models\User;
 
 class HomeController extends Controller
 {
-    public function index()
-    {
-        $universitiesCount = University::count() ?: 10;
-        $majorsCount = Major::count() ?: 120;
-        $studentsCount = User::where('role', 'student')->count() ?: '5K';
+ public function index()
+{
+    // 1. حساب الأعداد من قاعدة البيانات
+    $universitiesCount = University::count();
+    $majorsCount = Major::count();
+    $studentsCount = 0;
 
-        return view('index', compact('universitiesCount', 'majorsCount', 'studentsCount'));
-    }
+    // 2. إرسال المتغيرات إلى الـ View
+    return view('index', compact('universitiesCount', 'majorsCount', 'studentsCount'));
+}
 
     public function universities()
     {

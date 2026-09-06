@@ -14,6 +14,7 @@
             </div>
         </a>
 
+        @unless(request()->routeIs(['login', 'signup']))
         <nav class="main-nav">
             <ul>
                 <li>
@@ -25,7 +26,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                      <a href="{{ auth()->check() ? route('universities') : route('login') }}">
                         <span>الجامعات</span>
                         <span class="nav-icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg>
@@ -33,7 +34,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('pages.quiz') }}">
+                    <a href="{{ auth()->check() ? route('pages.quiz') : route('login') }}">
                         <span>الاختبار الذكي</span>
                         <span class="nav-icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M20 20v-3"/></svg>
@@ -50,12 +51,28 @@
                 </li>
             </ul>
         </nav>
+        @endunless
 
         <div class="nav-actions">
 @guest
-    <a href="{{ route('login') }}" class="btn-signin">
+    @if(request()->routeIs(['login', 'signup']))
+    <a href="{{ route('home') }}" class="back-home-link">
+        <span class="back-home-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5"/>
+                <path d="M12 19l-7-7 7-7"/>
+            </svg>
+        </span>
+        <span>الرجوع للرئيسية</span>
+    </a>
+    @else
+    <a href="{{ route('login') }}" class="btn-login">
         <span>تسجيل دخول</span>
     </a>
+    <a href="{{ route('signup') }}" class="btn-signin">
+        <span>إنشاء حساب</span>
+    </a>
+    @endif
 @endguest
 
 @auth
@@ -138,3 +155,11 @@
 
     </div>
 </header>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const header = document.querySelector('.site-header');
+    if (header) {
+        header.classList.add('ready');
+    }
+});
+</script>

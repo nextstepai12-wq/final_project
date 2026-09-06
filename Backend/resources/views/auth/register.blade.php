@@ -22,7 +22,7 @@
 <body>
 
 <!-- ======================= HEADER ======================= -->
-<script src="{{ asset('js/header-index.js') }}"></script>
+@include('partials.header')
 
 <!-- BACKGROUND -->
 <div class="auth-bg">
@@ -46,7 +46,7 @@
                 <p id="trackGoal">اختر مسارك، واكتشف مسارك الجامعي أو المهني المناسب</p>
             </div>
 
-            <form id="signupForm" class="login-form" method="POST" action="{{ route('signup.submit') }}">
+            <form id="signupForm" class="login-form" method="POST" action="{{ route('signup') }}">
                 @csrf
 
                 @if ($errors->any())
@@ -202,13 +202,6 @@
                             >
                                 <option value="">-- اختر الميول --</option>
                             </select>
-
-                            <!-- وصف يظهر عند التمرير فوق الخيارات -->
-                            <div
-                                id="inclinationHoverDescription"
-                                class="inclination-description"
-                                style="margin-top: 8px; font-size: 14px; color: #555; min-height: 24px; transition: all 0.2s;"
-                            ></div>
                         </div>
                     </div>
 
@@ -467,32 +460,76 @@ if (OLD_VALUES.academic_level) {
     if (academicLevelSelect) academicLevelSelect.value = OLD_VALUES.academic_level;
 }
 
-const alertBox = document.createElement('div');
-alertBox.id = 'signupAlert';
-signupForm.prepend(alertBox);
+// ============ Modal مركزي للتنبيهات ============
 
-function showAlert(message, type) {
-    alertBox.textContent = message;
-    alertBox.style.display = 'block';
+let nsModalOverlay = null;
 
-    if (type === 'error') {
-        alertBox.style.background = '#FDEDEE';
-        alertBox.style.color = '#C62828';
-    } else {
-        alertBox.style.background = 'rgba(75,230,176,0.12)';
-        alertBox.style.color = '#1C8F63';
-    }
+function buildNsModal() {
+    if (nsModalOverlay) return;
+
+    nsModalOverlay = document.createElement('div');
+    nsModalOverlay.className = 'ns-modal-overlay';
+    nsModalOverlay.innerHTML = `
+        <div class="ns-modal-box">
+            <div class="ns-modal-icon"></div>
+            <div class="ns-modal-title"></div>
+            <div class="ns-modal-text"></div>
+            <button type="button" class="ns-modal-btn">حسناً</button>
+        </div>
+    `;
+    document.body.appendChild(nsModalOverlay);
+
+    nsModalOverlay.querySelector('.ns-modal-btn').addEventListener('click', hideNsModal);
+    nsModalOverlay.addEventListener('click', function (e) {
+        if (e.target === nsModalOverlay) hideNsModal();
+    });
+}
+
+const NS_MODAL_ICONS = {
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>',
+    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'
+};
+
+function showAlert(message, type, title) {
+    buildNsModal();
+
+    const titles = {
+        error: 'حدث خطأ',
+        info: 'تنبيه',
+        success: 'تم بنجاح'
+    };
+
+    nsModalOverlay.setAttribute('data-type', type);
+    nsModalOverlay.querySelector('.ns-modal-icon').innerHTML = NS_MODAL_ICONS[type] || NS_MODAL_ICONS.info;
+    nsModalOverlay.querySelector('.ns-modal-title').textContent = title || titles[type] || titles.info;
+    nsModalOverlay.querySelector('.ns-modal-text').textContent = message;
+
+    nsModalOverlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+function hideNsModal() {
+    if (!nsModalOverlay) return;
+    nsModalOverlay.classList.remove('show');
+    document.body.style.overflow = '';
 }
 
 // الفرع الدراسي والجامعة هلق جايين جاهزين من الكونترولر (Blade)،
-// فبس الميول (لسا ما إلها Model) والتخصصات (بتعتمد على الجامعة
-// المختارة) محتاجين يتحمّلوا عبر AJAX.
+// فبس الميول والتخصصات (بتعتمد على الجامعة المختارة) محتاجين
+// يتحمّلوا عبر AJAX.
 
+// ملاحظة: الميول هلق جاي من جدول academic_interests عبر
+// /lookups/inclinations وبيرجع { id, name, description }.
+// الوصف بينخزن كـ data-description على كل <option> بدل خريطة
+// ثابتة بالجافاسكريبت (زي ما كان قبل)، عشان يبقى مصدر واحد
+// للحقيقة (single source of truth) وهو الداتابيس.
 const DEMO_INCLINATIONS = [
-    { id: 1, name: 'تكنولوجيا ومعلوماتية' },
-    { id: 2, name: 'صحة وطب' },
-    { id: 3, name: 'هندسة وعمارة' },
-    { id: 4, name: 'أعمال وإدارة' }
+    { id: 1, name: 'تكنولوجيا ومعلوماتية', description: 'تميل إلى البرمجة والتقنية والأنظمة الرقمية وحل المشكلات باستخدام التكنولوجيا.' },
+    { id: 2, name: 'صحة وطب', description: 'تهتم بمجالات الصحة والطب ومساعدة الآخرين وفهم جسم الإنسان.' },
+    { id: 3, name: 'هندسة وعمارة', description: 'تستمتع بالتصميم والبناء وتحليل المشكلات وتحويل الأفكار إلى حلول عملية.' },
+    { id: 4, name: 'أعمال وإدارة', description: 'تهتم بالإدارة والتجارة وريادة الأعمال والتخطيط واتخاذ القرارات.' },
+    { id: 0, name: 'مش متأكد من ميولي', description: 'لسا ما حددت مجال اهتمامك؟ ولا يهم، رح نساعدك تكتشفه من خلال إجاباتك.' }
 ];
 
 const DEMO_MAJORS = [
@@ -511,11 +548,27 @@ function fillSelect(select, items, placeholder, labelKey) {
     });
 }
 
+// نسخة مخصصة لقائمة الميول: نفس منطق fillSelect بس بتضيف
+// data-description على كل option (لو موجود بالعنصر)، عشان
+// الـ dropdown المخصص يقرأ منه الوصف مباشرة بدل خريطة ثابتة.
+function fillInclinationSelect(select, items) {
+    select.innerHTML = '<option value="">-- اختر الميول --</option>';
+    items.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = item.name;
+        if (item.description) {
+            opt.dataset.description = item.description;
+        }
+        select.appendChild(opt);
+    });
+}
+
 function showDemoNotice() {
     if (demoMode) return;
     demoMode = true;
     showAlert(
-        'تنبيه: تعذّر الاتصال بالسيرفر، قائمة الميول تعمل حالياً ببيانات تجريبية للعرض فقط.',
+        'تنبيه: تعذّر الاتصال بالسيرفر.',
         'error'
     );
 }
@@ -528,23 +581,26 @@ async function loadInitialLookups() {
         const inclinationsData = await inclinationsRes.json();
 
         if (inclinationsRes.ok && inclinationsData.status === 'success') {
-            fillSelect(document.getElementById('inclination_id'), inclinationsData.data, '-- اختر الميول --', 'name');
+            fillInclinationSelect(document.getElementById('inclination_id'), inclinationsData.data);
         } else {
             throw new Error('inclinations lookup failed');
         }
     } catch (err) {
-        fillSelect(document.getElementById('inclination_id'), DEMO_INCLINATIONS, '-- اختر الميول --', 'name');
+        fillInclinationSelect(document.getElementById('inclination_id'), DEMO_INCLINATIONS);
         showDemoNotice();
     }
 
     // إعادة تعبئة قيمة الميول القديمة (بعد فشل تحقق السيرفر) بعد ما القائمة اتحملت
     applyOldLookupValues();
+
+    // القائمة المخصصة اتبنت مسبقاً بـ options فاضية (placeholder فقط)،
+    // فلازم نحدّثها هلق بعد ما القائمة الحقيقية/التجريبية اتحملت
+    updateInclinationDropdownAfterLoad();
 }
 
 function applyOldLookupValues() {
     if (OLD_VALUES.inclination_id && inclinationSelect) {
         inclinationSelect.value = OLD_VALUES.inclination_id;
-        updateInclinationDropdownAfterLoad();
         updateInclinationCurrent();
         updateSelectedInclination();
     }
@@ -631,16 +687,13 @@ signupForm.addEventListener('submit', function () {
 //    عشان ما يتحاصروا جوه أي stacking context تبع عناصر
 //    الفورم (زي .conditional-fields اللي عندها transform/animation)
 //    وبالتالي يطلعوا فوق زر "إنشاء الحساب" مش تحته.
+//
+//    ★ التعديل الأهم: الوصف هلق بينقرا من data-description تبع
+//    كل <option> (جاي من الـ API: name + description) بدل خريطة
+//    ثابتة inclinationDescriptions كانت معبّاة يدوياً بالجافاسكريبت.
 // =====================================================
 
 const inclinationSelect = document.getElementById('inclination_id');
-
-const inclinationDescriptions = {
-    'تكنولوجيا ومعلوماتية': 'تميل إلى البرمجة والتقنية والأنظمة الرقمية وحل المشكلات باستخدام التكنولوجيا.',
-    'صحة وطب': 'تهتم بمجالات الصحة والطب ومساعدة الآخرين وفهم جسم الإنسان.',
-    'هندسة وعمارة': 'تستمتع بالتصميم والبناء وتحليل المشكلات وتحويل الأفكار إلى حلول عملية.',
-    'أعمال وإدارة': 'تهتم بالإدارة والتجارة وريادة الأعمال والتخطيط واتخاذ القرارات.'
-};
 
 const inclinationStyle = document.createElement('style');
 inclinationStyle.textContent = `
@@ -901,20 +954,17 @@ function refreshInclinationOptions() {
         }
 
         // إظهار النافذة المنبثقة عند التأشير (Hover)
+        // ★ الوصف هلق بينقرا مباشرة من data-description تبع الـ
+        //   option (جاي أصلاً من الـ API)، مش من خريطة ثابتة بالاسم
         item.addEventListener('mouseenter', function () {
-            if (!option.value) {
+            const description = option.dataset.description;
+
+            if (!option.value || !description) {
                 hideInclinationTooltip();
                 return;
             }
 
             const text = option.textContent.trim();
-            const description = inclinationDescriptions[text];
-
-            if (!description) {
-                hideInclinationTooltip();
-                return;
-            }
-
             showInclinationTooltip(item, text, description);
         });
 

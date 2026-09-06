@@ -31,8 +31,8 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 // مسارات البيانات المرجعية (Lookups)
 Route::prefix('lookups')->group(function () {
     Route::get('/branches', [LookupController::class, 'branches']);
+    Route::get('/inclinations', [LookupController::class, 'inclinations']);   // ← ناقص
     Route::get('/universities/{id}/majors', [LookupController::class, 'universityMajors']);
-
 });
 
 Route::get('/universities', [UniversityController::class, 'index']);

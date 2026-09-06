@@ -101,8 +101,8 @@ body {
     position: relative;
     z-index: 2;
     width: min(1180px, calc(100% - 48px));
-    min-height: 690px;
-    margin: 67px auto;
+    height: min(690px, calc(100vh - 48px));
+    margin: 24px auto;
     display: grid;
     grid-template-columns: 1fr 1.05fr;
     direction: ltr;
@@ -127,6 +127,8 @@ body {
     justify-content: center;
     padding: 56px 64px;
     background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(250,252,255,.92));
+    overflow-y: auto;
+    height: 100%;
 }
 
 .auth-form-side::after {
@@ -772,12 +774,13 @@ select.form-input:disabled {
     position: relative;
     direction: rtl;
     isolation: isolate;
-    min-height: 690px;
-    padding: 40px 45px 28px;
+    height: 100%;
+    padding: clamp(16px, 3.5vh, 40px) 45px clamp(12px, 2.5vh, 28px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: clamp(6px, 1.5vh, 14px);
     overflow: hidden;
     background: linear-gradient(145deg, #EFF8FF 0%, #E7F2FF 46%, #E2F9F2 100%);
     border-left: 1px solid rgba(255,255,255,.7);
@@ -828,7 +831,7 @@ select.form-input:disabled {
     align-items: center;
     justify-content: center;
     gap: 7px;
-    margin: 0 auto 18px;
+    margin: 0 auto;
     direction: ltr;
     text-align: center;
     animation: brandReveal .7s ease both;
@@ -978,11 +981,11 @@ select.form-input:disabled {
 
 .hero-title {
     width: 100%;
-    margin: 17px auto 0;
+    margin: clamp(6px, 1.5vh, 17px) auto 0;
     text-align: center;
     font-family: "Cairo", sans-serif;
-    font-size: clamp(29px, 3vw, 38px);
-    line-height: 1.35;
+    font-size: clamp(24px, 2.6vh, 38px);
+    line-height: 1.3;
     font-weight: 900;
     letter-spacing: -.9px;
     color: #173873;
@@ -1001,11 +1004,11 @@ select.form-input:disabled {
 
 .hero-description {
     width: min(460px, 100%);
-    margin: 12px auto 0;
+    margin: clamp(6px, 1.2vh, 12px) auto 0;
     text-align: center;
     color: #60718A;
     font-size: 13px;
-    line-height: 1.9;
+    line-height: 1.7;
     font-weight: 500;
 }
 
@@ -1017,8 +1020,8 @@ select.form-input:disabled {
     position: relative;
     width: 430px;
     max-width: 50%;
-    height: 255px;
-    margin-top: 10px;
+    height: clamp(140px, 24vh, 255px);
+    margin-top: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1029,7 +1032,7 @@ select.form-input:disabled {
 .nextstep-logo-img {
     position: relative;
     z-index: 7;
-    width: 260px;
+    width: clamp(130px, 20vh, 260px);
     max-width: 100%;
     height: auto;
     object-fit: contain;
@@ -1234,8 +1237,8 @@ select.form-input:disabled {
     position: relative;
     z-index: 5;
     width: 100%;
-    margin-top: 12px;
-    padding-top: 16px;
+    margin-top: 4px;
+    padding-top: clamp(8px, 1.5vh, 16px);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
@@ -1243,8 +1246,8 @@ select.form-input:disabled {
 }
 
 .feature {
-    min-height: 82px;
-    padding: 10px 7px;
+    min-height: clamp(58px, 9vh, 82px);
+    padding: 8px 7px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1265,9 +1268,9 @@ select.form-input:disabled {
 }
 
 .feature-icon {
-    width: 39px;
-    height: 39px;
-    margin-bottom: 7px;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 6px;
     display: grid;
     place-items: center;
     border-radius: 12px;
@@ -1278,8 +1281,8 @@ select.form-input:disabled {
 }
 
 .feature-icon svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
 }
 
 .feature-title {
@@ -1355,16 +1358,18 @@ select.form-input:disabled {
 @media (max-width: 1050px) {
     .auth-shell {
         width: min(960px, calc(100% - 32px));
+        height: auto;
         grid-template-columns: 1fr;
-        min-height: auto;
     }
 
     .auth-hero {
         order: -1;
-        min-height: 620px;
+        height: auto;
+        min-height: 480px;
     }
 
     .auth-form-side {
+        height: auto;
         padding: 52px 50px;
     }
 
@@ -1383,7 +1388,7 @@ select.form-input:disabled {
     }
 
     .auth-hero {
-        min-height: 570px;
+        min-height: 430px;
         padding: 30px 20px 22px;
     }
 
@@ -1396,7 +1401,7 @@ select.form-input:disabled {
     }
 
     .logo-stage {
-        height: 225px;
+        height: 195px;
     }
 
     .nextstep-logo-img {
@@ -1426,11 +1431,11 @@ select.form-input:disabled {
 
 @media (max-width: 480px) {
     .auth-hero {
-        min-height: 530px;
+        min-height: 400px;
     }
 
     .hero-title {
-        font-size: 24px;
+        font-size: 22px;
     }
 
     .hero-description {
@@ -1438,38 +1443,38 @@ select.form-input:disabled {
     }
 
     .logo-stage {
-        height: 205px;
+        height: 175px;
     }
 
     .nextstep-logo-img {
-        width: 130px;
+        width: 120px;
     }
 
     .logo-halo {
-        width: 160px;
-        height: 160px;
+        width: 150px;
+        height: 150px;
     }
 
     .orbit-one {
-        width: 285px;
-        height: 92px;
+        width: 265px;
+        height: 84px;
     }
 
     .orbit-two {
-        width: 265px;
-        height: 92px;
+        width: 245px;
+        height: 84px;
     }
 
     .logo-stage::before {
-        width: 40px;
-        height: 40px;
-        font-size: 11px;
+        width: 38px;
+        height: 38px;
+        font-size: 10px;
     }
 
     .logo-stage::after {
-        width: 38px;
-        height: 38px;
-        font-size: 17px;
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
     }
 
     .hero-features {
@@ -1477,12 +1482,12 @@ select.form-input:disabled {
     }
 
     .feature {
-        min-height: 72px;
+        min-height: 64px;
     }
 
     .feature-icon {
-        width: 33px;
-        height: 33px;
+        width: 30px;
+        height: 30px;
     }
 
     .feature-title {
@@ -1490,7 +1495,7 @@ select.form-input:disabled {
     }
 
     .welcome h1 {
-        font-size: 26px;
+        font-size: 24px;
     }
 }
 
@@ -1505,4 +1510,101 @@ select.form-input:disabled {
         animation: none !important;
         transition-duration: .01ms !important;
     }
+}
+
+
+/* ======= Modal مركزي للتنبيهات (بديل alertBox القديم) ======= */
+.ns-modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999999999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+.ns-modal-overlay.show{
+  opacity: 1;
+  visibility: visible;
+}
+
+.ns-modal-box{
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  font-family: 'Cairo', sans-serif;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  transform: translateY(12px) scale(0.97);
+  transition: transform .22s ease;
+}
+.ns-modal-overlay.show .ns-modal-box{
+  transform: translateY(0) scale(1);
+}
+
+.ns-modal-icon{
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+.ns-modal-icon svg{ width: 26px; height: 26px; }
+
+.ns-modal-overlay[data-type="error"] .ns-modal-icon{
+  background: #FDEDEE;
+  color: #C62828;
+}
+.ns-modal-overlay[data-type="info"] .ns-modal-icon{
+  background: rgba(47,112,255,.10);
+  color: #1a73e8;
+}
+.ns-modal-overlay[data-type="success"] .ns-modal-icon{
+  background: rgba(75,230,176,0.14);
+  color: #1C8F63;
+}
+
+.ns-modal-title{
+  font-size: 17px;
+  font-weight: 800;
+  color: #1e2939;
+  margin-bottom: 8px;
+}
+.ns-modal-text{
+  font-size: 14px;
+  line-height: 1.8;
+  color: #55606e;
+  margin-bottom: 20px;
+}
+
+.ns-modal-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2F6BFF 0%, #35D0FF 100%);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: filter .2s ease, transform .2s ease;
+}
+.ns-modal-btn:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+.ns-modal-btn:active{ transform: translateY(0); }
+
+@media (max-width: 480px){
+  .ns-modal-box{ padding: 24px 18px 20px; }
 }

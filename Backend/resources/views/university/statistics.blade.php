@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإحصائيات — لوحة تحكم الإدارة | NextStep AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ====== CSS ====== -->
+
+ <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+ <link rel="stylesheet" href="{{ asset('css/dashboardcss/admin-shell.css') }}">
+ <link rel="stylesheet" href="{{ asset('css/dashboardcss/statistics.css') }}">
+
+
+  <style>
+
+  </style>
+</head>
+<body>
+
+<!-- ======================= TOP BAR ======================= -->
+<header class="admin-topbar" id="adminTopbar"></header>
+
+<!-- ======================= LAYOUT ======================= -->
+<div class="admin-layout">
+
+  <!-- ====== SIDEBAR ====== -->
+  <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main class="admin-main admin-main-content">
+
+    <!-- ====== PAGE HEADER ====== -->
+    <div class="admin-page-head">
+      <div>
+        <h1>الإحصائيات</h1>
+        <p id="pageSubtitle">تحليلات شاملة عن الطلاب، البرامج، ونسب القبول عبر الجامعة.</p>
+      </div>
+      <span class="ai-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2L3 14h7v8l10-12h-7z"/>
+        </svg>
+        بواسطة AI
+      </span>
+    </div>
+
+    <!-- ====== FILTER BAR ====== -->
+    <div class="stats-filter-bar">
+      <button type="button" class="pill-btn" id="changeFilterBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+        تغيير الفلتر
+      </button>
+
+      <select id="filterRange">
+        <option value="30">آخر 30 يوم</option>
+        <option value="90" selected>آخر فصل دراسي</option>
+        <option value="365">آخر سنة</option>
+      </select>
+
+      <div class="stats-filter-spacer"></div>
+
+      <button type="button" class="stats-export-btn" id="statsExportBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <path d="M7 10l5 5 5-5"/>
+          <path d="M12 15V3"/>
+        </svg>
+        تصدير التقرير PDF
+      </button>
+    </div>
+
+    <!-- ====== KPI CARDS ====== -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">إجمالي الطلاب هذا الفصل</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="kpiTotalStudents">4,820</span>
+          <span class="kpi-delta up" id="kpiTotalDelta">▲ 9%</span>
+        </div>
+        <div class="kpi-sub">مقارنة بالفصل السابق</div>
+      </div>
+
+      <!-- المصدر: recommendation_results.match_percentage — نسبة الطلاب اللي أعلى توصية إلهم match_percentage >= 80 -->
+      <div class="kpi-card">
+        <div class="kpi-label">نسبة الطلاب بتوافق مرتفع</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value">58%</span>
+          <span class="kpi-delta down">▼ 2%</span>
+        </div>
+        <div class="kpi-sub">نسبة توافق ≥ 80% مع التخصص الموصى به</div>
+      </div>
+
+      <!-- المصدر: الفرق الزمني بين آخر student_survey_responses.created_at للطالب و recommendation_results.created_at المرتبط فيه، بمعدل عام -->
+      <div class="kpi-card">
+        <div class="kpi-label">متوسط وقت صدور التوصية</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value">0.4 يوم</span>
+          <span class="kpi-delta up">▲ أسرع 14%</span>
+        </div>
+        <div class="kpi-sub">من إكمال الاستبيان لصدور التوصية</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">التخصص الأكثر إقبالاً</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="kpiTopMajor" style="font-size:1.1rem; font-weight:700;">هندسة البرمجيات</span>
+        </div>
+        <div class="kpi-sub" id="kpiTopMajorSub">1,450 طالب مسجّل</div>
+      </div>
+    </div>
+
+    <!-- ====== CHARTS ROW 1 ====== -->
+    <div class="stats-chart-grid">
+      <div class="admin-panel">
+        <div class="chart-card-head">
+          <h3>نمو أعداد الطلاب عبر الوقت</h3>
+          <div class="chart-tabs">
+            <button type="button" class="chart-tab-btn active" data-range="6m">6 أشهر</button>
+            <button type="button" class="chart-tab-btn" data-range="1y">سنة</button>
+          </div>
+        </div>
+        <div class="chart-holder">
+          <canvas id="growthLineChart"></canvas>
+        </div>
+      </div>
+
+      <!-- المصدر: student_profiles.student_type (new_student / university_student) -->
+      <div class="admin-panel">
+        <div class="chart-card-head">
+          <h3>توزيع الطلاب حسب النوع</h3>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="degreeDonut"></canvas>
+          <div class="donut-center">
+            <strong id="degreeCenterValue">64%</strong>
+            <span id="degreeCenterLabel">طالب جديد</span>
+          </div>
+        </div>
+        <div class="legend-list" id="degreeLegend"></div>
+      </div>
+    </div>
+
+    <!-- ====== CHARTS ROW 2 ====== -->
+    <div class="stats-chart-grid-2">
+      <div class="admin-panel">
+        <div class="chart-card-head">
+          <h3 id="deanshipChartTitle">عدد الطلاب حسب الكلية</h3>
+        </div>
+        <div class="chart-holder sm">
+          <canvas id="deanshipBarChart"></canvas>
+        </div>
+      </div>
+
+      <!-- المصدر: recommendation_results.match_percentage — موزّع على فئات -->
+      <div class="admin-panel">
+        <div class="chart-card-head">
+          <h3>توزيع الطلاب حسب نسبة التوافق</h3>
+        </div>
+        <div class="chart-holder sm">
+          <canvas id="statusBarChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== TOP PROGRAMS TABLE ====== -->
+    <div class="admin-panel">
+      <div class="chart-card-head">
+        <h3 id="topProgramsTitle">أفضل التخصصات إقبالاً</h3>
+        <div class="chart-tabs" id="programsSortTabs">
+          <button type="button" class="chart-tab-btn active" data-sort="top">الأكثر إقبالاً</button>
+          <button type="button" class="chart-tab-btn" data-sort="bottom">الأقل إقبالاً</button>
+        </div>
+      </div>
+      <table class="top-programs-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>التخصص</th>
+            <th>عدد الطلاب</th>
+            <th>نسبة القبول</th>
+            <th>الاتجاه</th>
+          </tr>
+        </thead>
+        <tbody id="topProgramsBody"></tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<!-- =========================================================
+     FILTER SELECTION MODAL — نفس المودال المتسلسل من صفحة الطلاب
+     كلية → عمادة → تخصص، كل مستوى فيه خيار "الكل"
+========================================================= -->
+<div class="app-modal-overlay" id="filterModalOverlay" style="z-index:9999;">
+  <div class="app-modal filter-modal" role="dialog" aria-modal="true" style="max-width:520px;">
+    <div class="filter-modal-header">
+      <h3>
+        <span class="header-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </span>
+        اختيار الكلية والعمادة والتخصص
+      </h3>
+      <p style="font-size:0.85rem;color:var(--gray);font-weight:400;margin:8px 0 0;">لازم تختار من كل قائمة قبل ما تقدر تعرض الإحصائيات — ولو كان اختيارك "الكل".</p>
+    </div>
+
+    <div class="filter-modal-body">
+      <div class="cascade-fields" id="cascadeFields">
+
+        <!-- خطوة 1: الكلية -->
+        <div class="cascade-step" id="stepCollege">
+          <span class="cascade-step-num">1</span>
+          <div class="cascade-step-body">
+            <label for="filterCollege">الكلية</label>
+            <select id="filterCollege">
+              <option value="" disabled selected>-- اختر --</option>
+              <option value="ALL">🔎 الكل (كل الكليات)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- خطوة 2: العمادة -->
+        <div class="cascade-step is-disabled" id="stepDeanship">
+          <span class="cascade-step-num">2</span>
+          <div class="cascade-step-body">
+            <label for="filterDeanship">العمادة</label>
+            <select id="filterDeanship" disabled>
+              <option value="" disabled selected>-- اختر --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- خطوة 3: التخصص -->
+        <div class="cascade-step is-disabled" id="stepMajor">
+          <span class="cascade-step-num">3</span>
+          <div class="cascade-step-body">
+            <label for="filterMajor">التخصص</label>
+            <select id="filterMajor" disabled>
+              <option value="" disabled selected>-- اختر --</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+      <p class="cascade-hint" id="cascadeHint">اختر من قائمة الكلية للبدء (فيها خيار "الكل" لو ما بدك تحديد).</p>
+    </div>
+
+    <div class="filter-modal-footer">
+      <button type="button" class="btn-cancel-outline" id="resetFilterBtn">إعادة تعيين</button>
+      <button type="button" class="btn-save-primary" id="applyFilterBtn" disabled>عرض الإحصائيات</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SCRIPTS ====== -->
+<script src="../../js/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+  (function() {
+    // ---- إعدادات الخطوط ----
+    const cairoFont = { family: "'Cairo', sans-serif", weight: '600' };
+
+    // ========================================================================
+    // 0. هرم الكلية ← العمادة ← التخصص (نفس هيكل صفحة الطلاب)
+    // ========================================================================
+    const MOCK_COLLEGES = [
+      { id: 1, name: 'الهندسة وتكنولوجيا المعلومات' },
+      { id: 2, name: 'العلوم' },
+      { id: 3, name: 'الطب' },
+      { id: 4, name: 'الأعمال والاقتصاد' },
+      { id: 5, name: 'الآداب' },
+    ];
+
+    const MOCK_DEANSHIPS = [
+      { id: 1, collegeId: 1, name: 'عمادة علوم الحاسوب وتكنولوجيا المعلومات' },
+      { id: 2, collegeId: 1, name: 'عمادة الهندسة' },
+      { id: 3, collegeId: 2, name: 'عمادة العلوم الأساسية' },
+      { id: 4, collegeId: 3, name: 'عمادة الطب البشري' },
+      { id: 5, collegeId: 3, name: 'عمادة العلوم الصحية' },
+      { id: 6, collegeId: 4, name: 'عمادة الأعمال والاقتصاد' },
+      { id: 7, collegeId: 5, name: 'عمادة الآداب والعلوم الإنسانية' },
+    ];
+
+    const MOCK_MAJORS_BY_DEANSHIP = {
+      1: ['علوم الحاسوب', 'هندسة البرمجيات', 'الأمن السيبراني', 'الذكاء الاصطناعي'],
+      2: ['هندسة الحاسوب'],
+      3: ['الفيزياء', 'الكيمياء', 'الرياضيات', 'الأحياء'],
+      4: ['الطب البشري', 'طب الأسنان'],
+      5: ['الصيدلة', 'التمريض'],
+      6: ['إدارة الأعمال', 'المحاسبة', 'الاقتصاد', 'التسويق'],
+      7: ['اللغة العربية', 'اللغة الإنجليزية', 'اللغة الفرنسية', 'تأهيل ذوي الإعاقة', 'علم النفس', 'علم الاجتماع', 'الفلسفة', 'الآثار', 'الجغرافيا'],
+    };
+
+    // عدد الطلاب لكل كلية (نفس أرقام مخطط "عدد الطلاب حسب الكلية")
+    const COLLEGE_STUDENT_COUNTS = { 1: 4200, 2: 2100, 3: 1800, 4: 2950, 5: 1400 };
+    const TOTAL_STUDENTS_ALL_COLLEGES = Object.values(COLLEGE_STUDENT_COUNTS).reduce((a, b) => a + b, 0);
+
+    function getDeanshipsByCollege(collegeId) {
+      return MOCK_DEANSHIPS.filter(d => d.collegeId == collegeId);
+    }
+    function getMajorsByCollege(collegeId) {
+      return getDeanshipsByCollege(collegeId).reduce((acc, d) => acc.concat(MOCK_MAJORS_BY_DEANSHIP[d.id] || []), []);
+    }
+    function getCollegeIdOfDeanship(deanshipId) {
+      const d = MOCK_DEANSHIPS.find(d => d.id == deanshipId);
+      return d ? d.collegeId : null;
+    }
+    function getDeanshipIdOfMajor(majorName) {
+      for (const key in MOCK_MAJORS_BY_DEANSHIP) {
+        if (MOCK_MAJORS_BY_DEANSHIP[key].includes(majorName)) return Number(key);
+      }
+      return null;
+    }
+
+    // ---- بيانات وهمية ----
+    const growthData6m = {
+      labels: ['أذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب'],
+      values: [9800, 10200, 10650, 11100, 11800, 12450]
+    };
+    const growthData1y = {
+      labels: ['أيلول', 'تشرين1', 'تشرين2', 'كانون1', 'كانون2', 'شباط', 'أذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب'],
+      values: [7200, 7600, 8000, 8400, 8900, 9300, 9800, 10200, 10650, 11100, 11800, 12450]
+    };
+
+    const degreeData = [
+      { label: 'طالب جديد (ثانوية)', value: 64, color: '#16233D' },
+      { label: 'طالب جامعي', value: 36, color: '#2F6BFF' },
+    ];
+
+    const deanshipBarDataAll = [
+      { collegeId: 1, label: 'الهندسة وتكنولوجيا المعلومات', value: 4200, color: '#16233D' },
+      { collegeId: 2, label: 'العلوم', value: 2100, color: '#2F6BFF' },
+      { collegeId: 3, label: 'الطب', value: 1800, color: '#16C088' },
+      { collegeId: 4, label: 'الأعمال والاقتصاد', value: 2950, color: '#B4790C' },
+      { collegeId: 5, label: 'الآداب', value: 1400, color: '#5B6B79' },
+    ];
+
+    const statusBarData = [
+      { label: 'أقل من 60%', value: 18, color: '#C62828' },
+      { label: '60% - 80%', value: 24, color: '#2F6BFF' },
+      { label: 'أعلى من 80%', value: 58, color: '#16C088' },
+    ];
+
+    // المصدر: recommendation_results مجمّعة حسب major_id (عدد الترشيحات لكل تخصص)
+    const topPrograms = [
+      { name: 'هندسة البرمجيات', students: 1450, acceptance: 71, trend: 12 },
+      { name: 'علوم الحاسوب', students: 1180, acceptance: 66, trend: 8 },
+      { name: 'إدارة الأعمال', students: 980, acceptance: 74, trend: -3 },
+      { name: 'الطب البشري', students: 860, acceptance: 22, trend: 5 },
+      { name: 'الأمن السيبراني', students: 620, acceptance: 58, trend: 19 },
+    ];
+
+    const bottomPrograms = [
+      { name: 'الفلسفة', students: 45, acceptance: 88, trend: -6 },
+      { name: 'الآثار', students: 62, acceptance: 81, trend: -2 },
+      { name: 'اللغة الفرنسية', students: 78, acceptance: 85, trend: 1 },
+      { name: 'الجغرافيا', students: 95, acceptance: 79, trend: -4 },
+      { name: 'علم الاجتماع', students: 110, acceptance: 76, trend: 3 },
+    ];
+
+    // ========================================================================
+    // 1. STATE
+    // ========================================================================
+    const state = {
+      collegeId: '',   // '' = الكل
+      deanshipId: '',
+      majorName: '',
+      sort: 'top'
+    };
+
+    // ========================================================================
+    // 2. عناصر مودال الفلتر
+    // ========================================================================
+    const filterModal = document.getElementById('filterModalOverlay');
+    const filterCollege = document.getElementById('filterCollege');
+    const filterDeanship = document.getElementById('filterDeanship');
+    const filterMajor = document.getElementById('filterMajor');
+    const stepCollege = document.getElementById('stepCollege');
+    const stepDeanship = document.getElementById('stepDeanship');
+    const stepMajor = document.getElementById('stepMajor');
+    const cascadeHint = document.getElementById('cascadeHint');
+    const applyBtn = document.getElementById('applyFilterBtn');
+    const resetBtn = document.getElementById('resetFilterBtn');
+    const changeFilterBtn = document.getElementById('changeFilterBtn');
+    const pageSubtitle = document.getElementById('pageSubtitle');
+    const deanshipChartTitle = document.getElementById('deanshipChartTitle');
+
+    function openModal() {
+      filterModal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      filterModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    setTimeout(openModal, 400);
+    changeFilterBtn.addEventListener('click', openModal);
+    filterModal.addEventListener('click', (e) => { if (e.target === filterModal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && filterModal.classList.contains('is-open')) closeModal(); });
+
+    function populateCollegeSelect() {
+      MOCK_COLLEGES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.name;
+        filterCollege.appendChild(opt);
+      });
+    }
+    populateCollegeSelect();
+
+    function resetDeanshipSelect() { filterDeanship.innerHTML = '<option value="" disabled selected>-- اختر --</option>'; }
+    function resetMajorSelect() { filterMajor.innerHTML = '<option value="" disabled selected>-- اختر --</option>'; }
+
+    function updateApplyButtonState() {
+      const collegeOk = filterCollege.value !== '';
+      const deanshipOk = filterDeanship.disabled || filterDeanship.value !== '';
+      const majorOk = filterMajor.disabled || filterMajor.value !== '';
+      applyBtn.disabled = !(collegeOk && deanshipOk && majorOk);
+    }
+
+    filterCollege.addEventListener('change', function() {
+      const collegeVal = this.value;
+      resetDeanshipSelect();
+      resetMajorSelect();
+      filterMajor.disabled = true;
+      stepMajor.classList.add('is-disabled');
+      stepMajor.classList.remove('is-complete');
+      stepDeanship.classList.remove('is-complete');
+
+      if (collegeVal === 'ALL') {
+        stepCollege.classList.add('is-complete');
+        filterDeanship.disabled = true;
+        stepDeanship.classList.add('is-disabled');
+        cascadeHint.textContent = 'اخترت "الكل" بالكلية، فرح تنعرض إحصائيات كل الجامعة مباشرة.';
+      } else if (collegeVal) {
+        stepCollege.classList.add('is-complete');
+        const deanships = getDeanshipsByCollege(collegeVal);
+        const allOpt = document.createElement('option');
+        allOpt.value = 'ALL';
+        allOpt.textContent = '🔎 الكل (كل عمادات الكلية)';
+        filterDeanship.appendChild(allOpt);
+        deanships.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d.id;
+          opt.textContent = d.name;
+          filterDeanship.appendChild(opt);
+        });
+        filterDeanship.disabled = false;
+        stepDeanship.classList.remove('is-disabled');
+        cascadeHint.textContent = 'اختر من قائمة العمادة (فيها خيار "الكل" لو ما بدك تحديد).';
+      } else {
+        stepCollege.classList.remove('is-complete');
+        filterDeanship.disabled = true;
+        stepDeanship.classList.add('is-disabled');
+        cascadeHint.textContent = 'اختر من قائمة الكلية للبدء (فيها خيار "الكل" لو ما بدك تحديد).';
+      }
+      updateApplyButtonState();
+    });
+
+    filterDeanship.addEventListener('change', function() {
+      const deanshipVal = this.value;
+      resetMajorSelect();
+      stepMajor.classList.remove('is-complete');
+
+      if (deanshipVal === 'ALL') {
+        stepDeanship.classList.add('is-complete');
+        filterMajor.disabled = true;
+        stepMajor.classList.add('is-disabled');
+        cascadeHint.textContent = 'اخترت "الكل" بالعمادة، فرح تنعرض إحصائيات كل طلاب الكلية.';
+      } else if (deanshipVal && MOCK_MAJORS_BY_DEANSHIP[deanshipVal]) {
+        stepDeanship.classList.add('is-complete');
+        const allOpt = document.createElement('option');
+        allOpt.value = 'ALL';
+        allOpt.textContent = '🔎 الكل (كل تخصصات العمادة)';
+        filterMajor.appendChild(allOpt);
+        MOCK_MAJORS_BY_DEANSHIP[deanshipVal].forEach(major => {
+          const opt = document.createElement('option');
+          opt.value = major;
+          opt.textContent = major;
+          filterMajor.appendChild(opt);
+        });
+        filterMajor.disabled = false;
+        stepMajor.classList.remove('is-disabled');
+        cascadeHint.textContent = 'اختر من قائمة التخصص (فيها خيار "الكل" لو ما بدك تحديد).';
+      } else {
+        stepDeanship.classList.remove('is-complete');
+        filterMajor.disabled = true;
+        stepMajor.classList.add('is-disabled');
+        cascadeHint.textContent = 'اختر من قائمة العمادة (فيها خيار "الكل" لو ما بدك تحديد).';
+      }
+      updateApplyButtonState();
+    });
+
+    filterMajor.addEventListener('change', function() {
+      if (this.value === 'ALL') {
+        stepMajor.classList.add('is-complete');
+        cascadeHint.textContent = 'اخترت "الكل" بالتخصص، فرح تنعرض إحصائيات كل طلاب العمادة.';
+      } else if (this.value) {
+        stepMajor.classList.add('is-complete');
+        cascadeHint.textContent = 'رح تنعرض إحصائيات هاد التخصص بس.';
+      } else {
+        stepMajor.classList.remove('is-complete');
+      }
+      updateApplyButtonState();
+    });
+
+    applyBtn.addEventListener('click', function() {
+      if (applyBtn.disabled) return;
+      state.collegeId = (filterCollege.value === 'ALL') ? '' : filterCollege.value;
+      state.deanshipId = (filterDeanship.disabled || filterDeanship.value === 'ALL') ? '' : filterDeanship.value;
+      state.majorName = (filterMajor.disabled || filterMajor.value === 'ALL') ? '' : filterMajor.value;
+      closeModal();
+      applyFilters();
+    });
+
+    resetBtn.addEventListener('click', function() {
+      filterCollege.selectedIndex = 0;
+      resetDeanshipSelect();
+      resetMajorSelect();
+      filterDeanship.disabled = true;
+      filterMajor.disabled = true;
+      stepDeanship.classList.add('is-disabled');
+      stepMajor.classList.add('is-disabled');
+      stepCollege.classList.remove('is-complete');
+      stepDeanship.classList.remove('is-complete');
+      stepMajor.classList.remove('is-complete');
+      cascadeHint.textContent = 'اختر من قائمة الكلية للبدء (فيها خيار "الكل" لو ما بدك تحديد).';
+      updateApplyButtonState();
+
+      state.collegeId = '';
+      state.deanshipId = '';
+      state.majorName = '';
+
+      closeModal();
+      applyFilters();
+    });
+
+    document.getElementById('filterRange').addEventListener('change', applyFilters);
+
+    // ========================================================================
+    // 3. حساب النطاق الفعّال (effective college) من اختيار الكلية/العمادة/التخصص
+    // ========================================================================
+    function getEffectiveCollegeId() {
+      if (state.majorName) {
+        const dId = getDeanshipIdOfMajor(state.majorName);
+        return dId ? getCollegeIdOfDeanship(dId) : null;
+      }
+      if (state.deanshipId) return getCollegeIdOfDeanship(state.deanshipId);
+      if (state.collegeId) return Number(state.collegeId);
+      return null; // يعني الكل
+    }
+
+    function programInScope(name) {
+      if (state.majorName) return name === state.majorName;
+      if (state.deanshipId) return (MOCK_MAJORS_BY_DEANSHIP[state.deanshipId] || []).includes(name);
+      if (state.collegeId) return getMajorsByCollege(state.collegeId).includes(name);
+      return true;
+    }
+
+    function scopeLabel() {
+      if (state.majorName) return state.majorName;
+      if (state.deanshipId) {
+        const d = MOCK_DEANSHIPS.find(d => d.id == state.deanshipId);
+        return d ? d.name : '';
+      }
+      if (state.collegeId) {
+        const c = MOCK_COLLEGES.find(c => c.id == state.collegeId);
+        return c ? 'كلية ' + c.name : '';
+      }
+      return '';
+    }
+
+    // ========================================================================
+    // 4. الرسوم البيانية
+    // ========================================================================
+    const lineCtx = document.getElementById('growthLineChart');
+    let growthChart;
+    if (lineCtx) {
+      growthChart = new Chart(lineCtx, {
+        type: 'line',
+        data: {
+          labels: growthData6m.labels,
+          datasets: [{
+            data: growthData6m.values,
+            borderColor: '#2F6BFF',
+            backgroundColor: 'rgba(47,107,255,0.10)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 4,
+            pointBackgroundColor: '#2F6BFF',
+            borderWidth: 2.5,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { rtl: true, bodyFont: cairoFont, titleFont: cairoFont }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: cairoFont, color: '#5B6B79' } },
+            y: { grid: { color: '#F0F2F5' }, ticks: { font: cairoFont, color: '#5B6B79' } }
+          },
+          animation: { duration: 800 }
+        }
+      });
+    }
+
+    let currentGrowthRangeKey = '6m';
+    document.querySelectorAll('.stats-chart-grid .chart-tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.stats-chart-grid .chart-tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentGrowthRangeKey = this.dataset.range;
+        if (!growthChart) return;
+        const data = currentGrowthRangeKey === '1y' ? growthData1y : growthData6m;
+        growthChart.data.labels = data.labels;
+        growthChart.data.datasets[0].data = scaleGrowthValues(data.values);
+        growthChart.update();
+      });
+    });
+
+    function scaleGrowthValues(values) {
+      const effCollegeId = getEffectiveCollegeId();
+      if (!effCollegeId) return values;
+      const ratio = COLLEGE_STUDENT_COUNTS[effCollegeId] / TOTAL_STUDENTS_ALL_COLLEGES;
+      return values.map(v => Math.round(v * ratio));
+    }
+
+    const donutCtx = document.getElementById('degreeDonut');
+    let donutChart;
+    if (donutCtx) {
+      donutChart = new Chart(donutCtx, {
+        type: 'doughnut',
+        data: {
+          labels: degreeData.map(d => d.label),
+          datasets: [{
+            data: degreeData.map(d => d.value),
+            backgroundColor: degreeData.map(d => d.color),
+            borderWidth: 0,
+            cutout: '72%'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: { legend: { display: false }, tooltip: { rtl: true, bodyFont: cairoFont, titleFont: cairoFont } },
+          animation: { animateRotate: true, duration: 900 }
+        }
+      });
+    }
+
+    const legendHost = document.getElementById('degreeLegend');
+    if (legendHost) {
+      degreeData.forEach(d => {
+        const row = document.createElement('div');
+        row.className = 'legend-row';
+        row.innerHTML = `
+          <span class="legend-label">
+            <span class="legend-dot" style="background:${d.color}"></span>
+            ${d.label}
+          </span>
+          <span class="legend-value">${d.value}%</span>
+        `;
+        legendHost.appendChild(row);
+      });
+    }
+
+    let deanshipChart;
+    function renderDeanshipChart() {
+      const effCollegeId = getEffectiveCollegeId();
+      const data = effCollegeId
+        ? deanshipBarDataAll.filter(d => d.collegeId === effCollegeId)
+        : deanshipBarDataAll;
+
+      deanshipChartTitle.textContent = effCollegeId ? 'عدد الطلاب — ' + (data[0] ? data[0].label : '') : 'عدد الطلاب حسب الكلية';
+
+      const deanshipCtx = document.getElementById('deanshipBarChart');
+      if (!deanshipCtx) return;
+      if (deanshipChart) deanshipChart.destroy();
+      deanshipChart = new Chart(deanshipCtx, {
+        type: 'bar',
+        data: {
+          labels: data.map(d => d.label),
+          datasets: [{
+            data: data.map(d => d.value),
+            backgroundColor: data.map(d => d.color),
+            borderRadius: 8,
+            maxBarThickness: 46
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { rtl: true, bodyFont: cairoFont, titleFont: cairoFont } },
+          scales: {
+            x: { grid: { color: '#F0F2F5' }, ticks: { font: cairoFont, color: '#5B6B79' } },
+            y: { grid: { display: false }, ticks: { font: cairoFont, color: '#5B6B79' } }
+          },
+          animation: { duration: 800 }
+        }
+      });
+    }
+
+    const statusCtx = document.getElementById('statusBarChart');
+    if (statusCtx) {
+      new Chart(statusCtx, {
+        type: 'bar',
+        data: {
+          labels: statusBarData.map(d => d.label),
+          datasets: [{
+            data: statusBarData.map(d => d.value),
+            backgroundColor: statusBarData.map(d => d.color),
+            borderRadius: 8,
+            maxBarThickness: 60
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { rtl: true, bodyFont: cairoFont, titleFont: cairoFont } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: cairoFont, color: '#5B6B79' } },
+            y: { grid: { color: '#F0F2F5' }, ticks: { font: cairoFont, color: '#5B6B79' }, beginAtZero: true, max: 100 }
+          },
+          animation: { duration: 800 }
+        }
+      });
+    }
+
+    // ========================================================================
+    // 5. جدول أفضل / أقل التخصصات إقبالاً
+    // ========================================================================
+    const topBody = document.getElementById('topProgramsBody');
+    const topProgramsTitle = document.getElementById('topProgramsTitle');
+
+    function getFilteredProgramsList() {
+      const list = state.sort === 'bottom' ? bottomPrograms : topPrograms;
+      return list.filter(p => programInScope(p.name));
+    }
+
+    function renderPrograms() {
+      const list = getFilteredProgramsList();
+      topProgramsTitle.textContent = state.sort === 'bottom' ? 'أقل التخصصات إقبالاً' : 'أفضل التخصصات إقبالاً';
+
+      if (!topBody) return;
+      topBody.innerHTML = '';
+
+      if (!list.length) {
+        topBody.innerHTML = `<tr class="empty-programs-row"><td colspan="5">لا توجد تخصصات ضمن هذا النطاق.</td></tr>`;
+        return;
+      }
+
+      list.forEach((p, i) => {
+        const tr = document.createElement('tr');
+        const trendUp = p.trend >= 0;
+        tr.innerHTML = `
+          <td><span class="rank-badge ${i === 0 ? 'top' : ''}">${i + 1}</span></td>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.students.toLocaleString('en-US')}</td>
+          <td>${p.acceptance}%</td>
+          <td>
+            <span class="mini-trend ${trendUp ? 'up' : 'down'}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                ${trendUp ? '<path d="M7 17l9-9M8 8h8v8"/>' : '<path d="M7 7l9 9M16 8v8H8"/>'}
+              </svg>
+              ${Math.abs(p.trend)}%
+            </span>
+          </td>
+        `;
+        topBody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('programsSortTabs')?.querySelectorAll('.chart-tab-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.getElementById('programsSortTabs').querySelectorAll('.chart-tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        state.sort = this.dataset.sort;
+        renderPrograms();
+      });
+    });
+
+    // ========================================================================
+    // 6. تطبيق الفلتر على كل عناصر الصفحة
+    // ========================================================================
+    function applyFilters() {
+      const effCollegeId = getEffectiveCollegeId();
+
+      // KPI: إجمالي الطلاب (مُقيّس نسبةً للكلية المختارة)
+      const total = effCollegeId ? COLLEGE_STUDENT_COUNTS[effCollegeId] : TOTAL_STUDENTS_ALL_COLLEGES;
+      document.getElementById('kpiTotalStudents').textContent = total.toLocaleString('en-US');
+
+      // KPI: التخصص الأكثر إقبالاً (من ضمن النطاق المختار)
+      const scopedTop = topPrograms.filter(p => programInScope(p.name)).sort((a, b) => b.students - a.students);
+      if (scopedTop.length) {
+        document.getElementById('kpiTopMajor').textContent = scopedTop[0].name;
+        document.getElementById('kpiTopMajorSub').textContent = scopedTop[0].students.toLocaleString('en-US') + ' طالب مسجّل';
+      } else {
+        document.getElementById('kpiTopMajor').textContent = '—';
+        document.getElementById('kpiTopMajorSub').textContent = 'لا توجد بيانات ضمن هذا النطاق';
+      }
+
+      // الرسم البياني: نمو الطلاب (مُقيّس)
+      if (growthChart) {
+        const data = currentGrowthRangeKey === '1y' ? growthData1y : growthData6m;
+        growthChart.data.datasets[0].data = scaleGrowthValues(data.values);
+        growthChart.update();
+      }
+
+      // الرسم البياني: عدد الطلاب حسب الكلية
+      renderDeanshipChart();
+
+      // جدول التخصصات
+      renderPrograms();
+
+      // نص فرعي بالأعلى
+      const label = scopeLabel();
+      pageSubtitle.textContent = label
+        ? 'عرض إحصائيات ' + label
+        : 'تحليلات شاملة عن الطلاب، البرامج، ونسب القبول عبر الجامعة.';
+    }
+
+    // ========================================================================
+    // 7. تصدير التقرير PDF
+    // ========================================================================
+    function chartCanvasImage(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+      try {
+        return { dataUrl: canvas.toDataURL('image/png', 1.0), width: canvas.width, height: canvas.height };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    document.getElementById('statsExportBtn').addEventListener('click', function() {
+      const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+      if (!jsPDFCtor) {
+        alert('تعذر تحميل مكتبة PDF. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.');
+        return;
+      }
+
+      const btn = this;
+      btn.disabled = true;
+      const originalHtml = btn.innerHTML;
+      btn.textContent = 'جارٍ التجهيز...';
+
+      try {
+        const doc = new jsPDFCtor({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+        const marginX = 40;
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const contentWidth = pageWidth - marginX * 2;
+        let y = 44;
+
+        const label = scopeLabel();
+        doc.setFontSize(16);
+        doc.text('Statistics Report - NextStep AI', marginX, y);
+        y += 18;
+        doc.setFontSize(9);
+        doc.text('Generated: ' + new Date().toISOString().slice(0, 10) + '   |   Scope: ' + (label || 'All University'), marginX, y);
+        y += 22;
+
+        // KPI summary table
+        const kpiRows = [
+          ['Total Students', document.getElementById('kpiTotalStudents').textContent],
+          ['High-Match Students', '58%'],
+          ['Avg. Recommendation Time', '0.4 day'],
+          ['Top Program', document.getElementById('kpiTopMajor').textContent + ' (' + document.getElementById('kpiTopMajorSub').textContent + ')']
+        ];
+        doc.autoTable({
+          startY: y,
+          head: [['Metric', 'Value']],
+          body: kpiRows,
+          styles: { font: 'helvetica', fontSize: 9, cellPadding: 5 },
+          headStyles: { fillColor: [47, 107, 255], textColor: 255, fontStyle: 'bold' },
+          margin: { left: marginX, right: marginX },
+          columnStyles: { 0: { cellWidth: 180 } }
+        });
+        y = doc.lastAutoTable.finalY + 24;
+
+        function addChart(canvasId, title) {
+          const img = chartCanvasImage(canvasId);
+          if (!img) return;
+          const ratio = img.height / img.width;
+          let w = contentWidth;
+          let h = w * ratio;
+          const maxH = 220;
+          if (h > maxH) { h = maxH; w = h / ratio; }
+
+          if (y + 20 + h > pageHeight - 40) {
+            doc.addPage();
+            y = 44;
+          }
+          doc.setFontSize(11);
+          doc.text(title, marginX, y);
+          y += 10;
+          doc.addImage(img.dataUrl, 'PNG', marginX, y, w, h);
+          y += h + 24;
+        }
+
+        addChart('growthLineChart', 'Student Growth Over Time');
+        addChart('degreeDonut', 'Students by Type');
+        addChart('deanshipBarChart', 'Students by College');
+        addChart('statusBarChart', 'Match Percentage Distribution');
+
+        // Programs table
+        const list = getFilteredProgramsList();
+        if (y + 60 > pageHeight - 40) { doc.addPage(); y = 44; }
+        doc.setFontSize(11);
+        doc.text((state.sort === 'bottom' ? 'Least Popular Programs' : 'Most Popular Programs'), marginX, y);
+        y += 10;
+        doc.autoTable({
+          startY: y,
+          head: [['#', 'Program', 'Students', 'Acceptance %', 'Trend']],
+          body: list.length
+            ? list.map((p, i) => [i + 1, p.name, p.students, p.acceptance + '%', (p.trend >= 0 ? '+' : '') + p.trend + '%'])
+            : [['-', 'No data in this scope', '-', '-', '-']],
+          styles: { font: 'helvetica', fontSize: 9, cellPadding: 5 },
+          headStyles: { fillColor: [47, 107, 255], textColor: 255, fontStyle: 'bold' },
+          alternateRowStyles: { fillColor: [247, 249, 251] },
+          margin: { left: marginX, right: marginX }
+        });
+
+        const fileScope = (label || 'all').replace(/\s+/g, '_');
+        doc.save('statistics_report_' + fileScope + '_' + new Date().toISOString().slice(0, 10) + '.pdf');
+      } catch (err) {
+        console.error(err);
+        alert('صار خطأ أثناء توليد ملف PDF.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    });
+
+    // ========================================================================
+    // 8. INIT
+    // ========================================================================
+    renderDeanshipChart();
+    renderPrograms();
+
+  })();
+</script>
+
+  <div id="admin-footer-slot"></div>
+  <script>window.NextStepRoutes = {
+    home:          "{{ route('home') }}",
+    overview:      "{{ route('university.overview') }}",
+    students:      "{{ route('university.students') }}",
+    programs:      "{{ route('university.academic-content') }}",
+    statistics:    "{{ Route::has('university.statistics') ? route('university.statistics') : route('coming.soon') }}",
+    support:       "{{ Route::has('university.support') ? route('university.support') : route('coming.soon') }}",
+    settings:      "{{ Route::has('university.settings-dashboard') ? route('university.settings-dashboard') : route('coming.soon') }}",
+    notifications: "{{ Route::has('university.notifications') ? route('university.notifications') : route('coming.soon') }}",
+    addProgram:    "{{ route('coming.soon') }}",
+    addDeanship:   "{{ route('coming.soon') }}",
+    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}"
+  };
+</script>
+
+<script src="{{ asset('js/admin-shell.js') }}"></script>
+
+
+</body>
+</html>

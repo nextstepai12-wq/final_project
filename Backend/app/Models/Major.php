@@ -12,8 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Major extends Model
 {
     protected $fillable = [
-        'deanship_id',
-        'faculty_id',
+        'deanship_id', // إجباري: كل تخصص يتبع عمادة
         'title',
         'cover_image',
         'video_url',
@@ -32,16 +31,20 @@ class Major extends Model
         'total_credit_hours' => 'integer',
     ];
 
-    // علاقة التبعية للعمادة (مطلوبة لكل تخصص)
+    // علاقة التبعية للعمادة (إجبارية لكل تخصص)
     public function deanship(): BelongsTo
     {
         return $this->belongsTo(Deanship::class);
     }
 
-    // علاقة التبعية للكلية (اختيارية، مش كل جامعة عندها كليات)
-    public function faculty(): BelongsTo
+    /**
+     * الوصول للكلية بشكل غير مباشر عن طريق العمادة.
+     * الاستخدام: $major->faculty  → يرجع الكلية إذا العمادة تابعة لكلية، وإلا null
+     * (Accessor وليست علاقة DB مباشرة، عشان نتجنب تكرار/تعارض البيانات)
+     */
+    public function faculty()
     {
-        return $this->belongsTo(Faculty::class);
+        return $this->deanship?->faculty;
     }
 
     // علاقة (واحد لمتعدد) مع المنح المتاحة لهذا التخصص

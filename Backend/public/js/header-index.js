@@ -1,8 +1,8 @@
 /* ============================================================
    header-index.js
    NextStep AI — Premium Animated Header (Blade version)
-   الهيدر نفسه هلق جاي من partials/header.blade.php
-   هاد الملف بس للتأثيرات الحركية
+   الهيدر نفسه جاي من partials/header.blade.php
+   هاد الملف بس للتأثيرات الحركية + منطق الحساب
    ============================================================ */
 
 (function () {
@@ -64,31 +64,31 @@
             button.addEventListener('mouseleave', function () { button.classList.remove('is-hovered'); });
         });
 
-    /* ACCOUNT DROPDOWN */
-var accountTrigger = header.querySelector('#accountTrigger');
-var accountDropdown = header.querySelector('#accountDropdown');
+        /* ACCOUNT DROPDOWN */
+        var accountTrigger = header.querySelector('#accountTrigger');
+        var accountDropdown = header.querySelector('#accountDropdown');
 
-if (accountTrigger && accountDropdown) {
-    accountTrigger.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var isOpen = accountDropdown.classList.toggle('open');
-        accountTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
+        if (accountTrigger && accountDropdown) {
+            accountTrigger.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var isOpen = accountDropdown.classList.toggle('open');
+                accountTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
 
-    document.addEventListener('click', function (e) {
-        if (!accountDropdown.contains(e.target) && !accountTrigger.contains(e.target)) {
-            accountDropdown.classList.remove('open');
-            accountTrigger.setAttribute('aria-expanded', 'false');
+            document.addEventListener('click', function (e) {
+                if (!accountDropdown.contains(e.target) && !accountTrigger.contains(e.target)) {
+                    accountDropdown.classList.remove('open');
+                    accountTrigger.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    accountDropdown.classList.remove('open');
+                    accountTrigger.setAttribute('aria-expanded', 'false');
+                }
+            });
         }
-    });
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            accountDropdown.classList.remove('open');
-            accountTrigger.setAttribute('aria-expanded', 'false');
-        }
-    });
-}
 
     }
 

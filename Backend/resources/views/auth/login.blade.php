@@ -23,8 +23,7 @@
 <body>
 
     <!-- ======================= HEADER ======================= -->
-    <script src="{{ asset('js/header-index.js') }}"></script>
-
+@include('partials.header')
     <div class="auth-bg" aria-hidden="true">
         <div class="auth-grid"></div>
     </div>
@@ -153,14 +152,7 @@
                         <span>أو</span>
                     </div>
 
-                    <button
-                        type="button"
-                        class="google-button"
-                        id="googleLogin"
-                    >
-                        <span class="google-icon" aria-hidden="true">G</span>
-                        <span>المتابعة باستخدام Google</span>
-                    </button>
+
 
                     <p class="signup-text">
                         ما عندك حساب؟

@@ -8,17 +8,17 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ asset('Front_end/css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('Front_end/css/header.css') }}">
-    <link rel="stylesheet" href="{{ asset('Front_end/css/universities.css') }}">
-    <link rel="stylesheet" href="{{ asset('Front_end/css/footer.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}">ببيثثثث  ؟
+<link rel="stylesheet" href="{{ asset('css/header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/universities.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
 </head>
 
 <body>
 
-    <script src="{{ asset('Front_end/js/header-index.js') }}" defer></script>
+@include('partials.header')
 
     <!-- ================= HERO ================= -->
     <section class="uni-hero">
@@ -54,12 +54,12 @@
         <div class="uni-hero-content">
             <div class="uni-eyebrow">
                 <span class="eyebrow-dot"></span>
-                اكتشف مستقبلك 
+                اكتشف مستقبلك
                 <span class="spark">✦</span>
             </div>
 
             <h1>اكتشف <span>جامعتك القادمة</span></h1>
-            
+
             <p>
                 استكشف الجامعات والتخصصات، قارني خياراتك،
                 وخذ أول خطوة نحو مستقبلك مع
@@ -97,7 +97,7 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main class="uni-main">
         <section class="universities-section">
-            
+
             <div class="section-head">
                 <div>
                     <span class="section-kicker">دليل الجامعات</span>
@@ -122,7 +122,7 @@
             <!-- CAROUSEL -->
             <div class="uni-carousel-wrapper">
                 <button class="carousel-btn carousel-prev" id="carouselPrev"><span>←</span></button>
-                
+
 <div class="uni-carousel" id="uniGrid">
 
     @forelse($universities as $uni)
@@ -235,7 +235,7 @@
 
             <!-- ARTICLES + FAQ -->
             <div class="bottom-content">
-                
+
                 <section class="articles-section">
                     <div class="section-small-head">
                         <div>
@@ -323,7 +323,7 @@
     <div class="uni-modal-overlay" id="uniModalOverlay">
         <div class="uni-modal-box">
             <button class="uni-modal-close" id="uniModalClose" type="button" aria-label="إغلاق">&times;</button>
-            
+
             <div class="uni-modal-cover">
                 <img id="uniModalImage" src="" alt="">
                 <div class="uni-modal-logo">
@@ -334,7 +334,7 @@
 
             <div class="uni-modal-body">
                 <h3 id="uniModalName">—</h3>
-                
+
                 <span class="uni-modal-location">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
@@ -359,7 +359,7 @@
                 </div>
 
                 <p id="uniModalDesc" class="uni-modal-desc">—</p>
-                
+
                 <a href="#" id="uniModalMoreBtn" class="uni-modal-more-btn">
                     شاهد التفاصيل كاملة ←
                 </a>
@@ -367,7 +367,8 @@
         </div>
     </div>
 
-    <script src="{{ asset('Front_end/js/footer-index.js') }}" defer></script>
+   @include('partials.footer')
+<script src="{{ asset('js/footer-index.js') }}"></script>
     <!-- ملف الـ JS الآن سيعمل على البطاقات التي تم إنشاؤها من قاعدة البيانات -->
     <script src="{{ asset('Front_end/js/universities.js') }}" defer></script>
 

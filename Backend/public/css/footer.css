@@ -10,6 +10,8 @@ footer.site-footer {
   overflow: hidden;
   margin-top: auto;
   flex-shrink: 0;
+  direction:rtl;
+  margin-top: 284px;
 }
 
 footer.site-footer::before {
@@ -85,7 +87,7 @@ footer .brand-mark .brand-text span {
 }
 
 .social-row a {
-  width: 36px;
+  width: 36px; 
   height: 36px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.09);
@@ -164,12 +166,12 @@ footer .brand-mark .brand-text span {
 }
 
 .contact-item .icon-wrap {
-  width: 30px;
+  width: 30px; 
   height: 30px;
   border-radius: 9px;
   background: rgba(53, 208, 255, 0.18);
-  display: flex;
-  align-items: center;
+  display: flex; 
+  align-items: center; 
   justify-content: center;
   flex-shrink: 0;
 }
@@ -210,6 +212,7 @@ footer .brand-mark .brand-text span {
   font-size: 13px;
   color: #F1F5F9;
   margin: 0;
+  padding: 0px 348px;
 }
 
 .footer-bottom .legal-links {
@@ -239,6 +242,7 @@ footer .brand-mark .brand-text span {
   text-align: right;
   direction: rtl;
   margin-right: 24px;
+  margin-right: 2px;
 }
 
 @media (max-width: 860px) {

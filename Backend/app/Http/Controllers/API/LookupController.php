@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Models\AcademicInterest;
+
 use App\Models\HighSchoolBranch;
 use App\Models\University;
 use App\Models\Major;
@@ -43,7 +45,7 @@ class LookupController extends Controller
     public function universityMajors($id)
     {
         $university = University::find($id);
-        
+
         if (!$university) {
             return response()->json([
                 'status' => 'error',
@@ -62,4 +64,22 @@ class LookupController extends Controller
             'data' => $majors
         ]);
     }
+
+
+    /**
+ * جلب قائمة الميول/المجالات الأكاديمية الفعالة
+ */
+public function inclinations()
+{
+    $inclinations = AcademicInterest::select('id', 'name', 'description')
+        ->where('is_active', true)
+        ->get();
+
+    return response()->json([
+        'status' => 'success',
+        'data' => $inclinations
+    ]);
 }
+
+}
+

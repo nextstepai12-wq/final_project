@@ -3,7 +3,7 @@
 @section('title', 'إعدادات الحساب — NextStep AI')
 
 @section('css')
-<link href="{{ asset('Front_end/css/settings.css') }}" rel="stylesheet">
+<link href="{{ asset('css/settings.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')

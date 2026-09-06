@@ -15,7 +15,7 @@
 <body>
 
 {{-- ======================= HEADER ======================= --}}
-<script src="{{ asset('js/header-index.js') }}" defer></script>
+@include('partials.header')
 
 {{-- ======================= HERO / COVER & HERO CARD ======================= --}}
 <div class="uni-hero-wrapper">
@@ -481,7 +481,7 @@
 </div>
 
 {{-- ======================= FOOTER ======================= --}}
-<script src="{{ asset('js/footer-index.js') }}" defer></script>
+    <script src="{{ asset('js/footer-index.js') }}"></script>
 
 {{-- ======================= PAGE SCRIPT ======================= --}}
 <script>
