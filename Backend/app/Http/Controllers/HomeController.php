@@ -26,30 +26,35 @@ class HomeController extends Controller
         return view('universities', compact('universities'));
     }
 
-    public function showUniversity(University $university)
-    {
-        // 1. تحميل الكليات والعمادات مع تخصصاتها والمنح الدراسية
-        $university->load([
-            'faculties.majors',
-            'deanships.majors',
-            'scholarships'
-        ]);
+   public function showUniversity(University $university)
+{
+    // 1. تحميل الكليات والعمادات مع تخصصاتها والمنح الدراسية
+    $university->load([
+        'faculties.majors',
+        'deanships.majors',
+        'scholarships'
+    ]);
 
-        // 2. حساب عدد الكليات والعمادات
-        $facultiesCount = $university->faculties->count();
-        $deanshipsCount = $university->deanships->count();
+    // 2. حساب عدد الكليات والعمادات
+    $facultiesCount = $university->faculties->count();
+    $deanshipsCount = $university->deanships->count();
 
-        // 3. حساب إجمالي التخصصات (مجموع تخصصات الكليات + مجموع تخصصات العمادات)
-        $facultiesMajorsCount = $university->faculties->sum(fn($faculty) => $faculty->majors->count());
-        $deanshipsMajorsCount = $university->deanships->sum(fn($deanship) => $deanship->majors->count());
+    // 3. حساب إجمالي التخصصات
+    $facultiesMajorsCount = $university->faculties->sum(
+        fn($faculty) => $faculty->majors->count()
+    );
 
-        $totalMajorsCount = $facultiesMajorsCount + $deanshipsMajorsCount;
+    $deanshipsMajorsCount = $university->deanships->sum(
+        fn($deanship) => $deanship->majors->count()
+    );
 
-        return view('university-details', compact(
-            'university',
-            'facultiesCount',
-            'deanshipsCount',
-            'totalMajorsCount'
-        ));
-    }
+    $totalMajorsCount = $facultiesMajorsCount + $deanshipsMajorsCount;
+
+    return view('university-details', compact(
+        'university',
+        'facultiesCount',
+        'deanshipsCount',
+        'totalMajorsCount'
+    ));
+}
 }
