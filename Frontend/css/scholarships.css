@@ -847,6 +847,7 @@ nav[class~="md:hidden"] button:hover {
   border-radius: var(--radius-lg);
   margin-bottom: 32px;
   box-shadow: var(--shadow-sm);
+  margin: 102px 10px;
 }
 
 .page-header h1,
