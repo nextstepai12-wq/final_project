@@ -5,14 +5,14 @@
 @section('content')
 
   <div class="hero-media" aria-hidden="true">
-    <video autoplay muted loop playsinline poster="{{ asset('Front_end/assets/5.jpg') }}">
-      <source src="{{ asset('Front_end/assets/vedio-hero.mp4') }}" type="video/mp4">
+    <video autoplay muted loop playsinline poster="{{ asset('assets/5.jpg') }}">
+      <source src="{{ asset('assets/vedio-hero.mp4') }}" type="video/mp4">
     </video>
   </div>
 
 <!-- ======================= HERO ======================= -->
 <section class="hero">
-  
+
   <div class="hero-overlay" aria-hidden="true"></div>
 
   <div class="hero-inner">
@@ -33,16 +33,16 @@
     <div class="stat-number" data-target="{{ $universitiesCount }}">{{ $universitiesCount }} <span>+</span></div>
     <div class="stat-label">جامعة</div>
   </div>
-  
+
   <div class="divider"></div>
-  
+
   <div class="stat-item">
     <div class="stat-number" data-target="{{ $majorsCount }}">{{ $majorsCount }}<span>+</span></div>
     <div class="stat-label">تخصص</div>
   </div>
-  
+
   <div class="divider"></div>
-  
+
   <div class="stat-item">
     <div class="stat-number" data-target="{{ str_replace('K', '', $studentsCount) }}">{{ $studentsCount }}<span>+</span></div>
     <div class="stat-label">طالب</div>
@@ -106,7 +106,7 @@
         <p class="section-subtitle">.رحلة بسيطة وواضحة من التسجيل إلى الخطة الدراسية المخصصة</p>
         <!-- حاوية البطاقات -->
         <div class="cards-container">
-            
+
             <!-- البطاقة الأولى (3) -->
             <div class="step-card">
                 <div class="step-badge">٣</div>
@@ -166,7 +166,7 @@
       const target = +counter.getAttribute("data-target");
       const isK = counter.textContent.includes("K");
       let current = 0;
-      const increment = target / 80; 
+      const increment = target / 80;
 
       const updateCounter = () => {
         if (current < target) {

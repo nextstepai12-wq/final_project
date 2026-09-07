@@ -25,6 +25,8 @@ class StudentProfile extends Model
         'gpa',
         'phone',
         'city',
+        'avatar_path',
+        'gender',
     ];
 
     /**
