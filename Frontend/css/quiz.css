@@ -9,7 +9,7 @@ body {
 
 .quiz-container-wrapper {
   max-width: 1200px;
-  margin: 0 auto;
+margin: 83px auto;
   padding: 30px 16px 50px;
 }
 
@@ -63,12 +63,12 @@ body {
 }
 .step-item.active .step-icon-circle,
 .step-item.completed .step-icon-circle {
-  border-color: #0d9488;
+  border-color: #16C088;
   background: #f0fdf4;
   color: #0d9488;
 }
 .step-item.active .step-icon-circle {
-  background: #0d9488;
+  background: #16C088;
   color: #fff;
   box-shadow: 0 0 12px rgba(13, 148, 136, 0.4);
 }
