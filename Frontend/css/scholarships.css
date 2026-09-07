@@ -2176,8 +2176,7 @@ body.modal-open {
 
     /* رأس الصفحة البانر المتدرج */
     .page-hero {
-      background: radial-gradient(circle at 10% 10%, rgba(90, 227, 255, 0.25), transparent 16rem), linear-gradient(125deg, #0d1b3d, #173873 72%, #1d5a86);
-      color: var(--white);
+background: radial-gradient(circle at 10% 10%, rgba(90, 227, 255, 0.25), transparent 16rem), linear-gradient(125deg, #0d1b3d, #173873 72%, #1d5a86);      color: var(--white);
       padding: 40px;
       border-radius: var(--radius-lg);
       margin-bottom: 32px;
@@ -3214,3 +3213,87 @@ body.modal-open {
   opacity: 1;
   visibility: visible;
 }
+/* تنسيق الحاوية الرئيسية للقسم */
+.scholarships {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #FFFFFF;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(23, 56, 115, 0.15);
+  margin-bottom: 28px;
+}
+
+/* تنسيق عنوان القسم */
+.scholarships h1 {
+  color: #FFFFFF !important;
+  font-family: "Cairo", sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+/* حاوية أزرار التبويبات (منح الجامعات / منح خارجية) */
+.scholarship-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* تنسيق أزرار التبويبات الفردية */
+.scholarship-tabs button {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border: none;
+  font-family: "Cairo", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* حالة التبويب النشط أو عند التمرير */
+.scholarship-tabs button:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.scholarship-tabs button.is-active,
+.scholarship-tabs button[aria-selected="true"] {
+  background: #FFFFFF !important;
+  color: #173873 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .scholarships {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .scholarship-tabs {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .scholarship-tabs button {
+    flex: 1;
+    text-align: center;
+  }
+}
+.page-hero{
+background: radial-gradient(circle at 10% 10%, rgba(90, 227, 255, 0.25), transparent 16rem), linear-gradient(125deg, #0d1b3d, #173873 72%, #1d5a86);}
