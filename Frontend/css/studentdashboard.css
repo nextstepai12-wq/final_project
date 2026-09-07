@@ -2851,3 +2851,28 @@ height: 861px;
 }
 .sidebar{
 height: 791px;}
+
+.spec-card.bg-cs {
+  position: relative;
+  background-image: url('../assets/eng1.jpg'); /* ضع رابط أو مسار الصورة هنا */
+  background-size: cover;
+  background-position: center;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #FFFFFF;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(23, 56, 115, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.spec-card.bg-se {
+  position: relative;
+  background-image: url('../assets/eng2.jpg'); /* ضع رابط أو مسار الصورة هنا */
+  background-size: cover;
+  background-position: center;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #FFFFFF;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(23, 56, 115, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
