@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * نموذج التخصص الأكاديمي[cite: 2]
@@ -61,5 +62,15 @@ class Major extends Model
     public function recommendationResults(): HasMany
     {
         return $this->hasMany(RecommendationResult::class);
+    }
+
+    public function highSchoolBranches(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            HighSchoolBranch::class,
+            'major_high_school_branch',
+            'major_id',
+            'high_school_branch_id'
+        );
     }
 }

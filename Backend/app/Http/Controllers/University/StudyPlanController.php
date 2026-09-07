@@ -9,6 +9,7 @@ use App\Models\StudyPlan;
 use App\Services\StudyPlanImportService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use RuntimeException;
 
 /**
  * ==============================================================================
@@ -65,13 +66,19 @@ class StudyPlanController extends Controller
         // فحص ملكية: هل هذا التخصص فعليًا تابع لجامعة المستخدم؟
         $this->authorize('view', $major);
 
-        $studyPlan = $this->importService->uploadAndProcess(
-            file: $request->file('file'),
-            major: $major,
-            uploadedBy: auth()->user(),
-            academicYear: (int) $request->validated('academic_year'),
-            strict: (bool) $request->boolean('strict'),
-        );
+        try {
+            $studyPlan = $this->importService->uploadAndProcess(
+                file: $request->file('file'),
+                major: $major,
+                uploadedBy: auth()->user(),
+                academicYear: (int) $request->validated('academic_year'),
+                strict: (bool) $request->boolean('strict'),
+            );
+        } catch (RuntimeException $e) {
+            return back()
+                ->withErrors(['study_plan' => $e->getMessage()])
+                ->withInput();
+        }
 
         return redirect()
             ->route('university.study-plans.review', $studyPlan)
