@@ -110,62 +110,40 @@
 
       <div class="two-col">
         <!-- Assessment data -->
-        <section class="card">
-          <div class="card-head"><h2>بيانات التقييم والاختيار</h2></div>
-          <div class="settings-list" style="display:flex; flex-direction:column; gap:12px;">
-            <div class="stat-box">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-              <div><span class="lbl">أخر تقييم مكتمل</span><span class="val">16 أغسطس 2026</span></div>
-            </div>
-            <div class="stat-box">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
-              <div><span class="lbl">تاريخ التسجيل</span><span class="val">10 يوليو 2026</span></div>
-            </div>
-            <div class="stat-box">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
-              <div><span class="lbl">تاريخ التسليم</span><span class="val">10 يوليو 2026</span></div>
-            </div>
-            <div class="stat-box">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></span>
-              <div><span class="lbl">مستوى التقدم</span><span class="val" style="color:var(--mint)">متقدم</span></div>
-            </div>
-          </div>
-        </section>
+       
 
         <!-- Interests -->
-        <section class="card">
-          <div class="card-head">
-            <h2>الاهتمامات والميول</h2>
-            <a href="#" class="link-btn" style="font-size:12.5px; font-weight:700; color:var(--blue);">تعديل الاهتمامات</a>
-          </div>
-          <div class="interests-row">
-            <span class="interest-chip">تحليل</span>
-            <span class="interest-chip">الابتكار</span>
-            <span class="interest-chip">حل المشكلات</span>
-            <span class="interest-chip">التقنية</span>
-            <span class="interest-chip">الذكاء الاصطناعي</span>
-            <span class="interest-chip">البرمجة</span>
-          </div>
-        </section>
+       
       </div>
 
 
     
     <!-- Next steps -->
-   
+   <!-- زر عرض الخطة الدراسية -->
+      <div class="study-plan-section card" style="text-align: center; padding: 25px;">
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px;">الخطة الدراسية الخاصة بك</h3>
+        <p style="font-size: 13.5px; color: var(--gray); margin-bottom: 18px;">يمكنك استعراض جدولك الزمني وخطة المواد الموصى بها لهذا الفصل الدراسي.</p>
+        <a href="../../fronted/student/study-plan.html" class="btn-study-plan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          عرض الخطة الدراسية
+        </a>
+      </div>
     </main>
 
     <!-- ===== SIDEBAR (shared) ===== -->
-   <aside class="sidebar">
+      <aside class="sidebar">
     <div class="group-label">القائمة الرئيسية</div>
     <nav>
         <a href="../student/student-dashboard.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
             لوحة الطالب
         </a>
-        <a href="#" class="nav-item">
+        <a href="../../fronted/student/course-modal.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            النتائج والتوصيات
+          التوصيات
         </a>
         <a href="../../fronted/quiz.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
@@ -180,7 +158,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
             المساعد الذكي
         </a>
-         <a href="../student/scholarships.html" class="nav-item">
+         <a href="../student/index.html" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
      المنح
         </a>
@@ -192,10 +170,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
             المفضلة
         </a>
-        <a href="#" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            المقارنات
-        </a>
+       
     </nav>
 
     <div class="group-label">حسابي</div>
@@ -220,13 +195,10 @@
   </div>
 <div class="floating-widgets">
   <!-- أيقونة المرشد الذكي -->
-  <a href="../Frontend/fronted/auth/login.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M12 2a10 10 0 0 1 7.54 16.6l1.46 3.4-3.4-1.46A10 10 0 1 1 12 2z"/>
-      <path d="M8 12h8M12 8v8"/>
-    </svg>
+  <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+    <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
     <span class="tooltip">المرشد الذكي</span>
-  </a>
+</a>
 
   <!-- أيقونة واتساب -->
   <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
@@ -236,6 +208,8 @@
     <span class="tooltip">تواصل عبر واتساب</span>
   </a>
 </div>
+
+
   <!-- سكربت تفعيل القائمة المنسدلة (Dropdown) الخاصة بالحساب -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {

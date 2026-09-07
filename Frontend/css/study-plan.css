@@ -107,7 +107,7 @@ body {
 }
 .plan-tab {
   padding: 12px 20px;
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--muted, #6B7A8D);
   background: none;
@@ -232,7 +232,7 @@ body {
   gap: 8px;
   padding: 9px 0;
   border-bottom: 1px dashed var(--border, #E4ECF4);
-  font-size: 12.5px;
+  font-size: 16px;
 }
 .course-row:last-child {
   border-bottom: none;
@@ -755,151 +755,6 @@ body {
 .btn-modal-cancel:hover { background: var(--light, #F7FAFD); }
 
 /* تنسيق الشريط الجانبي (Sidebar) المدمج */
-.sidebar {
-  width: 260px;
-  background-color: #ffffff;
-  border-left: 1px solid var(--border, #E4ECF4);
-  display: flex;
-  flex-direction: column;
-  padding: 20px 15px;
-  height: 100vh;
-  box-sizing: border-box;
-  flex-shrink: 0;
-}
-.sidebar .group-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted, #888888);
-  margin: 15px 10px 8px 10px;
-  text-transform: uppercase;
-}
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.sidebar .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  color: #4a5568;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-}
-.sidebar .nav-item svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-.sidebar .nav-item:hover {
-  background-color: #f7fafc;
-  color: var(--sky, #2563eb);
-}
-.sidebar .nav-item.active {
-  background-color: #eff6ff;
-  color: var(--sky, #2563eb);
-  font-weight: 600;
-}
-.sidebar hr {
-  border: none;
-  border-top: 1px solid #edf2f7;
-  margin: 12px 0;
-}
-.sidebar .nav-item.logout {
-  color: #ef4444;
-}
-.sidebar .nav-item.logout:hover {
-  background-color: #fef2f2;
-  color: #dc2626;
-}
-
-/* الاستجابة للشاشات الصغيرة */
-@media (max-width: 960px) {
-  .plan-layout { grid-template-columns: 1fr; }
-  .plan-stats { flex-direction: row; flex-wrap: wrap; }
-  .plan-stats .stat-card { flex: 1; min-width: 140px; }
-  .progress-track { order: 3; }
-  .sidebar { display: none; } /* يمكن تخصيص قائمة مجهزة للهواتف لاحقاً */
-}
-@media (max-width: 640px) {
-  .semesters-grid { grid-template-columns: 1fr; }
-  .schedule-row { grid-template-columns: repeat(2, 1fr); }
-  .plan-stats { flex-direction: column; }
-  .course-modal-meta-grid { grid-template-columns: repeat(2, 1fr); }
-}
-/* الحاضن الرئيسي لترتيب الشريط والمحتوى أفقياً */
-.app-layout {
-  display: flex;
-  min-height: 100vh;
-  background-color: #f8f9fa;
-  direction: rtl; /* لضمان ظهور الشريط في اليمين أو اليسار حسب التصميم */
-}
-
-/* تنسيق الشريط الجانبي */
-.sidebar {
-  width: 260px;
-  background-color: #ffffff;
-  border-left: 1px solid #eaeaea;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-
-}
-
-.sidebar-title {
-  font-size: 12px;
-  color: #888;
-  margin-bottom: 10px;
-  display: block;
-}
-
-.sidebar-item {
-  display: flex;
-  align-items: center;
-  padding: 10px 12px;
-  color: #333;
-  text-decoration: none;
-  border-radius: 8px;
-  font-size: 14px;
-  transition: background 0.2s;
-  margin-bottom: 5px;
-}
-
-/* العنصر النشط (المحدد) مثل "ملفي الشخصي" في الصورة */
-.sidebar-item.active {
-  background-color: #1e3a8a; /* لون أزرق غامق */
-  color: #ffffff;
-}
-
-.sidebar-item:hover:not(.active) {
-  background-color: #f1f5f9;
-}
-
-.sidebar-item.logout {
-  color: #ef4444;
-}
-
-/* منطقة المحتوى بجانب الشريط */
-.main-content {
-  flex: 1;
-  padding: 30px;
-  overflow-y: auto;
-}
-@media (max-width: 768px) {
-  .sidebar {
-    transform: translateX(-100%);
-    position: fixed;
-    z-index: 1000;
-    transition: transform 0.3s ease;
-  }
-  
-  .sidebar.active {
-    transform: translateX(0);
-  }
 
   .main-content {
     margin-right: 0 !important;
@@ -915,71 +770,8 @@ body {
     white-space: nowrap;
     padding-bottom: 5px;
   }
-}
-.sidebar:hover {
-    box-shadow: var(--sidebar-shadow-hover);
-}
-.sidebar .group-label {
-    font-size: 16px;
-    color: var(--gray);
-    font-weight: 700;
-    padding: 6px 12px 8px;
-    letter-spacing: 0.3px;
-    padding-bottom: 0px;
 
-}
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 16px;
-}
-.sidebar .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 11px 14px;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-dark);
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-.sidebar .nav-item svg {
-    width: 18px;
-    height: 18px;
-    color: var(--gray);
-    flex-shrink: 0;
-    transition: color 0.2s ease;
-}
-.sidebar .nav-item:hover {
-    background: var(--blue-soft);
-    color: var(--navy);
-    transform: translateX(-3px);
-}
-.sidebar .nav-item:hover svg {
-    color: var(--blue);
-}
-.sidebar .nav-item.active {
-    background: linear-gradient(135deg, var(--blue), var(--navy));
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(47, 107, 255, 0.2);
-}
-.sidebar .nav-item.active svg {
-    color: #fff;
-}
-.sidebar hr {
-    border: none;
-    border-top: 1px solid var(--border-gray);
-    margin: 12px 6px;
-}
-.sidebar .nav-item.logout {
-    color: var(--danger);
-}
-.sidebar .nav-item.logout svg {
-    color: var(--danger);
-}
+
 /* =====================================================================
    تنسيقات الهيكل والشريط الجانبي (على اليمين)
    ==================================================================== */
@@ -992,23 +784,7 @@ body {
 }
 
 /* الشريط الجانبي مثبت على اليمين */
-.sidebar {
-  width: 260px;
-  background-color: #ffffff;
-  /* تم تغيير الحد من اليسار إلى اليمين ليفصل الشريط الجانبي عن المحتوى */
-  border-left: none;
-  border-right: 1px solid var(--border, #E4ECF4);
-  display: flex;
-  flex-direction: column;
-  padding: 20px 15px;
-  height: 100vh;
-  position: sticky;
-  top: 0;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  overflow-y: auto;
-  order: 1; /* لضمان ظهوره كأول عنصر من اليمين في الـ Flexbox */
-}
+
 
 /* محتوى الصفحة الرئيسي بجانب الشريط الجانبي */
 .plan-wrap {
@@ -1016,6 +792,9 @@ body {
  
   box-sizing: border-box;
   overflow-x: hidden;
+  padding: 24px 32px 90px;
+  max-width: 1202px;
+  margin: 2px 88px;
 }
 
 
@@ -1145,72 +924,61 @@ body {
 }
 
 /* تخصيص الشريط الجانبي ليصطف على اليسار */
-.sidebar {
-  width: 260px;
-  background-color: #ffffff;
-  border-left: 1px solid var(--border, #E4ECF4); /* نقل خط الفاصل للجانب الأيسر إن وجد */
-  border-right: none;
+
+.float-btn.ai-guide-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--sky, #2E8FE6), var(--navy, #0E2A4A));
+  border-radius: 50%;
   display: flex;
-  flex-direction: column;
-  padding: 20px 15px;
-  height: 100vh;
-  position: sticky;
-  top: 0;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  overflow-y: auto;
-  direction: rtl;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(14, 42, 74, 0.3);
+  z-index: 1000;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  padding: 3px; /* لإعطاء إطار جمالي متدرج حول الصورة */
+  margin: 93px 10px;
 }
 
-/* تعديل حركة الأيقونات عند التمرير لتتطابق مع الاتجاه الجديد */
-.sidebar .nav-item:hover {
-  background-color: rgba(46, 143, 230, 0.08);
-  color: var(--sky, #2E8FE6);
-  transform: translateX(-3px); /* عكس اتجاه الحركة البسيطة عند الهوفر */
-}
-/* تنسيقات عامة لصفحة الخطة الدراسية متوافقة مع favorites.css */
-.dashboard-container {
-    display: flex;
-    min-height: calc(100vh - 70px);
-    background-color: #f8f9fa;
-    font-family: 'Poppins', 'Cairo', sans-serif;
+/* تنسيق الصورة داخل الزر */
+.float-btn.ai-guide-btn .ai-guide-avatar {
+  width: 100%;
+  height: 100%;
+  
+  border-radius: 50%;
+  border: 2px solid #fff;
 }
 
-.main-content {
-    flex: 1;
-    padding: 30px;
-    overflow-y: auto;
+/* تأثير التحويم (Hover) */
+.float-btn.ai-guide-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(46, 143, 230, 0.45);
 }
 
-.page-header h1 {
-    font-size: 24px;
-    color: #1e293b;
-    margin-bottom: 8px;
-    font-weight: 700;
+/* تنسيق التلميح النصي (Tooltip) */
+
+
+.float-btn.ai-guide-btn:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
 }
 
-.page-header p {
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 24px;
+/* التجاوب مع الشاشات الصغيرة (الجوال) */
+@media (max-width: 480px) {
+  .float-btn.ai-guide-btn {
+    bottom: 16px;
+    left: 16px;
+    width: 52px;
+    height: 52px;
+  }
+  .float-btn.ai-guide-btn .tooltip {
+    display: none; /* إخفاء التلميح على الموبايل لعدم إعاقة الشاشة */
+  }
 }
-
-/* تنسيق حاويات الخطة الدراسية لتطابق بطاقات المفضلة */
-.study-plan-card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02), 0 1px 6px rgba(0, 0, 0, 0.04);
-    border: 1px solid #e2e8f0;
-    margin-bottom: 16px;
-    transition: all 0.3s ease;
-}
-
-.study-plan-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transform: translateY(-2px);
-}
-/* تنسيق القائمة الجانبية (Sidebar) */
 .sidebar {
     background: var(--white);
     border-radius: var(--sidebar-radius);
@@ -1354,40 +1122,157 @@ body {
 background: var(--white);
   border-radius: var(--radius);
 }
-.sidebar{
-  height: 861px;
-}
 
-/* ربط القائمة الجانبية مع الصفحة داخل Grid مثل صفحة favorites */
-.student-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 28px;
-  align-items: start;
-  direction: rtl;
-  padding: 24px 28px 60px;
-  box-sizing: border-box;
-}
+  .sidebar{
+height: 791px;}
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    position: fixed;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+  }
+  
+  .sidebar.active {
+    transform: translateX(0);
+  }
 
-.plan-wrap {
-  grid-column: 1;
-  width: 100%;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 24px 0 60px;
-  box-sizing: border-box;
-}
+  .main-content {
+    margin-right: 0 !important;
+    padding: 15px;
+  }
 
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs-container {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 5px;
+  }
+}
+/* ======================= SIDEBAR ======================= */
 .sidebar {
-  grid-column: 2;
-  grid-row: 1;
-  width: 260px;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  position: sticky;
-  top: 96px;
-  overflow: visible !important;
-  overflow-y: visible !important;
-  box-sizing: border-box;
+    background: var(--white);
+    border-radius: var(--sidebar-radius);
+    border: 1px solid var(--border-gray);
+    box-shadow: var(--sidebar-shadow);
+    padding: 20px 14px;
+    position: sticky;
+    top: 96px;
+    transition: box-shadow 0.3s ease;
+    height: 800px;
+}
+.sidebar:hover {
+    box-shadow: var(--sidebar-shadow-hover);
+}
+.sidebar .group-label {
+    font-size: 16px;
+    color: var(--gray);
+    font-weight: 700;
+    padding: 6px 12px 8px;
+    letter-spacing: 0.3px;
+    padding-bottom: 0px;
+
+}
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+.sidebar .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.sidebar .nav-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--gray);
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+.sidebar .nav-item:hover {
+    background: var(--blue-soft);
+    color: var(--navy);
+    transform: translateX(-3px);
+}
+.sidebar .nav-item:hover svg {
+    color: var(--blue);
+}
+.sidebar .nav-item.active {
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(47, 107, 255, 0.2);
+}
+.sidebar .nav-item.active svg {
+    color: #fff;
+}
+.sidebar hr {
+    border: none;
+    border-top: 1px solid var(--border-gray);
+    margin: 12px 6px;
+}
+.sidebar .nav-item.logout {
+    color: var(--danger);
+}
+.sidebar .nav-item.logout svg {
+    color: var(--danger);
+}
+.course-search-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.course-search-row label {
+font-size: 16px;
+  font-weight: 700;
+  color: var(--navy, #0E2A4A);
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.course-search-input {
+  width: 100%;
+  padding: 12px 16px 12px 42px; /* مساحة لأيقونة البحث جهة اليسار أو العكس حسب الاتجاه */
+  border: 1px solid var(--border, #E4ECF4);
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  color: var(--ink, #1B2733);
+  background: #fff;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.course-search-input:focus {
+  border-color: var(--sky, #2E8FE6);
+  box-shadow: 0 0 0 3px rgba(46, 143, 230, 0.12);
+}
+
+.search-input-wrapper .search-icon {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--muted, #6B7A8D);
+  pointer-events: none;
+}
+.course-row{
+  gap: 232px;
 }
