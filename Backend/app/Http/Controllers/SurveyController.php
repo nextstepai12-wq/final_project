@@ -14,7 +14,7 @@ use App\Models\StudentSurveyResponse;
 class SurveyController extends Controller
 {
     /**
-     * جلب أسئلة الاستبيان الخاصة بميل الطالب الأكاديمي
+     * جلب أسئلة الاستبيان الخاصة بميل الطالب الأكاديمي مع فلترة الفرع والمعدل
      */
     public function getQuestions(Request $request)
     {
@@ -23,40 +23,86 @@ class SurveyController extends Controller
             return response()->json(['status' => 'error', 'message' => 'غير مصرح'], 401);
         }
 
+        $profile = $user->profile;
+        $highSchoolScore = $profile?->high_school_score !== null ? (float) $profile->high_school_score : null;
+        $branchId = $profile?->high_school_branch_id ? (int) $profile->high_school_branch_id : null;
+
+        // جلب جميع المجالات النشطة
+        $allInterests = \App\Models\AcademicInterest::where('is_active', true)->get();
+
+        // فلترة المجالات الأكاديمية المؤهلة لمعدل وفرع الطالب عبر استعلام مجمع فائق السرعة
+        $eligibleFamilyCodes = [];
+        if ($highSchoolScore !== null && $highSchoolScore > 0) {
+            $eligibleFamilyCodes = \App\Models\Major::query()
+                ->where('min_high_school_score', '<=', $highSchoolScore)
+                ->when($branchId, function ($bq) use ($branchId) {
+                    $bq->where(function ($sq) use ($branchId) {
+                        $sq->whereHas('highSchoolBranches', function ($hsb) use ($branchId) {
+                            $hsb->where('high_school_branches.id', $branchId);
+                        })->orWhereDoesntHave('highSchoolBranches');
+                    });
+                })
+                ->pluck('family_code')
+                ->filter()
+                ->unique()
+                ->toArray();
+        }
+
+        $eligibleInterests = $allInterests->filter(function ($interest) use ($highSchoolScore, $branchId, $eligibleFamilyCodes) {
+            return $this->isInterestEligible($interest, $highSchoolScore, $branchId, $eligibleFamilyCodes);
+        });
+
+        if ($eligibleInterests->isEmpty()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'لا توجد تخصصات متاحة تطابق معدلك وفرعك الدراسي الحالي.'
+            ], 422);
+        }
+
         // جلب ميول الطالب الموثّق
         $userInterests = $user->academicInterests;
 
+        // في حال كان الطالب جديداً ولم يسجل ميولاً بعد، نسند له أول مجال مؤهل لمعدله وفرعه
         if ($userInterests->isEmpty()) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'لم تقم بتحديد أي ميول أكاديمية بعد في حسابك.'
-            ], 400);
+            $defaultInterest = $eligibleInterests->first();
+            $user->academicInterests()->syncWithoutDetaching([$defaultInterest->id]);
+            $userInterests = collect([$defaultInterest]);
         }
 
         $interestId = $request->query('interest_id');
 
         if ($interestId) {
             $interestId = (int) $interestId;
-            $userInterestIds = $userInterests->pluck('id')->toArray();
-            if (!in_array($interestId, $userInterestIds)) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'الميل الأكاديمي المطلوب غير مصرح به لهذا الطالب.'
-                ], 403);
+            $isEligible = $eligibleInterests->contains('id', $interestId);
+
+            if (!$isEligible) {
+                // إذا طلب الطالب مجالاً يتطلب معدلاً أعلى أو فرعاً مختلفاً، نرجعه لأول مجال مؤهل له
+                $fallbackInterest = $eligibleInterests->firstWhere('id', $userInterests->first()?->id) ?? $eligibleInterests->first();
+                $interestId = $fallbackInterest->id;
             }
         } else {
-            // اختيار أول ميل مسجل للطالب تلقائياً
-            $interestId = $userInterests->first()->id;
+            // اختيار أول ميل مؤهل للطالب
+            $eligibleUserInterest = $userInterests->first(function ($item) use ($eligibleInterests) {
+                return $eligibleInterests->contains('id', $item->id);
+            });
+
+            $interestId = $eligibleUserInterest ? $eligibleUserInterest->id : $eligibleInterests->first()->id;
         }
 
         $totalActive = SurveyQuestion::where('interest_id', $interestId)
             ->where('is_active', true)
             ->count();
 
-        // نستخدم ceil حتى تمثل المحاولة نصف الأسئلة المتاحة، مقربة إلى الأعلى.
+        if ($totalActive === 0) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'لا توجد أسئلة متوفرة لهذا المسار حالياً.'
+            ], 404);
+        }
+
+        // نستخدم ceil حتى تمثل المحاولة نصف الأسئلة المتاحة (15 سؤالاً من أصل 30)
         $questionsLimit = (int) ceil($totalActive * 0.5);
 
-        // الاختيار عشوائي هنا فقط؛ تبقى المجموعة ثابتة في الواجهة حتى الإرسال.
         $questions = SurveyQuestion::where('interest_id', $interestId)
             ->where('is_active', true)
             ->inRandomOrder()
@@ -68,11 +114,12 @@ class SurveyController extends Controller
             ->sortBy([['order_index', 'asc'], ['id', 'asc']])
             ->values();
 
-        // صياغة الاستجابة وتصفية الحقول الحساسة (عدم إرسال weight_score أو option_value)
+        // صياغة الاستجابة وتصفية الحقول الحساسة وتنظيف نصوص الأسئلة من أي بادئات
         $formattedQuestions = $questions->map(function ($q) {
+            $cleanText = trim(preg_replace('/^.*?Q\d+\s*[-—–:]\s*/u', '', $q->question_text));
             return [
                 'id' => $q->id,
-                'text' => $q->question_text,
+                'text' => $cleanText ?: $q->question_text,
                 'type' => $q->type,
                 'options' => $q->options->map(function ($opt) {
                     return [
@@ -89,10 +136,12 @@ class SurveyController extends Controller
             'question_ids' => $questions->pluck('id')->values()->all(),
         ], JSON_THROW_ON_ERROR));
 
+        $activeInterest = $allInterests->firstWhere('id', $interestId);
+
         return response()->json([
             'status' => 'success',
             'interest_id' => $interestId,
-            'interest_name' => $userInterests->firstWhere('id', $interestId)->name,
+            'interest_name' => $activeInterest ? $activeInterest->name : 'المسار المختار',
             'total' => $questionsLimit,
             'attempt_token' => $attemptToken,
             'questions' => $formattedQuestions,
@@ -100,10 +149,42 @@ class SurveyController extends Controller
     }
 
     /**
+     * التحقق من أهلية المجال الأكاديمي لمعدل وفرع الطالب
+     */
+    private function isInterestEligible($interest, ?float $highSchoolScore, ?int $branchId, array $eligibleFamilyCodes = []): bool
+    {
+        $familyCode = $interest->family_code;
+
+        // 1. فلتر الفرع الدراسي (أدبي = 2، تجاري = 3، صناعي = 4)
+        if ($branchId === 2) { // أدبي
+            if (in_array($familyCode, ['F7', 'F8', 'F9'])) { // استبعاد الهندسة، العلوم البحتة، الطب والصحة
+                return false;
+            }
+        } elseif ($branchId === 3) { // تجاري
+            if (in_array($familyCode, ['F7', 'F8', 'F9'])) { // استبعاد الهندسة، العلوم، الطب
+                return false;
+            }
+        } elseif ($branchId === 4) { // صناعي
+            if (in_array($familyCode, ['F9', 'F11', 'F12'])) { // استبعاد الطب، الشريعة، واللغات الأدبية
+                return false;
+            }
+        }
+
+        // 2. فلتر المعدل: التحقق من وجود كود العائلة ضمن العائلات المؤهلة
+        if ($highSchoolScore !== null && $highSchoolScore > 0 && !empty($eligibleFamilyCodes)) {
+            return in_array($familyCode, $eligibleFamilyCodes);
+        }
+
+        return true;
+    }
+
+    /**
      * حفظ إجابات الطالب في قاعدة البيانات (تدعم اختيار إجابة واحدة أو إجابتين كحد أقصى لكل سؤال)
      */
     public function submitResponses(Request $request)
     {
+        @set_time_limit(120);
+
         $user = Auth::user();
         if (!$user) {
             return response()->json(['status' => 'error', 'message' => 'غير مصرح'], 401);
@@ -113,9 +194,9 @@ class SurveyController extends Controller
             'interest_id' => 'required|integer',
             'attempt_token' => 'required|string',
             'answers' => 'required|array|min:1',
-            'answers.*.question_id' => 'required|integer|exists:survey_questions,id',
+            'answers.*.question_id' => 'required|integer',
             'answers.*.selected_option_ids' => 'required|array|min:1|max:2',
-            'answers.*.selected_option_ids.*' => 'required|integer|exists:survey_question_options,id',
+            'answers.*.selected_option_ids.*' => 'required|integer',
         ]);
 
         if ($validator->fails()) {
@@ -202,22 +283,31 @@ class SurveyController extends Controller
             }
         }
 
-        // تخزين الإجابات بقاعدة البيانات بأمان (حذف القديم لنفس الأسئلة أولاً ثم إنشاء صفوف جديدة لكل خيار)
+        // تخزين الإجابات بقاعدة البيانات دفعة واحدة فائقة السرعة (Bulk Insert)
         $userId = $user->id;
-        DB::transaction(function () use ($userId, $attemptQuestionIds, $request) {
+        $now = now();
+        $insertRows = [];
+
+        foreach ($request->answers as $ans) {
+            foreach ($ans['selected_option_ids'] as $optionId) {
+                $insertRows[] = [
+                    'user_id' => $userId,
+                    'question_id' => (int) $ans['question_id'],
+                    'selected_option_id' => (int) $optionId,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
+        }
+
+        DB::transaction(function () use ($userId, $attemptQuestionIds, $insertRows) {
             // حذف أي إجابات سابقة لنفس الأسئلة لمنع التراكم عند إعادة الاستبيان
             StudentSurveyResponse::where('user_id', $userId)
-            ->whereIn('question_id', $attemptQuestionIds)
+                ->whereIn('question_id', $attemptQuestionIds)
                 ->delete();
 
-            foreach ($request->answers as $ans) {
-                foreach ($ans['selected_option_ids'] as $optionId) {
-                    StudentSurveyResponse::create([
-                        'user_id' => $userId,
-                        'question_id' => $ans['question_id'],
-                        'selected_option_id' => $optionId,
-                    ]);
-                }
+            if (!empty($insertRows)) {
+                StudentSurveyResponse::insert($insertRows);
             }
         });
 

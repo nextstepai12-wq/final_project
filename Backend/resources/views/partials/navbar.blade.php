@@ -14,7 +14,7 @@
     </nav>
     <div class="nav-actions">
       @auth
-        <a href="{{ route('pages.profile') }}" class="btn-ghost" style="display:inline-flex; align-items:center; gap:6px;">
+        <a href="{{ route('student.profile') }}" class="btn-ghost" style="display:inline-flex; align-items:center; gap:6px;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
           {{ auth()->user()->name }}
         </a>
