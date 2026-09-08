@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="../../css/home.css">
 <link rel="stylesheet" href="../../css/header-dashboard-account.css">
     <link rel="stylesheet" href="../../css/favorites.css">
+    <link rel="stylesheet" href="../../css/course-modal.css">
 
 
     <style>
@@ -43,7 +44,7 @@
           margin-right: -704px;}
 
         .training-container {
-            max-width: 1000px;
+            
             margin: 0 auto;
             background: #fff;
             border: 1px solid var(--border);
@@ -53,6 +54,8 @@
             direction: rtl;
             margin-top: 77px;
             width: 1036px;
+            margin-top: 5px;
+            width: 1148px;
         }
 
         /* ===== أنماط قسم الدورات التدريبية ===== */
@@ -905,17 +908,82 @@ background: var(--white);
     z-index: 400;
     padding-top: 0px;
 }
+     .page-wrapper {
+       max-width: 1200px;
+       margin: 0 auto;
+       width: 100%;
+       padding: 112px 20px 0;
+       box-sizing: border-box;
+     }
 
+     .page-hero {
+       background: radial-gradient(circle at 10% 10%, rgba(90, 227, 255, 0.25), transparent 16rem), linear-gradient(125deg, #0d1b3d, #173873 72%, #1d5a86);
+       color: #fff;
+       padding: 40px;
+       border-radius: 16px;
+       margin-bottom: 32px;
+       box-shadow: 0 4px 12px rgba(14, 42, 74, 0.08);
+       box-sizing: border-box;
+       margin-top: -32px;
+     }
+
+     .page-hero .eyebrow {
+       font-size: 0.875rem;
+color: #FFF;       font-weight: 600;
+       margin-bottom: 8px;
+       display: block;
+       text-transform: uppercase;
+       letter-spacing: 0.5px;
+       padding-left: 900px;
+     }
+
+     .page-hero h1 {
+       font-size: 2rem;
+       font-weight: 800;
+       margin: 0 0 12px;
+       font-family: 'Cairo', 'Poppins', sans-serif;
+       margin-left: 727px;
+     }
+
+     .page-hero p {
+       font-size: 1.05rem;
+       opacity: 0.9;
+       max-width: 600px;
+       line-height: 1.6;
+       margin: 0;
+       margin-left: 653px;
+     }
+.page-hero span{
+padding-left: 108px;}
+     @media (max-width: 600px) {
+       .page-wrapper {
+         padding: 96px 14px 0;
+       }
+
+       .page-hero {
+         padding: 28px 22px;
+       }
+
+       .page-hero h1 {
+         font-size: 1.6rem;
+       }
+     }
     </style>
 </head>
 <body>
     <script src="../../js/header-dashboard.js"></script>
 
 
-    <div>
-                <h3>دورات تدريبية مقترحة لك</h3>
-                <p>دورات إضافية خارج الخطة الرسمية، بتقوّي سيرتك الذاتية وتساعدك تكتسب مهارات عملية يطلبها سوق العمل بتخصصك.</p>
-            </div>
+    <div class="page-wrapper">
+      <section class="page-hero">
+        <span class="eyebrow">دعم شخصي لمسارك</span>
+        <h1>الاستشارات الجامعية</h1>
+        <p>اختر نوع المساعدة التي تحتاجها، وسنساعدك على تحويل 
+            <br>
+           <span class="span">.الحيرة إلى خطة واضحة ومدروسة بدقة</span> 
+</p>  
+    </section>
+    </div>
     <!-- Container الرئيسية للقسم -->
     <div class="training-container">
         <div class="training-intro">

@@ -322,21 +322,26 @@ body {
 }
 
 .course-modal-foot {
-  padding: 16px 24px;
+  padding: 12px 14px 14px;
   background: var(--bg-light);
   border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .btn-modal-cancel {
   background: var(--border);
   color: var(--muted);
   border: none;
-  padding: 10px 20px;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  min-height: 42px;
+  padding: 8px;
   border-radius: 12px;
   font-weight: 600;
+  font-size: 12px;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
   font-family: var(--font-arabic);
@@ -351,14 +356,22 @@ body {
   background: var(--sky);
   color: #ffffff;
   text-decoration: none;
-  padding: 10px 20px;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  min-height: 42px;
+  padding: 8px;
   border-radius: 12px;
   font-weight: 600;
+  font-size: 12px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   transition: background 0.2s;
   font-family: var(--font-arabic);
+  box-sizing: border-box;
+  white-space: nowrap;
 }
 
 .btn-modal-enroll:hover {
@@ -366,6 +379,58 @@ body {
 }
 
 .btn-modal-enroll svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
 }
+
+@media (max-width: 420px) {
+  .course-modal-foot {
+    padding: 10px 12px 12px;
+    gap: 6px;
+  }
+
+  .btn-modal-cancel,
+  .btn-modal-enroll {
+    height: 36px;
+    min-height: 36px;
+    padding: 6px 5px;
+    font-size: 10.5px;
+    gap: 4px;
+  }
+}
+
+/* تثبيت حجم أزرار المودال ومنع أي تنسيق عام من تكبيرها */
+#courseModal .course-modal-foot {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 10px 12px 12px !important;
+}
+
+#courseModal .btn-modal-enroll,
+#courseModal .btn-modal-cancel {
+  width: 100% !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 6px 5px !important;
+  margin: 0 !important;
+  font-size: 10.5px !important;
+  line-height: 1 !important;
+  gap: 4px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  align-self: center !important;
+}
+
+#courseModal .btn-modal-enroll svg {
+  width: 14px !important;
+  height: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  flex: 0 0 14px !important;
+}
+ 
