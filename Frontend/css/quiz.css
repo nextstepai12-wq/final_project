@@ -190,8 +190,8 @@ margin: 83px auto;
 }
 
 .quiz-option.vertical-card.selected {
-  border-color: #0d9488;
-  background: #0d9488;
+  border-color: #16C088;
+ background: #16C088;
   color: #fff;
   box-shadow: 0 10px 20px rgba(13,148,136,0.25);
   transform: translateY(-3px);
@@ -266,8 +266,8 @@ margin: 83px auto;
 .quiz-nav-btn svg { width: 16px; height: 16px; }
 .quiz-nav-btn:hover:not(:disabled) { border-color: #173b73; }
 .quiz-nav-btn.primary {
-  background: #0d9488;
-  border-color: #0d9488;
+  background: #16C088;
+  border-color: #16C088;
   color: #fff;
   box-shadow: 0 8px 20px rgba(13,148,136,0.25);
 }
