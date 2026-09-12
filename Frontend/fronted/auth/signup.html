@@ -633,7 +633,7 @@ signupForm.addEventListener('submit', async function (e) {
         if (response.ok && data.status === 'success') {
             localStorage.setItem('auth_token', data.data.token);
             showAlert('تم إنشاء الحساب بنجاح! جارٍ التحويل...', 'success');
-            setTimeout(() => { window.location.href = 'quiz.html'; }, 1200);
+            setTimeout(() => { window.location.href = '../quiz.html'; }, 1200);
         } else {
             const errorMsg = data.message || 'حدث خطأ، تأكد من البيانات وحاول مرة ثانية';
             showAlert(errorMsg, 'error');
@@ -1044,7 +1044,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <!-- ======================= FOOTER ======================= -->
-<script src="../js/footer-index.js"></script>
+<script src="../../js/footer-index.js"></script>
 
 </body>
 </html>
