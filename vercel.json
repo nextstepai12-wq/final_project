@@ -7,8 +7,8 @@
       "destination": "/Frontend/index.html"
     },
     {
-      "source": "/((?!Frontend/).*)",
-      "destination": "/Frontend/$1"
+      "source": "/:path((?!Frontend/).*)",
+      "destination": "/Frontend/:path*"
     }
   ]
 }
