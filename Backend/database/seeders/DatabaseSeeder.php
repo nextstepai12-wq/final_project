@@ -17,9 +17,16 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            HighSchoolBranchSeeder::class,
+            UniversitySeeder::class,
+            DeanshipSeeder::class,
+            UcasMajorsSeeder::class,
+            IugazaUnivStructureSeeder::class,
+            PalestineUniversitySeeder::class,
+            ComprehensiveSurveyQuestionsSeeder::class,
+            ComprehensiveMajorProfileSeeder::class,
+            MajorHighSchoolBranchSeeder::class,
         ]);
     }
 }

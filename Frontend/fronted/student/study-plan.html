@@ -6,538 +6,707 @@
 <title>الخطة الدراسية — NextStep AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="../../css/app.css" rel="stylesheet">
+<link rel="stylesheet" href="../../css/studentdashboard.css">
 <link href="../../css/header.css" rel="stylesheet">
 <link href="../../css/footer.css" rel="stylesheet">
-<link rel="stylesheet" href="../../css/student-dashboard.css">
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../../css/home.css">
+<link rel="stylesheet" href="../../css/header-dashboard-account.css">
 <link href="../../css/study-plan.css" rel="stylesheet">
-
-<!--
-  ==========================================================================
-  ملاحظة: الأنماط الخاصة بتبويب "دورات تدريبية مقترحة" ونافذة تفاصيل الدورة
-  مو موجودة بملف study-plan.css الأصلي (ما كان عندي وصول له)، فحطيتها هون
-  بكتلة <style> مستقلة تحت. لو حابب تنقلها لملف study-plan.css بعدين،
-  انسخ كل شي بين "START" و"END" وحطه هناك، واحذف الكتلة من هون.
-  ==========================================================================
--->
+<link rel="stylesheet" href="../../css/favorites.css">
 <style>
-/* ===== START: أنماط تبويب الدورات التدريبية + نافذة التفاصيل ===== */
+  
 
-.training-intro {
+/* الاستجابة للشاشات الصغيرة */
+@media (max-width: 960px) {
+  .plan-layout { grid-template-columns: 1fr; }
+  .plan-stats { flex-direction: row; flex-wrap: wrap; }
+  .plan-stats .stat-card { flex: 1; min-width: 140px; }
+  .progress-track { order: 3; }
+  .sidebar { display: none; } /* يمكن تخصيص قائمة مجهزة للهواتف لاحقاً */
+}
+@media (max-width: 640px) {
+  .semesters-grid { grid-template-columns: 1fr; }
+  .schedule-row { grid-template-columns: repeat(2, 1fr); }
+  .plan-stats { flex-direction: column; }
+  .course-modal-meta-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* الحاضن الرئيسي لترتيب الشريط والمحتوى أفقياً */
+.app-layout {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  direction: rtl; /* لضمان ظهور الشريط في اليمين أو اليسار حسب التصميم */
 }
 
-.training-intro h3 {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--ink, #1B2733);
-  margin: 0 0 4px;
-}
-
-.training-intro p {
-  font-size: 13px;
-  color: var(--muted, #6B7A8D);
-  margin: 0;
-  max-width: 560px;
-  line-height: 1.7;
-}
-
-.training-filter {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.training-filter-chip {
-  border: 1px solid var(--border, #E4ECF4);
-  background: var(--white, #fff);
-  color: var(--muted, #6B7A8D);
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background .15s, border-color .15s, color .15s;
-}
-
-.training-filter-chip:hover {
-  border-color: var(--sky, #2E8FE6);
-  color: var(--navy, #0E2A4A);
-}
-
-.training-filter-chip.active {
-  background: var(--navy, #0E2A4A);
-  border-color: var(--navy, #0E2A4A);
-  color: #fff;
-}
-
-.training-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 14px;
-}
-
-.training-card {
-  border: 1px solid var(--border, #E4ECF4);
-  border-radius: 14px;
-  padding: 16px;
-  background: var(--white, #fff);
+/* تنسيق الشريط الجانبي */
+.sidebar {
+  width: 260px;
+  background-color: #ffffff;
+  border-left: 1px solid #eaeaea;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: box-shadow .15s, border-color .15s, transform .15s;
+
 }
 
-.training-card:hover {
-  box-shadow: var(--shadow-lg, 0 12px 32px rgba(14,42,74,0.10));
-  border-color: var(--sky, #2E8FE6);
-  transform: translateY(-2px);
-}
-
-.training-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.training-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: #fff;
-}
-.training-icon svg { width: 19px; height: 19px; }
-
-.training-icon.blue   { background: linear-gradient(145deg, var(--sky, #2E8FE6), #4FA6F5); }
-.training-icon.mint   { background: linear-gradient(145deg, var(--teal, #16BFA8), #34D6C0); }
-.training-icon.navy   { background: linear-gradient(145deg, var(--navy, #0E2A4A), #1E4A78); }
-.training-icon.amber  { background: linear-gradient(145deg, #E7A93C, #F2C368); }
-
-.training-price {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.training-price.free { background: rgba(22,191,168,0.12); color: var(--teal, #16BFA8); }
-.training-price.paid { background: rgba(46,143,230,0.10); color: var(--sky, #2E8FE6); }
-
-.training-card h4 {
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--ink, #1B2733);
-  margin: 0;
-  line-height: 1.4;
-}
-
-.training-provider {
+.sidebar-title {
   font-size: 12px;
-  color: var(--muted, #6B7A8D);
+  color: #888;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.sidebar-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: -4px;
+  padding: 10px 12px;
+  color: #333;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background 0.2s;
+  margin-bottom: 5px;
 }
 
-.training-meta {
+/* العنصر النشط (المحدد) مثل "ملفي الشخصي" في الصورة */
+.sidebar-item.active {
+  background-color: #1e3a8a; /* لون أزرق غامق */
+  color: #ffffff;
+}
+
+.sidebar-item:hover:not(.active) {
+  background-color: #f1f5f9;
+}
+
+.sidebar-item.logout {
+  color: #ef4444;
+}
+
+/* منطقة المحتوى بجانب الشريط */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    position: fixed;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+  }
+  
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-right: 0 !important;
+    padding: 15px;
+  }
+
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs-container {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 5px;
+  }
+}
+.sidebar:hover {
+    box-shadow: var(--sidebar-shadow-hover);
+}
+.sidebar .group-label {
+    font-size: 16px;
+    color: var(--gray);
+    font-weight: 700;
+    padding: 6px 12px 8px;
+    letter-spacing: 0.3px;
+    padding-bottom: 0px;
+
+}
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+.sidebar .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.sidebar .nav-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--gray);
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+.sidebar .nav-item:hover {
+    background: var(--blue-soft);
+    color: var(--navy);
+    transform: translateX(-3px);
+}
+.sidebar .nav-item:hover svg {
+    color: var(--blue);
+}
+.sidebar .nav-item.active {
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(47, 107, 255, 0.2);
+}
+.sidebar .nav-item.active svg {
+    color: #fff;
+}
+.sidebar hr {
+    border: none;
+    border-top: 1px solid var(--border-gray);
+    margin: 12px 6px;
+}
+.sidebar .nav-item.logout {
+    color: var(--danger);
+}
+.sidebar .nav-item.logout svg {
+    color: var(--danger);
+}
+/* =====================================================================
+   تنسيقات الهيكل والشريط الجانبي (على اليمين)
+   ==================================================================== */
+
+.student-layout {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 2px;
+  min-height: 100vh;
+  background-color: var(--light, #F7FAFD);
+  direction: rtl; /* ضمان اتجاه الصفحة من اليمين لليسار */
 }
 
-.training-meta span {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--navy, #0E2A4A);
-  background: var(--light-2, #F7FAFD);
-  border: 1px solid var(--border, #E4ECF4);
-  padding: 3px 9px;
-  border-radius: 7px;
-}
-
-.training-desc {
-  font-size: 12.5px;
-  color: var(--muted, #6B7A8D);
-  line-height: 1.7;
-  margin: 0;
-}
-
-.training-match {
+/* الشريط الجانبي مثبت على اليمين */
+.sidebar {
+  width: 260px;
+  background-color: #ffffff;
+  /* تم تغيير الحد من اليسار إلى اليمين ليفصل الشريط الجانبي عن المحتوى */
+  border-left: none;
+  border-right: 1px solid var(--border, #E4ECF4);
   display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--teal, #16BFA8);
-  margin-top: -2px;
+  flex-direction: column;
+  padding: 20px 15px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  overflow-y: auto;
+  order: 1; /* لضمان ظهوره كأول عنصر من اليمين في الـ Flexbox */
 }
-.training-match svg { width: 14px; height: 14px; }
 
-.btn-training-details {
-  margin-top: auto;
-  border: none;
-  background: var(--navy, #0E2A4A);
-  color: #fff;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 10px 14px;
-  border-radius: 10px;
+/* محتوى الصفحة الرئيسي بجانب الشريط الجانبي */
+.plan-wrap {
+  flex: 1;
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+}
+
+
+/* جعل عناصر مسار التقدم تفاعلية */
+.progress-track .level-item {
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: background .15s;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
-.btn-training-details:hover { background: var(--sky, #2E8FE6); }
-.btn-training-details svg { width: 15px; height: 15px; }
 
-/* ===== نافذة تفاصيل الدورة (Modal) ===== */
+.progress-track .level-item:hover {
+  transform: translateX(-4px);
+  opacity: 0.85;
+}
 
-.course-modal-overlay {
+.floating-widgets {
   position: fixed;
-  inset: 0;
-  background: rgba(14, 42, 74, 0.45);
-  backdrop-filter: blur(2px);
+  bottom: 30px;
+  left: 30px; /* تم التغيير من right إلى left لتصبح في الجهة اليسار */
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  direction: ltr;
+}
+
+.float-btn {
+  width: 65px;  /* تم تكبير الحجم من 55px إلى 65px */
+  height: 65px; /* تم تكبير الحجم من 55px إلى 65px */
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  z-index: 500;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  animation: floatWidget 3s ease-in-out infinite;
+}
+
+.ai-guide-btn {
+  background: linear-gradient(135deg, #2F6BFF 0%, #35D0FF 100%);
+  color: #ffffff;
+  animation-delay: 0s;
+}
+
+.whatsapp-btn {
+  background-color: #25D366;
+  color: #ffffff;
+  animation-delay: 1.5s;
+}
+
+.float-btn svg {
+  width: 34px;  /* تم تكبير أيقونة الداخله ل تتناسب مع الحجم الجديد */
+  height: 34px;
+}
+
+.float-btn:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 12px 25px rgba(53, 208, 255, 0.4);
+  animation-play-state: paused;
+}
+
+@keyframes floatWidget {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-btn .tooltip {
+  position: absolute;
+  left: 75px; /* تم تغييرها لتظهر إلى اليمين من الأيقونة بما أنها أصبحت على اليسار */
+  background-color: #173873;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  white-space: nowrap;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .18s ease, visibility .18s;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  pointer-events: none;
 }
 
-.course-modal-overlay.open {
+.float-btn:hover .tooltip {
   opacity: 1;
   visibility: visible;
 }
 
-.course-modal {
-  width: 100%;
-  max-width: 460px;
-  max-height: 88vh;
-  overflow-y: auto;
-  background: var(--white, #fff);
-  border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(14,42,74,0.25);
-  transform: translateY(14px) scale(0.98);
-  transition: transform .18s ease;
-}
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    position: fixed;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+  }
+  
+  .sidebar.active {
+    transform: translateX(0);
+  }
 
-.course-modal-overlay.open .course-modal {
-  transform: translateY(0) scale(1);
-}
+  .main-content {
+    margin-right: 0 !important;
+    padding: 15px;
+  }
 
-.course-modal-head {
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs-container {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 5px;
+  }
+}
+/* تعديل حاوية الصفحة الرئيسية لتكون من اليسار لليمين */
+.page-container {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 20px 14px;
-  border-bottom: 1px solid var(--border, #E4ECF4);
+  flex-direction: row-reverse; /* لضمان تمركز المحتوى بجانب الشريط الجانبي الأيسر */
+  min-height: 100vh;
+  direction: rtl; /* الحفاظ على اتجاه النصوص العربية بشكل صحيح */
 }
 
-.course-modal-head-left {
+/* تخصيص الشريط الجانبي ليصطف على اليسار */
+.student-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 28px;
+  align-items: start;
+  direction: rtl;
+  padding: 24px 28px 60px;
+  box-sizing: border-box;
+}
+
+.plan-wrap {
+  grid-column: 1;
+  
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 24px 0 60px;
+  box-sizing: border-box;
+  direction: rtl;
+  grid-column: 1;
+  width: 75%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 126px 241px 103px;
+  box-sizing: border-box;
+  direction: rtl;
+width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 17px 54px;
+}
+
+.sidebar {
+  grid-column: 2;
+  grid-row: 1;
+  width: 260px;
+ 
+  position: sticky;
+  top: 96px;
+  overflow: visible !important;
+  overflow-y: visible !important;
+  box-sizing: border-box;
+  direction: rtl;
+  margin: 76px -301px;
+  padding: 1px 12px;
+}
+.sidebar{
+height: 791px;
+padding: 20px 12px;}
+
+/* تحسين حاوية السنوات الدراسية */
+.progress-track {
+  background: #fff;
+  border: 1px solid var(--border, #E4ECF4);
+  border-radius: 16px;
+  padding: 20px 16px;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 12px;
 }
 
-.course-modal-head h3 {
-  font-size: 16.5px;
+.progress-track h4 {
+  font-size: 14px;
   font-weight: 800;
-  color: var(--ink, #1B2733);
-  margin: 0 0 4px;
-  line-height: 1.4;
+  color: var(--navy, #0E2A4A);
+  margin: 0 0 8px;
+  text-align: center;
 }
 
-.course-modal-head .training-provider { margin-top: 2px; }
+/* العنصر الخاص بكل سنة */
+.year-item {
+  border: 1px solid var(--border, #E4ECF4);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  background: #fdfdfd;
+}
 
-.course-modal-close {
-  border: none;
-  background: var(--light-2, #F7FAFD);
+.year-item:hover {
+  border-color: var(--sky, #2E8FE6);
+  box-shadow: 0 4px 12px rgba(46, 143, 230, 0.08);
+}
+
+/* ترويسة السنة القابلة للضغط */
+.year-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* نقطة رقم السنة */
+.level-dot {
   width: 32px;
   height: 32px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--muted, #6B7A8D);
-  cursor: pointer;
+  background: rgba(46, 143, 230, 0.1);
+  color: var(--sky, #2E8FE6);
+  font-size: 13px;
+  font-weight: 800;
   flex-shrink: 0;
-  transition: background .15s, color .15s;
 }
-.course-modal-close:hover { background: var(--border, #E4ECF4); color: var(--ink, #1B2733); }
-.course-modal-close svg { width: 16px; height: 16px; }
 
-.course-modal-body {
-  padding: 18px 20px;
+/* معلومات السنة */
+.level-info {
+  flex: 1;
+}
+
+.level-info .level-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy, #0E2A4A);
+}
+
+.level-info .level-sub {
+  font-size: 11px;
+  color: var(--muted, #6B7A8D);
+  margin-top: 2px;
+}
+
+/* أيقونة السهم التفاعلية */
+.dropdown-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--muted, #6B7A8D);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.year-item.active .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* قائمة الفصول المنسدلة */
+.semesters-dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px 14px;
+  background: var(--light, #F7FAFD);
+  border-top: 1px solid var(--border, #E4ECF4);
+}
+
+/* أزرار الفصول داخل القائمة */
+.semester-btn {
+  background: #fff;
+  border: 1px solid var(--border, #E4ECF4);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: right;
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink, #1B2733);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.semester-btn:hover {
+  background: rgba(46, 143, 230, 0.05);
+  border-color: var(--sky, #2E8FE6);
+  color: var(--sky, #2E8FE6);
+}
+
+.semester-btn.active {
+  background: var(--sky, #2E8FE6);
+  border-color: var(--sky, #2E8FE6);
+  color: #fff;
+  font-weight: 700;
+}
+.semesters-dropdown {
+  display: flex;
+  gap: 8px;
+  padding: 10px 0 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.semester-btn {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid var(--border, #E4ECF4);
+  background: var(--light, #F7FAFD);
+  color: var(--navy, #0E2A4A);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.semester-btn:hover {
+  border-color: var(--sky, #2E8FE6);
+  background: rgba(46, 143, 230, 0.05);
+}
+
+.semester-btn.active {
+  background: var(--sky, #2E8FE6);
+  border-color: var(--sky, #2E8FE6);
+  color: #fff;
+}/* تنسيق مسار التقدم الجانبي للسنوات */
+.progress-track {
+  background: #fff;
+  border: 1px solid var(--border, #E4ECF4);
+  border-radius: 16px;
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.course-modal-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.course-modal-meta-box {
-  border: 1px solid var(--border, #E4ECF4);
-  border-radius: 10px;
-  padding: 10px;
-  text-align: center;
-}
-.course-modal-meta-box .k {
-  display: block;
-  font-size: 10.5px;
-  color: var(--muted, #6B7A8D);
-  margin-bottom: 3px;
-}
-.course-modal-meta-box .v {
-  display: block;
-  font-size: 13px;
+.progress-track h4 {
+  font-size: 13.5px;
   font-weight: 800;
   color: var(--navy, #0E2A4A);
+  margin: 0 0 4px;
+  text-align: center;
 }
 
-.course-modal-section h5 {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--ink, #1B2733);
-  margin: 0 0 6px;
+/* عنصر السنة الدراسية */
+.year-item {
+  border-bottom: 1px solid var(--border, #E4ECF4);
+  padding-bottom: 14px;
+  margin-bottom: 4px;
 }
 
-.course-modal-section p {
-  font-size: 13px;
-  color: var(--muted, #6B7A8D);
-  line-height: 1.8;
-  margin: 0;
+.year-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
-.course-modal-why {
+.year-header {
   display: flex;
+  align-items: center;
   gap: 10px;
-  background: rgba(22,191,168,0.08);
-  border: 1px solid rgba(22,191,168,0.25);
-  border-radius: 12px;
-  padding: 12px;
-}
-.course-modal-why svg {
-  width: 18px;
-  height: 18px;
-  color: var(--teal, #16BFA8);
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-.course-modal-why p {
-  font-size: 12.5px;
-  color: var(--ink, #1B2733);
-  line-height: 1.75;
-  margin: 0;
-}
-
-.course-modal-foot {
-  padding: 16px 20px 20px;
-  display: flex;
-  gap: 10px;
-}
-
-.btn-modal-enroll,
-.btn-modal-cancel {
-  flex: 1;
-  border-radius: 10px;
-  padding: 11px 14px;
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 700;
   cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.year-header:hover {
+  opacity: 0.8;
+}
+
+/* دائرة رقم السنة */
+.level-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-}
-
-.btn-modal-enroll {
-  border: none;
-  background: var(--navy, #0E2A4A);
-  color: #fff;
-  transition: background .15s;
-}
-.btn-modal-enroll:hover { background: var(--sky, #2E8FE6); }
-.btn-modal-enroll svg { width: 15px; height: 15px; }
-
-.btn-modal-cancel {
-  border: 1px solid var(--border, #E4ECF4);
+  border: 2px solid var(--border, #E4ECF4);
   background: #fff;
   color: var(--muted, #6B7A8D);
-}
-.btn-modal-cancel:hover { background: var(--light-2, #F7FAFD); }
-
-@media (max-width: 520px) {
-  .course-modal-meta-grid { grid-template-columns: repeat(2, 1fr); }
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
-/* ===== END: أنماط تبويب الدورات التدريبية + نافذة التفاصيل ===== */
+.year-item.active .level-dot {
+  background: var(--sky, #2E8FE6);
+  border-color: var(--sky, #2E8FE6);
+  color: #fff;
+}
+
+/* معلومات السنة */
+.level-info {
+  flex: 1;
+}
+
+.level-info .level-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink, #1B2733);
+}
+
+.level-info .level-sub {
+  font-size: 11px;
+  color: var(--muted, #6B7A8D);
+}
+
+/* قائمة الفصول المنسدلة بترتيب أفقي نظيف */
+.semesters-dropdown {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  width: 100%;
+}
+
+/* أزرار الفصول */
+.semester-btn {
+  flex: 1;
+  background: var(--light, #F7FAFD);
+  border: 1px solid var(--border, #E4ECF4);
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy, #0E2A4A);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.semester-btn:hover {
+  border-color: var(--sky, #2E8FE6);
+  background: rgba(46, 143, 230, 0.05);
+}
+
+.semester-btn.active {
+  background: var(--sky, #2E8FE6);
+  border-color: var(--sky, #2E8FE6);
+  color: #fff;
+}
 </style>
-
 </head>
 <body>
 
-<!-- ======================= HEADER ======================= -->
+<script src="../../js/header-dashboard.js"></script>
 
 <!-- ======================= LAYOUT (Sidebar + Content) ======================= -->
 <div class="student-layout">
-
-  <aside class="student-sidebar">
-    <div class="student-sidebar-head">
-      <h3>بوابة الطالب</h3>
-      <p>مرحباً، أحمد 👋</p>
-    </div>
-
-    <nav class="student-sidebar-nav">
-      <a href="student-dashboard.html" class="student-sidebar-link">
-        <span class="link-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-          </svg>
-          نظرة عامة
-        </span>
-      </a>
-      <a href="../profile.html" class="student-sidebar-link">
-        <span class="link-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-          ملفي الشخصي
-        </span>
-      </a>
-      <a href="../quiz.html" class="student-sidebar-link">
-        <span class="link-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <path d="M14 2v6h6"/>
-            <path d="M9 13h6"/>
-            <path d="M9 17h4"/>
-          </svg>
-          الاختبارات الذكية
-        </span>
-      </a>
-      <a href="recommendations.html" class="student-sidebar-link">
-        <span class="link-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="M9 12l2 2 4-4"/>
-          </svg>
-          التوصيات
-        </span>
-      </a>
-      <a href="universities.html" class="student-sidebar-link">
-        <span class="link-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3L2 9l10 6 10-6-10-6z"/>
-            <path d="M2 15l10 6 10-6"/>
-            <path d="M2 21l10-6 10 6"/>
-          </svg>
-          الجامعات
-        </span>
-      </a>
-      <a href="study-plan.html" class="student-sidebar-link active">
-        <span class="link-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 11l3 3L22 4"/>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-          </svg>
-          الخطة الدراسية
-        </span>
-      </a>
-      <a href="ai-assistant.html" class="student-sidebar-link">
-        <span class="link-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1.27A7.01 7.01 0 0 1 14 23h-4a7.01 7.01 0 0 1-5.73-3H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
-            <circle cx="9" cy="15" r="1"/>
-            <circle cx="15" cy="15" r="1"/>
-            <path d="M9 19c.83.6 2 1 3 1s2.17-.4 3-1"/>
-          </svg>
-          المساعد الذكي
-        </span>
-      </a>
-      <a href="../student-settings.html" class="student-sidebar-link">
-        <span class="link-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-          الإعدادات
-        </span>
-      </a>
-    </nav>
-
-    <button type="button" class="student-sidebar-cta" onclick="window.location.href='tests.html'">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <path d="M12 5v14M5 12h14"/>
-      </svg>
-      ابدأ الاختبار الآن
-    </button>
-  </aside>
 
   <!-- ======================= STUDY PLAN (CONTENT) ======================= -->
   <div class="plan-wrap">
     <div class="plan-inner">
 
       <div class="plan-head">
-        <span class="plan-eyebrow">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-          خطتك الدراسية
-        </span>
         <h1>الخطة الدراسية المقترحة لك</h1>
-        <p>خطة مبنية على التخصص اللي اخترته، موزّعة على الفصول الدراسية عشان تخلّصي المتطلبات براحتك</p>
+        <p>خطة مبنية على التخصص اللي اخترته، موزّعة على السنوات والفصول الدراسية عشان تخلّصي المتطلبات براحتك</p>
       </div>
 
       <!-- Major selector -->
-      <div class="major-select-row">
-        <label for="majorSelect">التخصص:</label>
-        <select class="major-select" id="majorSelect">
-          <option>علوم الحاسوب</option>
-          <option>هندسة البرمجيات</option>
-          <option>نظم المعلومات</option>
-          <option>الأمن السيبراني</option>
-        </select>
-      </div>
+    <div class="course-search-row">
+  <label for="courseSearchInput">البحث عن مساق:</label>
+  <div class="search-input-wrapper">
+    <input type="text" id="courseSearchInput" class="course-search-input" placeholder="ابحث برمز المساق أو اسمه (مثل: CS101 أو برمجة)...">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+  </div>
+</div>
 
       <!-- Tabs -->
       <div class="plan-tabs" role="tablist">
         <button class="plan-tab active" data-tab="required" type="button">الخطة الدراسية</button>
         <button class="plan-tab" data-tab="elective" type="button">المواد الاختيارية</button>
         <button class="plan-tab" data-tab="major" type="button">المواد التخصصية</button>
-        <button class="plan-tab" data-tab="training" type="button">دورات تدريبية مقترحة</button>
       </div>
 
       <!-- Main layout -->
       <div class="plan-layout">
 
-        <!-- Left: stats -->
+        <!-- Left: stats & actions -->
         <div class="plan-stats">
           <div class="stat-card">
             <div class="stat-value">45<span>/140</span></div>
@@ -557,231 +726,361 @@
         <!-- Center: table -->
         <div class="plan-table-wrap">
 
-          <!-- الخطة الدراسية (required courses) -->
+          <!-- الخطة الدراسية -->
           <div class="tab-panel" data-panel="required">
             <div class="semesters-grid">
-              <div class="semester-block">
+              
+              <!-- الفصل الأول -->
+              <div class="semester-block" data-semester-block="الفصل الأول">
                 <h3>الفصل الأول</h3>
-                <div class="course-row"><span class="course-name">مقدمة في البرمجة</span><span class="course-meta"><span class="course-code">CS101</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">رياضيات متقطعة</span><span class="course-meta"><span class="course-code">MTH110</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">مهارات اتصال</span><span class="course-meta"><span class="course-code">GEN101</span><span class="course-hours">2 س</span></span></div>
-                <div class="course-row"><span class="course-name">لغة إنجليزية 1</span><span class="course-meta"><span class="course-code">ENG101</span><span class="course-hours">3 س</span></span></div>
+                <div class="course-row" data-code="CS101" data-name="مقدمة في البرمجة" data-semester="الفصل الأول" data-hours="3 س">
+                  <span class="course-name">مقدمة في البرمجة</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS101</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+                <div class="course-row" data-code="CS101" data-name="مقدمة في البرمجة" data-semester="الفصل الأول" data-hours="3 س">
+                  <span class="course-name">مقدمة في البرمجة</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS101</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+                <div class="course-row" data-code="CS101" data-name="مقدمة في البرمجة" data-semester="الفصل الأول" data-hours="3 س">
+                  <span class="course-name">مقدمة في البرمجة</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS101</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+                <div class="course-row" data-code="CS101" data-name="مقدمة في البرمجة" data-semester="الفصل الأول" data-hours="3 س">
+                  <span class="course-name">مقدمة في البرمجة</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS101</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+                <div class="course-row" data-code="MTH110" data-name="رياضيات متقطعة" data-semester="الفصل الأول" data-hours="3 س">
+                  <span class="course-name">رياضيات متقطعة</span>
+                  <span class="course-meta">
+                    <span class="course-code">MTH110</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
               </div>
-              <div class="semester-block">
+
+              <!-- الفصل الثاني -->
+              <div class="semester-block" data-semester-block="الفصل الثاني" style="display:none;">
                 <h3>الفصل الثاني</h3>
-                <div class="course-row"><span class="course-name">برمجة كائنية التوجه</span><span class="course-meta"><span class="course-code">CS102</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">هياكل البيانات</span><span class="course-meta"><span class="course-code">CS201</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">جبر خطي</span><span class="course-meta"><span class="course-code">MTH120</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">لغة إنجليزية 2</span><span class="course-meta"><span class="course-code">ENG102</span><span class="course-hours">3 س</span></span></div>
+                <div class="course-row" data-code="CS102" data-name="برمجة كائنية التوجه" data-semester="الفصل الثاني" data-hours="3 س">
+                  <span class="course-name">برمجة كائنية التوجه</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS102</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+                
               </div>
+
+              <!-- الفصل الثالث -->
+              <div class="semester-block" data-semester-block="الفصل الثالث" style="display:none;">
+                <h3>الفصل الثالث</h3>
+                <div class="course-row" data-code="CS201" data-name="هياكل البيانات" data-semester="الفصل الثالث" data-hours="3 س">
+                  <span class="course-name">هياكل البيانات</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS201</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+              </div>
+
+              <!-- الفصل الرابع -->
+              <div class="semester-block" data-semester-block="الفصل الرابع" style="display:none;">
+                <h3>الفصل الرابع</h3>
+                <div class="course-row" data-code="MTH120" data-name="جبر خطي" data-semester="الفصل الرابع" data-hours="3 س">
+                  <span class="course-name">جبر خطي</span>
+                  <span class="course-meta">
+                    <span class="course-code">MTH120</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+              </div>
+
+              <!-- الفصل الخامس -->
+              <div class="semester-block" data-semester-block="الفصل الخامس" style="display:none;">
+                <h3>الفصل الخامس</h3>
+                <div class="course-row" data-code="CS301" data-name="قواعد البيانات" data-semester="الفصل الخامس" data-hours="3 س">
+                  <span class="course-name">قواعد البيانات</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS301</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+              </div>
+
+              <!-- الفصل السادس -->
+              <div class="semester-block" data-semester-block="الفصل السادس" style="display:none;">
+                <h3>الفصل السادس</h3>
+                <div class="course-row" data-code="CS302" data-name="تصميم وتنفيذ البرمجيات" data-semester="الفصل السادس" data-hours="3 س">
+                  <span class="course-name">تصميم وتنفيذ البرمجيات</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS302</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+              </div>
+
+              <!-- الفصل السابع -->
+              <div class="semester-block" data-semester-block="الفصل السابع" style="display:none;">
+                <h3>الفصل السابع</h3>
+                <div class="course-row" data-code="CS401" data-name="مشروع التخرج 1" data-semester="الفصل السابع" data-hours="3 س">
+                  <span class="course-name">مشروع التخرج 1</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS401</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+              </div>
+
+              <!-- الفصل الثامن -->
+              <div class="semester-block" data-semester-block="الفصل الثامن" style="display:none;">
+                <h3>الفصل الثامن</h3>
+                <div class="course-row" data-code="CS402" data-name="مشروع التخرج 2" data-semester="الفصل الثامن" data-hours="3 س">
+                  <span class="course-name">مشروع التخرج 2</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS402</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
+              </div>
+
             </div>
           </div>
 
-          <!-- المواد الاختيارية (elective courses) -->
+          <!-- المواد الاختيارية -->
           <div class="tab-panel" data-panel="elective" style="display:none;">
             <div class="semesters-grid">
               <div class="semester-block">
                 <h3>اختياري عام</h3>
-                <div class="course-row"><span class="course-name">مبادئ ريادة الأعمال</span><span class="course-meta"><span class="course-code">GEN210</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">مدخل إلى علم النفس</span><span class="course-meta"><span class="course-code">GEN220</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">تاريخ فلسطين الحديث</span><span class="course-meta"><span class="course-code">GEN230</span><span class="course-hours">3 س</span></span></div>
-              </div>
-              <div class="semester-block">
-                <h3>اختياري كلية</h3>
-                <div class="course-row"><span class="course-name">تصميم واجهات المستخدم</span><span class="course-meta"><span class="course-code">CS310</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">إدارة المشاريع التقنية</span><span class="course-meta"><span class="course-code">CS320</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">مقدمة في ريادة الأعمال التقنية</span><span class="course-meta"><span class="course-code">CS330</span><span class="course-hours">3 س</span></span></div>
+                <div class="course-row" data-code="GEN210" data-name="مبادئ ريادة الأعمال" data-semester="اختياري عام" data-hours="3 س">
+                  <span class="course-name">مبادئ ريادة الأعمال</span>
+                  <span class="course-meta">
+                    <span class="course-code">GEN210</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- المواد التخصصية (major-specific courses) -->
+          <!-- المواد التخصصية -->
           <div class="tab-panel" data-panel="major" style="display:none;">
             <div class="semesters-grid">
               <div class="semester-block">
-                <h3>الفصل الخامس</h3>
-                <div class="course-row"><span class="course-name">قواعد البيانات</span><span class="course-meta"><span class="course-code">CS301</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">أنظمة التشغيل</span><span class="course-meta"><span class="course-code">CS302</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">هندسة البرمجيات</span><span class="course-meta"><span class="course-code">CS303</span><span class="course-hours">3 س</span></span></div>
-              </div>
-              <div class="semester-block">
-                <h3>الفصل السادس</h3>
-                <div class="course-row"><span class="course-name">شبكات الحاسوب</span><span class="course-meta"><span class="course-code">CS304</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">الذكاء الاصطناعي</span><span class="course-meta"><span class="course-code">CS305</span><span class="course-hours">3 س</span></span></div>
-                <div class="course-row"><span class="course-name">أمن المعلومات</span><span class="course-meta"><span class="course-code">CS306</span><span class="course-hours">3 س</span></span></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ============ دورات تدريبية مقترحة (NEW TAB) ============ -->
-          <div class="tab-panel" data-panel="training" style="display:none;">
-
-            <div class="training-intro">
-              <div>
-                <h3>دورات تدريبية مقترحة لك</h3>
-                <p>دورات إضافية خارج الخطة الرسمية، بتقوّي سيرتك الذاتية وتساعدك تكتسب مهارات عملية يطلبها سوق العمل بتخصصك.</p>
-              </div>
-              <div class="training-filter" id="trainingFilter">
-                <button class="training-filter-chip active" data-level="all" type="button">الكل</button>
-                <button class="training-filter-chip" data-level="مبتدئ" type="button">مبتدئ</button>
-                <button class="training-filter-chip" data-level="متوسط" type="button">متوسط</button>
-                <button class="training-filter-chip" data-level="متقدم" type="button">متقدم</button>
+                <h3>المواد التخصصية المتقدمة</h3>
+                <div class="course-row" data-code="CS501" data-name="الذكاء الاصطناعي" data-semester="تخصصي" data-hours="3 س">
+                  <span class="course-name">الذكاء الاصطناعي</span>
+                  <span class="course-meta">
+                    <span class="course-code">CS501</span>
+                    <span class="course-hours">3 س</span>
+                    <button class="btn-action btn-add-course" type="button" title="إضافة">➕</button>
+                    <button class="btn-action btn-remove-course" type="button" title="حذف" style="display:none;">❌</button>
+                  </span>
+                </div>
               </div>
             </div>
-
-            <div class="training-grid" id="trainingGrid">
-              <!-- الكروت بتتولّد تلقائياً من JS تحت -->
-            </div>
-
           </div>
 
         </div>
 
-        <!-- Right: vertical progress track -->
-        <div class="progress-track">
-          <h4>مسار تقدّمك</h4>
-          <div class="level-item done">
-            <div class="level-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
-            <div class="level-info">
-              <div class="level-name">المستوى الأول</div>
-              <div class="level-sub">مكتمل بالكامل</div>
+        <!-- Right: Academic Years & Semesters Track -->
+        <div class="progress-track" id="progressTrack">
+          <h4>السنوات الدراسية</h4>
+          
+          <!-- السنة الأولى -->
+          <div class="year-item" data-year="1">
+            <div class="year-header" onclick="toggleSemesters(1)">
+              <div class="level-dot">1</div>
+              <div class="level-info">
+                <div class="level-name">السنة الأولى</div>
+                <div class="level-sub">اختر الفصل</div>
+              </div>
+            </div>
+            <div class="semesters-dropdown" id="semesters-1" style="display: none;">
+              <button class="semester-btn active" onclick="selectSemester('الفصل الأول', this)">الفصل الأول</button>
+              <button class="semester-btn" onclick="selectSemester('الفصل الثاني', this)">الفصل الثاني</button>
             </div>
           </div>
-          <div class="level-item active">
-            <div class="level-dot">2</div>
-            <div class="level-info">
-              <div class="level-name">المستوى الثاني</div>
-              <div class="level-sub">قيد الدراسة الآن</div>
+
+          <!-- السنة الثانية -->
+          <div class="year-item" data-year="2">
+            <div class="year-header" onclick="toggleSemesters(2)">
+              <div class="level-dot">2</div>
+              <div class="level-info">
+                <div class="level-name">السنة الثانية</div>
+                <div class="level-sub">اختر الفصل</div>
+              </div>
             </div>
+            <div class="semesters-dropdown" id="semesters-2" style="display: none;">
+               <button class="semester-btn active" onclick="selectSemester('الفصل الأول', this)">الفصل الأول</button>
+              <button class="semester-btn" onclick="selectSemester('الفصل الثاني', this)">الفصل الثاني</button>
+           </div>
           </div>
-          <div class="level-item">
-            <div class="level-dot">3</div>
-            <div class="level-info">
-              <div class="level-name">المستوى الثالث</div>
-              <div class="level-sub">لسا ما بدأ</div>
+
+          <!-- السنة الثالثة -->
+          <div class="year-item" data-year="3">
+            <div class="year-header" onclick="toggleSemesters(3)">
+              <div class="level-dot">3</div>
+              <div class="level-info">
+                <div class="level-name">السنة الثالثة</div>
+                <div class="level-sub">اختر الفصل</div>
+              </div>
             </div>
+            <div class="semesters-dropdown" id="semesters-3" style="display: none;">
+                <button class="semester-btn active" onclick="selectSemester('الفصل الأول', this)">الفصل الأول</button>
+              <button class="semester-btn" onclick="selectSemester('الفصل الثاني', this)">الفصل الثاني</button>
+           </div>
           </div>
-          <div class="level-item">
-            <div class="level-dot">4</div>
-            <div class="level-info">
-              <div class="level-name">المستوى الرابع</div>
-              <div class="level-sub">لسا ما بدأ</div>
+
+          <!-- السنة الرابعة -->
+          <div class="year-item" data-year="4">
+            <div class="year-header" onclick="toggleSemesters(4)">
+              <div class="level-dot">4</div>
+              <div class="level-info">
+                <div class="level-name">السنة الرابعة</div>
+                <div class="level-sub">اختر الفصل</div>
+              </div>
             </div>
+            <div class="semesters-dropdown" id="semesters-4" style="display: none;">
+               <button class="semester-btn active" onclick="selectSemester('الفصل الأول', this)">الفصل الأول</button>
+              <button class="semester-btn" onclick="selectSemester('الفصل الثاني', this)">الفصل الثاني</button>
+             </div>
           </div>
+
         </div>
 
       </div>
 
-      <!-- Weekly schedule -->
-      <div class="schedule-section">
-        <div class="section-title"><span class="dot"></span>الجدول الزمني الأسبوعي</div>
-        <div class="schedule-row">
-          <div class="day-card">
-            <div class="day-name">الأحد</div>
-            <div class="day-slot">مقدمة في البرمجة</div>
-            <div class="day-slot">رياضيات متقطعة</div>
-          </div>
-          <div class="day-card">
-            <div class="day-name">الاثنين</div>
-            <div class="day-slot">هياكل البيانات</div>
-            <div class="day-empty">—</div>
-          </div>
-          <div class="day-card">
-            <div class="day-name">الثلاثاء</div>
-            <div class="day-slot">مهارات اتصال</div>
-            <div class="day-slot">لغة إنجليزية 1</div>
-          </div>
-          <div class="day-card">
-            <div class="day-name">الأربعاء</div>
-            <div class="day-slot">مقدمة في البرمجة</div>
-            <div class="day-empty">—</div>
-          </div>
-          <div class="day-card">
-            <div class="day-name">الخميس</div>
-            <div class="day-empty">يوم راحة</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Compare button -->
+      <!-- Compare button / Enrolled courses link -->
       <div class="plan-compare-wrap">
-        <button class="btn-compare" id="btnCompare" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-          أضف تخصص للمقارنة
-        </button>
+        <a href="../student/study-plan2.html" class="btn-compare" id="btnViewEnrolled">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          عرض المواد المسجلة بالفصول
+        </a>
       </div>
 
     </div>
   </div>
-  <!-- ======================= END STUDY PLAN ======================= -->
 
-</div>
-<!-- ======================= END PAGE LAYOUT ======================= -->
+<!-- Sidebar -->
+<!-- القائمة الجانبية (Sidebar) -->
+  <aside class="sidebar">
+    <div class="group-label">القائمة الرئيسية</div>
+    <nav>
+        <a href="../student/student-dashboard.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+            لوحة الطالب
+        </a>
+        <a href="../../fronted/student/course-modal.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          التوصيات
+        </a>
+        <a href="../../fronted/quiz.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+            الاختيار الذكي
+        </a>
+        <a href="../universities.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+            الجامعات
+        </a>
+       
+        <a href="../chatbot.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            المساعد الذكي
+        </a>
+         <a href="../student/index.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+     المنح
+        </a>
+    </nav>
 
-<!-- ======================= نافذة تفاصيل الدورة (Modal) ======================= -->
-<div class="course-modal-overlay" id="courseModalOverlay">
-  <div class="course-modal" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+    <div class="group-label">أدواتي</div>
+    <nav>
+        <a href="../../fronted/student/favorites.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+            المفضلة
+        </a>
+       
+    </nav>
 
-    <div class="course-modal-head">
-      <div class="course-modal-head-left">
-        <span class="training-icon" id="modalIcon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
-        </span>
-        <div>
-          <h3 id="courseModalTitle">—</h3>
-          <div class="training-provider" id="modalProvider"></div>
-        </div>
-      </div>
-      <button class="course-modal-close" id="courseModalClose" type="button" aria-label="إغلاق">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="course-modal-body">
-
-      <div class="course-modal-meta-grid">
-        <div class="course-modal-meta-box">
-          <span class="k">المدة</span>
-          <span class="v" id="modalDuration">—</span>
-        </div>
-        <div class="course-modal-meta-box">
-          <span class="k">المستوى</span>
-          <span class="v" id="modalLevel">—</span>
-        </div>
-        <div class="course-modal-meta-box">
-          <span class="k">التكلفة</span>
-          <span class="v" id="modalPrice">—</span>
-        </div>
-      </div>
-
-      <div class="course-modal-section">
-        <h5>عن الدورة</h5>
-        <p id="modalDesc">—</p>
-      </div>
-
-      <div class="course-modal-why">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1.27A7.01 7.01 0 0 1 14 23h-4a7.01 7.01 0 0 1-5.73-3H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/></svg>
-        <p id="modalWhy">—</p>
-      </div>
-
-    </div>
-
-    <div class="course-modal-foot">
-      <button class="btn-modal-cancel" id="courseModalCancel" type="button">إغلاق</button>
-      <a class="btn-modal-enroll" id="modalEnrollBtn" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
-        سجّل بالدورة
-      </a>
-    </div>
+    <div class="group-label">حسابي</div>
+    <nav>
+        <a href="../../fronted/student/student-profile.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
+            ملفي الشخصي
+        </a>
+       
+        <a href="../../fronted/student/student-settings.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
+            الإعدادات
+        </a>
+        <hr>
+        <a href="../../index.html" class="nav-item logout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            تسجيل الخروج
+        </a>
+    </nav>
+</aside>
 
   </div>
-</div>
 
-<!-- ======================= FOOTER ======================= -->
+  
+<div class="floating-widgets">
+  <!-- أيقونة المرشد الذكي -->
+  <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+    <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
+    <span class="tooltip">المرشد الذكي</span>
+</a>
+
+  <!-- أيقونة واتساب -->
+  <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+    <span class="tooltip">تواصل عبر واتساب</span>
+  </a>
+</div>
 <div id="footer-placeholder"></div>
 
 <script>
-/* Tabs switching (شغالة متل ما هي، بتدعم أي تبويب/لوحة جديدة تلقائياً) */
+/* Tabs switching */
 const tabs = document.querySelectorAll('.plan-tab');
 const panels = document.querySelectorAll('.tab-panel');
 tabs.forEach(tab => {
@@ -795,204 +1094,86 @@ tabs.forEach(tab => {
   });
 });
 
-/* Download PDF (placeholder — uses browser print dialog) */
-document.getElementById('btnDownloadPdf').addEventListener('click', () => {
-  window.print();
-});
+/* Download PDF */
+document.getElementById('btnDownloadPdf').addEventListener('click', () => window.print());
 
-/* Compare button (placeholder) */
-document.getElementById('btnCompare').addEventListener('click', () => {
-  alert('ميزة المقارنة بين التخصصات قريباً!');
-});
+/* Toggle Year Semesters Dropdown */
+function toggleSemesters(yearNum) {
+  const dropdown = document.getElementById(`semesters-${yearNum}`);
+  document.querySelectorAll('.semesters-dropdown').forEach(el => {
+    if (el.id !== `semesters-${yearNum}`) el.style.display = 'none';
+  });
+  dropdown.style.display = (dropdown.style.display === 'none') ? 'flex' : 'none';
+}
 
-/* ==========================================================
-   دورات تدريبية مقترحة — البيانات + العرض + نافذة التفاصيل
-   ========================================================== */
-const trainingCourses = [
-  {
-    id: 't1',
-    title: 'أساسيات الذكاء الاصطناعي',
-    provider: 'Coursera',
-    icon: 'blue',
-    duration: '6 أسابيع',
-    level: 'مبتدئ',
-    price: 'free',
-    priceLabel: 'مجانية',
-    match: 92,
-    desc: 'مقدمة شاملة لمفاهيم الذكاء الاصطناعي والتعلم الآلي، مع أمثلة عملية بسيطة ومشاريع تطبيقية صغيرة.',
-    why: 'مرتبطة مباشرة بتخصص علوم الحاسوب اللي اخترته، وبتقوّي فهمك للمواد التخصصية الجاية بالفصل السادس.',
-    link: '#'
-  },
-  {
-    id: 't2',
-    title: 'تطوير الويب الشامل',
-    provider: 'Udemy',
-    icon: 'navy',
-    duration: '10 أسابيع',
-    level: 'متوسط',
-    price: 'paid',
-    priceLabel: '49$',
-    match: 85,
-    desc: 'دورة متكاملة تغطي HTML وCSS وJavaScript، وصولاً لبناء مشروع ويب كامل من الصفر.',
-    why: 'مهارة عملية عالية الطلب بسوق العمل التقني، وبتفيدك تبني مشاريع جانبية لسيرتك الذاتية.',
-    link: '#'
-  },
-  {
-    id: 't3',
-    title: 'تحليل البيانات بلغة Python',
-    provider: 'edX',
-    icon: 'mint',
-    duration: '8 أسابيع',
-    level: 'مبتدئ',
-    price: 'free',
-    priceLabel: 'مجانية',
-    match: 88,
-    desc: 'تعلم أساسيات تحليل البيانات باستخدام Python ومكتبات مثل Pandas وMatplotlib.',
-    why: 'بتكمّل مادة "هياكل البيانات" بخطتك، وبتفتحلك باب تخصص علم البيانات كخيار مستقبلي.',
-    link: '#'
-  },
-  {
-    id: 't4',
-    title: 'أساسيات الأمن السيبراني',
-    provider: 'Google',
-    icon: 'amber',
-    duration: '4 أسابيع',
-    level: 'مبتدئ',
-    price: 'free',
-    priceLabel: 'مجانية',
-    match: 74,
-    desc: 'مقدمة عملية لمبادئ حماية الأنظمة والشبكات من التهديدات الشائعة.',
-    why: 'موضوع مكمّل لمادة "أمن المعلومات" بخطتك، ومفيد لأي مسار تقني مستقبلاً.',
-    link: '#'
-  },
-  {
-    id: 't5',
-    title: 'إدارة المشاريع بمنهجية Agile',
-    provider: 'LinkedIn Learning',
-    icon: 'blue',
-    duration: '3 أسابيع',
-    level: 'متوسط',
-    price: 'paid',
-    priceLabel: '29$',
-    match: 68,
-    desc: 'كيف تدير مشروع تقني بمرونة باستخدام Scrum، من التخطيط للتسليم.',
-    why: 'مهارة تنظيمية بتفيدك بمشروع التخرج وبأي عمل جماعي جاي بمشوارك الدراسي.',
-    link: '#'
-  },
-  {
-    id: 't6',
-    title: 'هياكل البيانات والخوارزميات المتقدمة',
-    provider: 'freeCodeCamp',
-    icon: 'navy',
-    duration: '12 أسبوع',
-    level: 'متقدم',
-    price: 'free',
-    priceLabel: 'مجانية',
-    match: 90,
-    desc: 'تعمّق أكبر بالخوارزميات وتعقيد الوقت، بالتحضير لمقابلات الشركات التقنية الكبرى.',
-    why: 'امتداد طبيعي لمادة "هياكل البيانات" (CS201) اللي خلّصتها بالفصل الثاني.',
-    link: '#'
-  }
-];
+/* Select Semester and Filter Courses */
+function selectSemester(semesterName, btnElement) {
+  document.querySelectorAll('.semester-btn').forEach(b => b.classList.remove('active'));
+  btnElement.classList.add('active');
 
-const iconSvgMap = {
-  blue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>',
-  mint:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>',
-  navy:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
-  amber: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'
-};
-
-const trainingGrid = document.getElementById('trainingGrid');
-const trainingFilter = document.getElementById('trainingFilter');
-let currentLevel = 'all';
-
-function renderTrainingCourses() {
-  const list = trainingCourses.filter(c => currentLevel === 'all' || c.level === currentLevel);
-
-  trainingGrid.innerHTML = list.map(c => `
-    <div class="training-card">
-      <div class="training-card-top">
-        <span class="training-icon ${c.icon}">${iconSvgMap[c.icon]}</span>
-        <span class="training-price ${c.price}">${c.priceLabel}</span>
-      </div>
-      <h4>${c.title}</h4>
-      <span class="training-provider">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        ${c.provider}
-      </span>
-      <div class="training-meta">
-        <span>${c.duration}</span>
-        <span>مستوى ${c.level}</span>
-      </div>
-      <p class="training-desc">${c.desc}</p>
-      <span class="training-match">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        نسبة توافق ${c.match}%
-      </span>
-      <button class="btn-training-details" data-course-id="${c.id}" type="button">
-        عرض التفاصيل
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-    </div>
-  `).join('');
-
-  trainingGrid.querySelectorAll('.btn-training-details').forEach(btn => {
-    btn.addEventListener('click', () => openCourseModal(btn.dataset.courseId));
+  const semesterBlocks = document.querySelectorAll('.semester-block[data-semester-block]');
+  semesterBlocks.forEach(block => {
+    if (block.dataset.semesterBlock === semesterName) {
+      block.style.display = 'block';
+    } else {
+      block.style.display = 'none';
+    }
   });
 }
 
-trainingFilter.querySelectorAll('.training-filter-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    trainingFilter.querySelectorAll('.training-filter-chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    currentLevel = chip.dataset.level;
-    renderTrainingCourses();
+/* Add & Remove Courses Logic */
+document.addEventListener('DOMContentLoaded', () => {
+  updateButtonsState();
+
+  document.querySelectorAll('.btn-add-course').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const row = e.target.closest('.course-row');
+      const courseData = {
+        code: row.dataset.code,
+        name: row.dataset.name,
+        semester: row.dataset.semester,
+        hours: row.dataset.hours
+      };
+      
+      let enrolled = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
+      if (!enrolled.some(c => c.code === courseData.code)) {
+        enrolled.push(courseData);
+        localStorage.setItem('enrolledCourses', JSON.stringify(enrolled));
+      }
+      updateButtonsState();
+    });
+  });
+
+  document.querySelectorAll('.btn-remove-course').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const row = e.target.closest('.course-row');
+      const code = row.dataset.code;
+      
+      let enrolled = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
+      enrolled = enrolled.filter(c => c.code !== code);
+      localStorage.setItem('enrolledCourses', JSON.stringify(enrolled));
+      updateButtonsState();
+    });
   });
 });
 
-renderTrainingCourses();
+function updateButtonsState() {
+  const enrolled = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
+  document.querySelectorAll('.course-row').forEach(row => {
+    const code = row.dataset.code;
+    const addBtn = row.querySelector('.btn-add-course');
+    const removeBtn = row.querySelector('.btn-remove-course');
+    const isEnrolled = enrolled.some(c => c.code === code);
 
-/* ===== فتح/إغلاق نافذة تفاصيل الدورة ===== */
-const courseModalOverlay = document.getElementById('courseModalOverlay');
-const courseModal = document.getElementById('courseModal');
-
-function openCourseModal(courseId) {
-  const c = trainingCourses.find(x => x.id === courseId);
-  if (!c) return;
-
-  document.getElementById('modalIcon').className = 'training-icon ' + c.icon;
-  document.getElementById('modalIcon').innerHTML = iconSvgMap[c.icon];
-  document.getElementById('courseModalTitle').textContent = c.title;
-  document.getElementById('modalProvider').innerHTML =
-    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> ' + c.provider;
-  document.getElementById('modalDuration').textContent = c.duration;
-  document.getElementById('modalLevel').textContent = c.level;
-  document.getElementById('modalPrice').textContent = c.priceLabel;
-  document.getElementById('modalDesc').textContent = c.desc;
-  document.getElementById('modalWhy').textContent = c.why;
-  document.getElementById('modalEnrollBtn').href = c.link;
-
-  courseModalOverlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
+    if (isEnrolled) {
+      if(addBtn) addBtn.style.display = 'none';
+      if(removeBtn) removeBtn.style.display = 'inline-block';
+    } else {
+      if(addBtn) addBtn.style.display = 'inline-block';
+      if(removeBtn) removeBtn.style.display = 'none';
+    }
+  });
 }
-
-function closeCourseModal() {
-  courseModalOverlay.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-document.getElementById('courseModalClose').addEventListener('click', closeCourseModal);
-document.getElementById('courseModalCancel').addEventListener('click', closeCourseModal);
-
-courseModalOverlay.addEventListener('click', (e) => {
-  if (e.target === courseModalOverlay) closeCourseModal();
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && courseModalOverlay.classList.contains('open')) closeCourseModal();
-});
 </script>
-
-<script src="footer.js"></script>
 </body>
 </html>

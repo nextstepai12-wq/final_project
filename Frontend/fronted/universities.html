@@ -18,6 +18,9 @@
     <link rel="stylesheet" href="../css/header.css">
     <link rel="stylesheet" href="../css/universities.css">
     <link rel="stylesheet" href="../css/footer.css">
+      
+    <link rel="stylesheet" href="../css/home.css">
+
 </head>
 
 <body>
@@ -30,8 +33,12 @@
 
         <div class="hero-grid"></div>
         <div class="hero-glow glow-one"></div>
-        <div class="hero-glow glow-two"></div>
-
+ 
+       <div class="hero-glow glow-two"></div>
+         <!-- =================
+//<div class="hero-floating-logo">
+  ///  <img src="../assets/logo.png" alt="NextStep AI">
+//</div> ================= -->
         <div class="hero-map">
 
             <svg viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet">
@@ -91,7 +98,7 @@
             </h1>
 
             <p>
-                استكشف الجامعات والتخصصات، قارني خياراتك،
+                استكشف الجامعات والتخصصات، قارن خياراتك،
                 وخذ أول خطوة نحو مستقبلك مع
                 <strong>NextStep AI</strong>.
             </p>
@@ -487,7 +494,27 @@
     </div>
 
 
-    <script src="../js/footer-index.js"></script>
+    
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const trigger = document.querySelector(".soon-trigger");
+    const wrapper = document.querySelector(".popover-wrapper");
+
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      wrapper.classList.toggle("active");
+    });
+
+    // إغلاق القائمة عند الضغط خارجها
+    document.addEventListener("click", function (e) {
+      if (!wrapper.contains(e.target)) {
+        wrapper.classList.remove("active");
+      }
+    });
+  });
+</script>
     <script src="../js/universities.js"></script>
 
 </body>

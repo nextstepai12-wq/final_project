@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * نموذج المستخدم (User Model)
- * يمثل الحساب الأساسي ونظام التوثيق (Sanctum Tokens)[cite: 1, 2].
+ * يمثل الحساب الأساسي ونظام التوثيق (Sanctum Tokens).
  */
 class User extends Authenticatable
 {
@@ -23,6 +23,7 @@ class User extends Authenticatable
         'password',
         'role',
         'email_verified_at',
+        'university_id',
     ];
 
     protected $hidden = [
@@ -47,7 +48,7 @@ class User extends Authenticatable
         return $this->belongsToMany(AcademicInterest::class, 'student_academic_interests', 'user_id', 'interest_id');
     }
 
-    // علاقة (واحد لمتعدد) مع إجابات الاستبيان الخاصة بالنعطي
+    // علاقة (واحد لمتعدد) مع إجابات الاستبيان الخاص بالمستجيب
     public function surveyResponses(): HasMany
     {
         return $this->hasMany(StudentSurveyResponse::class);
@@ -57,5 +58,10 @@ class User extends Authenticatable
     public function recommendationResults(): HasMany
     {
         return $this->hasMany(RecommendationResult::class);
+    }
+
+    public function university(): HasOne
+    {
+        return $this->hasOne(University::class, 'id', 'university_id');
     }
 }

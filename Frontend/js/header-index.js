@@ -5,14 +5,31 @@
 
 (function () {
 
-    var path = window.location.pathname;
+    var isFile = window.location.protocol === 'file:';
+    var path = window.location.pathname.replace(/\\/g, '/');
+    var base;
 
-    var inSubfolder =
-        path.toLowerCase().includes('/fronted') ||
-        path.toLowerCase().includes('/frontend');
+    if (isFile) {
+        var lower = path.toLowerCase();
+        if (lower.includes('/fronted/auth/') || lower.includes('/fronted/student/') || lower.includes('/fronted/dashboard/')) {
+            base = '../../';
+        } else if (lower.includes('/fronted/')) {
+            base = '../';
+        } else {
+            base = '';
+        }
+    } else {
+        var baseMatch = path.match(/^(.*?\/Frontend\/)/i);
+        base = baseMatch ? baseMatch[1] : '/';
+        if (!base.endsWith('/')) base += '/';
+    }
 
-    var root = inSubfolder ? '../' : '';
-    var pg = inSubfolder ? '' : 'Frontend/fronted/';
+    var homeUrl = base + 'index.html';
+    var logoUrl = base + 'assets/logo.png';
+    var aboutUrl = base + 'fronted/about.html';
+    var universitiesUrl = base + 'fronted/universities.html';
+    var quizUrl = base + 'fronted/quiz.html';
+    var loginUrl = base + 'fronted/auth/login.html';
 
 
     /* ========================================================
@@ -34,11 +51,11 @@
                    BRAND
                    ================================================= */
 
-                '<a href="' + root + 'index.html" class="brand-mark">' +
+                '<a href="' + homeUrl + '" class="brand-mark">' +
 
                     '<span class="brand-logo-box">' +
 
-                        '<img src="' + root + 'assets/logo.png" ' +
+                        '<img src="' + logoUrl + '" ' +
                              'alt="NextStep AI" ' +
                              'class="brand-logo">' +
 
@@ -60,7 +77,7 @@
                     '<ul>' +
 
                         '<li>' +
-                            '<a href="' + pg + 'about.html">' +
+                            '<a href="' + aboutUrl + '">' +
                                 '<span>عن المنصة</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -72,7 +89,7 @@
                         '</li>' +
 
                         '<li>' +
-                            '<a href="' + pg + 'universities.html">' +
+                            '<a href="' + universitiesUrl + '">' +
                                 '<span>الجامعات</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -84,7 +101,7 @@
                         '</li>' +
 
                         '<li>' +
-                            '<a href="' + pg + 'quiz.html">' +
+                            '<a href="' + quizUrl + '">' +
                                 '<span>الاختبار الذكي</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -98,7 +115,7 @@
                         '</li>' +
 
                         '<li>' +
-                            '<a href="' + root + 'index.html">' +
+                            '<a href="' + homeUrl + '">' +
                                 '<span>الرئيسية</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -120,17 +137,8 @@
 
                 '<div class="nav-actions">' +
 
-                    '<a href="' + pg + 'signup.html" class="btn-signin">' +
-
-                        '<span class="btn-icon">' +
-                            '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-                                '<path d="M12 3v10m0-10 4 4m-4-4L8 7" />' +
-                                '<path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />' +
-                            '</svg>' +
-                        '</span>' +
-
+                    '<a href="' + loginUrl + '" class="btn-signin">' +
                         '<span>تسجيل دخول</span>' +
-
                     '</a>' +
 
                 '</div>' +
