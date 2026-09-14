@@ -52,20 +52,45 @@ class StudyPlanImportService
             ? $major->faculty->university_id
             : $major->deanship->university_id;
 
+        $existingPlan = StudyPlan::where('major_id', $major->id)
+            ->where('academic_year', $academicYear)
+            ->first();
+
+        if ($existingPlan) {
+            throw new RuntimeException(
+                "توجد خطة دراسية مسبقاً لهذا التخصص للسنة الأكاديمية {$academicYear}. " .
+                'افتح الخطة الموجودة للمراجعة أو استخدم سنة أكاديمية مختلفة.'
+            );
+        }
+
         $safeFilename = Str::uuid()->toString() . '.pdf';
         $storedPath = "study-plans/{$universityId}/{$major->id}/{$safeFilename}";
 
         Storage::disk('local')->put($storedPath, file_get_contents($file->getRealPath()));
 
-        $studyPlan = StudyPlan::create([
-            'major_id'                  => $major->id,
-            'university_id'             => $universityId,
-            'academic_year'             => $academicYear,
-            'source_pdf_path'           => $storedPath,
-            'source_pdf_original_name'  => $file->getClientOriginalName(),
-            'status'                    => 'pending',
-            'uploaded_by'               => $uploadedBy->id,
-        ]);
+        try {
+            $studyPlan = StudyPlan::create([
+                'major_id'                  => $major->id,
+                'university_id'             => $universityId,
+                'academic_year'             => $academicYear,
+                'source_pdf_path'           => $storedPath,
+                'source_pdf_original_name'  => $file->getClientOriginalName(),
+                'status'                    => 'pending',
+                'uploaded_by'               => $uploadedBy->id,
+            ]);
+        } catch (\Illuminate\Database\QueryException $e) {
+            Storage::disk('local')->delete($storedPath);
+
+            if ($e->getCode() === '23505') {
+                throw new RuntimeException(
+                    "توجد خطة دراسية مسبقاً لهذا التخصص للسنة الأكاديمية {$academicYear}. " .
+                    'افتح الخطة الموجودة للمراجعة أو استخدم سنة أكاديمية مختلفة.',
+                    previous: $e
+                );
+            }
+
+            throw $e;
+        }
 
         Log::info('StudyPlan: upload received', ['study_plan_id' => $studyPlan->id, 'major_id' => $major->id]);
 

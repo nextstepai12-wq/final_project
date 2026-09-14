@@ -15,6 +15,13 @@ use App\Http\Controllers\University\BrowseDeanshipsController;
 use App\Http\Controllers\University\StudyPlanController;
 
 
+use App\Http\Controllers\SurveyController;
+use App\Http\Controllers\RecommendationController;
+use App\Http\Controllers\StudentProfileController;
+use App\Http\Controllers\StudentSettingsController;
+use App\Http\Controllers\StudentEnrolledCoursesController;
+
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/login', [WebAuthController::class, 'showLogin'])->name('login');
@@ -28,11 +35,20 @@ Route::get('/results', function () { return view('pages.results'); })->name('pag
 Route::get('/study-plan', function () { return view('pages.study-plan'); })->name('pages.study-plan');
 Route::get('/universities', [HomeController::class, 'universities'])->name('universities.index');
 Route::get('/universities/{university}', [HomeController::class, 'showUniversity'])->name('universities.show');
+
 Route::middleware('auth')->group(function () {
     Route::get('/student/questionnaire', function () { return view('pages.quiz'); });
-    Route::get('/profile', function () { return view('pages.profile'); })->name('pages.profile');
-    Route::get('/settings', function () { return view('pages.student-settings'); })->name('pages.settings');
+    Route::get('/quiz/questions', [SurveyController::class, 'getQuestions']);
+    Route::post('/quiz/responses', [SurveyController::class, 'submitResponses']);
+    Route::post('/quiz/generate-recommendations', [RecommendationController::class, 'generate']);
+    Route::get('/results/data', [RecommendationController::class, 'show']);
+    Route::get('/profile', [StudentProfileController::class, 'show'])->name('student.profile');
+    Route::get('/pages/profile', [StudentProfileController::class, 'show'])->name('pages.profile');
+    Route::get('/settings', [StudentSettingsController::class, 'edit'])->name('pages.settings');
+    Route::put('/settings', [StudentSettingsController::class, 'update'])->name('student.settings.update');
+    Route::put('/settings/password', [StudentSettingsController::class, 'updatePassword'])->name('student.settings.password');
     Route::get('/favorites', function () { return view('pages.favorites'); })->name('pages.favorites');
+    Route::get('/student/study-plan/enrolled', [StudentEnrolledCoursesController::class, 'index'])->name('student.study-plan.enrolled');
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
