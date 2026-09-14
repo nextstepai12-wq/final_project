@@ -192,9 +192,10 @@ header.topbar:hover{ box-shadow: 0 4px 20px rgba(18, 54, 116, .05); }
    4. LAYOUT
    ========================================================= */
 .layout{
-  display:grid; grid-template-columns: 1fr 260px; max-width: 1400px;
-  margin: 0 auto; gap: 24px; align-items:start;
-  padding: 24px 28px 60px;
+  display:grid; grid-template-columns: 1fr 250px; max-width: 1400px;
+  margin: 75px auto; gap: 193px;  align-items:start;
+  margin-top: 6px;
+  padding: 102px 28px 60px;
 }
 
 /* =========================================================
@@ -484,11 +485,7 @@ header.topbar:hover{ box-shadow: 0 4px 20px rgba(18, 54, 116, .05); }
     position: sticky;
     top: 96px;
     transition: box-shadow 0.3s ease;
-    width: 260px;
-    height: fit-content;
-    max-height: calc(100vh - 120px);
-    overflow-y: auto;
-    box-sizing: border-box;
+    height: 800px;
 }
 .sidebar:hover {
     box-shadow: var(--sidebar-shadow-hover);

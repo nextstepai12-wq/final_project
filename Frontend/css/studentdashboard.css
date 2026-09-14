@@ -880,9 +880,9 @@ header.topbar:hover {
 .layout {
 
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr 250px;
   max-width: 1400px;
-  margin: 0 auto;
+  margin: 75px auto;
   gap: 24px;
   padding: 24px 28px 60px;
   align-items: start;
@@ -914,12 +914,8 @@ header.topbar:hover {
     sticky;
 
   top:
-    96px;
-  width: 260px;
-  height: fit-content;
-  max-height: calc(100vh - 120px);
-  overflow-y: auto;
-  box-sizing: border-box;
+    84px;
+height: 861px;
 
 
   transition:
@@ -2607,11 +2603,7 @@ header.topbar:hover {
     position: sticky;
     top: 96px;
     transition: box-shadow 0.3s ease;
-    width: 260px;
-    height: fit-content;
-    max-height: calc(100vh - 120px);
-    overflow-y: auto;
-    box-sizing: border-box;
+    height: 800px;
 }
 .sidebar:hover {
     box-shadow: var(--sidebar-shadow-hover);
