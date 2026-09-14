@@ -463,7 +463,11 @@ padding: 24px 28px 60px;
     position: sticky;
     top: 96px;
     transition: box-shadow 0.3s ease;
-    height: 800px;
+    width: 260px;
+    height: fit-content;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    box-sizing: border-box;
 }
 .sidebar:hover {
     box-shadow: var(--sidebar-shadow-hover);

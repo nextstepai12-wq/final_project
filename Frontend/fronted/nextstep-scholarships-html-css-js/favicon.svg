@@ -1,3 +1,27 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="favCapGrad" x1="8" y1="4" x2="56" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E448A"/>
+      <stop offset="100%" stop-color="#173873"/>
+    </linearGradient>
+    <linearGradient id="favN" x1="12" y1="22" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48E6B0"/>
+      <stop offset="35%" stop-color="#35D0FF"/>
+      <stop offset="100%" stop-color="#2F6BFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mortarboard Cap -->
+  <polygon points="32,4 56,13 32,22 8,13" fill="url(#favCapGrad)"/>
+  <path d="M19 15.5V19C19 22.5 25 25 32 25C39 25 45 22.5 45 19V15.5C41 17.5 36.5 18.5 32 18.5C27.5 18.5 23 17.5 19 15.5Z" fill="#102652"/>
+  <circle cx="32" cy="13" r="1.5" fill="#35D0FF"/>
+  <path d="M32 13C40 13 50 14 51 19V25" stroke="#35D0FF" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  <circle cx="51" cy="26" r="1.5" fill="#48E6B0"/>
+
+  <!-- Stylized N-Pillar -->
+  <rect x="13" y="24" width="7" height="32" rx="3.5" fill="url(#favN)"/>
+  
+  <!-- Diagonal and Arrow -->
+  <path d="M17 52L44 26H50V33L23 59C19 63 13 60 13 55V48C13 48 13 48 17 52Z" fill="url(#favN)"/>
+  <path d="M42 30L49 20L56 30H51V41C51 42.1 50.1 43 49 43H47C45.9 43 45 42.1 45 41V30H42Z" fill="#35D0FF"/>
 </svg>
