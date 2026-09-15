@@ -63,16 +63,11 @@ class RecommendationController extends Controller
 
         // 2) استعلام التخصصات المؤهلة مع فلاتر المعدل والفرع
         $majorsQuery = Major::query()
+            ->with('psychometricProfile')
             ->select([
-                'id', 'title', 'family_code', 'family_group', 'description',
+                'id', 'title', 'degree_type', 'description',
                 'min_high_school_score', 'total_credit_hours', 'credit_hour_fee',
-                'cover_image', 'deanship_id', 'faculty_id', 'career_opportunities',
-                'trait_analytical', 'trait_technical', 'trait_creative',
-                'trait_practical', 'trait_communicative', 'trait_leadership',
-                'trait_humanitarian', 'trait_precision',
-                'target_analytical', 'target_technical', 'target_creative',
-                'target_practical', 'target_communicative', 'target_leadership',
-                'target_humanitarian', 'target_precision',
+                'cover_image', 'deanship_id', 'faculty_id', 'career_opportunities'
             ]);
 
         // =========================================================================
@@ -80,6 +75,19 @@ class RecommendationController extends Controller
         // =========================================================================
         if ($highSchoolScore !== null && $highSchoolScore > 0) {
             $majorsQuery->where('min_high_school_score', '<=', $highSchoolScore);
+        }
+
+        // =========================================================================
+        // فلتر نوع الدرجة العلمية المفضلة (بكالوريوس أو دبلوم)
+        // إذا اختار الطالب "ليس لدي فكرة" (not_sure) يتم تجاوز هذا الفلتر
+        // =========================================================================
+        $preferredDegree = $profile?->preferred_degree_type;
+        if ($preferredDegree && $preferredDegree !== 'not_sure') {
+            $mappedDegree = $preferredDegree;
+            if ($preferredDegree === 'bachelor') $mappedDegree = 'بكالوريوس';
+            if ($preferredDegree === 'diploma') $mappedDegree = 'دبلوم';
+            
+            $majorsQuery->where('degree_type', $mappedDegree);
         }
 
         // =========================================================================
@@ -91,24 +99,6 @@ class RecommendationController extends Controller
                     $bq->where('high_school_branches.id', $branchId);
                 })->orWhereDoesntHave('highSchoolBranches');
             });
-
-            // استثناءات مباشرة للفروع الأدبية والتجارية لمنع التخصصات الطبية والهندسية
-            if ($branchId === 2) { // أدبي
-                $majorsQuery->whereNotIn('family_code', ['F7', 'F8', 'F9'])
-                    ->where('title', 'not like', '%هندسة%')
-                    ->where('title', 'not like', '%طب %')
-                    ->where('title', 'not like', '%تمريض%')
-                    ->where('title', 'not like', '%صيدل%');
-            } elseif ($branchId === 3) { // تجاري
-                $majorsQuery->whereNotIn('family_code', ['F7', 'F8', 'F9'])
-                    ->where('title', 'not like', '%هندسة%')
-                    ->where('title', 'not like', '%طب %')
-                    ->where('title', 'not like', '%تمريض%');
-            } elseif ($branchId === 4) { // صناعي
-                $majorsQuery->whereNotIn('family_code', ['F9', 'F11', 'F12'])
-                    ->where('title', 'not like', '%طب %')
-                    ->where('title', 'not like', '%شريعة%');
-            }
         }
 
         $allEligibleMajors = $majorsQuery->get();
@@ -116,7 +106,7 @@ class RecommendationController extends Controller
         if ($allEligibleMajors->isEmpty()) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'لم يتم العثور على تخصصات مطابقة لمعدلك وفرعك الدراسي الحالي.'
+                'message' => 'لم يتم العثور على تخصصات مطابقة لمعدلك وفرعك الدراسي ضمن هذا الميل الأكاديمي.'
             ], 422);
         }
 
@@ -129,8 +119,8 @@ class RecommendationController extends Controller
 
             foreach ($dimensions as $dim) {
                 $studentVal = $studentPercentages[$dim] ?? 70;
-                $targetVal = (float) ($major->{'target_' . $dim} ?? 70);
-                $importance = (int) ($major->{'trait_' . $dim} ?? 1); // 0 to 3
+                $targetVal = (float) ($major->psychometricProfile->{'target_' . $dim} ?? 70);
+                $importance = (int) ($major->psychometricProfile->{'trait_' . $dim} ?? 1); // 0 to 3
 
                 $diff = abs($studentVal - $targetVal);
                 $similarity = max(0, 100 - $diff);
@@ -142,16 +132,17 @@ class RecommendationController extends Controller
 
             $rawMatch = $totalWeight > 0 ? ($weightedDiffSum / $totalWeight) : 75;
 
-            // أولوية للتخصصات التابعة لنفس العائلة التي أجاب عنها الطالب
-            if (!empty($surveyFamilyCodes) && in_array($major->family_code, $surveyFamilyCodes)) {
-                $rawMatch += 6.0;
+            // إعطاء أولوية للتخصصات التي من نفس العائلة المختارة، وخصم للتخصصات البديلة
+            if (!empty($surveyFamilyCodes) && !in_array($major->psychometricProfile->family_code, $surveyFamilyCodes)) {
+                $rawMatch -= 25; // خصم 25% لتكون كبديل إذا لم تكفِ التخصصات
             }
 
-            $finalMatch = round(min(98.0, max(60.0, $rawMatch)), 1);
+            // ضمان أن النسبة لا تقل عن 30 ولا تزيد عن 98 لتكون واقعية وليست 0
+            $finalMatch = round(min(98.0, max(30.0, $rawMatch)), 1);
             $major->match_pct = $finalMatch;
 
             return $major;
-        })->sortByDesc('match_pct')->values();
+        })->sortByDesc('match_pct')->unique('title')->values();
 
         $top3Majors = $scoredMajors->take(3);
 
@@ -189,7 +180,7 @@ class RecommendationController extends Controller
         }
 
         $results = RecommendationResult::where('user_id', $user->id)
-            ->with(['major.deanship', 'major.faculty'])
+            ->with(['major.deanship', 'major.faculty', 'major.psychometricProfile'])
             ->orderBy('match_percentage', 'desc')
             ->get();
 
@@ -227,6 +218,7 @@ class RecommendationController extends Controller
                 'id' => $res->id,
                 'major_id' => $major->id,
                 'title' => $major->title,
+                'degree_type' => $major->degree_type,
                 'match_percentage' => (float) $res->match_percentage,
                 'ai_feedback' => $res->ai_feedback,
                 'description' => $major->description,
@@ -246,7 +238,7 @@ class RecommendationController extends Controller
                     'precision'     => round(($studentPercentages['precision'] ?? 85) / 33.33, 2),
                     'practical'     => round(($studentPercentages['practical'] ?? 75) / 33.33, 2),
                     'humanitarian'  => round(($studentPercentages['humanitarian'] ?? 60) / 33.33, 2),
-                    'family_group'  => $major->family_group,
+                    'family_group'  => $major->psychometricProfile->family_group ?? 'عام',
                 ],
             ];
         });
@@ -261,8 +253,9 @@ class RecommendationController extends Controller
             ->when($profile?->high_school_branch_id === 2, function ($q) {
                 $q->whereNotIn('family_code', ['F7', 'F8', 'F9'])->where('title', 'not like', '%هندسة%');
             })
-            ->limit(5)
             ->pluck('title')
+            ->unique()
+            ->take(5)
             ->toArray();
 
         // إضافة التخصصات الأخرى إلى القائمة لتعرضها الواجهة
@@ -270,13 +263,12 @@ class RecommendationController extends Controller
             return ['title' => $title];
         });
 
-        $fullRecommendations = $formatted->concat($otherRecommendations)->values();
-
         return response()->json([
             'status' => 'success',
             'has_results' => true,
             'top_match' => $formatted->first(),
-            'recommendations' => $fullRecommendations,
+            'recommendations' => $formatted->values(),
+            'other_majors' => $otherRecommendations,
             'summary' => [
                 'answered_questions' => $answeredQuestions,
                 'completed_at' => $latestResponse?->created_at?->toISOString(),

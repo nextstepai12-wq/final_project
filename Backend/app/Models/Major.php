@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
@@ -17,6 +18,7 @@ class Major extends Model
         'faculty_id',
         'deanship_id',
         'title',
+        'degree_type',
         'cover_image',
         'video_url',
         'study_plan_image',
@@ -59,9 +61,16 @@ class Major extends Model
     }
 
     // علاقة (واحد لمتعدد) مع نتائج التوصيات التابعة للتخصص[cite: 2]
+    // علاقة (واحد لمتعدد) مع نتائج التوصيات التابعة للتخصص[cite: 2]
     public function recommendationResults(): HasMany
     {
         return $this->hasMany(RecommendationResult::class);
+    }
+
+    // علاقة مع الخطط الدراسية
+    public function studyPlans(): HasMany
+    {
+        return $this->hasMany(StudyPlan::class);
     }
 
     public function highSchoolBranches(): BelongsToMany
@@ -72,5 +81,13 @@ class Major extends Model
             'major_id',
             'high_school_branch_id'
         );
+    }
+
+    /**
+     * علاقة التبعية لجدول البصمة السيكومترية الخاص بالاستبيان
+     */
+    public function psychometricProfile(): HasOne
+    {
+        return $this->hasOne(MajorPsychometricProfile::class);
     }
 }

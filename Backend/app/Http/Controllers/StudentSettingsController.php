@@ -19,7 +19,7 @@ class StudentSettingsController extends Controller
         $interests = AcademicInterest::where('is_active', true)->orderBy('name')->get();
         $branches = HighSchoolBranch::where('is_active', true)->orderBy('name')->get();
         $universities = University::orderBy('name')->get();
-        $majors = Major::orderBy('title')->get();
+        $majors = Major::with(['faculty', 'deanship'])->orderBy('title')->get();
 
         return view('student.settings', compact('user', 'interests', 'branches', 'universities', 'majors'));
     }

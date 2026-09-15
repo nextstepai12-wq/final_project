@@ -26,14 +26,15 @@ class SurveyController extends Controller
         $profile = $user->profile;
         $highSchoolScore = $profile?->high_school_score !== null ? (float) $profile->high_school_score : null;
         $branchId = $profile?->high_school_branch_id ? (int) $profile->high_school_branch_id : null;
+        $preferredDegree = $profile?->preferred_degree_type;
 
         // جلب جميع المجالات النشطة
         $allInterests = \App\Models\AcademicInterest::where('is_active', true)->get();
 
-        // فلترة المجالات الأكاديمية المؤهلة لمعدل وفرع الطالب عبر استعلام مجمع فائق السرعة
+        // فلترة المجالات الأكاديمية المؤهلة لمعدل وفرع ونوع درجة الطالب عبر استعلام مجمع فائق السرعة
         $eligibleFamilyCodes = [];
         if ($highSchoolScore !== null && $highSchoolScore > 0) {
-            $eligibleFamilyCodes = \App\Models\Major::query()
+            $query = \App\Models\Major::query()
                 ->where('min_high_school_score', '<=', $highSchoolScore)
                 ->when($branchId, function ($bq) use ($branchId) {
                     $bq->where(function ($sq) use ($branchId) {
@@ -42,14 +43,25 @@ class SurveyController extends Controller
                         })->orWhereDoesntHave('highSchoolBranches');
                     });
                 })
+                ->when($preferredDegree && $preferredDegree !== 'not_sure', function ($dq) use ($preferredDegree) {
+                    $mappedDegree = $preferredDegree;
+                    if ($preferredDegree === 'bachelor') $mappedDegree = 'بكالوريوس';
+                    if ($preferredDegree === 'diploma') $mappedDegree = 'دبلوم';
+                    $dq->where('degree_type', $mappedDegree);
+                });
+
+            $eligibleFamilyCodes = $query
                 ->pluck('family_code')
                 ->filter()
                 ->unique()
                 ->toArray();
         }
 
-        $eligibleInterests = $allInterests->filter(function ($interest) use ($highSchoolScore, $branchId, $eligibleFamilyCodes) {
-            return $this->isInterestEligible($interest, $highSchoolScore, $branchId, $eligibleFamilyCodes);
+        $eligibleInterests = $allInterests->filter(function ($interest) use ($highSchoolScore, $eligibleFamilyCodes) {
+            if ($highSchoolScore !== null && $highSchoolScore > 0 && !empty($eligibleFamilyCodes)) {
+                return in_array($interest->family_code, $eligibleFamilyCodes);
+            }
+            return true;
         });
 
         if ($eligibleInterests->isEmpty()) {
@@ -89,23 +101,23 @@ class SurveyController extends Controller
             $interestId = $eligibleUserInterest ? $eligibleUserInterest->id : $eligibleInterests->first()->id;
         }
 
-        $totalActive = SurveyQuestion::where('interest_id', $interestId)
+        $query = SurveyQuestion::where('interest_id', $interestId)
             ->where('is_active', true)
-            ->count();
+            ->has('options'); // استبعاد الأسئلة التي ليس لها خيارات
+
+        $totalActive = (clone $query)->count();
 
         if ($totalActive === 0) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'لا توجد أسئلة متوفرة لهذا المسار حالياً.'
+                'message' => 'لا توجد أسئلة مكتملة متوفرة لهذا المسار حالياً.'
             ], 404);
         }
 
-        // نستخدم ceil حتى تمثل المحاولة نصف الأسئلة المتاحة (15 سؤالاً من أصل 30)
-        $questionsLimit = (int) ceil($totalActive * 0.5);
+        // تقييد عدد الأسئلة إلى 20 سؤال كحد أقصى
+        $questionsLimit = min(20, $totalActive);
 
-        $questions = SurveyQuestion::where('interest_id', $interestId)
-            ->where('is_active', true)
-            ->inRandomOrder()
+        $questions = $query->inRandomOrder()
             ->limit($questionsLimit)
             ->with(['options' => function ($query) {
                 $query->select('id', 'question_id', 'option_text');
@@ -148,35 +160,6 @@ class SurveyController extends Controller
         ]);
     }
 
-    /**
-     * التحقق من أهلية المجال الأكاديمي لمعدل وفرع الطالب
-     */
-    private function isInterestEligible($interest, ?float $highSchoolScore, ?int $branchId, array $eligibleFamilyCodes = []): bool
-    {
-        $familyCode = $interest->family_code;
-
-        // 1. فلتر الفرع الدراسي (أدبي = 2، تجاري = 3، صناعي = 4)
-        if ($branchId === 2) { // أدبي
-            if (in_array($familyCode, ['F7', 'F8', 'F9'])) { // استبعاد الهندسة، العلوم البحتة، الطب والصحة
-                return false;
-            }
-        } elseif ($branchId === 3) { // تجاري
-            if (in_array($familyCode, ['F7', 'F8', 'F9'])) { // استبعاد الهندسة، العلوم، الطب
-                return false;
-            }
-        } elseif ($branchId === 4) { // صناعي
-            if (in_array($familyCode, ['F9', 'F11', 'F12'])) { // استبعاد الطب، الشريعة، واللغات الأدبية
-                return false;
-            }
-        }
-
-        // 2. فلتر المعدل: التحقق من وجود كود العائلة ضمن العائلات المؤهلة
-        if ($highSchoolScore !== null && $highSchoolScore > 0 && !empty($eligibleFamilyCodes)) {
-            return in_array($familyCode, $eligibleFamilyCodes);
-        }
-
-        return true;
-    }
 
     /**
      * حفظ إجابات الطالب في قاعدة البيانات (تدعم اختيار إجابة واحدة أو إجابتين كحد أقصى لكل سؤال)

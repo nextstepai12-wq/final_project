@@ -424,10 +424,10 @@
       @foreach($university->deanshipsFaculties as $deanship)
         @foreach($deanship->majors as $major)
           @php $hasMajors = true; @endphp
-          <div class="major-card" data-name="{{ $major->title }}">
+          <a href="{{ route('majors.show', $major->id) }}" class="major-card" style="text-decoration:none; color:inherit; display:block;">
             <h4>{{ $major->title }}</h4>
             <div class="major-college">{{ $deanship->name }}</div>
-          </div>
+          </a>
         @endforeach
       @endforeach
       @if(!$hasMajors)

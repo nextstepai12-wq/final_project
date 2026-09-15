@@ -26,13 +26,11 @@ Route::post('/verify-reset-code', [AuthController::class, 'verifyResetCode']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 
 
-
-
 // مسارات البيانات المرجعية (Lookups)
 Route::prefix('lookups')->group(function () {
     Route::get('/branches', [LookupController::class, 'branches']);
     Route::get('/universities/{id}/majors', [LookupController::class, 'universityMajors']);
-
+    Route::get('/eligible-interests', [LookupController::class, 'eligibleInterests']);
 });
 
 Route::get('/universities', [UniversityController::class, 'index']);

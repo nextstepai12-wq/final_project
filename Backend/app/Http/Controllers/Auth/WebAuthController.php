@@ -30,7 +30,9 @@ class WebAuthController extends Controller
 
     public function login(LoginRequest $request)
     {
-        if (Auth::attempt($request->only('email', 'password'))) {
+        $remember = $request->boolean('remember', true); // Default to true if not provided
+
+        if (Auth::attempt($request->only('email', 'password'), $remember)) {
             $request->session()->regenerate();
             $user = Auth::user();
             if ($user->role === 'admin') {
@@ -66,18 +68,29 @@ class WebAuthController extends Controller
             if ($request->student_type === 'new_student') {
                 $profileData['high_school_branch_id'] = $request->high_school_branch_id;
                 $profileData['high_school_score'] = $request->high_school_score;
+                $profileData['preferred_degree_type'] = $request->preferred_degree_type ?? 'not_sure';
+                if ($request->filled('age')) {
+                    $profileData['birth_date'] = \Carbon\Carbon::now()->subYears($request->age)->format('Y-m-d');
+                }
             } else if ($request->student_type === 'university_student') {
                 $profileData['current_university_id'] = $request->university_id;
                 $profileData['current_major_id'] = $request->major_id;
                 $profileData['academic_level'] = $request->academic_level;
                 $profileData['gpa'] = $request->gpa;
+                if ($request->filled('age')) {
+                    $profileData['birth_date'] = \Carbon\Carbon::now()->subYears($request->age)->format('Y-m-d');
+                }
             }
 
             StudentProfile::create($profileData);
 
+            if ($request->filled('inclination_id')) {
+                $user->academicInterests()->syncWithoutDetaching([$request->inclination_id]);
+            }
+
             DB::commit();
 
-            Auth::login($user);
+            Auth::login($user, true); // Automatically remember new registrations
 
             return redirect('/student/questionnaire');
 

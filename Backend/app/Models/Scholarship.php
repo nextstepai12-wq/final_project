@@ -12,7 +12,8 @@ class Scholarship extends Model
 {
     protected $fillable = [
         'university_id',
-        'deanship_faculty_id',
+        'faculty_id',
+        'deanship_id',
         'major_id',
         'title',
         'description',
@@ -21,6 +22,10 @@ class Scholarship extends Model
         'discount_percentage',
         'type',
         'cover_image',
+        'deadline',
+        'apply_url',
+        'country',
+        'is_external',
         'is_active',
     ];
 
@@ -29,6 +34,7 @@ class Scholarship extends Model
         'max_score' => 'decimal:2',
         'discount_percentage' => 'decimal:2',
         'is_active' => 'boolean',
+        'is_external' => 'boolean',
     ];
 
     public function university(): BelongsTo
