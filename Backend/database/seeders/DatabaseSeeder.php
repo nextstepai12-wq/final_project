@@ -25,8 +25,15 @@ class DatabaseSeeder extends Seeder
             IugazaUnivStructureSeeder::class,
             PalestineUniversitySeeder::class,
             ComprehensiveSurveyQuestionsSeeder::class,
-            ComprehensiveMajorProfileSeeder::class,
-            MajorHighSchoolBranchSeeder::class,
+            
+            // --- القديمة التي تم استبدالها (لا تفعلها مجددا) ---
+            // ComprehensiveMajorProfileSeeder::class,
+            // MajorHighSchoolBranchSeeder::class,
+
+            // --- السيدرز النهائية الجديدة المستخرجة من البيانات المثالية ---
+            FinalMajorsUpdateSeeder::class,
+            FinalPsychometricProfilesSeeder::class,
+            FinalMajorBranchesSeeder::class,
         ]);
     }
 }

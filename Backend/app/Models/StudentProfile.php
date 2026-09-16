@@ -18,6 +18,7 @@ class StudentProfile extends Model
         'birth_date',
         'high_school_score',
         'high_school_branch_id',
+        'preferred_degree_type',
         'graduation_year',
         'current_university_id',
         'current_major_id',

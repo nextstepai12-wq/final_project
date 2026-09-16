@@ -20,9 +20,15 @@ class HomeController extends Controller
 
     public function universities()
     {
-        // جلب جميع الجامعات من قاعدة البيانات
-        $universities = University::all(); 
+        // جلب جميع الجامعات مع العلاقات المطلوبة لحساب الإحصائيات (لتجنب N+1)
+        $universities = University::with(['deanships.majors', 'faculties.majors'])->get(); 
         
+        foreach ($universities as $uni) {
+            $uni->deanships_count = $uni->deanships->count() + $uni->faculties->count();
+            $uni->majors_count = $uni->deanships->sum(fn($d) => $d->majors->count()) 
+                               + $uni->faculties->sum(fn($f) => $f->majors->count());
+        }
+
         return view('universities', compact('universities'));
     }
 
@@ -39,5 +45,22 @@ class HomeController extends Controller
         $majorsCount = $university->deanshipsFaculties->sum(fn($d) => $d->majors->count());
 
         return view('university-details', compact('university', 'deanshipsCount', 'majorsCount'));
+    }
+
+    public function showMajor(Major $major)
+    {
+        $major->load(['faculty.university', 'deanship.university', 'highSchoolBranches']);
+        
+        $matchPercent = 0;
+        if (\Illuminate\Support\Facades\Auth::check()) {
+            $recommendation = \App\Models\RecommendationResult::where('user_id', \Illuminate\Support\Facades\Auth::id())
+                ->where('major_id', $major->id)
+                ->first();
+            if ($recommendation) {
+                $matchPercent = $recommendation->match_percentage;
+            }
+        }
+
+        return view('major-details', compact('major', 'matchPercent'));
     }
 }

@@ -64,4 +64,10 @@ class User extends Authenticatable
     {
         return $this->hasOne(University::class, 'id', 'university_id');
     }
+
+    // علاقة (واحد لمتعدد) مع المواد التي سجلها الطالب
+    public function studentCourses(): HasMany
+    {
+        return $this->hasMany(StudentCourse::class);
+    }
 }

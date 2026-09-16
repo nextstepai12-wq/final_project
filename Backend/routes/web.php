@@ -11,6 +11,7 @@ use App\Http\Controllers\University\UniversitydashboardController;
 use App\Http\Controllers\University\DeanshipFacultyController;
 use App\Http\Controllers\University\MajorController;
 use App\Http\Controllers\University\ScholarshipController;
+use App\Http\Controllers\ScholarshipController as PublicScholarshipController;
 use App\Http\Controllers\University\BrowseDeanshipsController;
 use App\Http\Controllers\University\StudyPlanController;
 
@@ -35,6 +36,9 @@ Route::get('/results', function () { return view('pages.results'); })->name('pag
 Route::get('/study-plan', function () { return view('pages.study-plan'); })->name('pages.study-plan');
 Route::get('/universities', [HomeController::class, 'universities'])->name('universities.index');
 Route::get('/universities/{university}', [HomeController::class, 'showUniversity'])->name('universities.show');
+Route::get('/majors/{major}', [HomeController::class, 'showMajor'])->name('majors.show');
+Route::get('/scholarships', [PublicScholarshipController::class, 'index'])->name('scholarships.index');
+Route::get('/scholarships/{scholarship}', [PublicScholarshipController::class, 'show'])->name('scholarships.show');
 
 Route::middleware('auth')->group(function () {
     Route::get('/student/questionnaire', function () { return view('pages.quiz'); });
@@ -66,16 +70,11 @@ Route::middleware(['auth', 'university'])->prefix('university')->group(function 
     Route::post('/Majors', [MajorController::class, 'store'])->name('university.Majors.store');
     Route::put('/Majors/{major}', [MajorController::class, 'update'])->name('university.Majors.update');
     Route::delete('/Majors/{major}', [MajorController::class, 'destroy'])->name('university.Majors.destroy');
-    Route::get('/Scholarships', [ScholarshipController::class, 'Scholarships'])->name('university.Scholarships');
-    Route::get('/Scholarships/create', [ScholarshipController::class, 'create'])->name('university.Scholarships.create');
-    Route::post('/Scholarships', [ScholarshipController::class, 'store'])->name('university.Scholarships.store');
-    Route::get('/Scholarships/{scholarship}/edit', [ScholarshipController::class, 'edit'])->name('university.Scholarships.edit');
-    Route::put('/Scholarships/{scholarship}', [ScholarshipController::class, 'update'])->name('university.Scholarships.update');
-    Route::delete('/Scholarships/{scholarship}', [ScholarshipController::class, 'destroy'])->name('university.Scholarships.destroy');
+
     Route::get('/browse-deanships', [BrowseDeanshipsController::class, 'index'])
     ->name('university.browse-deanships');
 
-Route::get('/browse-deanships/{deanshipFaculty}/majors', [BrowseDeanshipsController::class, 'majors'])
+    Route::get('/browse-deanships/{deanshipFaculty}/majors', [BrowseDeanshipsController::class, 'majors'])
     ->name('university.browse.majors');
 
     // ── Study Plans (استيراد وربط AI Service) ──
@@ -90,6 +89,16 @@ Route::get('/browse-deanships/{deanshipFaculty}/majors', [BrowseDeanshipsControl
 
 });
 
+use App\Http\Controllers\StudentDashboardController;
+use App\Http\Controllers\StudentCourseController;
+
 Route::middleware(['auth', 'student'])->prefix('student')->group(function () {
-    Route::get('/dashboard', function () { return view('student.dashboard'); })->name('student.dashboard');
+    Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('student.dashboard');
+    Route::get('/study-plan', [StudentDashboardController::class, 'studyPlan'])->name('student.study-plan-view');
+    Route::get('/enrolled-courses', [StudentDashboardController::class, 'enrolledCourses'])->name('student.enrolled-courses');
+    Route::get('/study-plan/{studyPlan}/download-pdf', [StudentDashboardController::class, 'downloadPdf'])->name('student.study-plan.download-pdf');
+    
+    // API لحفظ وإزالة المواد
+    Route::post('/courses/enroll', [StudentCourseController::class, 'enroll'])->name('student.courses.enroll');
+    Route::post('/courses/unenroll', [StudentCourseController::class, 'unenroll'])->name('student.courses.unenroll');
 });

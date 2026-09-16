@@ -1,24 +1,12 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دليل الجامعات — NextStep AI</title>
+@section('title', 'دليل الجامعات — NextStep AI')
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+@section('css')
+<link rel="stylesheet" href="{{ asset('css/universities.css') }}">
+@endsection
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/universities.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
-</head>
-
-<body>
-
-    <script src="{{ asset('js/header-index.js') }}" defer></script>
+@section('content')
 
     <!-- ================= HERO ================= -->
     <section class="uni-hero">
@@ -367,9 +355,8 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/footer-index.js') }}" defer></script>
-    <!-- ملف الـ JS الآن سيعمل على البطاقات التي تم إنشاؤها من قاعدة البيانات -->
-    <script src="{{ asset('js/universities.js') }}" defer></script>
+@endsection
 
-</body>
-</html>
+@section('scripts')
+<script src="{{ asset('js/universities.js') }}"></script>
+@endsection

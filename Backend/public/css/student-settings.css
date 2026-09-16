@@ -89,151 +89,105 @@ body {
   gap: 22px;
 }
 
-/* ===== 3. القائمة الجانبية (Sidebar) ===== */
+/* ===== 3. القائمة الجانبية القديمة لصفحات الطالب (Sidebar) ===== */
 .sidebar {
+  background: #FFFFFF !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border-color, #E5E7EB) !important;
+  box-shadow: 0 4px 18px rgba(23, 56, 115, 0.05) !important;
+  padding: 18px 14px !important;
+  position: sticky;
+  top: 84px;
   height: 791px !important;
-  border: 1px solid var(--border-color) !important;
-  background: var(--bg-card) !important;
-  border-radius: var(--radius-lg) !important;
-  box-shadow: var(--shadow-card) !important;
-  padding: 20px 16px !important;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  box-sizing: border-box;
+  transition: box-shadow 0.25s ease;
+}
+
+.sidebar:hover {
+  box-shadow: 0 8px 25px rgba(23, 56, 115, 0.08) !important;
 }
 
 .sidebar .group-label {
-  font-size: 12px;
+  font-size: 11px;
+  color: #6B7280;
   font-weight: 700;
-  color: var(--text-muted);
-  margin: 14px 12px 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  padding: 6px 10px 8px;
+  font-family: var(--font-arabic);
 }
 
 .sidebar nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+  margin-bottom: 14px;
 }
 
 .sidebar .nav-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 10px;
+  padding: 10px 12px;
   border-radius: 10px;
-  color: #4B5563;
-  text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-  transition: var(--transition-base);
+  color: #1F2937;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  font-family: var(--font-arabic);
 }
 
 .sidebar .nav-item svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  color: #6B7280;
   stroke: currentColor;
   flex-shrink: 0;
+  transition: color 0.2s ease;
 }
 
 .sidebar .nav-item:hover {
-  background: #F3F4F6;
-  color: var(--primary-blue);
+  background: #F0F6FF;
+  color: #173873;
   transform: translateX(-3px);
 }
 
+.sidebar .nav-item:hover svg {
+  color: #2F68FF;
+  stroke: #2F68FF;
+}
+
 .sidebar .nav-item.active {
-  background: var(--primary-blue) !important;
+  background: linear-gradient(135deg, #173873 0%, #2F68FF 100%) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 12px rgba(47, 104, 255, 0.28);
+  box-shadow: 0 6px 16px rgba(34, 97, 254, 0.22) !important;
 }
 
 .sidebar .nav-item.active svg {
-  stroke: #FFFFFF;
-}
-
-.sidebar .nav-item.logout {
-  color: #DC2626;
-  margin-top: 6px;
-}
-
-.sidebar .nav-item.logout:hover {
-  background: #FEF2F2;
-  color: #B91C1C;
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
 }
 
 .sidebar hr {
   border: none;
-  border-top: 1px solid #F1F5F9;
+  border-top: 1px solid #E5E7EB;
   margin: 10px 0;
 }
 
-/* بطاقة ترويج المرشد الذكي داخل السايدبار */
-.sidebar-promo-card {
-  margin-top: auto;
-  background: #0F1E36;
-  border-radius: 14px;
-  padding: 16px;
-  color: #FFFFFF;
-  position: relative;
-  overflow: hidden;
+.sidebar .nav-item.logout {
+  color: #EF4444;
+  margin-top: 2px;
 }
 
-.sidebar-promo-card::before {
-  content: '';
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  width: 80px;
-  height: 80px;
-  background: radial-gradient(circle, rgba(53, 208, 255, 0.3) 0%, transparent 70%);
-  pointer-events: none;
+.sidebar .nav-item.logout svg {
+  color: #EF4444;
+  stroke: #EF4444;
 }
 
-.sidebar-promo-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.sidebar-promo-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: rgba(53, 208, 255, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent-cyan);
-}
-
-.sidebar-promo-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: #FFFFFF;
-}
-
-.sidebar-promo-desc {
-  font-size: 12px;
-  color: #94A3B8;
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
-.sidebar-promo-link {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent-cyan);
-  text-decoration: none;
-  transition: var(--transition-base);
-}
-
-.sidebar-promo-link:hover {
-  color: #FFFFFF;
-  text-decoration: underline;
+.sidebar .nav-item.logout:hover {
+  background: #FEF2F2;
+  color: #DC2626;
 }
 
 /* ===== 4. بطاقة رأس الصفحة (Settings Hero Header Card) ===== */
@@ -885,7 +839,7 @@ input:checked + .slider:before {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--gradient-primary);
+  background: var(--primary-blue);
   color: #FFFFFF;
   border: none;
   border-radius: 10px;
@@ -893,12 +847,13 @@ input:checked + .slider:before {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: var(--shadow-btn);
+  box-shadow: 0 4px 14px rgba(47, 104, 255, 0.25);
   transition: var(--transition-base);
   direction: rtl;
 }
 
 .btn-primary-save:hover {
+  background: #2358E8;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(47, 104, 255, 0.35);
 }
@@ -912,8 +867,8 @@ input:checked + .slider:before {
   display: inline-flex;
   align-items: center;
   background: #FFFFFF;
-  color: #4B5563;
-  border: 1px solid var(--border-color);
+  color: #374151;
+  border: 1px solid #D1D5DB;
   border-radius: 10px;
   padding: 12px 24px;
   font-size: 14.5px;
@@ -924,8 +879,8 @@ input:checked + .slider:before {
 }
 
 .btn-secondary-cancel:hover {
-  background: #F3F4F6;
-  border-color: #D1D5DB;
+  background: #F8FAFC;
+  border-color: #9CA3AF;
   color: var(--text-primary);
 }
 

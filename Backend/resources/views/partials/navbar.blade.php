@@ -8,7 +8,8 @@
       <ul>
         <li><a href="{{ route('home') }}">الرئيسية</a></li>
         <li><a href="{{ route('pages.quiz') }}">الاختبار الذكي</a></li>
-        <li><a href="#">الجامعات</a></li>
+        <li><a href="{{ route('universities.index') }}">الجامعات</a></li>
+        <li><a href="{{ route('scholarships.index') }}">المنح الدراسية</a></li>
         <li><a href="#">عن المنصة</a></li>
       </ul>
     </nav>

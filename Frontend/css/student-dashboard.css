@@ -1140,7 +1140,6 @@ html, body {
   border-radius: 50%;
   border: 2px solid #FFFFFF;
   display: block;
-  object-fit: cover;
 }
 
 .float-btn.whatsapp-btn {

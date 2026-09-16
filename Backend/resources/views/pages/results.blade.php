@@ -21,7 +21,8 @@
 .results-state[data-state="empty"] .results-empty {
   display: block;
 }
-.results-state[data-state="empty"] .results-dashboard-inner {
+.results-state[data-state="empty"] .results-dashboard-inner,
+.results-state[data-state="loading"] .results-dashboard-inner {
   display: none;
 }
 .results-state[data-state="ready"] .results-loading,
@@ -112,6 +113,10 @@
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                  <a href="#" id="topMatchLink" class="btn-continue" style="display:inline-flex; width:auto; padding: 12px 28px; font-size:14px; background:#2f6bff; color:#fff; border-radius:12px; font-weight:800; text-decoration:none;">اكتشاف التخصص وتفاصيله</a>
                 </div>
               </div>
 
@@ -344,10 +349,16 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (topName) topName.textContent = top.title || 'تخصص غير محدد';
     if (topDesc) topDesc.textContent = top.ai_feedback || top.description || 'لا توجد تفاصيل إضافية.';
     const matchPercentage = Math.max(0, Math.min(100, Number(top.match_percentage || 0)));
-    if (topPercent) topPercent.textContent = Math.round(matchPercentage);
+    if (topPercent) topPercent.textContent = Number(matchPercentage.toFixed(1));
     if (ringFill) {
       ringFill.style.strokeDashoffset = `${377 * (1 - matchPercentage / 100)}`;
     }
+    
+    const topMatchLink = document.getElementById('topMatchLink');
+    if (topMatchLink && top.major_id) {
+        topMatchLink.href = '/majors/' + top.major_id;
+    }
+
     if (topTag && top.deanship_name) {
       topTag.textContent = `التخصص الأول المقترح — ${top.deanship_name}`;
     }
@@ -373,7 +384,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     if (grid) {
       const cards = Array.from(grid.querySelectorAll('.uni-card'));
-      const recs = data.recommendations.slice(0, 3);
+      const recs = data.recommendations || [];
       recs.forEach((rec, index) => {
         const card = cards[index] || document.createElement('div');
         if (!card.classList.contains('uni-card')) {
@@ -387,7 +398,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             <div class="uni-icon" style="background:rgba(2,132,199,0.1);color:var(--uni-blue);">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
             </div>
-            <div class="uni-pct ${pct >= 80 ? 'tier-high' : pct >= 60 ? 'tier-good' : 'tier-medium'}">${Math.round(pct)}<span>%</span></div>
+            <div class="uni-pct ${pct >= 80 ? 'tier-high' : pct >= 60 ? 'tier-good' : 'tier-medium'}">${Number(pct.toFixed(1))}<span>%</span></div>
           </div>
           <div class="uni-bar"><div class="uni-bar-fill ${pct >= 80 ? 'tier-high-bg' : pct >= 60 ? 'tier-good-bg' : 'tier-medium-bg'}" style="width:${Math.round(pct)}%;"></div></div>
           <div class="uni-name">${rec.title || 'تخصص غير محدد'}</div>
@@ -402,7 +413,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     if (majorsList) {
-      const names = (data.recommendations || []).slice(1, 6).map(item => item.title).filter(Boolean);
+      const names = (data.other_majors || []).map(item => item.title).filter(Boolean);
       majorsList.innerHTML = names.length ? names.map(name => `
         <span class="major-chip"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span>${name}</span>
       `).join('') : '<span class="major-chip"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span>تخصصات إضافية قيد التحليل</span>';
