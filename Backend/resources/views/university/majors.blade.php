@@ -10,15 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
-<<<<<<< HEAD
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboardcss/admin-shell.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboardcss/add-program.css') }}">
-=======
-    <link rel="stylesheet" href="{{ asset('Front_end/css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('Front_end/css/dashboardcss/admin-shell.css') }}">
-    <link rel="stylesheet" href="{{ asset('Front_end/css/dashboardcss/add-program.css') }}">
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 </head>
 
 <body>
@@ -1463,11 +1457,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <div id="admin-footer-slot"></div>
 
-<<<<<<< HEAD
 <script src="{{ asset('js/admin-shell.js') }}"></script>
-=======
-<script src="{{ asset('Front_end/js/admin-shell.js') }}"></script>
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 </body>
 </html>

@@ -20,17 +20,12 @@
 
 :root{ --spark:#f59e0b; }
 
-<<<<<<< HEAD
 /* ---------- الهيرو: 4 مرباعات معلومات + بوصلة التوافق ---------- */
 .spec-hero-stats{ grid-template-columns: repeat(4, 1fr) auto; align-items:center; gap:14px; }
 @media (max-width:900px){
   .spec-hero-stats{ grid-template-columns: repeat(2, 1fr); }
   .spec-hero-stats .gauge-box{ grid-column: 1 / -1; }
 }
-=======
-/* ---------- الهيرو: تحويل الصندوق الثالث إلى بوصلة دائرية ---------- */
-.spec-hero-stats{ grid-template-columns: 1fr 1fr auto; align-items:center; gap:16px; }
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 @media (max-width:640px){ .spec-hero-stats{ grid-template-columns: 1fr; } }
 
 .gauge-box{
@@ -56,7 +51,6 @@
 
 /* ---------- خارطة الطريق: مسار زمني من أول سنة للسوق ---------- */
 .roadmap-section{ max-width:1080px; margin:32px auto 0; padding:0 16px; }
-<<<<<<< HEAD
 .roadmap-header{
   display:flex; align-items:center; justify-content:space-between;
   gap:12px; margin-bottom:24px; flex-wrap:wrap;
@@ -72,9 +66,6 @@
 }
 .view-plan-btn:hover{ background:rgba(47,107,255,.15); }
 .view-plan-btn svg{ flex-shrink:0; }
-=======
-.roadmap-section h2{ font-size:18px; color:var(--navy,#0f172a); margin-bottom:24px; font-weight:800; }
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 .roadmap-track{
   position:relative; display:flex; justify-content:space-between; gap:8px;
@@ -105,7 +96,6 @@
   .roadmap-stop p{ max-width:none; }
 }
 
-<<<<<<< HEAD
 /* ---------- نافذة منبثقة: عرض الخطة الدراسية ---------- */
 .plan-modal-overlay{
   position:fixed; inset:0; background:rgba(15,23,42,.55); backdrop-filter:blur(2px);
@@ -149,23 +139,15 @@
   border-radius:50%; background:var(--blue,#2f6bff);
 }
 
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 /* ---------- المهارات: حلقة ملوّنة حول الأيقونة (تناغم مع البوصلة) ---------- */
 .skill-card-icon{ position:relative; }
 .skill-card-icon::after{
   content:""; position:absolute; inset:-4px; border-radius:14px;
   border:1.5px dashed rgba(47,107,255,.35);
 }
-<<<<<<< HEAD
 .skill-card:nth-child(4n+2) .skill-card-icon::after{ border-color:rgba(16,185,129,.4); }
 .skill-card:nth-child(4n+3) .skill-card-icon::after{ border-color:rgba(245,158,11,.4); }
 .skill-card:nth-child(4n+4) .skill-card-icon::after{ border-color:rgba(53,208,255,.5); }
-=======
-.skill-card:nth-child(2) .skill-card-icon::after{ border-color:rgba(16,185,129,.4); }
-.skill-card:nth-child(3) .skill-card-icon::after{ border-color:rgba(245,158,11,.4); }
-.skill-card:nth-child(4) .skill-card-icon::after{ border-color:rgba(53,208,255,.5); }
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 /* ---------- حركة دخول خفيفة للأقسام ---------- */
 .spec-hero-box, .info-card, .skill-card, .roadmap-stop{
@@ -183,7 +165,6 @@
 @media (prefers-reduced-motion:reduce){
   .spec-hero-box, .info-card, .skill-card, .roadmap-stop{ animation:none; }
 }
-<<<<<<< HEAD
 
 /* ---------- إضافات صغيرة لدعم الحقول الديناميكية (نبذة) ---------- */
 .spec-overview{
@@ -194,8 +175,6 @@
   padding:18px 22px; font-size:13.5px; line-height:1.9; color:var(--gray,#64748b);
   position:relative;
 }
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 </style>
 </head>
 <body>
@@ -226,15 +205,10 @@
     </div>
 
     <div class="spec-hero-stats">
-<<<<<<< HEAD
       <div class="spec-stat-box"><b id="statDuration">4 سنوات</b><span>مدة الدراسة</span></div>
       <div class="spec-stat-box"><b id="statAdmissionRate">70%</b><span>نسبة القبول</span></div>
       <div class="spec-stat-box"><b id="statBranch">علمي</b><span>الفرع الدراسي المطلوب</span></div>
       <div class="spec-stat-box"><b id="statScholarship">25%</b><span>نسبة المنحة</span></div>
-=======
-      <div class="spec-stat-box"><b>4 سنوات</b><span>مدة الدراسة</span></div>
-      <div class="spec-stat-box"><b>2,500$</b><span>متوسط الراتب الشهري المتوقع</span></div>
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       <div class="gauge-box">
         <div class="gauge-wrap">
           <svg viewBox="0 0 112 112">
@@ -381,19 +355,13 @@
 <div class="spec-cta">
   <div class="spec-cta-box">
     <p>مش متأكد/ة إذا هاد التخصص مناسب إلك؟ خدي استبيانك الذكي واعرفي نسبة توافقك بدقة.</p>
-<<<<<<< HEAD
     <a href="../fronted/quiz.html" class="btn-start-quiz">
 أعد  الاختبار الذكي 
-=======
-    <a href="quiz.html" class="btn-start-quiz">
-      ابدأ الاختبار الذكي
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
     </a>
   </div>
 </div>
 
-<<<<<<< HEAD
 <!-- ======================= نافذة منبثقة: نبذة عن التخصص ======================= -->
 <div class="plan-modal-overlay" id="overviewModalOverlay">
   <div class="plan-modal" role="dialog" aria-modal="true" aria-labelledby="overviewModalTitle">
@@ -459,192 +427,11 @@
   </div>
 </div>
 
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 <!-- ======================= FOOTER ======================= -->
 <script src="../js/footer-index.js"></script>
 
 <script>
-<<<<<<< HEAD
-/* =========================================================
-   💬 التحكم بالنافذة المنبثقة لعرض الخطة الدراسية
-   شغّالة دايمًا (حتى بصفحة المثال الافتراضي) بغض النظر عن
-   وجود بيانات ديناميكية للتخصص أو لا.
-========================================================= */
-(function(){
-  'use strict';
-
-  function wireModal(overlayId, openBtnId, closeBtnId){
-    const overlay  = document.getElementById(overlayId);
-    const openBtn  = document.getElementById(openBtnId);
-    const closeBtn = document.getElementById(closeBtnId);
-    if (!overlay || !openBtn || !closeBtn) return;
-
-    function openModal(){ overlay.classList.add('open'); }
-    function closeModal(){ overlay.classList.remove('open'); }
-
-    openBtn.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-    overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
-  }
-
-  wireModal('overviewModalOverlay', 'viewOverviewBtn', 'overviewModalClose');
-  wireModal('planModalOverlay', 'viewPlanBtn', 'planModalClose');
-})();
-
-/* =========================================================
-   🔗 ربط الصفحة ببيانات التخصص المحفوظة من "إضافة برنامج"
-   لو ما في تخصص مطابق برقم الرابط (?major=) أو (?id=)،
-   الصفحة بتضل تعرض مثال "علوم الحاسوب" الافتراضي متل ما هو.
-========================================================= */
-(function(){
-  'use strict';
-
-  const collegesCache = [
-    { id:1, name:'كلية الهندسة وتكنولوجيا المعلومات' },
-    { id:2, name:'كلية العلوم' },
-    { id:3, name:'كلية الطب' },
-    { id:4, name:'كلية الأعمال والاقتصاد' },
-    { id:5, name:'كلية الآداب' }
-  ];
-
-  const deanshipsCache = [
-    { id:1, college_id:1, name:'عمادة كلية الهندسة وتكنولوجيا المعلومات' },
-    { id:2, college_id:2, name:'عمادة كلية العلوم' },
-    { id:3, college_id:3, name:'عمادة كلية الطب' },
-    { id:4, college_id:4, name:'عمادة كلية الأعمال والاقتصاد' },
-    { id:5, college_id:5, name:'عمادة كلية الآداب' }
-  ];
-
-  const degreeLabels = { diploma:'دبلوم', bachelor:'بكالوريوس', master:'ماجستير', phd:'دكتوراة' };
-
-  // نفس الأيقونات الأربعة الموجودة أصلاً بالصفحة — بتترجّع بالتناوب
-  // مهما كان عدد المهارات المضافة، حتى يضل الشكل البصري موحّد.
-  const skillIconPaths = [
-    '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
-    '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M3 9h6"/>',
-    '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-    '<path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/>'
-  ];
-
-  function esc(str){
-    const div = document.createElement('div');
-    div.textContent = str == null ? '' : String(str);
-    return div.innerHTML;
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const wantedId = params.get('major') || params.get('id');
-
-  let program = null;
-
-  try {
-    const stored = JSON.parse(localStorage.getItem('nextstep_programs') || '[]');
-    if (Array.isArray(stored) && stored.length && wantedId) {
-      program = stored.find(p => String(p.id) === String(wantedId));
-    }
-  } catch (e) {
-    console.warn('تعذر قراءة بيانات التخصصات المحفوظة:', e);
-  }
-
-  // ما في تخصص مطابق؟ الصفحة بتضل بمثالها الافتراضي (علوم الحاسوب) بدون أي تغيير.
-  if (!program) return;
-
-  const college = collegesCache.find(c => c.id === Number(program.college_id));
-  const deanship = deanshipsCache.find(d => d.id === Number(program.deanship_id));
-  const degreeLabel = degreeLabels[program.degree] || 'برنامج أكاديمي';
-
-  /* ---------- العنوان والـ breadcrumb ---------- */
-  document.getElementById('pageTitleTag').textContent = program.name + ' — NextStep AI';
-  document.getElementById('breadcrumbCurrent').textContent = program.name;
-  if (deanship) document.getElementById('breadcrumbDeanship').textContent = deanship.name;
-
-  /* ---------- الهيرو ---------- */
-  document.getElementById('heroTitle').textContent = program.name;
-  document.getElementById('heroSubtitle').textContent =
-    degreeLabel + (deanship ? ' · ' + deanship.name : '');
-
-  document.getElementById('statDuration').textContent =
-    (program.duration_years ? program.duration_years : '—') + ' سنوات';
-
-  // نسبة القبول
-  if (program.admission_rate !== undefined && program.admission_rate !== null && program.admission_rate !== '') {
-    document.getElementById('statAdmissionRate').textContent = program.admission_rate + '%';
-  }
-
-  // الفرع الدراسي المطلوب (توجيهي)
-  if (program.required_branch) {
-    document.getElementById('statBranch').textContent = program.required_branch;
-  }
-
-  // نسبة المنحة
-  if (Number(program.scholarship_percentage) > 0) {
-    document.getElementById('statScholarship').textContent = program.scholarship_percentage + '%';
-  }
-
-  /* ---------- نبذة عن التخصص (نافذة منبثقة) ---------- */
-  if (program.overview) {
-    document.getElementById('overviewModalText').textContent = program.overview;
-  }
-
-  /* ---------- الخطة الدراسية (نافذة منبثقة تعرض المحتوى مباشرة) ---------- */
-  document.getElementById('planModalMajorName').textContent = program.name;
-  if (program.study_plan && program.study_plan.years && program.study_plan.years.length) {
-    const planYears = document.getElementById('planYears');
-    planYears.innerHTML = program.study_plan.years.map((year, i) => `
-      <div class="plan-year">
-        <h4><span class="plan-year-num">${i + 1}</span> ${esc(year.title)}</h4>
-        <ul>
-          ${(year.courses || []).map(course => `<li>${esc(course)}</li>`).join('')}
-        </ul>
-      </div>
-    `).join('');
-  }
-
-  /* ---------- بطاقات المعلومات ---------- */
-  if (program.goals) document.getElementById('goalsText').textContent = program.goals;
-
-  if (program.career_opportunities && program.career_opportunities.length) {
-    document.getElementById('careerText').textContent =
-      program.career_opportunities.map(c => c.title).filter(Boolean).join('، ');
-  }
-
-  if (program.qualifications) document.getElementById('qualificationsText').textContent = program.qualifications;
-
-  /* ---------- خارطة الطريق ---------- */
-  if (program.journey && program.journey.length) {
-    const track = document.getElementById('roadmapTrack');
-    track.innerHTML = program.journey.map((stage, i) => `
-      <div class="roadmap-stop">
-        <div class="roadmap-dot">${i === program.journey.length - 1 ? '✓' : (i + 1)}</div>
-        <h4>${esc(stage.title)}</h4>
-        <p>${esc(stage.description || '')}</p>
-      </div>
-    `).join('');
-  }
-
-  /* ---------- المهارات ---------- */
-  if (program.skills && program.skills.length) {
-    const grid = document.getElementById('skillsGrid');
-    grid.innerHTML = program.skills.map((skill, i) => `
-      <div class="skill-card">
-        <div class="skill-card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            ${skillIconPaths[i % skillIconPaths.length]}
-          </svg>
-        </div>
-        <h3>${esc(skill.title)}</h3>
-        <p>${esc(skill.description || '')}</p>
-      </div>
-    `).join('');
-  }
-
-})();
-
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
-/* تعبئة حلقة نسبة التوافق بشكل متحرك — رقم 94% نفس القيمة الأصلية بالصفحة.
+/* ==================================================/* تعبئة حلقة نسبة التوافق بشكل متحرك — رقم 94% نفس القيمة الأصلية بالصفحة.
    لو التوافق جاي من الـ API مستقبلاً، بس بدّلي قيمة matchPercent هون. */
 (function animateGauge(){
   const matchPercent = 94;

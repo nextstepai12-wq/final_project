@@ -82,13 +82,9 @@
         <h3>قائمة الطلاب <span id="studentCount" style="font-weight:400;color:var(--gray);font-size:0.85rem;"></span></h3>
         <div class="table-actions">
           <input type="text" placeholder="بحث عن طالب..." id="studentSearchInput">
-<<<<<<< HEAD
           <button type="button" class="export-btn" id="exportCsvBtn">
             <span id="exportBtnLabel">تصدير PDF</span>
           </button>
-=======
-          <button type="button" class="export-btn" id="exportCsvBtn">تصدير CSV</button>
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
         </div>
       </div>
       <div style="overflow-x:auto;">
@@ -110,13 +106,10 @@
           </tbody>
         </table>
       </div>
-<<<<<<< HEAD
       <div class="students-pagination" id="studentsPagination" style="display:none;">
         <span class="pagination-info" id="paginationInfo"></span>
         <div class="pagination-controls" id="paginationControls"></div>
       </div>
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     </div>
 
   </main>
@@ -124,16 +117,12 @@
 
 <!-- =========================================================
      FILTER SELECTION MODAL (يظهر أول ما تدخل الصفحة)
-<<<<<<< HEAD
      فلتر متسلسل واحد: كلية → عمادة → تخصص
      كل مستوى فيه خيار "الكل" فبتقدر توقف عند أي مرحلة
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 ========================================================= -->
 <div class="app-modal-overlay" id="filterModalOverlay" style="z-index:9999;">
   <div class="app-modal filter-modal" role="dialog" aria-modal="true" style="max-width:520px;">
     <div class="filter-modal-header">
-<<<<<<< HEAD
       <h3>
         <span class="header-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -186,44 +175,14 @@
     <div class="filter-modal-footer">
       <button type="button" class="btn-cancel-outline" id="resetFilterBtn">إعادة تعيين</button>
       <button type="button" class="btn-save-primary" id="applyFilterBtn" disabled>عرض الطلاب</button>
-=======
-      <h3>🔍 اختيار العمادة والتخصص</h3>
-      <p style="font-size:0.85rem;color:var(--gray);font-weight:400;margin:0;">اختر العمادة والتخصص لعرض بيانات الطلاب الخاصة بهم.</p>
-    </div>
-    <div class="filter-modal-body">
-      <div class="field-group">
-        <label for="filterDeanship">العمادة</label>
-        <select id="filterDeanship">
-          <option value="">-- اختر العمادة --</option>
-          <option value="1">عمادة كلية الهندسة وتكنولوجيا المعلومات</option>
-          <option value="2">عمادة كلية العلوم</option>
-          <option value="3">عمادة كلية الطب</option>
-          <option value="4">عمادة كلية الأعمال والاقتصاد</option>
-          <option value="5">عمادة كلية الآداب</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label for="filterMajor">التخصص</label>
-        <select id="filterMajor" disabled>
-          <option value="">-- اختر التخصص --</option>
-        </select>
-      </div>
-    </div>
-    <div class="filter-modal-footer">
-      <button type="button" class="btn-cancel-outline" id="resetFilterBtn">إعادة تعيين</button>
-      <button type="button" class="btn-save-primary" id="applyFilterBtn">عرض الطلاب</button>
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     </div>
   </div>
 </div>
 
 <div id="admin-footer-slot"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
-<<<<<<< HEAD
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 <script src="../../js/admin-shell.js"></script>
 
 <script>
@@ -231,127 +190,12 @@
     'use strict';
 
     // ========================================================================
-<<<<<<< HEAD
     // 1. MOCK DATA
-    // ========================================================================
-    // ملاحظة: التواريخ محسوبة نسبةً لتاريخ اليوم (لحظة توليد البيانات) عشان فلاتر
-    // "هذا الأسبوع / هذا الشهر / هذه السنة" تشتغل صح وتظهر بيانات فعلية.
-    var MOCK_STUDENTS = (function() {
-      var today = new Date();
-      function daysAgo(n) {
-        var d = new Date(today);
-        d.setDate(d.getDate() - n);
-        return d.toISOString().slice(0, 10);
-      }
-
-      return [
-        { id: 1, name: 'أحمد محمود', universityId: '202310001', major: 'علوم الحاسوب', level: 'رابع', gpa: 3.8, status: 'نشط', enrolled: daysAgo(2) },
-        { id: 2, name: 'سارة خالد', universityId: '202310002', major: 'هندسة البرمجيات', level: 'ثالث', gpa: 3.5, status: 'نشط', enrolled: daysAgo(4) },
-        { id: 3, name: 'عمر عبدالله', universityId: '202310003', major: 'الأمن السيبراني', level: 'ثاني', gpa: 2.9, status: 'نشط', enrolled: daysAgo(6) },
-        { id: 4, name: 'ليلى محمد', universityId: '202310004', major: 'علوم الحاسوب', level: 'أول', gpa: 4.0, status: 'نشط', enrolled: daysAgo(1) },
-        { id: 5, name: 'خالد يوسف', universityId: '202310005', major: 'إدارة الأعمال', level: 'رابع', gpa: 3.2, status: 'خريج', enrolled: daysAgo(3) },
-        { id: 6, name: 'منى إبراهيم', universityId: '202310006', major: 'الطب البشري', level: 'خامس', gpa: 3.9, status: 'نشط', enrolled: daysAgo(5) },
-        { id: 7, name: 'ناصر علي', universityId: '202310007', major: 'هندسة البرمجيات', level: 'ثاني', gpa: 1.8, status: 'نشط', enrolled: daysAgo(7) },
-        { id: 8, name: 'هدى سامي', universityId: '202310008', major: 'الأمن السيبراني', level: 'ثالث', gpa: 3.7, status: 'نشط', enrolled: daysAgo(0) },
-        { id: 9, name: 'رامي نادر', universityId: '202310009', major: 'علوم الحاسوب', level: 'ثاني', gpa: 3.1, status: 'نشط', enrolled: daysAgo(3) },
-        { id: 10, name: 'دينا عصام', universityId: '202310010', major: 'إدارة الأعمال', level: 'ثالث', gpa: 3.6, status: 'نشط', enrolled: daysAgo(6) },
-        { id: 11, name: 'سامر زياد', universityId: '202310011', major: 'هندسة البرمجيات', level: 'رابع', gpa: 1.9, status: 'نشط', enrolled: daysAgo(15) },
-        { id: 12, name: 'نورا هشام', universityId: '202310012', major: 'علوم الحاسوب', level: 'ثالث', gpa: 3.9, status: 'نشط', enrolled: daysAgo(20) },
-        { id: 13, name: 'يوسف كمال', universityId: '202310013', major: 'الذكاء الاصطناعي', level: 'ثاني', gpa: 3.4, status: 'نشط', enrolled: daysAgo(12) },
-        { id: 14, name: 'رنا فؤاد', universityId: '202310014', major: 'الفيزياء', level: 'أول', gpa: 2.7, status: 'نشط', enrolled: daysAgo(25) },
-        { id: 15, name: 'محمود عادل', universityId: '202310015', major: 'الكيمياء', level: 'ثالث', gpa: 3.3, status: 'نشط', enrolled: daysAgo(28) },
-        { id: 16, name: 'شذى وليد', universityId: '202310016', major: 'طب الأسنان', level: 'خامس', gpa: 3.85, status: 'نشط', enrolled: daysAgo(18) },
-        { id: 17, name: 'إياد رشيد', universityId: '202310017', major: 'المحاسبة', level: 'رابع', gpa: 3.0, status: 'خريج', enrolled: daysAgo(22) },
-        { id: 18, name: 'ريم صالح', universityId: '202310018', major: 'الاقتصاد', level: 'ثاني', gpa: 1.6, status: 'نشط', enrolled: daysAgo(9) },
-        { id: 19, name: 'طارق منير', universityId: '202310019', major: 'التسويق', level: 'ثالث', gpa: 3.45, status: 'نشط', enrolled: daysAgo(60) },
-        { id: 20, name: 'جنى باسم', universityId: '202310020', major: 'الصيدلة', level: 'رابع', gpa: 3.95, status: 'نشط', enrolled: daysAgo(75) },
-        { id: 21, name: 'كريم أنس', universityId: '202310021', major: 'التمريض', level: 'ثاني', gpa: 2.3, status: 'نشط', enrolled: daysAgo(120) },
-        { id: 22, name: 'لينا عمرو', universityId: '202310022', major: 'اللغة الإنجليزية', level: 'أول', gpa: 3.15, status: 'نشط', enrolled: daysAgo(150) },
-        { id: 23, name: 'بشار حاتم', universityId: '202310023', major: 'اللغة العربية', level: 'خامس', gpa: 3.6, status: 'خريج', enrolled: daysAgo(200) },
-        { id: 24, name: 'وئام سليم', universityId: '202310024', major: 'علم النفس', level: 'ثالث', gpa: 1.95, status: 'نشط', enrolled: daysAgo(250) },
-        { id: 25, name: 'فادي جمال', universityId: '202310025', major: 'تأهيل ذوي الإعاقة', level: 'ثاني', gpa: 3.55, status: 'نشط', enrolled: daysAgo(300) },
-      ];
-    })();
-
-    // هرم: كليات ← عمادات ← تخصصات
-    var MOCK_COLLEGES = [
-      { id: 1, name: 'كلية الهندسة وتكنولوجيا المعلومات' },
-      { id: 2, name: 'كلية العلوم' },
-      { id: 3, name: 'كلية الطب' },
-      { id: 4, name: 'كلية الأعمال والاقتصاد' },
-      { id: 5, name: 'كلية الآداب' },
-    ];
-
-    var MOCK_DEANSHIPS = [
-      { id: 1, collegeId: 1, name: 'عمادة علوم الحاسوب وتكنولوجيا المعلومات' },
-      { id: 2, collegeId: 1, name: 'عمادة الهندسة' },
-      { id: 3, collegeId: 2, name: 'عمادة العلوم الأساسية' },
-      { id: 4, collegeId: 3, name: 'عمادة الطب البشري' },
-      { id: 5, collegeId: 3, name: 'عمادة العلوم الصحية' },
-      { id: 6, collegeId: 4, name: 'عمادة الأعمال والاقتصاد' },
-      { id: 7, collegeId: 5, name: 'عمادة الآداب والعلوم الإنسانية' },
-    ];
-
-    var MOCK_MAJORS_BY_DEANSHIP = {
-      1: ['علوم الحاسوب', 'هندسة البرمجيات', 'الأمن السيبراني', 'الذكاء الاصطناعي'],
-      2: ['هندسة الحاسوب'],
-      3: ['الفيزياء', 'الكيمياء', 'الرياضيات', 'الأحياء'],
-      4: ['الطب البشري', 'طب الأسنان'],
-      5: ['الصيدلة', 'التمريض'],
-      6: ['إدارة الأعمال', 'المحاسبة', 'الاقتصاد', 'التسويق'],
-      7: ['اللغة العربية', 'اللغة الإنجليزية', 'تأهيل ذوي الإعاقة', 'علم النفس'],
-    };
-
-    function getDeanshipsByCollege(collegeId) {
-      return MOCK_DEANSHIPS.filter(function(d) { return d.collegeId == collegeId; });
-    }
-
-    function getMajorsByCollege(collegeId) {
-      var deanships = getDeanshipsByCollege(collegeId);
-      var majors = [];
-      deanships.forEach(function(d) {
-        majors = majors.concat(MOCK_MAJORS_BY_DEANSHIP[d.id] || []);
-      });
-      return majors;
-    }
-
-=======
-    // 1. MOCK DATA (مع تواريخ)
-    // ========================================================================
-    // ⚠️ تعديل: هاي الصفحة بتعرض الطلاب المسجّلين فعلياً بس (student_profiles)،
-    // فحالة 'محتمل' (طالب مرشّح من AI بس لسا مش مسجل) اتشالت نهائياً من هون.
-    // status صارت قيمتين بس: 'نشط' و 'خريج'.
-    var MOCK_STUDENTS = [
-      { id: 1, name: 'أحمد محمود', universityId: '202310001', major: 'علوم الحاسوب', level: 'رابع', gpa: 3.8, status: 'نشط', enrolled: '2026-09-01' },
-      { id: 2, name: 'سارة خالد', universityId: '202310002', major: 'هندسة البرمجيات', level: 'ثالث', gpa: 3.5, status: 'نشط', enrolled: '2026-08-15' },
-      { id: 3, name: 'عمر عبدالله', universityId: '202310003', major: 'الأمن السيبراني', level: 'ثاني', gpa: 2.9, status: 'نشط', enrolled: '2026-07-20' },
-      { id: 4, name: 'ليلى محمد', universityId: '202310004', major: 'علوم الحاسوب', level: 'أول', gpa: 4.0, status: 'نشط', enrolled: '2026-09-10' },
-      { id: 5, name: 'خالد يوسف', universityId: '202310005', major: 'إدارة الأعمال', level: 'رابع', gpa: 3.2, status: 'خريج', enrolled: '2026-06-01' },
-      { id: 6, name: 'منى إبراهيم', universityId: '202310006', major: 'الطب البشري', level: 'خامس', gpa: 3.9, status: 'نشط', enrolled: '2026-08-01' },
-      { id: 7, name: 'ناصر علي', universityId: '202310007', major: 'هندسة البرمجيات', level: 'ثاني', gpa: 1.8, status: 'نشط', enrolled: '2026-07-05' },
-      { id: 8, name: 'هدى سامي', universityId: '202310008', major: 'الأمن السيبراني', level: 'ثالث', gpa: 3.7, status: 'نشط', enrolled: '2026-09-05' },
-      { id: 9, name: 'رامي نادر', universityId: '202310009', major: 'علوم الحاسوب', level: 'ثاني', gpa: 3.1, status: 'نشط', enrolled: '2026-07-25' },
-      { id: 10, name: 'دينا عصام', universityId: '202310010', major: 'إدارة الأعمال', level: 'ثالث', gpa: 3.6, status: 'نشط', enrolled: '2026-08-20' },
-      { id: 11, name: 'سامر زياد', universityId: '202310011', major: 'هندسة البرمجيات', level: 'رابع', gpa: 1.9, status: 'نشط', enrolled: '2026-05-30' },
-      { id: 12, name: 'نورا هشام', universityId: '202310012', major: 'علوم الحاسوب', level: 'ثالث', gpa: 3.9, status: 'نشط', enrolled: '2026-09-12' },
-    ];
-
-    var MOCK_MAJORS = {
-      1: ['علوم الحاسوب', 'هندسة البرمجيات', 'هندسة الحاسوب', 'الأمن السيبراني', 'الذكاء الاصطناعي'],
-      2: ['الفيزياء', 'الكيمياء', 'الرياضيات', 'الأحياء'],
-      3: ['الطب البشري', 'طب الأسنان', 'الصيدلة', 'التمريض'],
-      4: ['إدارة الأعمال', 'المحاسبة', 'الاقتصاد', 'التسويق'],
-      5: ['اللغة العربية', 'اللغة الإنجليزية', 'تأهيل ذوي الإعاقة', 'علم النفس'],
-    };
-
-    // حد المعدل التراكمي اللي تحته الطالب يعتبر تحت الإنذار الأكاديمي
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
-    var ACADEMIC_WARNING_GPA = 2.0;
+    // =================================================================    var ACADEMIC_WARNING_GPA = 2.0;
 
     // ========================================================================
     // 2. STATE
     // ========================================================================
-<<<<<<< HEAD
     // الفلتر متسلسل واحد بس: أي مستوى فاضي ("") يعني "الكل" على هاد المستوى
     var state = {
       collegeId: '',
@@ -361,20 +205,12 @@
       filteredStudents: [],
       currentPage: 1,
       pageSize: 10
-=======
-    var state = {
-      deanshipId: '',
-      majorName: '',
-      timeRange: 'week',
-      filteredStudents: []
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     };
 
     // ========================================================================
     // 3. ELEMENTS
     // ========================================================================
     var filterModal = document.getElementById('filterModalOverlay');
-<<<<<<< HEAD
     var filterCollege = document.getElementById('filterCollege');
     var filterDeanship = document.getElementById('filterDeanship');
     var filterMajor = document.getElementById('filterMajor');
@@ -383,10 +219,6 @@
     var stepDeanship = document.getElementById('stepDeanship');
     var stepMajor = document.getElementById('stepMajor');
     var cascadeHint = document.getElementById('cascadeHint');
-=======
-    var filterDeanship = document.getElementById('filterDeanship');
-    var filterMajor = document.getElementById('filterMajor');
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     var applyBtn = document.getElementById('applyFilterBtn');
     var resetBtn = document.getElementById('resetFilterBtn');
     var changeFilterBtn = document.getElementById('changeFilterBtn');
@@ -397,12 +229,9 @@
     var timeFilterBtns = document.querySelectorAll('.time-filter-btn');
     var timeRangeInfo = document.getElementById('timeRangeInfo');
     var pageSubtitle = document.getElementById('pageSubtitle');
-<<<<<<< HEAD
     var paginationWrap = document.getElementById('studentsPagination');
     var paginationInfo = document.getElementById('paginationInfo');
     var paginationControls = document.getElementById('paginationControls');
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
     // ========================================================================
     // 4. MODAL CONTROLS
@@ -416,10 +245,6 @@
       document.body.style.overflow = '';
     }
 
-<<<<<<< HEAD
-=======
-    // فتح المودال تلقائياً عند تحميل الصفحة إذا لم يختر الفلتر بعد
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     setTimeout(openModal, 400);
 
     changeFilterBtn.addEventListener('click', openModal);
@@ -431,112 +256,13 @@
     });
 
     // ========================================================================
-<<<<<<< HEAD
     // 5. CASCADING SELECTS (كلية → عمادة → تخصص)
-    // ========================================================================
-    function populateCollegeSelect() {
-      MOCK_COLLEGES.forEach(function(c) {
-        var opt = document.createElement('option');
-        opt.value = c.id;
-        opt.textContent = c.name;
-        filterCollege.appendChild(opt);
-      });
-    }
-    populateCollegeSelect();
-
-    function resetDeanshipSelect() {
-      filterDeanship.innerHTML = '<option value="" disabled selected>-- اختر --</option>';
-    }
-    function resetMajorSelect() {
-      filterMajor.innerHTML = '<option value="" disabled selected>-- اختر --</option>';
-    }
-
-    // بتفحص إذا كل قائمة مفعّلة اختار منها المستخدم فعلياً (ولو "ALL")
-    // قبل ما تسمح بالضغط على "عرض الطلاب"
-    function updateApplyButtonState() {
-      var collegeOk = filterCollege.value !== '';
-      var deanshipOk = filterDeanship.disabled || filterDeanship.value !== '';
-      var majorOk = filterMajor.disabled || filterMajor.value !== '';
-      applyBtn.disabled = !(collegeOk && deanshipOk && majorOk);
-    }
-
-    // خطوة 1: لما تنتخب كلية → فعّل خطوة العمادة وعبّيها (إجباري تختار منها)
-    filterCollege.addEventListener('change', function() {
-      var collegeVal = this.value;
-
-      resetDeanshipSelect();
-      resetMajorSelect();
-      filterMajor.disabled = true;
-      stepMajor.classList.add('is-disabled');
-      stepMajor.classList.remove('is-complete');
-      stepDeanship.classList.remove('is-complete');
-
-      if (collegeVal === 'ALL') {
-        // اختار "الكل" بالكلية → ما في داعي لعمادة/تخصص محددين، بتضل معطّلة
-        stepCollege.classList.add('is-complete');
-        filterDeanship.disabled = true;
-        stepDeanship.classList.add('is-disabled');
-        cascadeHint.textContent = 'اخترت "الكل" بالكلية، فرح تنعرض بيانات كل الطلاب مباشرة.';
-      } else if (collegeVal) {
-        stepCollege.classList.add('is-complete');
-        var deanships = getDeanshipsByCollege(collegeVal);
-        var allOpt = document.createElement('option');
-        allOpt.value = 'ALL';
-        allOpt.textContent = '🔎 الكل (كل عمادات الكلية)';
-        filterDeanship.appendChild(allOpt);
-        deanships.forEach(function(d) {
-          var opt = document.createElement('option');
-          opt.value = d.id;
-          opt.textContent = d.name;
-          filterDeanship.appendChild(opt);
-        });
-        filterDeanship.disabled = false;
-        stepDeanship.classList.remove('is-disabled');
-        cascadeHint.textContent = 'اختر من قائمة العمادة (فيها خيار "الكل" لو ما بدك تحديد).';
-      } else {
-        stepCollege.classList.remove('is-complete');
-        filterDeanship.disabled = true;
-        stepDeanship.classList.add('is-disabled');
-        cascadeHint.textContent = 'اختر من قائمة الكلية للبدء (فيها خيار "الكل" لو ما بدك تحديد).';
-      }
-
-      updateApplyButtonState();
-    });
-
-    // خطوة 2: لما تنتخب عمادة → فعّل خطوة التخصص وعبّيها (إجباري تختار منها)
-    filterDeanship.addEventListener('change', function() {
-      var deanshipVal = this.value;
-      resetMajorSelect();
-      stepMajor.classList.remove('is-complete');
-
-      if (deanshipVal === 'ALL') {
-        stepDeanship.classList.add('is-complete');
-        filterMajor.disabled = true;
-        stepMajor.classList.add('is-disabled');
-        cascadeHint.textContent = 'اخترت "الكل" بالعمادة، فرح تنعرض بيانات كل طلاب الكلية.';
-      } else if (deanshipVal && MOCK_MAJORS_BY_DEANSHIP[deanshipVal]) {
-        stepDeanship.classList.add('is-complete');
-        var allOpt = document.createElement('option');
-        allOpt.value = 'ALL';
-        allOpt.textContent = '🔎 الكل (كل تخصصات العمادة)';
-        filterMajor.appendChild(allOpt);
-        MOCK_MAJORS_BY_DEANSHIP[deanshipVal].forEach(function(major) {
-=======
-    // 5. CASCADING SELECTS
-    // ========================================================================
-    filterDeanship.addEventListener('change', function() {
-      var deanshipId = this.value;
-      filterMajor.innerHTML = '<option value="">-- اختر التخصص --</option>';
-      if (deanshipId && MOCK_MAJORS[deanshipId]) {
-        MOCK_MAJORS[deanshipId].forEach(function(major) {
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
-          var opt = document.createElement('option');
+    // =================================================================          var opt = document.createElement('option');
           opt.value = major;
           opt.textContent = major;
           filterMajor.appendChild(opt);
         });
         filterMajor.disabled = false;
-<<<<<<< HEAD
         stepMajor.classList.remove('is-disabled');
         cascadeHint.textContent = 'اختر من قائمة التخصص (فيها خيار "الكل" لو ما بدك تحديد).';
       } else {
@@ -561,11 +287,6 @@
         stepMajor.classList.remove('is-complete');
       }
       updateApplyButtonState();
-=======
-      } else {
-        filterMajor.disabled = true;
-      }
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     });
 
     // ========================================================================
@@ -574,10 +295,7 @@
     function getDateRange(range) {
       var now = new Date();
       var start = new Date(now);
-<<<<<<< HEAD
       var end = new Date(now);
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       var labels = {
         week: 'آخر 7 أيام',
         month: 'آخر 30 يوم',
@@ -588,18 +306,12 @@
         case 'week': start.setDate(now.getDate() - 7); break;
         case 'month': start.setDate(now.getDate() - 30); break;
         case 'year': start.setFullYear(now.getFullYear() - 1); break;
-<<<<<<< HEAD
         case 'all':
           start = new Date(2000, 0, 1);
           end = new Date(2100, 0, 1); // حتى ما تستبعد تواريخ تسجيل مستقبلية
           break;
       }
       return { start: start, end: end, label: labels[range] || labels.week };
-=======
-        case 'all': start = new Date(2000, 0, 1); break;
-      }
-      return { start: start, end: now, label: labels[range] || labels.week };
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     }
 
     timeFilterBtns.forEach(function(btn) {
@@ -609,10 +321,7 @@
         state.timeRange = this.dataset.range;
         var range = getDateRange(state.timeRange);
         timeRangeInfo.textContent = range.label;
-<<<<<<< HEAD
         state.currentPage = 1;
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
         applyFilters();
       });
     });
@@ -620,7 +329,6 @@
     // ========================================================================
     // 7. FILTER STUDENTS
     // ========================================================================
-<<<<<<< HEAD
     function filterStudents(state, searchQuery) {
       var filtered = MOCK_STUDENTS;
 
@@ -637,27 +345,11 @@
       // ولا واحد محدد → بدون فلترة، أي كل الطلاب
 
       var range = getDateRange(state.timeRange);
-=======
-    function filterStudents(deanshipId, majorName, timeRange, searchQuery) {
-      var filtered = MOCK_STUDENTS;
-
-      // فلتر التخصص
-      if (majorName) {
-        filtered = filtered.filter(function(s) { return s.major === majorName; });
-      }
-
-      // فلتر الزمن
-      var range = getDateRange(timeRange);
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       filtered = filtered.filter(function(s) {
         var date = new Date(s.enrolled);
         return date >= range.start && date <= range.end;
       });
 
-<<<<<<< HEAD
-=======
-      // فلتر البحث
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       if (searchQuery) {
         var q = searchQuery.toLowerCase();
         filtered = filtered.filter(function(s) {
@@ -682,12 +374,6 @@
       }).length;
       var graduated = students.filter(function(s) { return s.status === 'خريج'; }).length;
 
-<<<<<<< HEAD
-=======
-      // ⚠️ تعديل: بطاقة "على المحك" كانت بتعتمد على status === 'محتمل' اللي
-      // ما إلها معنى ضمن قرارنا (بس طلاب مسجّلين). هلق بتحسب طلاب تحت
-      // الإنذار الأكاديمي بناءً على gpa < 2.0 (عمود موجود فعلياً بالجدول).
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       var academicWarning = students.filter(function(s) {
         return s.gpa < ACADEMIC_WARNING_GPA;
       }).length;
@@ -742,10 +428,6 @@
         </div>
       `;
 
-<<<<<<< HEAD
-=======
-      // تشغيل أنيميشن للأرقام
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       document.querySelectorAll('.stat-number[data-count]').forEach(function(el) {
         var target = parseFloat(el.dataset.count);
         var isFloat = target % 1 !== 0;
@@ -765,7 +447,6 @@
     function renderTable(students) {
       studentCount.textContent = '(' + students.length + ' طالب)';
       tableBody.innerHTML = '';
-<<<<<<< HEAD
 
       if (!students.length) {
         tableBody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--gray);">لا يوجد طلاب مطابقين للفلتر</td></tr>`;
@@ -783,27 +464,12 @@
 
       pageStudents.forEach(function(s, i) {
         var statusClass = s.status === 'نشط' ? 'done' : 'review';
-=======
-      if (!students.length) {
-        tableBody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--gray);">لا يوجد طلاب مطابقين للفلتر</td></tr>`;
-        return;
-      }
-      students.forEach(function(s, i) {
-        // ⚠️ تعديل: status صارت بس 'نشط' / 'خريج' (بعد ما شلنا 'محتمل')،
-        // فما عاد في داعي لفرع 'rejected' الاحتياطي
-        var statusClass = s.status === 'نشط' ? 'done' : 'review';
-        // تنبيه بصري إضافي (مش استبدال للحالة) للطالب تحت الإنذار الأكاديمي
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
         var warningBadge = s.gpa < ACADEMIC_WARNING_GPA
           ? ' <span class="status-pill rejected" title="تحت الإنذار الأكاديمي"><span class="dot"></span> إنذار</span>'
           : '';
         var tr = document.createElement('tr');
         tr.innerHTML = `
-<<<<<<< HEAD
           <td>${startIdx + i + 1}</td>
-=======
-          <td>${i + 1}</td>
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
           <td><strong>${s.name}</strong></td>
           <td>${s.universityId}</td>
           <td>${s.major}</td>
@@ -814,7 +480,6 @@
         `;
         tableBody.appendChild(tr);
       });
-<<<<<<< HEAD
 
       renderPagination(students.length, totalPages);
     }
@@ -883,21 +548,11 @@
     }
 
     function updateCharts(students) {
-=======
-    }
-
-    function updateCharts(students) {
-      // تحضير بيانات المستويات
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       var levels = ['أول', 'ثاني', 'ثالث', 'رابع', 'خامس'];
       var levelCounts = levels.map(function(l) {
         return students.filter(function(s) { return s.level === l; }).length;
       });
 
-<<<<<<< HEAD
-=======
-      // تحضير بيانات GPA
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       var gpaRanges = ['0-2', '2-2.5', '2.5-3', '3-3.5', '3.5-4'];
       var gpaCounts = gpaRanges.map(function(range) {
         var parts = range.split('-').map(Number);
@@ -908,10 +563,6 @@
 
       var colors = ['#2F6BFF', '#16C088', '#B4790C', '#5B6B79', '#35D0FF'];
 
-<<<<<<< HEAD
-=======
-      // Level Chart
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       var ctx1 = document.getElementById('levelChart').getContext('2d');
       if (window._levelChart) {
         window._levelChart.destroy();
@@ -931,10 +582,6 @@
         }
       });
 
-<<<<<<< HEAD
-=======
-      // GPA Chart
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       var ctx2 = document.getElementById('gpaChart').getContext('2d');
       if (window._gpaChart) {
         window._gpaChart.destroy();
@@ -961,17 +608,12 @@
     // ========================================================================
     function applyFilters() {
       var searchQuery = searchInput.value;
-<<<<<<< HEAD
       var filtered = filterStudents(state, searchQuery);
-=======
-      var filtered = filterStudents(state.deanshipId, state.majorName, state.timeRange, searchQuery);
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       state.filteredStudents = filtered;
       renderStats(filtered);
       renderTable(filtered);
       updateCharts(filtered);
 
-<<<<<<< HEAD
       var parts = [];
       if (state.majorName) {
         parts.push(state.majorName);
@@ -986,19 +628,12 @@
       pageSubtitle.textContent = parts.length
         ? 'عرض بيانات طلاب ' + parts.join(' — ')
         : 'عرض بيانات جميع الطلاب';
-=======
-      // تحديث العنوان الفرعي
-      var deanshipName = filterDeanship.options[filterDeanship.selectedIndex]?.text || 'العمادة';
-      var majorName = state.majorName || 'جميع التخصصات';
-      pageSubtitle.textContent = 'عرض بيانات طلاب ' + majorName + ' — ' + deanshipName;
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     }
 
     // ========================================================================
     // 10. APPLY FILTER FROM MODAL
     // ========================================================================
     applyBtn.addEventListener('click', function() {
-<<<<<<< HEAD
       if (applyBtn.disabled) return; // حماية إضافية، الزر أصلاً معطّل لحد ما يختار المستخدم من كل قائمة
 
       state.collegeId = (filterCollege.value === 'ALL') ? '' : filterCollege.value;
@@ -1006,22 +641,11 @@
       state.majorName = (filterMajor.disabled || filterMajor.value === 'ALL') ? '' : filterMajor.value;
       state.currentPage = 1;
 
-=======
-      var deanshipId = filterDeanship.value;
-      var majorName = filterMajor.value;
-      if (!deanshipId) {
-        alert('يرجى اختيار العمادة أولاً.');
-        return;
-      }
-      state.deanshipId = deanshipId;
-      state.majorName = majorName;
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       closeModal();
       applyFilters();
     });
 
     resetBtn.addEventListener('click', function() {
-<<<<<<< HEAD
       filterCollege.selectedIndex = 0;
       resetDeanshipSelect();
       resetMajorSelect();
@@ -1040,13 +664,6 @@
       state.majorName = '';
       state.currentPage = 1;
 
-=======
-      filterDeanship.value = '';
-      filterMajor.innerHTML = '<option value="">-- اختر التخصص --</option>';
-      filterMajor.disabled = true;
-      state.deanshipId = '';
-      state.majorName = '';
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       closeModal();
       applyFilters();
     });
@@ -1055,94 +672,22 @@
     // 11. SEARCH
     // ========================================================================
     searchInput.addEventListener('input', function() {
-<<<<<<< HEAD
       state.currentPage = 1;
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       applyFilters();
     });
 
     // ========================================================================
-<<<<<<< HEAD
     // 12. EXPORT PDF
     // ملاحظة مهمة: jsPDF ما بيدعم رسم النص العربي بشكل صحيح (خط Helvetica
     // الافتراضي ما إله حروف عربية، وحتى لو ضفنا خط عربي فـ jsPDF ما بيعمل
     // "تشكيل" الحروف ببعضها). عشان هيك بنبني الجدول كـ HTML عادي (المتصفح
     // بيرسم العربي صح تلقائياً)، وباستخدام html2canvas بناخد "صورة" منه،
     // وبعدين نحط الصورة جوا ملف PDF عبر jsPDF. النتيجة نص عربي واضح ومظبوط.
-    // ========================================================================
-    var exportBtn = document.getElementById('exportCsvBtn');
-    var exportBtnLabel = document.getElementById('exportBtnLabel');
-
-    function statusColor(status) {
-      return status === 'نشط' ? '#16C088' : '#B4790C';
-    }
-
-    function buildExportHtml(students) {
-      var rows = students.map(function(s, i) {
-        var warning = s.gpa < ACADEMIC_WARNING_GPA
-          ? ' <span style="display:inline-block;margin-inline-start:6px;background:rgba(198,40,40,0.1);color:#C62828;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;">إنذار</span>'
-          : '';
-        return (
-          '<tr>' +
-            '<td style="padding:10px 12px;border-bottom:1px solid #EDEFF2;">' + (i + 1) + '</td>' +
-            '<td style="padding:10px 12px;border-bottom:1px solid #EDEFF2;font-weight:700;">' + s.name + '</td>' +
-            '<td style="padding:10px 12px;border-bottom:1px solid #EDEFF2;">' + s.universityId + '</td>' +
-            '<td style="padding:10px 12px;border-bottom:1px solid #EDEFF2;">' + s.major + '</td>' +
-            '<td style="padding:10px 12px;border-bottom:1px solid #EDEFF2;">' + s.level + '</td>' +
-            '<td style="padding:10px 12px;border-bottom:1px solid #EDEFF2;">' + s.gpa + '</td>' +
-            '<td style="padding:10px 12px;border-bottom:1px solid #EDEFF2;color:' + statusColor(s.status) + ';font-weight:700;">' + s.status + warning + '</td>' +
-            '<td style="padding:10px 12px;border-bottom:1px solid #EDEFF2;">' + s.enrolled + '</td>' +
-          '</tr>'
-        );
-      }).join('');
-
-      var subtitleParts = [];
-      if (state.majorName) {
-        subtitleParts.push(state.majorName);
-      } else if (state.deanshipId) {
-        var deanshipObj = MOCK_DEANSHIPS.find(function(d) { return d.id == state.deanshipId; });
-        if (deanshipObj) subtitleParts.push(deanshipObj.name);
-      } else if (state.collegeId) {
-        var collegeObj = MOCK_COLLEGES.find(function(c) { return c.id == state.collegeId; });
-        if (collegeObj) subtitleParts.push(collegeObj.name);
-      }
-      var subtitle = subtitleParts.length ? subtitleParts.join(' — ') : 'جميع الطلاب';
-
-      return (
-        '<div dir="rtl" style="width:1000px;padding:36px;font-family:Cairo,Arial,sans-serif;background:#fff;color:#16233D;">' +
-          '<h1 style="margin:0 0 4px;font-size:22px;">قائمة الطلاب</h1>' +
-          '<p style="margin:0 0 2px;color:#5B6B79;font-size:13px;">النطاق: ' + subtitle + '</p>' +
-          '<p style="margin:0 0 20px;color:#5B6B79;font-size:13px;">تاريخ التصدير: ' + new Date().toISOString().slice(0, 10) + '  •  إجمالي الطلاب: ' + students.length + '</p>' +
-          '<table style="width:100%;border-collapse:collapse;font-size:13px;">' +
-            '<thead><tr style="background:#2F6BFF;color:#fff;">' +
-              '<th style="padding:10px 12px;text-align:right;">#</th>' +
-              '<th style="padding:10px 12px;text-align:right;">الاسم</th>' +
-              '<th style="padding:10px 12px;text-align:right;">المعرف الجامعي</th>' +
-              '<th style="padding:10px 12px;text-align:right;">التخصص</th>' +
-              '<th style="padding:10px 12px;text-align:right;">المستوى</th>' +
-              '<th style="padding:10px 12px;text-align:right;">المعدل</th>' +
-              '<th style="padding:10px 12px;text-align:right;">الحالة</th>' +
-              '<th style="padding:10px 12px;text-align:right;">تاريخ التسجيل</th>' +
-            '</tr></thead>' +
-            '<tbody>' + rows + '</tbody>' +
-          '</table>' +
-        '</div>'
-      );
-    }
-
-    exportBtn.addEventListener('click', function() {
-=======
-    // 12. EXPORT CSV
-    // ========================================================================
-    document.getElementById('exportCsvBtn').addEventListener('click', function() {
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
-      var students = state.filteredStudents;
+    // =================================================================      var students = state.filteredStudents;
       if (!students.length) {
         alert('لا يوجد طلاب لتصديرهم.');
         return;
       }
-<<<<<<< HEAD
 
       var jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
       if (!jsPDFCtor || !window.html2canvas) {
@@ -1199,31 +744,11 @@
           exportBtn.disabled = false;
           exportBtnLabel.textContent = originalLabel;
         });
-=======
-      var headers = ['الاسم', 'المعرف الجامعي', 'التخصص', 'المستوى', 'المعدل', 'الحالة', 'تاريخ التسجيل'];
-      var rows = students.map(function(s) {
-        return [s.name, s.universityId, s.major, s.level, s.gpa, s.status, s.enrolled].join(',');
-      });
-      var csv = headers.join(',') + '\n' + rows.join('\n');
-      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      var link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'students_' + state.majorName + '_' + new Date().toISOString().slice(0,10) + '.csv';
-      link.click();
-      URL.revokeObjectURL(link.href);
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     });
 
     // ========================================================================
     // 13. INIT
     // ========================================================================
-<<<<<<< HEAD
-=======
-    // منعرض الكروت والجدول (وراء المودال) من أول تحميل، بس بعد ما كل أزرار
-    // وقوائم الصفحة صارت مربوطة بمستمعيها (listeners) فوق. حطينا try/catch
-    // عشان لو تأخرت مكتبة Chart.js بالتحميل، الصفحة تضل شغالة وبس الرسمتين
-    // البيانيتين يلي بتأخروا، مش كل شي.
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     try {
       applyFilters();
     } catch (err) {

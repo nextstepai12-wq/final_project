@@ -438,11 +438,7 @@ body {
 
 
 /* ============================================================
-<<<<<<< HEAD
    SEARCHABLE DEANSHIP (لسه مستخدمة بأماكن ثانية بالنظام)
-=======
-   SEARCHABLE DEANSHIP
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 ============================================================ */
 
 .searchable-select {
@@ -551,7 +547,6 @@ body {
 
 
 /* ============================================================
-<<<<<<< HEAD
    COLLEGE / DEANSHIP — صندوق العرض داخل الفورم
 ============================================================ */
 
@@ -629,97 +624,7 @@ body {
 }
 
 
-/* ============================================================
-   COLLEGE / DEANSHIP — النافذة المنبثقة (أول خطوة)
-============================================================ */
-
-.cd-modal-overlay {
-  position: fixed;
-
-  inset: 0;
-
-  z-index: 6000;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 20px;
-
-  background: rgba(10, 25, 40, .55);
-
-  opacity: 0;
-  visibility: hidden;
-
-  transition:
-    opacity .2s ease,
-    visibility .2s ease;
-}
-
-
-.cd-modal-overlay.is-open {
-  opacity: 1;
-
-  visibility: visible;
-}
-
-
-.cd-modal {
-  width: min(440px, 100%);
-
-  padding: 30px;
-
-  border-radius: 18px;
-
-  background: #fff;
-
-  box-shadow:
-    0 25px 70px rgba(0, 0, 0, .22);
-}
-
-
-.cd-modal h3 {
-  margin: 0 0 8px;
-
-  color: var(--add-text);
-
-  font-size: 1.08rem;
-  font-weight: 800;
-}
-
-
-.cd-modal p {
-  margin: 0 0 22px;
-
-  color: var(--add-muted);
-
-  font-size: .8rem;
-
-  line-height: 1.85;
-}
-
-
-.cd-modal .field-group {
-  margin-bottom: 18px;
-}
-
-
-.cd-modal-actions {
-  margin-top: 6px;
-}
-
-
-.cd-modal-actions .btn-save-primary {
-  width: 100%;
-
-  justify-content: center;
-}
-
-
-/* ============================================================
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
-   MULTI-SELECT (الفرع الدراسي)
+/* =====================================================   MULTI-SELECT (الفرع الدراسي)
 ============================================================ */
 
 .multi-select {
@@ -1571,11 +1476,7 @@ body {
 
 
 /* ============================================================
-<<<<<<< HEAD
    MODAL (رسائل عامة)
-=======
-   MODAL
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 ============================================================ */
 
 .app-modal-overlay {
@@ -1850,7 +1751,6 @@ body {
     width: 100%;
   }
 
-<<<<<<< HEAD
 
   .cd-modal {
     padding: 22px;
@@ -1867,8 +1767,6 @@ body {
     width: 100%;
   }
 
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 
 

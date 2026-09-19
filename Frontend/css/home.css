@@ -1050,7 +1050,6 @@ background: linear-gradient(135deg, #2F6BFF 0%, #35D0FF 100%);  color:#fff;
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
-<<<<<<< HEAD
 }
 .floating-widgets {
   position: fixed;
@@ -1182,6 +1181,4 @@ background: linear-gradient(135deg, #2F6BFF 0%, #35D0FF 100%);  color:#fff;
   .float-btn.ai-guide-btn .tooltip {
     display: none; /* إخفاء التلميح على الموبايل لعدم إعاقة الشاشة */
   }
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }

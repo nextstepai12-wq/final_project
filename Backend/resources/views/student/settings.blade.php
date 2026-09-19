@@ -4,15 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>إعدادات الحساب | NextStep AI</title>
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Unified Header CSS -->
   <link rel="stylesheet" href="{{ asset('css/header.css') }}">
   <link rel="stylesheet" href="{{ asset('css/header-dashboard-account.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/student-profile.css') }}">
+
+  <!-- Core & Page Specific CSS -->
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/studentdashboard.css') }}">
   <link rel="stylesheet" href="{{ asset('css/student-settings.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+
+  <style>
+    body {
+      background-color: #F7FAFC !important;
+      background-image: none !important;
+      color: #1F2937 !important;
+      min-height: 100vh;
+    }
+    .sidebar {
+      height: 791px !important;
+      border: 1px solid #E5E7EB !important;
+      background: #FFFFFF !important;
+      box-shadow: 0 4px 18px rgba(23, 56, 115, 0.05) !important;
+      border-radius: 16px !important;
+    }
+    .sidebar .nav-item.active {
+      background: #2F68FF !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 6px 16px rgba(47, 104, 255, 0.25) !important;
+    }
+    .sidebar .nav-item.active svg {
+      color: #FFFFFF !important;
+      stroke: #FFFFFF !important;
+    }
+  </style>
 </head>
 <body>
 

@@ -26,28 +26,15 @@ Route::post('/verify-reset-code', [AuthController::class, 'verifyResetCode']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 
 
-<<<<<<< HEAD
-=======
-
-
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 // مسارات البيانات المرجعية (Lookups)
 Route::prefix('lookups')->group(function () {
     Route::get('/branches', [LookupController::class, 'branches']);
     Route::get('/universities/{id}/majors', [LookupController::class, 'universityMajors']);
-<<<<<<< HEAD
     Route::get('/eligible-interests', [LookupController::class, 'eligibleInterests']);
-=======
-
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 });
 
 Route::get('/universities', [UniversityController::class, 'index']);
 Route::get('/universities/{id}', [UniversityController::class, 'show']);
-<<<<<<< HEAD
-=======
-// المسارات التي تتطلب تسجيل دخول
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
         return response()->json([

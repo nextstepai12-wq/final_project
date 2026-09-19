@@ -5,23 +5,14 @@
 @section('content')
 
   <div class="hero-media" aria-hidden="true">
-<<<<<<< HEAD
     <video autoplay muted loop playsinline poster="{{ asset('assets/5.jpg') }}">
       <source src="{{ asset('assets/vedio-hero.mp4') }}" type="video/mp4">
-=======
-    <video autoplay muted loop playsinline poster="{{ asset('Front_end/assets/5.jpg') }}">
-      <source src="{{ asset('Front_end/assets/vedio-hero.mp4') }}" type="video/mp4">
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     </video>
   </div>
 
 <!-- ======================= HERO ======================= -->
 <section class="hero">
-<<<<<<< HEAD
 
-=======
-  
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   <div class="hero-overlay" aria-hidden="true"></div>
 
   <div class="hero-inner">
@@ -42,28 +33,16 @@
     <div class="stat-number" data-target="{{ $universitiesCount }}">{{ $universitiesCount }} <span>+</span></div>
     <div class="stat-label">جامعة</div>
   </div>
-<<<<<<< HEAD
 
   <div class="divider"></div>
 
-=======
-  
-  <div class="divider"></div>
-  
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   <div class="stat-item">
     <div class="stat-number" data-target="{{ $majorsCount }}">{{ $majorsCount }}<span>+</span></div>
     <div class="stat-label">تخصص</div>
   </div>
-<<<<<<< HEAD
 
   <div class="divider"></div>
 
-=======
-  
-  <div class="divider"></div>
-  
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   <div class="stat-item">
     <div class="stat-number" data-target="{{ str_replace('K', '', $studentsCount) }}">{{ $studentsCount }}<span>+</span></div>
     <div class="stat-label">طالب</div>
@@ -127,11 +106,7 @@
         <p class="section-subtitle">.رحلة بسيطة وواضحة من التسجيل إلى الخطة الدراسية المخصصة</p>
         <!-- حاوية البطاقات -->
         <div class="cards-container">
-<<<<<<< HEAD
 
-=======
-            
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
             <!-- البطاقة الأولى (3) -->
             <div class="step-card">
                 <div class="step-badge">٣</div>
@@ -191,11 +166,7 @@
       const target = +counter.getAttribute("data-target");
       const isK = counter.textContent.includes("K");
       let current = 0;
-<<<<<<< HEAD
       const increment = target / 80;
-=======
-      const increment = target / 80; 
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
       const updateCounter = () => {
         if (current < target) {

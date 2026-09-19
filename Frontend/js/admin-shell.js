@@ -762,11 +762,7 @@
 
       '<button type="button" ' +
         'class="admin-sidebar-cta" ' +
-<<<<<<< HEAD
         'onclick="window.location.href=\'Browsedeanships.html\'">' +
-=======
-        'onclick="window.location.href=\'adddeanship.html\'">' +
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">' +
 
@@ -774,11 +770,7 @@
 
         '</svg>' +
 
-<<<<<<< HEAD
         'استعراض التخصصات  ' +
-=======
-        'إضافة عمادة' +
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
       '</button>';
 

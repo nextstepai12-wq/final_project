@@ -3,11 +3,7 @@
 @section('title', 'الخطة الدراسية — NextStep AI')
 
 @section('css')
-<<<<<<< HEAD
 <link href="{{ asset('css/study-plan.css') }}" rel="stylesheet">
-=======
-<link href="{{ asset('Front_end/css/study-plan.css') }}" rel="stylesheet">
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 @endsection
 
 @section('content')

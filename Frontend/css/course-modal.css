@@ -473,7 +473,7 @@ z/* =========================================================
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s;
-=======
+}
 /* ==========================================
    متغيرات الهوية البصرية (NextStep AI Theme)
    ================================---------- */
@@ -625,7 +625,6 @@ body {
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s ease;
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 
 .course-modal-overlay.open {
@@ -634,7 +633,6 @@ body {
 }
 
 .course-modal {
-<<<<<<< HEAD
   width: 100%;
   max-width: 520px;
   max-height: 90vh;
@@ -661,37 +659,10 @@ body {
   border-bottom: 1px solid #E2E8F0;
   background: #F8FAFC;
   border-radius: 20px 20px 0 0;
-=======
-  background: #ffffff;
-  width: 100%;
-  max-width: 580px;
-  border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(14, 42, 74, 0.15);
-  transform: translateY(20px);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  max-height: 90vh;
-}
-
-.course-modal-overlay.open .course-modal {
-  transform: translateY(0);
-}
-
-.course-modal-head {
-  padding: 20px 24px;
-  background: var(--bg-light);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 
 .course-modal-head-left {
   display: flex;
-<<<<<<< HEAD
   align-items: flex-start;
   gap: 12px;
 }
@@ -735,77 +706,11 @@ body {
   flex-direction: column;
   gap: 16px;
   overflow-y: auto;
-=======
-  align-items: center;
-  gap: 14px;
-}
-
-.course-modal-head h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 0 0 4px 0;
-}
-
-.training-provider {
-  font-size: 13px;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.training-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.training-icon.blue { background: rgba(46, 143, 230, 0.12); color: var(--sky); }
-.training-icon.navy { background: rgba(14, 42, 74, 0.12); color: var(--navy); }
-.training-icon.mint { background: rgba(16, 185, 129, 0.12); color: var(--mint); }
-.training-icon.amber { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
-
-.training-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.course-modal-close {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: var(--muted);
-  padding: 6px;
-  border-radius: 10px;
-  transition: background 0.2s, color 0.2s;
-}
-
-.course-modal-close:hover {
-  background: var(--border);
-  color: var(--navy);
-}
-
-.course-modal-close svg {
-  width: 20px;
-  height: 20px;
-}
-
-.course-modal-body {
-  padding: 24px;
-  overflow-y: auto;
-  flex-grow: 1;
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 
 .course-modal-meta-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-<<<<<<< HEAD
   gap: 10px;
 }
 
@@ -814,35 +719,18 @@ body {
   border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 10px 8px;
-=======
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.course-modal-meta-box {
-  background: var(--bg-light);
-  border: 1px solid var(--border);
-  padding: 12px;
-  border-radius: 12px;
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   text-align: center;
 }
 
 .course-modal-meta-box .k {
   display: block;
-<<<<<<< HEAD
   font-size: 11px;
   font-weight: 600;
   color: #64748B;
-=======
-  font-size: 12px;
-  color: var(--muted);
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   margin-bottom: 4px;
 }
 
 .course-modal-meta-box .v {
-<<<<<<< HEAD
   display: block;
   font-size: 13.5px;
   font-weight: 800;
@@ -860,64 +748,28 @@ body {
   font-size: 13px;
   color: #475569;
   line-height: 1.75;
-=======
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.course-modal-section {
-  margin-bottom: 20px;
-}
-
-.course-modal-section h5 {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 0 0 8px 0;
-}
-
-.course-modal-section p {
-  font-size: 14px;
-  color: #475569;
-  line-height: 1.6;
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   margin: 0;
 }
 
 .course-modal-why {
-<<<<<<< HEAD
   display: flex;
   gap: 12px;
   background: #F0FDF4;
   border: 1px solid #BBF7D0;
   border-radius: 14px;
   padding: 14px;
-=======
-  background: rgba(46, 143, 230, 0.05);
-  border: 1px solid rgba(46, 143, 230, 0.2);
-  padding: 14px 16px;
-  border-radius: 14px;
-  display: flex;
-  gap: 12px;
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   align-items: flex-start;
 }
 
 .course-modal-why svg {
   width: 20px;
   height: 20px;
-<<<<<<< HEAD
   color: #16A34A;
-=======
-  color: var(--sky);
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   flex-shrink: 0;
   margin-top: 2px;
 }
 
 .course-modal-why p {
-<<<<<<< HEAD
   font-size: 13px;
   color: #14532D;
   line-height: 1.7;
@@ -1217,59 +1069,4 @@ body {
 }
 .body{
   background: radial-gradient(circle at top left, rgba(53,208,255,0.18), transparent 28%), radial-gradient(circle at bottom right, rgba(47,107,255,0.16), transparent 30%), linear-gradient(135deg, #f4f8ff 0%, #eef4ff 45%, #f8fbff 100%);
-=======
-  font-size: 14px;
-  color: var(--navy);
-  margin: 0;
-  line-height: 1.5;
-}
-
-.course-modal-foot {
-  padding: 16px 24px;
-  background: var(--bg-light);
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.btn-modal-cancel {
-  background: var(--border);
-  color: var(--muted);
-  border: none;
-  padding: 10px 20px;
-  border-radius: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-  font-family: var(--font-arabic);
-}
-
-.btn-modal-cancel:hover {
-  background: #cbd5e1;
-  color: var(--navy);
-}
-
-.btn-modal-enroll {
-  background: var(--sky);
-  color: #ffffff;
-  text-decoration: none;
-  padding: 10px 20px;
-  border-radius: 12px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: background 0.2s;
-  font-family: var(--font-arabic);
-}
-
-.btn-modal-enroll:hover {
-  background: #2076c7;
-}
-
-.btn-modal-enroll svg {
-  width: 18px;
-  height: 18px;
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }

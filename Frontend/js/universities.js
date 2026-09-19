@@ -7,13 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const universities = [
         {
             id: 1,
-<<<<<<< HEAD
             name: "الكلية الجامعية للعلوم التطبيقية ",
             city: "غزة",
-=======
-            name: "جامعة النجاح الوطنية",
-            city: "نابلس",
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
             type: "حكومية",
             image: "https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=900&q=80",
             logo: "🎓",
@@ -25,21 +20,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             id: 2,
-<<<<<<< HEAD
             name: " جامعة الأزهر الشريف ",
             city: " غزة",
             type: "خاصة",
             image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
             logo: "🌿",
             description: "جامعة الأزهر من الجامعات الفلسطينية الرائدة بالبحث العلمي، وبتقدم برامج متنوعة بالعلوم والآداب والهندسة وإدارة الأعمال.",
-=======
-            name: "جامعة بيرزيت",
-            city: "رام الله",
-            type: "خاصة",
-            image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
-            logo: "🌿",
-            description: "جامعة بيرزيت من الجامعات الفلسطينية الرائدة بالبحث العلمي، وبتقدم برامج متنوعة بالعلوم والآداب والهندسة وإدارة الأعمال.",
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
             students_count: 13000,
             majors_count: 58,
             deanships_count: 9
@@ -47,21 +33,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             id: 3,
-<<<<<<< HEAD
             name: "الجامعة الإسلامية ",
             city: "غزة",
             type: "خاصة",
             image: "https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=900&q=80",
             logo: "U",
             description: "الجامعة الإسلامية  بتخدم منطقة جنوب الضفة الغربية، وبتقدم برامج أكاديمية بمجالات العلوم الإنسانية والتطبيقية والتربوية.",
-=======
-            name: "جامعة الخليل",
-            city: "الخليل",
-            type: "خاصة",
-            image: "https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=900&q=80",
-            logo: "U",
-            description: "جامعة الخليل بتخدم منطقة جنوب الضفة الغربية، وبتقدم برامج أكاديمية بمجالات العلوم الإنسانية والتطبيقية والتربوية.",
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
             students_count: 9500,
             majors_count: 42,
             deanships_count: 8
@@ -69,20 +46,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             id: 4,
-<<<<<<< HEAD
             name: "جامعة الأقصى",
-=======
-            name: "الجامعة العربية الأمريكية",
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
             city: "رام الله",
             type: "خاصة",
             image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80",
             logo: "AA",
-<<<<<<< HEAD
             description: "جامعة الأقصى جامعة خاصة حديثة، معروفة ببرامج الطب والهندسة وإدارة الأعمال وشراكاتها الدولية.",
-=======
-            description: "الجامعة العربية الأمريكية جامعة خاصة حديثة، معروفة ببرامج الطب والهندسة وإدارة الأعمال وشراكاتها الدولية.",
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
             students_count: 11000,
             majors_count: 51,
             deanships_count: 10
@@ -826,10 +795,7 @@ document.addEventListener("DOMContentLoaded", () => {
         stopAutoScroll
     );
 
-<<<<<<< HEAD
     
-=======
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     grid.addEventListener(
         "mouseleave",
         startAutoScroll

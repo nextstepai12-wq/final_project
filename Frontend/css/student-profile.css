@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /* ==========================================================================
    NextStep AI - Student Profile Stylesheet (ملف الطالب الشخصي)
    Pixel-Perfect Implementation of User Design Mockup & Official Brand Identity
@@ -1375,7 +1374,7 @@ body {
 }
 
 .float-btn:hover .tooltip {
-=======
+
 /* =========================================================
    NextStep AI - Profile Page
    Aligned with Student Dashboard Brand Identity
@@ -1970,12 +1969,10 @@ header.topbar:hover{ box-shadow: 0 4px 20px rgba(18, 54, 116, .05); }
 
 
 .float-btn.ai-guide-btn:hover .tooltip {
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   opacity: 1;
   visibility: visible;
 }
 
-<<<<<<< HEAD
 .prof-toast {
   position: fixed;
   bottom: 24px;
@@ -2189,53 +2186,4 @@ header.topbar:hover{ box-shadow: 0 4px 20px rgba(18, 54, 116, .05); }
   .float-btn .tooltip {
     display: none;
   }
-=======
-/* التجاوب مع الشاشات الصغيرة (الجوال) */
-@media (max-width: 480px) {
-  .float-btn.ai-guide-btn {
-    bottom: 16px;
-    left: 16px;
-    width: 52px;
-    height: 52px;
-  }
-  .float-btn.ai-guide-btn .tooltip {
-    display: none; /* إخفاء التلميح على الموبايل لعدم إعاقة الشاشة */
-  }
-}
-.sidebar{
-height: 791px;}
-/* تنسيقات زر عرض الخطة الدراسية */
-.study-plan-section {
-  background: linear-gradient(135deg, var(--white), var(--light-blue));
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin-top: 10px;
-}
-
-.btn-study-plan {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: var(--gradient-brand);
-  color: #fff;
-  font-family: 'Cairo', sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  padding: 12px 28px;
-  border-radius: 999px;
-  box-shadow: 0 6px 20px rgba(34, 97, 254, 0.25);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
-  text-decoration: none;
-}
-
-.btn-study-plan:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(34, 97, 254, 0.35);
-  opacity: 0.95;
-}
-
-.btn-study-plan:active {
-  transform: scale(0.97);
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
-}
+}}

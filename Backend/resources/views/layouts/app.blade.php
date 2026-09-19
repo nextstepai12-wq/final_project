@@ -7,15 +7,9 @@
 <title>@yield('title', 'NextStep AI')</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<<<<<<< HEAD
 <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 <link href="{{ asset('css/header.css') }}" rel="stylesheet">
 <link href="{{ asset('css/footer.css') }}" rel="stylesheet">
-=======
-<link href="{{ asset('Front_end/css/app.css') }}" rel="stylesheet">
-<link href="{{ asset('Front_end/css/header.css') }}" rel="stylesheet">
-<link href="{{ asset('Front_end/css/footer.css') }}" rel="stylesheet">
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 @yield('css')
 </head>
 <body>

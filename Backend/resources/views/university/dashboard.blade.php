@@ -8,15 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<<<<<<< HEAD
   <link rel="stylesheet" href="{{ asset("css/app.css") }}">
   <link rel="stylesheet" href="{{ asset("css/dashboardcss/admin-shell.css") }}">
   <link rel="stylesheet" href="{{ asset("css/dashboardcss/students.css") }}">
-=======
-  <link rel="stylesheet" href="{{ asset("Front_end/css/app.css") }}">
-  <link rel="stylesheet" href="{{ asset("Front_end/css/dashboardcss/admin-shell.css") }}">
-  <link rel="stylesheet" href="{{ asset("Front_end/css/dashboardcss/students.css") }}">
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 </head>
 <body>
 

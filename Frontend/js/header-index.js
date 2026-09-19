@@ -5,7 +5,6 @@
 
 (function () {
 
-<<<<<<< HEAD
     var isFile = window.location.protocol === 'file:';
     var path = window.location.pathname.replace(/\\/g, '/');
     var base;
@@ -31,16 +30,6 @@
     var universitiesUrl = base + 'fronted/universities.html';
     var quizUrl = base + 'fronted/quiz.html';
     var loginUrl = base + 'fronted/auth/login.html';
-=======
-    var path = window.location.pathname;
-
-    var inSubfolder =
-        path.toLowerCase().includes('/fronted') ||
-        path.toLowerCase().includes('/frontend');
-
-    var root = inSubfolder ? '../' : '';
-    var pg = inSubfolder ? '' : 'Frontend/fronted/';
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 
     /* ========================================================
@@ -62,19 +51,11 @@
                    BRAND
                    ================================================= */
 
-<<<<<<< HEAD
                 '<a href="' + homeUrl + '" class="brand-mark">' +
 
                     '<span class="brand-logo-box">' +
 
                         '<img src="' + logoUrl + '" ' +
-=======
-                '<a href="' + root + 'index.html" class="brand-mark">' +
-
-                    '<span class="brand-logo-box">' +
-
-                        '<img src="' + root + 'assets/logo.png" ' +
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                              'alt="NextStep AI" ' +
                              'class="brand-logo">' +
 
@@ -96,11 +77,7 @@
                     '<ul>' +
 
                         '<li>' +
-<<<<<<< HEAD
                             '<a href="' + aboutUrl + '">' +
-=======
-                            '<a href="' + pg + 'about.html">' +
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                 '<span>عن المنصة</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -112,11 +89,7 @@
                         '</li>' +
 
                         '<li>' +
-<<<<<<< HEAD
                             '<a href="' + universitiesUrl + '">' +
-=======
-                            '<a href="' + pg + 'universities.html">' +
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                 '<span>الجامعات</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -128,11 +101,7 @@
                         '</li>' +
 
                         '<li>' +
-<<<<<<< HEAD
                             '<a href="' + quizUrl + '">' +
-=======
-                            '<a href="' + pg + 'quiz.html">' +
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                 '<span>الاختبار الذكي</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -146,11 +115,7 @@
                         '</li>' +
 
                         '<li>' +
-<<<<<<< HEAD
                             '<a href="' + homeUrl + '">' +
-=======
-                            '<a href="' + root + 'index.html">' +
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                 '<span>الرئيسية</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -172,11 +137,7 @@
 
                 '<div class="nav-actions">' +
 
-<<<<<<< HEAD
                     '<a href="' + loginUrl + '" class="btn-signin">' +
-=======
-                    '<a href="' + pg + 'signup.html" class="btn-signin">' +
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                         '<span>تسجيل دخول</span>' +
                     '</a>' +
 

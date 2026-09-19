@@ -3,7 +3,6 @@
 @section('title', 'الاستبيان الذكي — NextStep AI')
 
 @section('css')
-<<<<<<< HEAD
 <link href="{{ asset('css/quiz.css') }}" rel="stylesheet">
 <style>
 /* Toast تنبيه عند تجاوز الحد الأقصى للاختيارات */
@@ -29,9 +28,6 @@
   opacity: 1;
 }
 </style>
-=======
-<link href="{{ asset('Front_end/css/quiz.css') }}" rel="stylesheet">
->>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 @endsection
 
 @section('content')
