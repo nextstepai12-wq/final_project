@@ -484,6 +484,7 @@
 
 .semester-table tr:last-child td { border-bottom: none; }
 
+<<<<<<< HEAD
 .semester-table th.col-actions,
 .semester-table td.col-actions {
   text-align: left;
@@ -680,6 +681,8 @@
   box-shadow: 0 8px 24px rgba(211,47,47,0.25);
 }
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 .empty-plan-hint {
   display: flex;
   align-items: center;
@@ -750,6 +753,7 @@
   .majors-count-badge {
     background: rgba(47,107,255,0.14);
   }
+<<<<<<< HEAD
 
   .course-action-btn {
     background: #374151;
@@ -777,14 +781,20 @@
   .course-modal-btn.cm-secondary:hover {
     background: #4B5563;
   }
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 
 /* ===== PRINT ===== */
 @media print {
   .browse-search,
   .admin-steps,
+<<<<<<< HEAD
   .plan-download-btn,
   .semester-table .col-actions {
+=======
+  .plan-download-btn {
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     display: none !important;
   }
 }

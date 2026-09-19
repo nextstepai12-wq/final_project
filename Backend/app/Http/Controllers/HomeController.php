@@ -11,9 +11,20 @@ class HomeController extends Controller
 {
     public function index()
     {
+<<<<<<< HEAD
         $universitiesCount = University::count() ?: 10;
         $majorsCount = Major::count() ?: 120;
         $studentsCount = User::where('role', 'student')->count() ?: '5K';
+=======
+        $universitiesCount = University::count();
+        $majorsCount = Major::count();
+        $studentsCount = User::where('role', 'student')->count();
+
+        // Ensure some nice baseline display if DB is empty for demo
+        if ($universitiesCount == 0) $universitiesCount = 10;
+        if ($majorsCount == 0) $majorsCount = 120;
+        if ($studentsCount == 0) $studentsCount = '5K';
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
         return view('index', compact('universitiesCount', 'majorsCount', 'studentsCount'));
     }

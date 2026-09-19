@@ -7,6 +7,7 @@
 
 (function () {
 
+<<<<<<< HEAD
     var isFile = window.location.protocol === 'file:';
     var path = window.location.pathname.replace(/\\/g, '/');
     var base;
@@ -35,6 +36,16 @@
     var profileUrl = base + 'fronted/student/student-profile.html';
     var settingsUrl = base + 'fronted/student/student-settings.html';
     var logoutUrl = base + 'index.html';
+=======
+    var path = window.location.pathname;
+
+    var inSubfolder =
+        path.toLowerCase().includes('/fronted') ||
+        path.toLowerCase().includes('/frontend');
+
+    var root = inSubfolder ? '../' : '';
+    var pg = inSubfolder ? '' : 'Frontend/fronted/';
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 
     /* ========================================================
@@ -56,11 +67,19 @@
                    BRAND
                    ================================================= */
 
+<<<<<<< HEAD
                 '<a href="' + homeUrl + '" class="brand-mark">' +
 
                     '<span class="brand-logo-box">' +
 
                         '<img src="' + logoUrl + '" ' +
+=======
+                '<a href="' + root + '../index.html" class="brand-mark">' +
+
+                    '<span class="brand-logo-box">' +
+
+                        '<img src="' + root + '../Frontend/assets/logo.png" ' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                              'alt="NextStep AI" ' +
                              'class="brand-logo">' +
 
@@ -82,7 +101,11 @@
                     '<ul>' +
 
                         '<li>' +
+<<<<<<< HEAD
                             '<a href="' + aboutUrl + '">' +
+=======
+                            '<a href="' + pg + '../about.html">' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                 '<span>عن المنصة</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -94,7 +117,11 @@
                         '</li>' +
 
                         '<li>' +
+<<<<<<< HEAD
                             '<a href="' + universitiesUrl + '">' +
+=======
+                            '<a href="' + pg + '../universities.html">' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                 '<span>الجامعات</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -106,7 +133,11 @@
                         '</li>' +
 
                         '<li>' +
+<<<<<<< HEAD
                             '<a href="' + quizUrl + '">' +
+=======
+                            '<a href="' + pg + '../quiz.html">' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                 '<span>الاختبار الذكي</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -120,7 +151,11 @@
                         '</li>' +
 
                         '<li>' +
+<<<<<<< HEAD
                             '<a href="' + homeUrl + '">' +
+=======
+                            '<a href="' + root + '../index.html">' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                 '<span>الرئيسية</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -144,7 +179,11 @@
 
                     /* زر الإشعارات */
                     /* رابط زر الإشعارات */
+<<<<<<< HEAD
                     '<a href="' + notificationsUrl + '" class="icon-btn notif-btn" aria-label="الإشعارات">' +
+=======
+                    '<a href="' + pg + '../student/notifications.html" class="icon-btn notif-btn" aria-label="الإشعارات">' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
                             '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />' +
                             '<path d="M13.73 21a2 2 0 0 1-3.46 0" />' +
@@ -161,7 +200,11 @@
                                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
                                     '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />' +
                                     '<circle cx="12" cy="7" r="4" />' +
+<<<<<<< HEAD
                                     '</svg>' +
+=======
+                                '</svg>' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                             '</span>' +
 
                             '<span class="account-meta">' +
@@ -192,19 +235,31 @@
 
                             '<div class="dd-list">' +
 
+<<<<<<< HEAD
                                 '<a href="' + profileUrl + '" class="dd-item">' +
+=======
+                                '<a href="' + pg + '../student/student-profile.html" class="dd-item">' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' +
                                     'ملفي الشخصي' +
                                 '</a>' +
 
+<<<<<<< HEAD
                                 '<a href="' + settingsUrl + '" class="dd-item">' +
+=======
+                                '<a href="' + pg + '../student/student-settings.html" class="dd-item">' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>' +
                                     'الإعدادات' +
                                 '</a>' +
 
                                 '<div class="dd-divider"></div>' +
 
+<<<<<<< HEAD
                                 '<a href="' + logoutUrl + '" class="dd-item logout">' +
+=======
+                                '<a href="' + root + '../index.html" class="dd-item logout">' +
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
                                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>' +
                                     'تسجيل الخروج' +
                                 '</a>' +

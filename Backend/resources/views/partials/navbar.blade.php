@@ -1,7 +1,11 @@
 <header class="site-header">
   <div class="nav-inner">
     <a href="{{ route('home') }}" class="brand-mark">
+<<<<<<< HEAD
       <img src="{{ asset('assets/logo.png') }}" alt="NextStep AI" class="brand-logo">
+=======
+      <img src="{{ asset('Front_end/assets/logo.png') }}" alt="NextStep AI" class="brand-logo">
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       <div class="brand-text">NextStep <span>AI</span></div>
     </a>
     <nav class="main-nav">

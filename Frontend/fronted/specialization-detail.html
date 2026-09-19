@@ -20,12 +20,17 @@
 
 :root{ --spark:#f59e0b; }
 
+<<<<<<< HEAD
 /* ---------- الهيرو: 4 مرباعات معلومات + بوصلة التوافق ---------- */
 .spec-hero-stats{ grid-template-columns: repeat(4, 1fr) auto; align-items:center; gap:14px; }
 @media (max-width:900px){
   .spec-hero-stats{ grid-template-columns: repeat(2, 1fr); }
   .spec-hero-stats .gauge-box{ grid-column: 1 / -1; }
 }
+=======
+/* ---------- الهيرو: تحويل الصندوق الثالث إلى بوصلة دائرية ---------- */
+.spec-hero-stats{ grid-template-columns: 1fr 1fr auto; align-items:center; gap:16px; }
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 @media (max-width:640px){ .spec-hero-stats{ grid-template-columns: 1fr; } }
 
 .gauge-box{
@@ -51,6 +56,7 @@
 
 /* ---------- خارطة الطريق: مسار زمني من أول سنة للسوق ---------- */
 .roadmap-section{ max-width:1080px; margin:32px auto 0; padding:0 16px; }
+<<<<<<< HEAD
 .roadmap-header{
   display:flex; align-items:center; justify-content:space-between;
   gap:12px; margin-bottom:24px; flex-wrap:wrap;
@@ -66,6 +72,9 @@
 }
 .view-plan-btn:hover{ background:rgba(47,107,255,.15); }
 .view-plan-btn svg{ flex-shrink:0; }
+=======
+.roadmap-section h2{ font-size:18px; color:var(--navy,#0f172a); margin-bottom:24px; font-weight:800; }
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 .roadmap-track{
   position:relative; display:flex; justify-content:space-between; gap:8px;
@@ -96,6 +105,7 @@
   .roadmap-stop p{ max-width:none; }
 }
 
+<<<<<<< HEAD
 /* ---------- نافذة منبثقة: عرض الخطة الدراسية ---------- */
 .plan-modal-overlay{
   position:fixed; inset:0; background:rgba(15,23,42,.55); backdrop-filter:blur(2px);
@@ -139,15 +149,23 @@
   border-radius:50%; background:var(--blue,#2f6bff);
 }
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 /* ---------- المهارات: حلقة ملوّنة حول الأيقونة (تناغم مع البوصلة) ---------- */
 .skill-card-icon{ position:relative; }
 .skill-card-icon::after{
   content:""; position:absolute; inset:-4px; border-radius:14px;
   border:1.5px dashed rgba(47,107,255,.35);
 }
+<<<<<<< HEAD
 .skill-card:nth-child(4n+2) .skill-card-icon::after{ border-color:rgba(16,185,129,.4); }
 .skill-card:nth-child(4n+3) .skill-card-icon::after{ border-color:rgba(245,158,11,.4); }
 .skill-card:nth-child(4n+4) .skill-card-icon::after{ border-color:rgba(53,208,255,.5); }
+=======
+.skill-card:nth-child(2) .skill-card-icon::after{ border-color:rgba(16,185,129,.4); }
+.skill-card:nth-child(3) .skill-card-icon::after{ border-color:rgba(245,158,11,.4); }
+.skill-card:nth-child(4) .skill-card-icon::after{ border-color:rgba(53,208,255,.5); }
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 /* ---------- حركة دخول خفيفة للأقسام ---------- */
 .spec-hero-box, .info-card, .skill-card, .roadmap-stop{
@@ -165,6 +183,7 @@
 @media (prefers-reduced-motion:reduce){
   .spec-hero-box, .info-card, .skill-card, .roadmap-stop{ animation:none; }
 }
+<<<<<<< HEAD
 
 /* ---------- إضافات صغيرة لدعم الحقول الديناميكية (نبذة) ---------- */
 .spec-overview{
@@ -175,6 +194,8 @@
   padding:18px 22px; font-size:13.5px; line-height:1.9; color:var(--gray,#64748b);
   position:relative;
 }
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 </style>
 </head>
 <body>
@@ -205,10 +226,15 @@
     </div>
 
     <div class="spec-hero-stats">
+<<<<<<< HEAD
       <div class="spec-stat-box"><b id="statDuration">4 سنوات</b><span>مدة الدراسة</span></div>
       <div class="spec-stat-box"><b id="statAdmissionRate">70%</b><span>نسبة القبول</span></div>
       <div class="spec-stat-box"><b id="statBranch">علمي</b><span>الفرع الدراسي المطلوب</span></div>
       <div class="spec-stat-box"><b id="statScholarship">25%</b><span>نسبة المنحة</span></div>
+=======
+      <div class="spec-stat-box"><b>4 سنوات</b><span>مدة الدراسة</span></div>
+      <div class="spec-stat-box"><b>2,500$</b><span>متوسط الراتب الشهري المتوقع</span></div>
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       <div class="gauge-box">
         <div class="gauge-wrap">
           <svg viewBox="0 0 112 112">
@@ -289,6 +315,33 @@
   </div>
 </div>
 
+<!-- ======================= ROADMAP (جديد) ======================= -->
+<div class="roadmap-section">
+  <h2>مسارك بعد الالتحاق بالتخصص</h2>
+  <div class="roadmap-track">
+    <div class="roadmap-stop">
+      <div class="roadmap-dot">1</div>
+      <h4>السنة الأولى والثانية</h4>
+      <p>أساسيات البرمجة والرياضيات ومبادئ علوم الحاسوب.</p>
+    </div>
+    <div class="roadmap-stop">
+      <div class="roadmap-dot">2</div>
+      <h4>السنة الثالثة</h4>
+      <p>تخصص أعمق: أنظمة، شبكات، قواعد بيانات، ومشاريع تطبيقية.</p>
+    </div>
+    <div class="roadmap-stop">
+      <div class="roadmap-dot">3</div>
+      <h4>التدريب العملي</h4>
+      <p>تدريب ميداني بشركة تقنية لبناء خبرة حقيقية بسوق العمل.</p>
+    </div>
+    <div class="roadmap-stop">
+      <div class="roadmap-dot">✓</div>
+      <h4>التخرج وسوق العمل</h4>
+      <p>البدء بأول وظيفة أو مشروع خاص بمجال البرمجة والتقنية.</p>
+    </div>
+  </div>
+</div>
+
 <!-- ======================= SKILLS ======================= -->
 <div class="spec-section">
   <h2>المهارات والتعليم الأساسي</h2>
@@ -328,13 +381,19 @@
 <div class="spec-cta">
   <div class="spec-cta-box">
     <p>مش متأكد/ة إذا هاد التخصص مناسب إلك؟ خدي استبيانك الذكي واعرفي نسبة توافقك بدقة.</p>
+<<<<<<< HEAD
     <a href="../fronted/quiz.html" class="btn-start-quiz">
 أعد  الاختبار الذكي 
+=======
+    <a href="quiz.html" class="btn-start-quiz">
+      ابدأ الاختبار الذكي
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
     </a>
   </div>
 </div>
 
+<<<<<<< HEAD
 <!-- ======================= نافذة منبثقة: نبذة عن التخصص ======================= -->
 <div class="plan-modal-overlay" id="overviewModalOverlay">
   <div class="plan-modal" role="dialog" aria-modal="true" aria-labelledby="overviewModalTitle">
@@ -400,10 +459,13 @@
   </div>
 </div>
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 <!-- ======================= FOOTER ======================= -->
 <script src="../js/footer-index.js"></script>
 
 <script>
+<<<<<<< HEAD
 /* =========================================================
    💬 التحكم بالنافذة المنبثقة لعرض الخطة الدراسية
    شغّالة دايمًا (حتى بصفحة المثال الافتراضي) بغض النظر عن
@@ -580,6 +642,8 @@
 
 })();
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 /* تعبئة حلقة نسبة التوافق بشكل متحرك — رقم 94% نفس القيمة الأصلية بالصفحة.
    لو التوافق جاي من الـ API مستقبلاً، بس بدّلي قيمة matchPercent هون. */
 (function animateGauge(){

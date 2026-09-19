@@ -74,10 +74,16 @@ body {
    Relies on .header-spacer (from header.css) to push this
    section below the fixed header — no extra padding-top here.
    ========================================================= */
+<<<<<<< HEAD
 .uni-hero {
     min-height: 100vh;
     padding-top: var(--header-height, 96px);
     box-sizing: border-box;
+=======
+
+.uni-hero {
+    min-height: calc(100vh - var(--header-height, 96px));
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
     position: relative;
 
@@ -236,6 +242,7 @@ body {
 }
 
 
+<<<<<<< HEAD
 
 
 
@@ -295,6 +302,8 @@ body {
 
 
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 /* =========================================================
    HERO CONTENT
    ========================================================= */
@@ -1896,11 +1905,15 @@ body {
         font-size: 10px;
     }
 }
+<<<<<<< HEAD
 @media (max-width: 850px) {
     .hero-floating-logo {
         display: none;
     }
 }
+=======
+
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 /* =========================================================
    CAROUSEL BUTTONS

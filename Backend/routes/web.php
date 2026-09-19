@@ -11,6 +11,7 @@ use App\Http\Controllers\University\UniversitydashboardController;
 use App\Http\Controllers\University\DeanshipFacultyController;
 use App\Http\Controllers\University\MajorController;
 use App\Http\Controllers\University\ScholarshipController;
+<<<<<<< HEAD
 use App\Http\Controllers\ScholarshipController as PublicScholarshipController;
 use App\Http\Controllers\University\BrowseDeanshipsController;
 use App\Http\Controllers\University\StudyPlanController;
@@ -22,6 +23,8 @@ use App\Http\Controllers\StudentProfileController;
 use App\Http\Controllers\StudentSettingsController;
 use App\Http\Controllers\StudentEnrolledCoursesController;
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -34,6 +37,7 @@ Route::post('/logout', function () { Auth::logout(); return redirect('/'); })->n
 Route::get('/quiz', function () { return view('pages.quiz'); })->name('pages.quiz');
 Route::get('/results', function () { return view('pages.results'); })->name('pages.results');
 Route::get('/study-plan', function () { return view('pages.study-plan'); })->name('pages.study-plan');
+<<<<<<< HEAD
 Route::get('/universities', [HomeController::class, 'universities'])->name('universities.index');
 Route::get('/universities/{university}', [HomeController::class, 'showUniversity'])->name('universities.show');
 Route::get('/majors/{major}', [HomeController::class, 'showMajor'])->name('majors.show');
@@ -53,6 +57,14 @@ Route::middleware('auth')->group(function () {
     Route::put('/settings/password', [StudentSettingsController::class, 'updatePassword'])->name('student.settings.password');
     Route::get('/favorites', function () { return view('pages.favorites'); })->name('pages.favorites');
     Route::get('/student/study-plan/enrolled', [StudentEnrolledCoursesController::class, 'index'])->name('student.study-plan.enrolled');
+=======
+
+Route::middleware('auth')->group(function () {
+    Route::get('/student/questionnaire', function () { return view('pages.quiz'); });
+    Route::get('/profile', function () { return view('pages.profile'); })->name('pages.profile');
+    Route::get('/settings', function () { return view('pages.student-settings'); })->name('pages.settings');
+    Route::get('/favorites', function () { return view('pages.favorites'); })->name('pages.favorites');
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
@@ -70,6 +82,7 @@ Route::middleware(['auth', 'university'])->prefix('university')->group(function 
     Route::post('/Majors', [MajorController::class, 'store'])->name('university.Majors.store');
     Route::put('/Majors/{major}', [MajorController::class, 'update'])->name('university.Majors.update');
     Route::delete('/Majors/{major}', [MajorController::class, 'destroy'])->name('university.Majors.destroy');
+<<<<<<< HEAD
 
     Route::get('/browse-deanships', [BrowseDeanshipsController::class, 'index'])
     ->name('university.browse-deanships');
@@ -101,4 +114,18 @@ Route::middleware(['auth', 'student'])->prefix('student')->group(function () {
     // API لحفظ وإزالة المواد
     Route::post('/courses/enroll', [StudentCourseController::class, 'enroll'])->name('student.courses.enroll');
     Route::post('/courses/unenroll', [StudentCourseController::class, 'unenroll'])->name('student.courses.unenroll');
+=======
+    Route::get('/Scholarships', [ScholarshipController::class, 'Scholarships'])->name('university.Scholarships');
+    Route::get('/Scholarships/create', [ScholarshipController::class, 'create'])->name('university.Scholarships.create');
+    Route::post('/Scholarships', [ScholarshipController::class, 'store'])->name('university.Scholarships.store');
+    Route::get('/Scholarships/{scholarship}/edit', [ScholarshipController::class, 'edit'])->name('university.Scholarships.edit');
+    Route::put('/Scholarships/{scholarship}', [ScholarshipController::class, 'update'])->name('university.Scholarships.update');
+    Route::delete('/Scholarships/{scholarship}', [ScholarshipController::class, 'destroy'])->name('university.Scholarships.destroy');
+
+
+});
+
+Route::middleware(['auth', 'student'])->prefix('student')->group(function () {
+    Route::get('/dashboard', function () { return view('student.dashboard'); })->name('student.dashboard');
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 });

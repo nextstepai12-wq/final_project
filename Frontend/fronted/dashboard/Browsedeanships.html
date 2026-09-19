@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../../css/dashboardcss/programs.css">
   <link rel="stylesheet" href="../../css/dashboardcss/browsedeanships.css">
 
+<<<<<<< HEAD
   <style>
     /* =========================================================
        فلتر الكلية + البحث عن العمادة
@@ -402,6 +403,8 @@
     }
   </style>
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 </head>
 <body>
 
@@ -421,6 +424,7 @@
     <div class="admin-page-head">
       <div>
         <h1>استعراض العمادات والتخصصات</h1>
+<<<<<<< HEAD
         <p id="pageSubtitle">تصفّحي كل العمادات المسجّلة، ادخلي على أي عمادة لعرض تخصصاتها، وبضغطة وحدة شوفي الخطة الدراسية الكاملة لأي تخصص.</p>
       </div>
     </div>
@@ -431,6 +435,12 @@
       هذه الجامعة لا تستخدم مستوى الكليات، يتم عرض العمادات المستقلة فقط.
     </div>
 
+=======
+        <p>تصفّحي كل العمادات المسجّلة، ادخلي على أي عمادة لعرض تخصصاتها، وبضغطة وحدة شوفي الخطة الدراسية الكاملة لأي تخصص.</p>
+      </div>
+    </div>
+
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     <!-- ====== STEPPER (عرض فقط) ====== -->
     <div class="admin-steps" id="stepsRow">
       <button type="button" class="admin-step-card active" data-step="1" id="stepBtn1">
@@ -457,6 +467,7 @@
 
       <div class="admin-panel">
 
+<<<<<<< HEAD
         <div class="deanship-filters" id="deanshipFilters">
 
           <!-- البحث عن العمادة -->
@@ -489,6 +500,14 @@
             </svg>
           </div>
 
+=======
+        <div class="browse-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.3-4.3"/>
+          </svg>
+          <input type="text" id="deanshipSearchInput" placeholder="ابحثي عن عمادة...">
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
         </div>
 
         <div class="deanship-grid" id="deanshipGrid"><!-- يتم تعبئتها بـ JS --></div>
@@ -555,6 +574,7 @@
 
         <div class="plan-stats" id="planStats"><!-- يتم تعبئتها بـ JS --></div>
 
+<<<<<<< HEAD
         <!-- نبذة عن التخصص (Overview) -->
         <div class="plan-goals" id="planGoals"></div>
 
@@ -577,11 +597,16 @@
         </div>
 
         <!-- المهارات المستهدفة (AI Tags) -->
+=======
+        <div class="plan-goals" id="planGoals"></div>
+
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
         <div class="plan-skills-block" id="planSkillsBlock" hidden>
           <h3 class="plan-skills-title">المهارات المستهدفة</h3>
           <div class="plan-skills-chips" id="planSkillsChips"></div>
         </div>
 
+<<<<<<< HEAD
         <!-- المسارات المهنية (سوق العمل - AI Tags) -->
         <div class="plan-skills-block" id="planCareerPathsBlock" hidden>
           <h3 class="plan-skills-title">المسارات المهنية (سوق العمل)</h3>
@@ -645,6 +670,8 @@
           </div>
         </div>
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
         <div id="planSemesters"><!-- يتم تعبئتها بـ JS --></div>
 
       </div>
@@ -664,6 +691,7 @@
   </div>
 </div>
 
+<<<<<<< HEAD
 <!-- ======================= COURSE MODAL (عرض / تعديل مادة) ======================= -->
 <div class="app-modal-overlay" id="courseModalOverlay">
   <div class="course-modal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
@@ -717,11 +745,14 @@
   </div>
 </div>
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 <!-- ======================= SCRIPTS ======================= -->
 <script>
 (function () {
   'use strict';
 
+<<<<<<< HEAD
   /* ============================================================
      تحديد حالة الجامعة (نفس منطق add-program.html)
   ============================================================= */
@@ -730,6 +761,8 @@
       ? window.NEXTSTEP_UNIVERSITY_HAS_COLLEGES
       : localStorage.getItem('nextstep_university_has_colleges') !== 'true';     /////////////////////////////
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   const USE_MOCK_DATA = true;
 
   /* ============================================================
@@ -768,6 +801,7 @@
     modalOverlay.classList.add('is-open');
   }
 
+<<<<<<< HEAD
   function openConfirmModal({ type = 'error', title = '', message = '', confirmText = 'تأكيد', cancelText = 'إلغاء', onConfirm }) {
     modalIcon.className = 'app-modal-icon ' + type;
     modalIcon.innerHTML = MODAL_ICONS[type] || MODAL_ICONS.info;
@@ -796,11 +830,14 @@
     modalOverlay.classList.add('is-open');
   }
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   modalOverlay.addEventListener('click', function (e) {
     if (e.target === modalOverlay) closeModal();
   });
 
   /* ============================================================
+<<<<<<< HEAD
      COURSE MODAL — عرض/تعديل مادة
   ============================================================= */
   const courseModalOverlay = document.getElementById('courseModalOverlay');
@@ -1091,6 +1128,20 @@
 
   /* ============================================================
      MOCK DATA — التخصصات لكل عمادة
+=======
+     MOCK DATA — العمادات
+  ============================================================= */
+  const MOCK_DEANSHIPS = [
+    { id: 1, name: 'عمادة كلية الهندسة وتكنولوجيا المعلومات', dean_name: 'د. أحمد العلي', code: 'ENG' },
+    { id: 2, name: 'عمادة كلية العلوم', dean_name: 'د. سلمى خليل', code: 'SCI' },
+    { id: 3, name: 'عمادة كلية الطب', dean_name: 'د. ياسر حمدان', code: 'MED' },
+    { id: 4, name: 'عمادة كلية الأعمال والاقتصاد', dean_name: 'د. ريم صالح', code: 'BUS' },
+    { id: 5, name: 'عمادة كلية الآداب', dean_name: 'د. مازن أبو دية', code: 'ART' }
+  ];
+
+  /* ============================================================
+     MOCK DATA — التخصصات لكل عمادة (بيانات إضافية: درجة، مدة، ساعات)
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   ============================================================= */
   const MOCK_MAJORS_BY_DEANSHIP = {
     1: [
@@ -1123,6 +1174,7 @@
       { id: 502, name: 'اللغة الإنجليزية', degree: 'بكالوريوس', duration_years: 4, hasPlan: true },
       { id: 503, name: 'تأهيل ذوي الإعاقة', degree: 'بكالوريوس', duration_years: 4, hasPlan: false },
       { id: 504, name: 'علم النفس', degree: 'بكالوريوس', duration_years: 4, hasPlan: true }
+<<<<<<< HEAD
     ],
     6: [
       { id: 601, name: 'علوم البيانات', degree: 'بكالوريوس', duration_years: 4, hasPlan: true },
@@ -1205,6 +1257,11 @@
     return Array.from(byId.values());
   }
 
+=======
+    ]
+  };
+
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   const COURSE_TOPICS = [
     'مبادئ', 'أساسيات', 'مقدمة في', 'نظريات', 'تطبيقات', 'مهارات', 'ورشة عمل في',
     'إدارة', 'تحليل', 'تصميم', 'مشروع في', 'قضايا معاصرة في'
@@ -1214,11 +1271,23 @@
     'اللغة الإنجليزية', 'مهارات الحاسوب', 'التربية الوطنية', 'مهارات الاتصال', 'الإحصاء العام'
   ];
 
+<<<<<<< HEAD
+=======
+  // مهارات مستهدفة عامة — نفس المهارات يلي بيقترحها الـ AI بصفحة إضافة تخصص،
+  // بتنعرض هون كنتيجة نهائية بعد ما تُراجع وتُعتمد من الإدارة
+  const TARGET_SKILLS_POOL = [
+    'التفكير التحليلي', 'حل المشكلات', 'العمل ضمن فريق',
+    'إدارة الوقت', 'التواصل الفعّال', 'التفكير النقدي',
+    'إدارة المشاريع', 'مهارات البحث العلمي'
+  ];
+
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   /* ============================================================
      STATE
   ============================================================= */
   let currentDeanship = null;
   let currentMajor = null;
+<<<<<<< HEAD
   let currentPlan = null;
   let selectedAcademicYear = 'all';
   let selectedVersionYear = 'all';
@@ -1250,6 +1319,8 @@
       }
     }
   }
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
   /* ============================================================
      TRAIL (Breadcrumb)
@@ -1307,6 +1378,7 @@
   };
 
   function goToStep(step) {
+<<<<<<< HEAD
     if (step >= 2 && !currentDeanship) {
       openModal({
         type: 'info',
@@ -1324,6 +1396,10 @@
       });
       return;
     }
+=======
+    if (step >= 2 && !currentDeanship) return;
+    if (step >= 3 && !currentMajor) return;
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
     Object.keys(stepSections).forEach(k => {
       stepSections[k].classList.toggle('active', Number(k) === step);
@@ -1338,7 +1414,11 @@
 
   stepButtons[1].addEventListener('click', () => goToStep(1));
   stepButtons[2].addEventListener('click', () => goToStep(2));
+<<<<<<< HEAD
   stepButtons[3].addEventListener('click', () => goToStep(3));
+=======
+  stepButtons[3].addEventListener('click', () => { if (currentMajor) goToStep(3); });
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
   /* ============================================================
      STEP 1 — RENDER DEANSHIPS
@@ -1346,10 +1426,15 @@
   const deanshipGrid = document.getElementById('deanshipGrid');
 
   function initials(name) {
+<<<<<<< HEAD
+=======
+    // ياخد أول حرفين من اسم العمادة بعد إزالة كلمة "عمادة"
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
     const clean = name.replace('عمادة', '').trim();
     return clean.slice(0, 2);
   }
 
+<<<<<<< HEAD
   const deanshipSearchInput = document.getElementById('deanshipSearchInput');
   const collegeFilter = document.getElementById('collegeFilter');
 
@@ -1413,12 +1498,28 @@
             : 'ما في عمادات مطابقة للفلاتر المحددة.'}
         </div>
       `;
+=======
+  function renderDeanships(filter) {
+    deanshipGrid.innerHTML = '';
+
+    const list = MOCK_DEANSHIPS.filter(d =>
+      !filter || d.name.includes(filter) || d.dean_name.includes(filter)
+    );
+
+    if (!list.length) {
+      deanshipGrid.innerHTML = '<p style="color:#6b6f80;font-size:13.5px;">ما في نتائج مطابقة لبحثك.</p>';
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       return;
     }
 
     list.forEach(d => {
+<<<<<<< HEAD
       const majorsCount = getProgramsByDeanship(d.id).length;
       const colorClass = 'c' + (((d.id - 1) % 5) + 1);
+=======
+      const majorsCount = (MOCK_MAJORS_BY_DEANSHIP[d.id] || []).length;
+      const colorClass = 'c' + (((d.id - 1) % 5) + 1); // يدوّر بين 5 تدرجات لونية معرّفة بالـ CSS
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
       const card = document.createElement('div');
       card.className = 'deanship-card';
@@ -1428,7 +1529,10 @@
           <div>
             <h4>${d.name}</h4>
             <div class="dean-name">${d.dean_name}</div>
+<<<<<<< HEAD
             ${d.college ? `<div style="font-size:11px;color:#9199ab;margin-top:4px;">${d.college}</div>` : ''}
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
           </div>
         </div>
         <div class="deanship-card-footer">
@@ -1438,12 +1542,16 @@
           </span>
         </div>
       `;
+<<<<<<< HEAD
 
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       card.addEventListener('click', () => selectDeanship(d));
       deanshipGrid.appendChild(card);
     });
   }
 
+<<<<<<< HEAD
   deanshipSearchInput.addEventListener('input', function () {
     renderDeanships(
       this.value,
@@ -1456,6 +1564,10 @@
       deanshipSearchInput.value,
       this.value
     );
+=======
+  document.getElementById('deanshipSearchInput').addEventListener('input', function () {
+    renderDeanships(this.value.trim());
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   });
 
   function selectDeanship(deanship) {
@@ -1474,7 +1586,11 @@
   function renderMajors() {
     majorGrid.innerHTML = '';
 
+<<<<<<< HEAD
     const majors = getProgramsByDeanship(currentDeanship.id);
+=======
+    const majors = MOCK_MAJORS_BY_DEANSHIP[currentDeanship.id] || [];
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
     if (!majors.length) {
       majorGrid.innerHTML = '<p style="color:#6b6f80;font-size:13.5px;">ما في تخصصات مضافة تحت هاي العمادة بعد.</p>';
@@ -1507,6 +1623,7 @@
   }
 
   /* ============================================================
+<<<<<<< HEAD
      STEP 3 — RENDER STUDY PLAN
   ============================================================= */
   const planStatsEl = document.getElementById('planStats');
@@ -1543,6 +1660,17 @@
     planExtraInfoBlockEl.hidden = true;
   }
 
+=======
+     STEP 3 — RENDER STUDY PLAN (بيانات وهمية مبنية على التخصص)
+  ============================================================= */
+  const planStatsEl = document.getElementById('planStats');
+  const planGoalsEl = document.getElementById('planGoals');
+  const planSkillsBlockEl = document.getElementById('planSkillsBlock');
+  const planSkillsChipsEl = document.getElementById('planSkillsChips');
+  const planSemestersEl = document.getElementById('planSemesters');
+
+  // توليد خطة دراسية وهمية ثابتة حسب رقم التخصص (نفس النتيجة كل مرة)
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   function seededRandom(seed) {
     let x = Math.sin(seed) * 10000;
     return x - Math.floor(x);
@@ -1551,6 +1679,11 @@
   function generateMockPlan(major) {
     const totalSemesters = major.duration_years * 2;
     const coursesPerSemester = 5;
+<<<<<<< HEAD
+=======
+    let totalCourses = 0;
+    let totalCreditHours = 0;
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
     const semesters = [];
 
@@ -1567,17 +1700,24 @@
           ? GENERIC_SUPPORT_COURSES[(s + c) % GENERIC_SUPPORT_COURSES.length]
           : `${topic} ${major.name}`;
 
+<<<<<<< HEAD
         courses.push({
           _uid: `${major.id}-${s}-${c}`,
           name,
           credit_hours: credit,
           code: `${101 + major.id}${s}${c}`
         });
+=======
+        courses.push({ name, credit_hours: credit, code: `${101 + major.id}${s}${c}` });
+        totalCourses++;
+        totalCreditHours += credit;
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       }
 
       semesters.push({ number: s, courses });
     }
 
+<<<<<<< HEAD
     return { semesters, totalCourses: 0, totalCreditHours: 0 };
   }
 
@@ -1860,12 +2000,16 @@
     } else {
       planSemestersHeadEl.hidden = false;
     }
+=======
+    return { semesters, totalCourses, totalCreditHours };
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   }
 
   function renderPlan() {
     const major = currentMajor;
     const deanship = currentDeanship;
 
+<<<<<<< HEAD
     document.getElementById('planMajorName').textContent = major.name || '—';
     document.getElementById('planMajorSub').textContent =
       `${deanship.name} • ${major.degree || '—'} • مدة الدراسة ${major.duration_years || '—'} سنوات`;
@@ -1946,10 +2090,29 @@
       toggleFiltersVisibility();
       renderSemesterBlocks();
 
+=======
+    document.getElementById('planMajorName').textContent = major.name;
+    document.getElementById('planMajorSub').textContent =
+      `${deanship.name} • ${major.degree} • مدة الدراسة ${major.duration_years} سنوات`;
+
+    // إذا التخصص ما إله خطة مرفوعة بعد
+    planSemestersEl.innerHTML = '';
+    planSkillsBlockEl.hidden = true;
+    if (!major.hasPlan) {
+      planStatsEl.innerHTML = '';
+      planGoalsEl.style.display = 'none';
+      planSemestersEl.innerHTML = `
+        <div class="empty-plan-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
+          ما تم رفع خطة دراسية لهذا التخصص بعد. ارفعيها من صفحة "تحديث الخطط الدراسية".
+        </div>
+      `;
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       return;
     }
 
     planGoalsEl.style.display = 'block';
+<<<<<<< HEAD
     currentPlan = generateMockPlan(major);
     recalcPlanTotals();
     renderPlanStats();
@@ -1969,6 +2132,70 @@
     
     toggleFiltersVisibility();
     renderSemesterBlocks();
+=======
+
+    const plan = generateMockPlan(major);
+
+    // مهارات مستهدفة ثابتة لكل تخصص (بنفس منطق seededRandom عشان تضل ثابتة كل مرة)
+    const skillsCount = 4;
+    const majorSkills = [];
+    for (let i = 0; i < skillsCount; i++) {
+      const idx = Math.floor(seededRandom(major.id * 7 + i) * TARGET_SKILLS_POOL.length);
+      const skill = TARGET_SKILLS_POOL[idx];
+      if (!majorSkills.includes(skill)) majorSkills.push(skill);
+    }
+
+    if (majorSkills.length) {
+      planSkillsBlockEl.hidden = false;
+      planSkillsChipsEl.innerHTML = majorSkills.map(s => `
+        <span class="plan-skill-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+          ${s}
+        </span>
+      `).join('');
+    }
+
+    planStatsEl.innerHTML = `
+      <div class="plan-stat"><strong>${major.duration_years}</strong><span>سنوات الدراسة</span></div>
+      <div class="plan-stat"><strong>${plan.semesters.length}</strong><span>عدد الفصول</span></div>
+      <div class="plan-stat"><strong>${plan.totalCourses}</strong><span>عدد المواد</span></div>
+      <div class="plan-stat"><strong>${plan.totalCreditHours}</strong><span>الساعات المعتمدة</span></div>
+    `;
+
+    planGoalsEl.innerHTML = `
+      <strong>نبذة عن التخصص</strong>
+      يهدف تخصص ${major.name} في ${deanship.name} إلى إعداد خريجين مؤهلين علمياً وعملياً،
+      قادرين على المنافسة بسوق العمل المحلي والإقليمي، من خلال خطة دراسية متوازنة بين
+      المواد التخصصية والمهارات العملية على مدار ${major.duration_years} سنوات دراسية.
+    `;
+
+    plan.semesters.forEach(sem => {
+      const block = document.createElement('div');
+      block.className = 'semester-block';
+      block.innerHTML = `
+        <h3><span class="sem-num">${sem.number}</span> الفصل الدراسي ${sem.number}</h3>
+        <table class="semester-table">
+          <thead>
+            <tr>
+              <th>رمز المادة</th>
+              <th>اسم المادة</th>
+              <th>الساعات المعتمدة</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sem.courses.map(c => `
+              <tr>
+                <td>${c.code}</td>
+                <td>${c.name}</td>
+                <td>${c.credit_hours}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      planSemestersEl.appendChild(block);
+    });
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
   }
 
   document.getElementById('editMajorBtn').addEventListener('click', function () {
@@ -1980,6 +2207,7 @@
   });
 
   document.getElementById('planDownloadBtn').addEventListener('click', function () {
+<<<<<<< HEAD
     if (!currentMajor) return;
 
     goToStep(3);
@@ -2012,10 +2240,18 @@
         type: 'error',
         title: 'عمادة غير متاحة',
         message: 'هذه العمادة تابعة لكلية، والجامعة حالياً في وضع "بدون كليات". يرجى التواصل مع المدير لتعديل الإعدادات.'
+=======
+    if (USE_MOCK_DATA) {
+      openModal({
+        type: 'info',
+        title: 'عرض الملف الأصلي',
+        message: 'هاي محاكاة محلية بدون باك اند — بالنسخة الحقيقية رح يفتح ملف PDF/Excel اللي رفعته الإدارة لهذا التخصص.'
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
       });
       return;
     }
 
+<<<<<<< HEAD
     selectDeanship(deanship);
 
     if (!majorParam) return;
@@ -2037,10 +2273,16 @@
       pageHead.insertAdjacentElement('afterend', banner);
     }
   }
+=======
+    // TODO: ربط الباك اند الحقيقي هنا
+    // window.open(`${API_BASE_URL}/majors/${currentMajor.id}/plan-file`, '_blank');
+  });
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
   /* ============================================================
      INIT
   ============================================================= */
+<<<<<<< HEAD
   // 1. تطبيق إخفاء/إظهار فلتر الكلية حسب حالة الجامعة
   toggleCollegeFilter();
 
@@ -2056,6 +2298,11 @@
   // 5. تهيئة من الـ URL (إذا وجد)
   initFromUrl();
 
+=======
+  renderDeanships('');
+  renderTrail();
+
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 })();
 </script>
 

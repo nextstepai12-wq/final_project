@@ -23,8 +23,13 @@ body {
   margin: 96px 243px;
 }
 .plan-inner {
+<<<<<<< HEAD
   width: 940px;
     margin: 93px 215px;
+=======
+ max-width: 871px;
+  margin: 93px 215px;
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 
 .plan-head {
@@ -32,7 +37,11 @@ body {
   background: var(--white);
   padding: 24px 28px;
   border-radius: 20px;
+<<<<<<< HEAD
 width: 916px;
+=======
+
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 .plan-eyebrow {
   display: inline-flex;
@@ -210,9 +219,13 @@ width: 916px;
   border: 1px solid var(--border, #E4ECF4);
   border-radius: 16px;
   padding: 22px;
+<<<<<<< HEAD
 
  width: 511px;
 
+=======
+  overflow-x: auto;
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 .semesters-grid {
   display: grid;
@@ -235,7 +248,10 @@ width: 916px;
   padding: 9px 0;
   border-bottom: 1px dashed var(--border, #E4ECF4);
   font-size: 16px;
+<<<<<<< HEAD
   gap: 129px;
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 .course-row:last-child {
   border-bottom: none;
@@ -243,7 +259,10 @@ width: 916px;
 .course-name {
   color: var(--ink, #1B2733);
   font-weight: 600;
+<<<<<<< HEAD
   width: 141px;
+=======
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }
 .course-meta {
   display: flex;
@@ -1278,5 +1297,9 @@ font-size: 16px;
   pointer-events: none;
 }
 .course-row{
+<<<<<<< HEAD
  gap: 129px;
+=======
+  gap: 232px;
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 }

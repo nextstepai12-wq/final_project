@@ -19,10 +19,32 @@
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
 </head>
 
+<<<<<<< HEAD
 <body>
 
 <!-- ======================= HEADER ======================= -->
 @include('partials.navbar') <!-- Assuming this exists from app layout -->
+=======
+@section('css')
+<link href="{{ asset('Front_end/css/signup.css') }}" rel="stylesheet">
+<style>
+  .text-danger { color: #e3342f; font-size: 12px; margin-top: 5px; }
+  .alert-danger { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 14px; }
+</style>
+@endsection
+
+@section('content')
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <img src="{{ asset('Front_end/assets/logo.png') }}" alt="NextStep AI" class="brand-logo" style="width:38px;">
+      <div class="brand-text">NextStep <span>AI</span></div>
+    </div>
+    <div class="auth-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
+      حساب طالب
+    </div>
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
 
 <!-- BACKGROUND -->
 <div class="auth-bg">

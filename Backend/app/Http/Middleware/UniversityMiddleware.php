@@ -15,6 +15,7 @@ class UniversityMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+<<<<<<< HEAD
         if (!auth()->check()) {
             return redirect()->route('login');
         }
@@ -33,3 +34,14 @@ class UniversityMiddleware
         return $next($request);
     }
 }
+=======
+          if(!auth()->check()){
+            return redirect()->route('login');
+        }
+        if(auth()->user()->role !== "university"){
+            abort(403, 'انت غير مصرح للدخول');
+        }
+        return $next($request);
+    }
+}
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
