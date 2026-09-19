@@ -92,10 +92,10 @@ body {
    4. السايدبار الموحد (Sidebar) لصفحات الطالب (مطابق تماماً للوحة الطالب)
    -------------------------------------------------------------------------- */
 .sidebar {
-  background: #FFFFFF !important;
-  border-radius: 16px !important;
-  border: 1px solid var(--brand-border) !important;
-  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.05) !important;
+  background: var(--white, #FFFFFF) !important;
+  border-radius: var(--radius, 14px) !important;
+  border: 1px solid var(--border, #E4ECF4) !important;
+  box-shadow: var(--shadow, 0 4px 18px rgba(18, 54, 116, 0.06)) !important;
   padding: 18px 14px !important;
   position: sticky;
   top: 84px;
@@ -114,57 +114,59 @@ body {
 }
 
 .sidebar .group-label {
-  font-size: 11.5px !important;
+  font-size: 11px !important;
+  color: var(--gray, #6D7487) !important;
   font-weight: 700 !important;
-  color: var(--brand-text-light) !important;
-  letter-spacing: 0.5px;
-  padding: 8px 12px 6px !important;
-  text-transform: uppercase;
+  padding: 6px 10px 8px !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-family: var(--font-arabic, 'Cairo', sans-serif) !important;
 }
 
 .sidebar nav {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   margin-bottom: 14px;
 }
 
 .sidebar .nav-item {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 10px 14px !important;
+  gap: 10px;
+  padding: 10px 12px !important;
   border-radius: 10px !important;
   font-size: 14px !important;
-  font-weight: 600;
-  color: var(--brand-text-body) !important;
+  font-weight: 600 !important;
+  color: var(--dark, #1A2235) !important;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  font-family: var(--font-arabic, 'Cairo', sans-serif) !important;
 }
 
 .sidebar .nav-item svg {
   width: 18px;
   height: 18px;
-  color: var(--brand-text-muted);
+  color: var(--gray, #6D7487) !important;
   flex-shrink: 0;
   transition: color 0.2s ease;
 }
 
 .sidebar .nav-item:hover {
-  background: var(--brand-blue-soft) !important;
-  color: var(--brand-blue) !important;
-  transform: translateX(-2px);
+  background: var(--light-blue, #F2F6FF) !important;
+  color: var(--navy, #123674) !important;
+  transform: translateX(-3px);
 }
 
 .sidebar .nav-item:hover svg {
-  color: var(--brand-blue);
+  color: var(--blue, #2261FE) !important;
 }
 
 .sidebar .nav-item.active {
-  background: linear-gradient(135deg, #2261FE 0%, #173873 100%) !important;
+  background: var(--gradient-brand, linear-gradient(135deg, #2261FE 0%, #173873 100%)) !important;
   color: #FFFFFF !important;
   font-weight: 700 !important;
-  box-shadow: 0 4px 14px rgba(34, 97, 254, 0.25) !important;
+  box-shadow: 0 6px 16px rgba(34, 97, 254, 0.18) !important;
 }
 
 .sidebar .nav-item.active svg {
@@ -173,16 +175,22 @@ body {
 
 .sidebar hr {
   border: none;
-  border-top: 1px solid var(--brand-border-light);
-  margin: 10px 4px;
+  border-top: 1px solid var(--border, #E4ECF4);
+  margin: 10px 0;
 }
 
 .sidebar .nav-item.logout {
-  color: var(--brand-danger) !important;
+  color: var(--danger, #E15B5B) !important;
+  margin-top: 2px;
 }
 
 .sidebar .nav-item.logout svg {
-  color: var(--brand-danger) !important;
+  color: var(--danger, #E15B5B) !important;
+}
+
+.sidebar .nav-item.logout:hover {
+  background: #FEF2F2 !important;
+  color: #DC2626 !important;
 }
 
 /* --------------------------------------------------------------------------
