@@ -89,103 +89,102 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   4. السايدبار الموحد (Sidebar) لصفحات الطالب (مطابق تماماً للوحة الطالب)
+   4. القائمة الجانبية الموحدة لصفحات الطالب (Sidebar) — مطابقة تماماً لـ student-dashboard
    -------------------------------------------------------------------------- */
 .sidebar {
   background: var(--white, #FFFFFF) !important;
   border-radius: var(--radius, 14px) !important;
-  border: 1px solid var(--border, #E4ECF4) !important;
-  box-shadow: var(--shadow, 0 4px 18px rgba(18, 54, 116, 0.06)) !important;
-  padding: 18px 14px !important;
+  border: 1px solid var(--border-gray, #E4ECF4) !important;
+  box-shadow: var(--sidebar-shadow, 0 4px 18px rgba(23, 55, 107, 0.06)) !important;
+  padding: 20px 14px !important;
   position: sticky;
   top: 84px;
   height: 791px !important;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  transition: box-shadow 0.25s ease;
-  z-index: 10;
-  margin: 0 !important;
   width: 250px !important;
+  box-sizing: border-box !important;
+  transition: box-shadow 0.3s ease;
+  z-index: 10;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
 .sidebar:hover {
-  box-shadow: 0 8px 25px rgba(18, 54, 116, 0.08) !important;
+  box-shadow: var(--sidebar-shadow-hover, 0 8px 25px rgba(23, 55, 107, 0.08)) !important;
 }
 
 .sidebar .group-label {
-  font-size: 11px !important;
-  color: var(--gray, #6D7487) !important;
+  font-size: 16px !important;
+  color: var(--gray, #5B6B79) !important;
   font-weight: 700 !important;
-  padding: 6px 10px 8px !important;
-  letter-spacing: normal !important;
-  text-transform: none !important;
-  font-family: var(--font-arabic, 'Cairo', sans-serif) !important;
+  padding: 6px 12px 8px !important;
+  letter-spacing: 0.3px !important;
+  padding-bottom: 0px !important;
+  font-family: 'Cairo', sans-serif !important;
 }
 
 .sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-bottom: 14px;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin-bottom: 16px !important;
 }
 
 .sidebar .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px !important;
-  border-radius: 10px !important;
-  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
   font-weight: 600 !important;
-  color: var(--dark, #1A2235) !important;
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  font-family: var(--font-arabic, 'Cairo', sans-serif) !important;
+  color: var(--text-dark, #1F2937) !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  font-family: 'Cairo', sans-serif !important;
 }
 
 .sidebar .nav-item svg {
-  width: 18px;
-  height: 18px;
-  color: var(--gray, #6D7487) !important;
-  flex-shrink: 0;
-  transition: color 0.2s ease;
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--gray, #5B6B79) !important;
+  flex-shrink: 0 !important;
+  transition: color 0.2s ease !important;
 }
 
 .sidebar .nav-item:hover {
-  background: var(--light-blue, #F2F6FF) !important;
-  color: var(--navy, #123674) !important;
-  transform: translateX(-3px);
+  background: var(--blue-soft, rgba(47, 107, 255, 0.08)) !important;
+  color: var(--navy, #16233D) !important;
+  transform: translateX(-3px) !important;
 }
 
 .sidebar .nav-item:hover svg {
-  color: var(--blue, #2261FE) !important;
+  color: var(--blue, #2F6BFF) !important;
 }
 
 .sidebar .nav-item.active {
-  background: var(--gradient-brand, linear-gradient(135deg, #2261FE 0%, #173873 100%)) !important;
-  color: #FFFFFF !important;
+  background: linear-gradient(135deg, var(--blue, #2F6BFF), var(--navy, #16233D)) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(47, 107, 255, 0.2) !important;
   font-weight: 700 !important;
-  box-shadow: 0 6px 16px rgba(34, 97, 254, 0.18) !important;
 }
 
 .sidebar .nav-item.active svg {
-  color: #FFFFFF !important;
+  color: #fff !important;
 }
 
 .sidebar hr {
-  border: none;
-  border-top: 1px solid var(--border, #E4ECF4);
-  margin: 10px 0;
+  border: none !important;
+  border-top: 1px solid var(--border-gray, #E4ECF4) !important;
+  margin: 12px 6px !important;
 }
 
 .sidebar .nav-item.logout {
-  color: var(--danger, #E15B5B) !important;
+  color: var(--danger, #EF4444) !important;
   margin-top: 2px;
 }
 
 .sidebar .nav-item.logout svg {
-  color: var(--danger, #E15B5B) !important;
+  color: var(--danger, #EF4444) !important;
 }
 
 .sidebar .nav-item.logout:hover {
