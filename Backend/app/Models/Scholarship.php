@@ -16,7 +16,12 @@ class Scholarship extends Model
         'deanship_id',
         'major_id',
         'title',
+        'provider',
         'description',
+        'benefits',
+        'eligibility',
+        'documents',
+        'steps',
         'min_score',
         'max_score',
         'discount_percentage',
@@ -25,6 +30,7 @@ class Scholarship extends Model
         'deadline',
         'apply_url',
         'country',
+        'location',
         'is_external',
         'is_active',
     ];
@@ -35,6 +41,10 @@ class Scholarship extends Model
         'discount_percentage' => 'decimal:2',
         'is_active' => 'boolean',
         'is_external' => 'boolean',
+        'benefits' => 'array',
+        'eligibility' => 'array',
+        'documents' => 'array',
+        'steps' => 'array',
     ];
 
     public function university(): BelongsTo

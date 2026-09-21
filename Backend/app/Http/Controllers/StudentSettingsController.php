@@ -16,8 +16,8 @@ class StudentSettingsController extends Controller
     public function edit()
     {
         $user = Auth::user()->load('profile', 'academicInterests');
-        $interests = AcademicInterest::where('is_active', true)->orderBy('name')->get();
-        $branches = HighSchoolBranch::where('is_active', true)->orderBy('name')->get();
+        $interests = AcademicInterest::where('is_active', 'true')->orderBy('name')->get();
+        $branches = HighSchoolBranch::where('is_active', 'true')->orderBy('name')->get();
         $universities = University::orderBy('name')->get();
         $majors = Major::with(['faculty', 'deanship'])->orderBy('title')->get();
 
@@ -38,6 +38,7 @@ class StudentSettingsController extends Controller
             'high_school_score' => ['nullable', 'numeric', 'between:0,100'],
             'graduation_year' => ['nullable', 'integer', 'between:1900,2200'],
             'high_school_branch_id' => ['nullable', 'exists:high_school_branches,id'],
+            'preferred_degree_type' => ['nullable', Rule::in(['bachelor', 'diploma', 'not_sure'])],
             'current_university_id' => ['nullable', 'exists:universities,id'],
             'current_major_id' => ['nullable', 'exists:majors,id'],
             'academic_level' => ['nullable', 'string', 'max:50'],
@@ -60,6 +61,9 @@ class StudentSettingsController extends Controller
         $profile->high_school_score = $data['high_school_score'] ?? null;
         $profile->graduation_year = $data['graduation_year'] ?? null;
         $profile->high_school_branch_id = $data['high_school_branch_id'] ?? null;
+        if (isset($data['preferred_degree_type'])) {
+            $profile->preferred_degree_type = $data['preferred_degree_type'];
+        }
         $profile->current_university_id = $data['current_university_id'] ?? null;
         $profile->current_major_id = $data['current_major_id'] ?? null;
         $profile->academic_level = $data['academic_level'] ?? null;

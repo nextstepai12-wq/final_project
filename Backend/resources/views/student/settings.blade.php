@@ -12,14 +12,17 @@
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
   <link rel="stylesheet" href="{{ asset('css/home.css') }}">
   <link rel="stylesheet" href="{{ asset('css/student-settings.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/sidebar-student.css') }}">
 </head>
 <body>
 
-<script src="{{ asset('js/header-dashboard.js') }}"></script>
+@include('partials.navbar')
 
 @php
   $profile = $user->profile;
+  $studentType = $profile?->student_type === 'university_student' ? 'طالب جامعي' : 'طالب توجيهي';
+  $branchName = $profile?->highSchoolBranch?->name ?? $profile?->highSchoolBranch?->title;
+  $studentMajor = $profile?->currentMajor?->title ?? ($branchName ? 'طالب ' . $branchName : $studentType);
   $avatarUrl = $profile?->avatar_path ? asset('storage/' . $profile->avatar_path) : 'https://i.pravatar.cc/150?img=13';
 @endphp
 
@@ -71,6 +74,15 @@
                   <option value="" @selected(old('gender', $profile?->gender) === null)>اختر الجنس</option>
                   <option value="male" @selected(old('gender', $profile?->gender) === 'male')>ذكر</option>
                   <option value="female" @selected(old('gender', $profile?->gender) === 'female')>أنثى</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-group">
+              <label><span>تفضيل الدرجة العلمية</span>
+                <select name="preferred_degree_type">
+                  <option value="not_sure" @selected(old('preferred_degree_type', $profile?->preferred_degree_type ?? 'not_sure') === 'not_sure')>ليس لدي فكرة (الكل)</option>
+                  <option value="bachelor" @selected(old('preferred_degree_type', $profile?->preferred_degree_type) === 'bachelor')>بكالوريوس</option>
+                  <option value="diploma" @selected(old('preferred_degree_type', $profile?->preferred_degree_type) === 'diploma')>دبلوم</option>
                 </select>
               </label>
             </div>

@@ -34,6 +34,7 @@ Route::post('/logout', function () { Auth::logout(); return redirect('/'); })->n
 Route::get('/quiz', function () { return view('pages.quiz'); })->name('pages.quiz');
 Route::get('/results', function () { return view('pages.results'); })->name('pages.results');
 Route::get('/study-plan', function () { return view('pages.study-plan'); })->name('pages.study-plan');
+Route::get('/about', function () { return view('pages.about'); })->name('pages.about');
 Route::get('/universities', [HomeController::class, 'universities'])->name('universities.index');
 Route::get('/universities/{university}', [HomeController::class, 'showUniversity'])->name('universities.show');
 Route::get('/majors/{major}', [HomeController::class, 'showMajor'])->name('majors.show');

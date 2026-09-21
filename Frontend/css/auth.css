@@ -1041,8 +1041,8 @@ select.form-input:disabled {
 .nextstep-logo-img {
     position: relative;
     z-index: 7;
-    width: 1055px;
-    max-height: 1075px;
+    width: 175px;
+    max-height: 175px;
     height: auto;
     object-fit: contain;
     filter: drop-shadow(0 22px 16px rgba(23,56,115,.16));

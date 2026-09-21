@@ -185,14 +185,14 @@
                             @error('preferred_degree_type') <div style="color:#c62828;font-size:12px;margin-top:5px;">{{ $message }}</div> @enderror
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="age">العمر</label>
+                            <label class="form-label" for="birth_date">تاريخ الميلاد</label>
                             <div class="input-wrapper">
                                 <span class="input-icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                                 </span>
-                                <input type="number" class="form-input @error('age') is-invalid @enderror" id="age" name="age" value="{{ old('age') }}" placeholder="20" min="14" max="60">
+                                <input type="date" class="form-input @error('birth_date') is-invalid @enderror" id="birth_date" name="birth_date" value="{{ old('birth_date') }}">
                             </div>
-                            @error('age') <div style="color:#c62828;font-size:12px;margin-top:5px;">{{ $message }}</div> @enderror
+                            @error('birth_date') <div style="color:#c62828;font-size:12px;margin-top:5px;">{{ $message }}</div> @enderror
                         </div>
                     </div>
 

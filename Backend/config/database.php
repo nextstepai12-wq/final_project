@@ -99,6 +99,7 @@ return [
             'sslmode' => env('DB_SSLMODE', 'prefer'),
             'options' => [
                 PDO::ATTR_TIMEOUT => 60,
+                PDO::ATTR_EMULATE_PREPARES => true,
             ],
         ],
 

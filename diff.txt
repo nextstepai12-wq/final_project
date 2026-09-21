@@ -1,0 +1,348 @@
+--- 
++++ 
+@@ -9,18 +9,16 @@
+ 
+-<!-- CSS الخاص بالهيدر الأساسي (site-header, orbs, nav-inner...) -->
+-<link rel="stylesheet" href="../../css/header.css">
+-<!-- CSS الخاص بشعار الحساب + القائمة المنسدلة داخل الهيدر -->
+-<link rel="stylesheet" href="../../css/header-dashboard-account.css">
+-<!-- CSS الخاص بمحتوى لوحة الطالب -->
+- <link rel="stylesheet" href="../../css/student-profile.css">
+-<link rel="stylesheet" href="../../css/app.css">
+-<link rel="stylesheet" href="../../css/home.css">
+-<link rel="stylesheet" href="../../css/favorites.css">
+-<link rel="stylesheet" href="../../css/studentdashboard.css">
+-<link rel="stylesheet" href="../../css/sidebar-student.css">
++<!-- CSS الخاص بالهيدر واللوحة -->
++<link rel="stylesheet" href="{{ asset('css/header.css') }}">
++<link rel="stylesheet" href="{{ asset('css/header-dashboard-account.css') }}">
++<link rel="stylesheet" href="{{ asset('css/student-profile.css') }}">
++<link rel="stylesheet" href="{{ asset('css/app.css') }}">
++<link rel="stylesheet" href="{{ asset('css/home.css') }}">
++<link rel="stylesheet" href="{{ asset('css/favorites.css') }}">
++<link rel="stylesheet" href="{{ asset('css/studentdashboard.css') }}">
++<link rel="stylesheet" href="{{ asset('css/sidebar-student.css') }}">
+ </head>
+ <body>
+-  <script src="../../js/header-dashboard.js"></script>
+ 
+-<!-- الهيدر بيتكتب تلقائياً هون عن طريق header-dashboard.js -->
++@include('partials.navbar')
++
+ 
+@@ -29,55 +27,40 @@
+   <main class="main">
+-  <div class="welcome">
+-  <div class="welcome-badge">
+-    <span class="pulse-dot"></span> منصة ذكية مخصصة لك
+-  </div>
+- <h1>مرحباً،  أحمد</h1>  <p>اكتشف التخصص الأنسب لك، واستكشف الجامعات، واحصل على توصيات ذكية مبنية على شخصيتك ومهاراتك.</p>
+-</div>
++    <div class="welcome">
++      <div class="welcome-badge">
++        <span class="pulse-dot"></span> منصة ذكية مخصصة لك
++      </div>
++      <h1>مرحباً، {{ $studentData['name'] }}</h1>
++      <p>اكتشف التخصص الأنسب لك، واستكشف الجامعات، واحصل على توصيات ذكية مبنية على شخصيتك ومهاراتك.</p>
++    </div>
+ 
+     <!-- Suggested specializations -->
+-   <section class="card">
+-  <div class="card-head">
+-    <h2>التخصصات المقترحة لك</h2>
+-    <a href="#" class="link-btn">عرض الكل</a>
+-  </div>
+-  <div class="spec-grid">
+-    <!-- علوم الحاسوب -->
+-    <div class="spec-card bg-cs">
+-      <span class="rank">الأول</span>
+-      <span class="icon-circle">
+-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+-      </span>
+-      <h3>علوم الحاسوب</h3>
+-      <p>البرمجة، الذكاء الاصطناعي، تحليل البيانات، وتطوير الأنظمة الذكية.</p>
+-            <div class="cta"> 
+-              <a href="../specialization-detail.html" >  اكتشف التخصص</a>
+-            </div>
+-    </div>
+-
+-    <!-- هندسة البرمجيات -->
+-    <div class="spec-card bg-se">
+-      <span class="rank">الثاني</span>
+-      <span class="icon-circle">
+-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l-5 8 5 8M16 4l5 8-5 8"/></svg>
+-      </span>
+-      <h3>هندسة البرمجيات</h3>
+-      <p>تصميم وتطوير البرمجيات، إدارة المشاريع التقنية، وهندسة النظم.</p>
+-    <div class="cta"> 
+-              <a href="../specialization-detail.html" >  اكتشف التخصص</a>
+-            </div>    </div>
+-
+-    <!-- الأمن السيبراني -->
+-    <div class="spec-card bg-cyber">
+-      <span class="rank">الثالث</span>
+-      <span class="icon-circle">
+-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+-      </span>
+-      <h3>الأمن السيبراني</h3>
+-      <p>حماية الأنظمة والشبكات، تحليل المخاطر، والتحقيق الرقمي.</p>
+-    <div class="cta"> 
+-              <a href="../specialization-detail.html" >  اكتشف التخصص</a>
+-            </div>    </div>
+-  </div>
+-  <!-- ... بقية الـ why-box كما هي ... -->
+-</section>
++    <section class="card">
++      <div class="card-head">
++        <h2>التخصصات المقترحة لك</h2>
++        <a href="{{ $hasCompletedQuiz ? url('/results') : route('pages.quiz') }}" class="link-btn">
++          {{ $hasCompletedQuiz ? 'عرض الكل' : 'إجراء الاختبار' }}
++        </a>
++      </div>
++      <div class="spec-grid">
++        @foreach ($suggestedSpecializations as $spec)
++        <div class="spec-card {{ $spec['bg_class'] }}">
++          <span class="rank">{{ $spec['rank'] }}</span>
++          <span class="icon-circle">
++            @if ($loop->index == 0)
++              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
++            @elseif ($loop->index == 1)
++              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l-5 8 5 8M16 4l5 8-5 8"/></svg>
++            @else
++              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
++            @endif
++          </span>
++          <h3>{{ $spec['title'] }}</h3>
++          <p>{{ $spec['description'] }}</p>
++          <div class="cta">
++            <a href="{{ $spec['detail_url'] }}" style="color: inherit; text-decoration: none;">اكتشف التخصص</a>
++          </div>
++        </div>
++        @endforeach
++      </div>
++    </section>
+ 
+@@ -87,26 +70,13 @@
+         <div class="card-head"><h2>أبعاد التقييم الستة</h2></div>
++        @foreach ($evaluationDimensions as $key => $dim)
+         <div class="bar-item">
+-          <div class="bar-top"><span>التحليلي</span><span class="pct">90%</span></div>
+-          <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
++          <div class="bar-top">
++            <span>{{ $dim['name'] }}</span>
++            <span class="pct">{{ $dim['percentage'] }}%</span>
++          </div>
++          <div class="bar-track">
++            <div class="bar-fill" style="width:{{ $dim['percentage'] }}%"></div>
++          </div>
+         </div>
+-        <div class="bar-item">
+-          <div class="bar-top"><span>التقني</span><span class="pct">85%</span></div>
+-          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+-        </div>
+-        <div class="bar-item">
+-          <div class="bar-top"><span>الإبداعي</span><span class="pct">78%</span></div>
+-          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+-        </div>
+-        <div class="bar-item">
+-          <div class="bar-top"><span>العملي</span><span class="pct">70%</span></div>
+-          <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+-        </div>
+-        <div class="bar-item">
+-          <div class="bar-top"><span>التواصلي</span><span class="pct">60%</span></div>
+-          <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+-        </div>
+-        <div class="bar-item">
+-          <div class="bar-top"><span>القيادي</span><span class="pct">55%</span></div>
+-          <div class="bar-track"><div class="bar-fill" style="width:55%"></div></div>
+-        </div>
++        @endforeach
+       </div>
+@@ -118,3 +88,4 @@
+             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg></span>
+-            <span class="lbl">الاسم</span><span class="val">أحمد محمد</span>
++            <span class="lbl">الاسم</span>
++            <span class="val">{{ $studentData['name'] }}</span>
+           </div>
+@@ -122,3 +93,4 @@
+             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16"/></svg></span>
+-            <span class="lbl">الفرع الدراسي</span><span class="val">علمي</span>
++            <span class="lbl">الفرع الدراسي</span>
++            <span class="val">{{ $academicProfile['high_school_branch_name'] }}</span>
+           </div>
+@@ -126,3 +98,4 @@
+             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>
+-            <span class="lbl">المعدل التراكمي</span><span class="val">91%</span>
++            <span class="lbl">المعدل التراكمي</span>
++            <span class="val">{{ $academicProfile['score_display'] }}</span>
+           </div>
+@@ -130,6 +103,7 @@
+             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
+-            <span class="lbl">سنة التخرج</span><span class="val">2026</span>
++            <span class="lbl">سنة التخرج</span>
++            <span class="val">{{ $academicProfile['graduation_year'] }}</span>
+           </div>
+         </div>
+-        <a href="../student/student-settings.html" class="edit-link">تعديل المعلومات</a>
++        <a href="{{ route('pages.settings') }}" class="edit-link">تعديل المعلومات</a>
+       </div>
+@@ -140,3 +114,3 @@
+               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+-              <div><span class="lbl">أخر تقييم مكتمل</span><span class="val">16 أغسطس 2026</span></div>
++              <div><span class="lbl">أخر تقييم مكتمل</span><span class="val">{{ $lastAssessmentDate ?? '—' }}</span></div>
+             </div>
+@@ -144,3 +118,3 @@
+               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
+-              <div><span class="lbl">تاريخ التسجيل</span><span class="val">10 يوليو 2026</span></div>
++              <div><span class="lbl">تاريخ التسجيل</span><span class="val">{{ $registrationDate ?? '—' }}</span></div>
+             </div>
+@@ -148,3 +122,3 @@
+               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
+-              <div><span class="lbl">تاريخ التسليم</span><span class="val">10 يوليو 2026</span></div>
++              <div><span class="lbl">تاريخ التسليم</span><span class="val">{{ $submissionDate ?? '—' }}</span></div>
+             </div>
+@@ -152,3 +126,3 @@
+               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></span>
+-              <div><span class="lbl">مستوى التقدم</span><span class="val" >متقدم</span></div>
++              <div><span class="lbl">مستوى التقدم</span><span class="val">{{ $progressLevel ?? '—' }}</span></div>
+             </div>
+@@ -165,8 +139,8 @@
+         <div class="txt">
+-          <h4>هل ترغب في إعادة التقييم؟</h4>
+-          <p>يمكنك إعادة الاختبار للحصول على توصيات جديدة، أو كرر إجاباتك على الحالة الحالية.</p>
++          <h4>هل ترغب في {{ $hasCompletedQuiz ? 'إعادة التقييم' : 'بدء التقييم الذكي' }}؟</h4>
++          <p>يمكنك إجراء الاختبار للحصول على توصيات دقيقة مبنية على شخصيتك ومعدلك.</p>
+         </div>
+       </div>
+-      <a href="../../fronted/quiz.html" class="btn-outline">
+-        إعادة التقييم الذكي
++      <a href="{{ route('pages.quiz') }}" class="btn-outline">
++        {{ $hasCompletedQuiz ? 'إعادة التقييم الذكي' : 'بدء التقييم الذكي' }}
+         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+@@ -176,96 +150,36 @@
+     <!-- Next steps -->
+-   <section class="card next-steps-card">
+-  <div class="card-head"><h2>خطواتك القادمة</h2></div>
+-  <div class="next-steps-grid">
+-    <div class="next-step-item">
+-      <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span>
+-      <h5>استكشف الجامعات</h5>
+-      <p>تصفح الجامعات التي تقدم تخصصك المفضل.</p>
+-      <a href="../universities.html" class="go">استكشاف ←</a>
+-    </div>
+-    <div class="next-step-item">
+-      <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg></span>
+-      <h5>اقرأ عن التخصصات</h5>
+-      <p>تعرف على تفاصيل كل تخصص ومستقبل العمل.</p>
+-      <a href="#" class="go">قراءة المزيد ←</a>
+-    </div>
+-    <div class="next-step-item">
+-      <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+-      <h5>تحدث مع المساعد الذكي</h5>
+-      <p>اسأل عن أي استفسار حول تخصصك ومستقبلك.</p>
+-      <a href="../../fronted/chatbot.html" class="go">ابدأ المحادثة ←</a>
+-    </div>
+-  </div>
+-</section>
++    <section class="card next-steps-card">
++      <div class="card-head"><h2>خطواتك القادمة</h2></div>
++      <div class="next-steps-grid">
++        <div class="next-step-item">
++          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span>
++          <h5>استكشف الجامعات</h5>
++          <p>تصفح الجامعات التي تقدم تخصصك المفضل.</p>
++          <a href="{{ route('universities.index') }}" class="go">استكشاف ←</a>
++        </div>
++        <div class="next-step-item">
++          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg></span>
++          <h5>اقرأ عن التخصصات</h5>
++          <p>تعرف على تفاصيل كل تخصص ومستقبل العمل.</p>
++          <a href="{{ route('universities.index') }}" class="go">قراءة المزيد ←</a>
++        </div>
++        <div class="next-step-item">
++          <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
++          <h5>تحدث مع المساعد الذكي</h5>
++          <p>اسأل عن أي استفسار حول تخصصك ومستقبلك.</p>
++          <a href="../chatbot.html" class="go">ابدأ المحادثة ←</a>
++        </div>
++      </div>
++    </section>
+   </main>
+ 
+-  <!-- ===== SIDEBAR ===== -->
+-    <aside class="sidebar">
+-    <div class="group-label">القائمة الرئيسية</div>
+-    <nav>
+-        <a href="../student/student-dashboard.html" class="nav-item">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+-            لوحة الطالب
+-        </a>
+-        <a href="../../fronted/student/course-modal.html" class="nav-item">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+-          التوصيات
+-        </a>
+-        <a href="../../fronted/quiz.html" class="nav-item">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+-            الاختيار الذكي
+-        </a>
+-        <a href="../universities.html" class="nav-item">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+-            الجامعات
+-        </a>
+-       
+-        <a href="../chatbot.html" class="nav-item">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+-            المساعد الذكي
+-        </a>
+-         <a href="../student/index.html" class="nav-item">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+-     المنح
+-        </a>
+-    </nav>
+-
+-    <div class="group-label">أدواتي</div>
+-    <nav>
+-        <a href="../../fronted/student/favorites.html" class="nav-item">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+-            المفضلة
+-        </a>
+-       
+-    </nav>
+-
+-    <div class="group-label">حسابي</div>
+-    <nav>
+-        <a href="../../fronted/student/student-profile.html" class="nav-item">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
+-            ملفي الشخصي
+-        </a>
+-       
+-        <a href="../../fronted/student/student-settings.html" class="nav-item">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
+-            الإعدادات
+-        </a>
+-        <hr>
+-        <a href="../../index.html" class="nav-item logout">
+-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+-            تسجيل الخروج
+-        </a>
+-    </nav>
+-</aside>
++  @include('partials.student-sidebar')
+ </div>
+ 
+-<!-- سكربت الهيدر يكتب الهيدر تلقائياً ويفعّل القائمة المنسدلة --><div class="floating-widgets">
+-  <!-- أيقونة المرشد الذكي -->
+-  <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+-    <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
++<div class="floating-widgets">
++  <a href="#" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
++    <img src="{{ asset('assets/chatbot.jpeg') }}" alt="المرشد الذكي" class="ai-guide-avatar">
+     <span class="tooltip">المرشد الذكي</span>
+-</a>
+   </a>
+ 
+-  <!-- أيقونة واتساب -->
+   <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
+@@ -279,2 +193,2 @@
+ </body>
+-</html>+</html>

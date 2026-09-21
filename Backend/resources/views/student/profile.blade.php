@@ -14,15 +14,17 @@
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <link rel="stylesheet" href="{{ asset('css/favorites.css') }}">
 <link rel="stylesheet" href="{{ asset('css/student-profile.css') }}">
+<link rel="stylesheet" href="{{ asset('css/sidebar-student.css') }}">
 </head>
 <body>
 
-<script src="{{ asset('js/header-dashboard.js') }}"></script>
+@include('partials.navbar')
 
 @php
   $profile = $user->profile;
   $studentType = $profile?->student_type === 'university_student' ? 'طالب جامعي' : 'طالب توجيهي';
   $branchName = $profile?->highSchoolBranch?->name ?? $profile?->highSchoolBranch?->title;
+  $studentMajor = $profile?->currentMajor?->title ?? ($branchName ? 'طالب ' . $branchName : $studentType);
   $avatarUrl = $profile?->avatar_path ? asset('storage/' . $profile->avatar_path) : 'https://i.pravatar.cc/150?img=13';
 @endphp
 
@@ -84,6 +86,7 @@
         <div class="stat-box"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.3"/></svg></span><div><span class="lbl">الدولة</span><span class="val">فلسطين</span></div></div>
         <div class="stat-box"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.3"/></svg></span><div><span class="lbl">المدينة</span><span class="val">{{ $profile?->city ?? 'غير مضاف' }}</span></div></div>
         <div class="stat-box"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg></span><div><span class="lbl">الجامعة / التخصص</span><span class="val">{{ $profile?->currentUniversity?->name ?? $profile?->currentMajor?->title ?? 'غير مضاف' }}</span></div></div>
+        <div class="stat-box"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg></span><div><span class="lbl">تفضيل الدرجة</span><span class="val">{{ $profile?->preferred_degree_type === 'bachelor' ? 'بكالوريوس' : ($profile?->preferred_degree_type === 'diploma' ? 'دبلوم' : 'الكل (غير محدد)') }}</span></div></div>
       </div>
     </section>
 

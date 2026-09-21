@@ -11,12 +11,12 @@
 <div class="page-subbar">
   <div class="page-subbar-inner">
     <div class="crumb">
-      <a href="../index.html">الرئيسية</a>
+      <a href="{{ route('home') }}">الرئيسية</a>
       <span class="sep">/</span>
       <span class="current">المفضلة</span>
     </div>
     <div class="subbar-right">
-      <a href="../index.html" class="btn-back">
+      <a href="{{ route('home') }}" class="btn-back">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         الرجوع
       </a>

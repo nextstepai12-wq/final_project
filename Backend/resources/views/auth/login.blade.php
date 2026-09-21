@@ -183,8 +183,9 @@
         <section class="auth-hero">
 
             <div class="hero-brand">
-               
-                  <span class="brand-next">NextStep<span class="brand-ai">AI</span>
+                  <div class="brand-wordmark">
+                      <span class="brand-next">NextStep</span><span class="brand-ai">AI</span>
+                  </div>
             </div>
 
             <div class="hero-copy">

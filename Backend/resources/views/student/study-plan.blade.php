@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <link rel="stylesheet" href="{{ asset('css/favorites.css') }}">
 <link rel="stylesheet" href="{{ asset('css/studentdashboard.css') }}">
+<link rel="stylesheet" href="{{ asset('css/sidebar-student.css') }}">
 <link rel="stylesheet" href="{{ asset('css/study-plan.css') }}?v={{ time() }}">
 <style>
   .btn-action {
@@ -113,7 +114,7 @@
 </head>
 <body>
 
-<script src="../../js/header-dashboard.js"></script>
+@include('partials.navbar')
 
 <!-- ======================= LAYOUT (Sidebar + Content) ======================= -->
 <div class="layout">

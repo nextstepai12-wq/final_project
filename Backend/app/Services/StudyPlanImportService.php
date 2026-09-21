@@ -283,7 +283,7 @@ class StudyPlanImportService
         DB::transaction(function () use ($studyPlan, $confirmedBy, $normalizedYears, $totalCalculatedHours) {
             StudyPlan::where('major_id', $studyPlan->major_id)
                 ->where('id', '!=', $studyPlan->id)
-                ->update(['is_current' => false]);
+                ->update(['is_current' => 'false']);
 
             $studyPlan->studyPlanCourses()->delete();
 
@@ -313,7 +313,7 @@ class StudyPlanImportService
 
             $updateData = [
                 'status'              => 'confirmed',
-                'is_current'          => true,
+                'is_current'          => 'true',
                 'total_credit_hours'  => $totalCalculatedHours,
                 'confirmed_by'        => $confirmedBy->id,
                 'confirmed_at'        => now(),

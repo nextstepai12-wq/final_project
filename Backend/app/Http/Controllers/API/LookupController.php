@@ -17,7 +17,7 @@ class LookupController extends Controller
     public function branches()
     {
         $branches = HighSchoolBranch::select('id', 'name')
-            ->where('is_active', true)
+            ->where('is_active', 'true')
             ->get();
 
         return response()->json([
@@ -76,7 +76,7 @@ class LookupController extends Controller
         $degreeType = $request->input('degree_type'); // bachelor, diploma, not_sure
 
         // جلب جميع الميول النشطة
-        $allInterests = AcademicInterest::where('is_active', true)->get();
+        $allInterests = AcademicInterest::where('is_active', 'true')->get();
 
         // بناء استعلام التخصصات المؤهلة
         $majorsQuery = Major::query()
@@ -94,7 +94,24 @@ class LookupController extends Controller
             if ($degreeType === 'bachelor') $mappedDegree = 'بكالوريوس';
             if ($degreeType === 'diploma') $mappedDegree = 'دبلوم';
             
-            $majorsQuery->where('degree_type', $mappedDegree);
+            $majorsQuery->where(function ($dq) use ($mappedDegree) {
+                $dq->where('degree_type', $mappedDegree);
+                if ($mappedDegree === 'بكالوريوس') {
+                    $dq->orWhere(function ($tq) {
+                        $tq->whereNull('degree_type')->where('title', 'not like', '%دبلوم%');
+                    });
+                } elseif ($mappedDegree === 'دبلوم') {
+                    $dq->orWhere(function ($tq) {
+                        $tq->whereNull('degree_type')->where('title', 'like', '%دبلوم%');
+                    });
+                }
+            });
+
+            if ($mappedDegree === 'بكالوريوس') {
+                $majorsQuery->where('title', 'not like', '%دبلوم%');
+            } elseif ($mappedDegree === 'دبلوم') {
+                $majorsQuery->where('title', 'not like', '%بكالوريوس%');
+            }
         }
 
         // فلتر الفرع: التحقق من أن التخصص يقبل فرع الطالب

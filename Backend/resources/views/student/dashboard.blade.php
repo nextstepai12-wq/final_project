@@ -15,17 +15,12 @@
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <link rel="stylesheet" href="{{ asset('css/favorites.css') }}">
 <link rel="stylesheet" href="{{ asset('css/studentdashboard.css') }}">
+<link rel="stylesheet" href="{{ asset('css/sidebar-student.css') }}">
 </head>
 <body>
 
-<script>
-  window.currentUser = {
-    name: @json($studentData['name'] ?? $user->name ?? 'طالب'),
-    role: @json($academicProfile['student_type'] ?? 'حساب طالب'),
-    avatar: @json($studentData['avatar_url'] ?? 'https://i.pravatar.cc/150?img=13')
-  };
-</script>
-<script src="{{ asset('js/header-dashboard.js') }}"></script>
+@include('partials.navbar')
+
 
 <div class="layout">
   <!-- ===== MAIN CONTENT ===== -->
@@ -62,7 +57,7 @@
           <h3>{{ $spec['title'] }}</h3>
           <p>{{ $spec['description'] }}</p>
           <div class="cta">
-            <a href="{{ $spec['detail_url'] }}" style="color: inherit; text-decoration: none;">اكتشف التخصص</a>
+            <a href="{{ $spec['detail_url'] }}">اكتشف التخصص</a>
           </div>
         </div>
         @endforeach
@@ -172,7 +167,7 @@
           <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
           <h5>تحدث مع المساعد الذكي</h5>
           <p>اسأل عن أي استفسار حول تخصصك ومستقبلك.</p>
-          <a href="../chatbot.html" class="go">ابدأ المحادثة ←</a>
+          <a href="{{ url('chatbot') }}" class="go">ابدأ المحادثة ←</a>
         </div>
       </div>
     </section>
@@ -182,7 +177,7 @@
 </div>
 
 <div class="floating-widgets">
-  <a href="#" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+  <a href="{{ url('chatbot') }}" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
     <img src="{{ asset('assets/chatbot.jpeg') }}" alt="المرشد الذكي" class="ai-guide-avatar">
     <span class="tooltip">المرشد الذكي</span>
   </a>

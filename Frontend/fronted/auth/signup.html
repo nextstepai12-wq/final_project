@@ -145,12 +145,12 @@
 
                     <div class="form-row-2">
                         <div class="form-group">
-                            <label class="form-label" for="age">العمر</label>
+                            <label class="form-label" for="dob">تاريخ الميلاد</label>
                             <div class="input-wrapper">
                                 <span class="input-icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                                 </span>
-                                <input type="number" class="form-input" id="age" name="age" placeholder="20" min="14" max="60" required>
+                                <input type="date" class="form-input" id="dob" name="dob" required>
                             </div>
                         </div>
                         <div class="form-group">
@@ -602,7 +602,7 @@ signupForm.addEventListener('submit', async function (e) {
     };
 
     if (track === 'new_student') {
-        payload.age = document.getElementById('age').value;
+        payload.birth_date = document.getElementById('dob').value;
         payload.high_school_branch_id = document.getElementById('high_school_branch_id').value;
         payload.inclination_id = document.getElementById('inclination_id').value;
         payload.high_school_score = document.getElementById('high_school_score').value;

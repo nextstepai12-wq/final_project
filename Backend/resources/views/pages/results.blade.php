@@ -1,52 +1,33 @@
-@extends('layouts.app')
-
-@section('title', 'نتائج الاستبيان — NextStep AI')
-
-@section('css')
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>نتائج الاستبيان — NextStep AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="{{ asset('css/app.css') }}" rel="stylesheet">
+<link href="{{ asset('css/header.css') }}" rel="stylesheet">
+<link href="{{ asset('css/header-dashboard-account.css') }}" rel="stylesheet">
 <link href="{{ asset('css/results.css') }}" rel="stylesheet">
+<link href="{{ asset('css/footer.css') }}" rel="stylesheet">
 <style>
-.results-loading {
-  display: none;
-  padding: 8px 0;
-}
-.results-state {
-  width: 100%;
-}
-.results-empty {
-  display: none;
-}
-.results-state[data-state="loading"] .results-loading {
-  display: block;
-}
-.results-state[data-state="empty"] .results-empty {
-  display: block;
-}
-.results-state[data-state="empty"] .results-dashboard-inner,
-.results-state[data-state="loading"] .results-dashboard-inner {
-  display: none;
-}
-.results-state[data-state="ready"] .results-loading,
-.results-state[data-state="ready"] .results-empty {
-  display: none;
-}
-.results-state[data-state="ready"] .results-dashboard-inner {
-  display: block;
-}
-.match-circle .pct {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 2px;
-}
-.major-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
+  .results-state[data-state="loading"] .results-empty,
+  .results-state[data-state="loading"] .results-dashboard-inner,
+  .results-state[data-state="empty"] .results-loading,
+  .results-state[data-state="empty"] .results-dashboard-inner,
+  .results-state[data-state="ready"] .results-loading,
+  .results-state[data-state="ready"] .results-empty {
+    display: none !important;
+  }
 </style>
-@endsection
+</head>
+<body style="padding-top: 80px;">
 
-@section('content')
+<!-- ======================= HEADER ======================= -->
+@include('partials.navbar')
+
 <div class="results-wrap">
   <div class="results-inner">
     <div class="results-state" data-state="loading">
@@ -287,9 +268,10 @@
     </div>
   </div>
 </div>
-@endsection
 
-@section('scripts')
+<!-- ======================= FOOTER ======================= -->
+@include('partials.footer')
+
 <script>
 document.addEventListener('DOMContentLoaded', async function () {
   const dashboard = document.querySelector('.results-state');
@@ -376,7 +358,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     document.querySelectorAll('.strength-row[data-trait]').forEach(row => {
       const trait = row.dataset.trait;
-      const score = Math.max(0, Math.min(100, Number(profile[trait] || 0) * 33.33));
+      const score = Math.max(0, Math.min(100, Number(profile[trait] || 0)));
       const roundedScore = Math.round(score);
       row.querySelector('.strength-bar-fill').style.width = `${roundedScore}%`;
       row.querySelector('.strength-pct').textContent = `${roundedScore}%`;
@@ -426,4 +408,5 @@ document.addEventListener('DOMContentLoaded', async function () {
   }
 });
 </script>
-@endsection
+</body>
+</html>
