@@ -1445,3 +1445,18 @@ html, body {
     padding: 4px 8px;
   }
 }
+
+/* ==========================================================================
+   Sidebar Active State - Brand Identity Alignment
+   ========================================================================== */
+.sidebar .nav-item.active {
+  background: linear-gradient(135deg, #173873 0%, #2F68FF 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(47, 107, 255, 0.22) !important;
+  font-weight: 700 !important;
+}
+
+.sidebar .nav-item.active svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}

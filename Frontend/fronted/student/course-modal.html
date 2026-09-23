@@ -25,6 +25,18 @@
         
         <!-- ===== MAIN CONTENT ===== -->
         <main class="main">
+
+            <!-- شريط فتح القائمة الجانبية للشاشات الصغيرة (Mobile Drawer Trigger) -->
+            <div class="mobile-sidebar-toggle-bar">
+                <button type="button" class="btn-mobile-sidebar-trigger" id="btnOpenMobileDrawer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                    <span>تصفح القائمة والخدمات الرئيسية</span>
+                </button>
+            </div>
             
             <!-- Hero Banner (Figma Design) -->
             <section class="courses-hero-banner">
@@ -85,66 +97,77 @@
 
         </main>
 
-        <!-- Sidebar Navigation -->
-      <aside class="sidebar">
-      <div class="group-label">القائمة الرئيسية</div>
-      <nav>
-        <a href="../student/student-dashboard.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-          لوحة الطالب
-        </a>
-        <a href="../../fronted/student/course-modal.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          التوصيات
-        </a>
-        <a href="../../fronted/quiz.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
-          الاختيار الذكي
-        </a>
-        <a href="../universities.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
-          الجامعات
-        </a>
-        <a href="../chatbot.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-          المساعد الذكي
-        </a>
-        <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-          المنح
-        </a>
-        <a href="../student/study-plan.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-          الخطة الدراسية
-        </a>
-      </nav>
+        <!-- Sidebar Navigation (مطابقة لصفحات الطالب) -->
+        <aside class="sidebar">
+            <div class="group-label">القائمة الرئيسية</div>
+            <nav>
+                <a href="student-dashboard.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+                    لوحة الطالب
+                </a>
+                <a href="course-modal.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    التوصيات
+                </a>
+                <a href="../quiz.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+                    الاختيار الذكي
+                </a>
+                <a href="../universities.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+                    الجامعات
+                </a>
+                <a href="../chatbot.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+                    المساعد الذكي
+                </a>
+                <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    المنح
+                </a>
+                <a href="study-plan.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    الخطة الدراسية
+                </a>
+            </nav>
 
-      <div class="group-label">أدواتي</div>
-      <nav>
-        <a href="../../fronted/student/favorites.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
-          المفضلة
-        </a>
-      </nav>
+            <div class="group-label">أدواتي</div>
+            <nav>
+                <a href="favorites.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+                    المفضلة
+                </a>
+            </nav>
 
-      <div class="group-label">حسابي</div>
-      <nav>
-        <a href="../../fronted/student/student-profile.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
-          ملفي الشخصي
-        </a>
-        <a href="../../fronted/student/student-settings.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
-          الإعدادات
-        </a>
-        <hr>
-        <a href="../../index.html" class="nav-item logout">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-          تسجيل الخروج
-        </a>
-      </nav>
-    </aside>
+            <div class="group-label">حسابي</div>
+            <nav>
+                <a href="student-profile.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
+                    ملفي الشخصي
+                </a>
+                <a href="student-settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    الإعدادات
+                </a>
+                <hr>
+                <a href="../../index.html" class="nav-item logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+                    تسجيل الخروج
+                </a>
+            </nav>
+        </aside>
 
+    </div>
+
+    <!-- درج القائمة الجانبية للشاشات الصغيرة (Mobile Drawer) -->
+    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+        <div class="mobile-drawer-container">
+            <div class="mobile-drawer-header">
+                <span class="mobile-drawer-title">القائمة والخدمات</span>
+                <button type="button" class="btn-close-drawer" id="btnCloseMobileDrawer" aria-label="إغلاق القائمة">✕</button>
+            </div>
+            <div class="mobile-drawer-body sidebar" id="mobileDrawerBody"></div>
+        </div>
     </div>
 
     <!-- Course Details Modal -->
@@ -430,6 +453,47 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && courseModalOverlay.classList.contains('open')) closeCourseModal();
         });
+
+        // ================= منطق القائمة الجانبية للشاشات الصغيرة (Mobile Drawer) =================
+        const btnOpenMobileDrawer = document.getElementById('btnOpenMobileDrawer');
+        const btnCloseMobileDrawer = document.getElementById('btnCloseMobileDrawer');
+        const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+        const mobileDrawerBody = document.getElementById('mobileDrawerBody');
+        const desktopSidebar = document.querySelector('.sidebar');
+
+        if (desktopSidebar && mobileDrawerBody) {
+            mobileDrawerBody.innerHTML = desktopSidebar.innerHTML;
+        }
+
+        function openMobileDrawer() {
+            if (mobileDrawerOverlay) {
+                mobileDrawerOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeMobileDrawer() {
+            if (mobileDrawerOverlay) {
+                mobileDrawerOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        if (btnOpenMobileDrawer) {
+            btnOpenMobileDrawer.addEventListener('click', openMobileDrawer);
+        }
+        if (btnCloseMobileDrawer) {
+            btnCloseMobileDrawer.addEventListener('click', closeMobileDrawer);
+        }
+        if (mobileDrawerOverlay) {
+            mobileDrawerOverlay.addEventListener('click', (e) => {
+                if (e.target === mobileDrawerOverlay) closeMobileDrawer();
+            });
+        }
+
+        if (window.location.search.includes('drawer=open')) {
+            openMobileDrawer();
+        }
     </script>
 </body>
 </html>

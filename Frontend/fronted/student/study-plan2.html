@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المواد الدراسية المنزلة بالفصول — NextStep AI</title>
   
-  <!-- Fonts -->
+  <!-- Fonts: Cairo for Arabic text, Poppins for course codes & numbers -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Core Portal Stylesheets -->
+  <!-- Core portal stylesheets -->
   <link rel="stylesheet" href="../../css/header.css">
   <link rel="stylesheet" href="../../css/header-dashboard-account.css">
   <link rel="stylesheet" href="../../css/app.css">
@@ -22,476 +22,125 @@
   <!-- ================= 1. الهيدر الموحد لمنظومة NextStep AI ================= -->
   <script src="../../js/header-dashboard.js"></script>
 
-  <!-- ================= 2. شبكة المحتوى الرئيسي والقائمة الجانبية ================= -->
+  <!-- ================= 2. المخطط الشبكي الرئيسي (Layout Grid) ================= -->
   <div class="layout">
 
     <!-- ================= المحتوى الرئيسي للمواد المنزلة بالفصول ================= -->
     <main class="main">
 
-      <!-- أ. المسار العلوي وشارة بيانات الطالب -->
-      <div class="top-meta-row">
-        <nav class="breadcrumb-nav" aria-label="مسار التنقل">
-          <a href="../student/student-dashboard.html">الرئيسية</a>
-          <span class="sep">/</span>
-          <a href="study-plan.html">الخطة الدراسية</a>
-          <span class="sep">/</span>
-          <span class="current">المواد المسجلة بالفصول</span>
-        </nav>
-
-        <div class="student-status-badge">
-          <span class="student-name">أحمد محمد الغامدي</span>
-          <span class="student-divider">•</span>
-          <span class="student-degree">مرحلة البكالوريوس - 2024/10/12</span>
-          <span class="student-divider">•</span>
-          <span class="status-pill">
-            <span class="status-dot"></span>
-            حالة القيد: نشط
-          </span>
-        </div>
-      </div>
-
-      <!-- ب. البانر الرئيسي المعتمد (Hero Plan Banner) -->
-      <section class="plan-hero">
-        <div class="plan-hero-info">
-          <div class="plan-ai-badge">
+      <!-- ================= البانر الرئيسي الذكي لمطابقة صفحات الطالب (Figma Hero Banner) ================= -->
+      <section class="plan-hero-banner">
+        <div class="hero-text-content">
+          <div class="hero-ai-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
             </svg>
-            <span>خطة الفصل المعتمدة للعام الدراسي 2024 / 2025</span>
+            <span>منظومة المقررات الذكية • NextStep AI</span>
           </div>
-          <h1 class="plan-hero-title">المواد الدراسية المنزلة بالفصول</h1>
-          <p class="plan-hero-desc">
-            قائمة المقررات التي قمت بتسجيلها وتنزيلها من خطتك الأكاديمية مقسمة وموزعة حسب الفصول الدراسية، مع منسقي الساعات المعتمدة والمتطلبات السابقة لدرجة البكالوريوس.
-          </p>
+          <h1 class="hero-title">المواد الدراسية المنزلة <span class="highlight-cyan">بالفصول</span></h1>
+          <p class="hero-desc">قائمة المواد التي قمت بإضافتها من خطتك الدراسية مصنفة حسب الفصل والسنوات الدراسية</p>
         </div>
-
-        <div class="plan-hero-actions">
-          <button type="button" class="btn-primary-gradient" id="btnPrintSchedule">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-              <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-              <path d="M6 14h12v8H6z"/>
-            </svg>
-            <span>تحميل الجدول (PDF)</span>
-          </button>
-          <a href="study-plan.html" class="btn-secondary-outline">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-              <path d="M19 12H5M12 19l-7-7 7-7"/>
-            </svg>
-            <span>العودة للخطة التفاعلية</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- ج. بطاقات المؤشرات الإحصائية الأربعة (4 KPI Stat Cards) -->
-      <section class="kpis-grid">
-        <!-- بطاقة 1: إجمالي المقررات -->
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">إجمالي المقررات</span>
-            <div class="kpi-icon-wrap icon-blue">
+        
+        <!-- البطاقة الإحصائية الزجاجية المعتمدة في صفحات الطالب -->
+        <div class="hero-stats-card">
+          <div class="hero-stat-row">
+            <div class="stat-icon-circle blue">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
               </svg>
             </div>
-          </div>
-          <div class="kpi-value-row">
-            <span class="kpi-number" id="totalCoursesNum">6</span>
-            <span class="kpi-unit">مواد معتمدة</span>
-          </div>
-          <span class="kpi-note">موزعة على 3 فصول دراسية</span>
-        </div>
-
-        <!-- بطاقة 2: ساعات الفصل الحالي -->
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">ساعات الفصل الحالي</span>
-            <div class="kpi-icon-wrap icon-cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
-              </svg>
+            <div class="stat-info">
+              <div class="stat-val" id="heroStatCoursesCount">17 مادة</div>
+              <div class="stat-lbl">مسجلة بالفصول</div>
             </div>
           </div>
-          <div class="kpi-value-row">
-            <span class="kpi-number">18</span>
-            <span class="kpi-unit">/ 18 ساعة أسبوع</span>
-          </div>
-          <span class="kpi-note">الحد الأقصى المسموح أكاديمياً</span>
-        </div>
-
-        <!-- بطاقة 3: نسبة إنجاز السنة -->
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">نسبة إنجاز السنة</span>
-            <div class="kpi-icon-wrap icon-mint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                <polyline points="22 4 12 14.01 9 11.01"/>
-              </svg>
-            </div>
-          </div>
-          <div class="kpi-value-row">
-            <span class="kpi-number">78%</span>
-          </div>
-          <div class="kpi-progress-bar-wrap">
-            <div class="kpi-progress-bar-fill" style="width: 78%;"></div>
-          </div>
-          <span class="kpi-note">تم إتمام 24 من أصل 34 ساعة للمستوى</span>
-        </div>
-
-        <!-- بطاقة 4: الحالة الأكاديمية -->
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">الحالة الأكاديمية</span>
-            <div class="kpi-icon-wrap icon-purple">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-          </div>
-          <div class="kpi-value-row">
-            <span class="kpi-number" style="font-size: 19px; font-family: var(--font-main);">تسجيل منتظم</span>
-          </div>
-          <div class="kpi-badge-tag">
-            <span>تم اعتماد الخطة ✓</span>
-          </div>
-          <span class="kpi-note">مؤهل للترشيح لمرتبة الشرف</span>
         </div>
       </section>
 
-      <!-- د. شريط التحليل والتوجيه الذكي للعبء الدراسي (AI Advisory Banner) -->
-      <section class="ai-advisory-banner">
-        <div class="ai-adv-right">
-          <div class="ai-adv-icon-circle">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/>
-            </svg>
-          </div>
-          <div class="ai-adv-text-wrap">
-            <div class="ai-adv-title-row">
-              <h3 class="ai-adv-title">تحليل AI NextStep الفصلي للعبء الدراسي</h3>
-              <span class="ai-adv-match-badge">مؤشر توفيق ممتاز 92%</span>
-            </div>
-            <p class="ai-adv-desc">
-              توزيعك لـ <strong>18 ساعة معتمدة</strong> متوازن جداً، ونوصي بالتركيز على معدل تراكمي أعلى من <strong>3.75</strong> للتمسك بالتخرج الفصلي بتفوق عالٍ. قم بالتسجيل في الفصل الصيفي لتخفيف عبء المقررات المتقدمة للفصول القادمة.
-            </p>
-          </div>
-        </div>
-        <a href="../chatbot.html" class="btn-ai-consult">
-          <span>استعلام المرشد حول عبء الفصل</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
+      <!-- شريط البحث في المساقات (.course-search-row) -->
+      <div class="course-search-row">
+        <label for="courseSearchInput">البحث في المواد المنزلة:</label>
+        <div class="search-input-wrapper">
+          <input type="text" id="courseSearchInput" placeholder="ابحث برمز المساق أو اسمه (مثل: CS101 أو هياكل البيانات)...">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
           </svg>
+        </div>
+      </div>
+
+      <!-- تبويبات الفصول الأفقية ذات الخط السفلي (.plan-tabs) -->
+      <div class="plan-tabs" role="tablist">
+        <button type="button" class="plan-tab-btn active" data-tab="all">جميع الفصول</button>
+        <button type="button" class="plan-tab-btn" data-tab="year-1">السنة الأولى</button>
+        <button type="button" class="plan-tab-btn" data-tab="year-2">السنة الثانية (الحالية)</button>
+        <button type="button" class="plan-tab-btn" data-tab="year-3">السنة الثالثة</button>
+        <button type="button" class="plan-tab-btn" data-tab="year-4">السنة الرابعة</button>
+      </div>
+
+      <!-- المخطط الثنائي: قائمة الفصول على اليمين، والإحصاءات على اليسار -->
+      <div class="plan-layout">
+
+        <!-- العمود الأيمن: كتل الفصول والمقررات -->
+        <div class="plan-table-wrap">
+          <div id="enrolledContainer" class="semesters-grid">
+            <!-- سيتم ملء المقررات ديناميكياً بواسطة JavaScript -->
+          </div>
+        </div>
+
+        <!-- العمود الأيسر: بطاقات الإحصاءات وزر تحميل PDF -->
+        <div class="plan-stats">
+          <div class="stat-card">
+            <div class="stat-value">
+              <span id="statCoursesCount">11</span>
+              <span class="stat-unit">/ 44 مادة</span>
+            </div>
+            <div class="stat-label">المواد المسجلة بالفصول</div>
+            <div class="stat-progress-bar">
+              <div class="stat-progress-fill" id="statProgressBar" style="width: 25%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value">
+              <span id="statHoursCount">34</span>
+              <span class="stat-unit">ساعة</span>
+            </div>
+            <div class="stat-label">إجمالي الساعات المنزلة</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value">3.82</div>
+            <div class="stat-label">المعدل التراكمي المتوقع</div>
+          </div>
+
+          <button class="btn-download-pdf" id="btnDownloadPdf" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
+              <path d="M4 17v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+            </svg>
+            <span>تحميل الخطة PDF</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- زر العودة للخطة الدراسية أسفل الصفحة -->
+      <div class="bottom-actions-row">
+        <a href="study-plan.html" class="btn-compare">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          <span>العودة للخطة الدراسية</span>
         </a>
-      </section>
-
-      <!-- هـ. شريط التبويبات والبحث المباشر (Filter Tabs & Search) -->
-      <section class="plan-toolbar">
-        <div class="tabs-group" role="tablist">
-          <button type="button" class="tab-btn active" data-filter="all">جميع الفصول (<span id="countAll">6</span>)</button>
-          <button type="button" class="tab-btn" data-filter="sem1">الفصل الأول - خريف (3)</button>
-          <button type="button" class="tab-btn" data-filter="sem2">الفصل الثاني - ربيع (2)</button>
-          <button type="button" class="tab-btn" data-filter="sem3">الفصل الصيفي (1)</button>
-        </div>
-
-        <div class="search-box-wrap">
-          <input type="text" class="search-input" id="courseSearchInput" placeholder="ابحث باسم المادة أو الرمز (CS101...)" autocomplete="off">
-          <span class="search-icon-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-          </span>
-        </div>
-      </section>
-
-      <!-- و. أقسام الفصول الدراسية والمواد المسجلة -->
-      <div id="semestersContainer" style="display: flex; flex-direction: column; gap: 20px;">
-
-        <!-- الفصل الدراسي الأول: خريف 2024 -->
-        <div class="semester-block" data-semester="sem1">
-          <div class="semester-header">
-            <div class="sem-title-right">
-              <span class="sem-num-badge">1</span>
-              <div class="sem-title-text">
-                <h2 class="sem-heading">الفصل الدراسي الأول — خريف 2024</h2>
-                <p class="sem-time-meta">الفترة الزمنية: سبتمبر 2024 - يناير 2025</p>
-              </div>
-            </div>
-            <div class="sem-badges-left">
-              <span class="pill-badge pill-cyan">9 ساعات معتمدة</span>
-              <span class="pill-badge pill-mint">قيد الدراسة الحالية</span>
-            </div>
-          </div>
-
-          <div class="courses-list">
-            <!-- مساق 1 -->
-            <div class="course-card-row" data-code="CS 101" data-name="مقدمة في علوم الحاسوب والبرمجة">
-              <div class="course-main-info">
-                <span class="course-code-badge">CS 101</span>
-                <div class="course-texts">
-                  <div class="course-title-row">
-                    <h4 class="course-title">مقدمة في علوم الحاسوب والبرمجة</h4>
-                    <span class="badge-tag tag-major">إجباري تخصص</span>
-                    <span class="badge-tag tag-section">شعبة 01</span>
-                  </div>
-                  <div class="course-meta-details">
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      3 ساعات معتمدة (2 نظري + 2 عملي)
-                    </span>
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                      مستوى المساق: مبتدئ (السنة الأولى)
-                    </span>
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                      د. عبد الرحمن المفلح
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="course-actions-wrap">
-                <button type="button" class="btn-action-pill" onclick="alert('تحديث الدرجات متاح في بوابة الأكاديمية')">تحديث الدرجات متاح</button>
-                <button type="button" class="btn-icon-action" title="عرض تفاصيل المساق">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-                <button type="button" class="btn-icon-action btn-trash" title="إلغاء تنزيل المقرر" onclick="removeCourseRow(this, 'مقدمة في علوم الحاسوب والبرمجة')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- مساق 2 -->
-            <div class="course-card-row" data-code="MTH 110" data-name="الرياضيات المتقطعة وهياكلها">
-              <div class="course-main-info">
-                <span class="course-code-badge">MTH 110</span>
-                <div class="course-texts">
-                  <div class="course-title-row">
-                    <h4 class="course-title">الرياضيات المتقطعة وهياكلها</h4>
-                    <span class="badge-tag tag-faculty">إجباري كلية</span>
-                    <span class="badge-tag tag-section">شعبة 02</span>
-                  </div>
-                  <div class="course-meta-details">
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      3 ساعات معتمدة (3 نظري)
-                    </span>
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
-                      مدرج العلوم 2 (القاعة الكبرى)
-                    </span>
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                      د. رانيا المنصور
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="course-actions-wrap">
-                <button type="button" class="btn-action-pill" onclick="alert('تحديث الدرجات متاح في بوابة الأكاديمية')">تحديث الدرجات متاح</button>
-                <button type="button" class="btn-icon-action" title="عرض تفاصيل المساق">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-                <button type="button" class="btn-icon-action btn-trash" title="إلغاء تنزيل المقرر" onclick="removeCourseRow(this, 'الرياضيات المتقطعة وهياكلها')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- مساق 3 -->
-            <div class="course-card-row" data-code="ENG 101" data-name="اللغة الإنجليزية التخصصية التقنية">
-              <div class="course-main-info">
-                <span class="course-code-badge">ENG 101</span>
-                <div class="course-texts">
-                  <div class="course-title-row">
-                    <h4 class="course-title">اللغة الإنجليزية التخصصية التقنية</h4>
-                    <span class="badge-tag tag-univ">متطلب جامعة</span>
-                    <span class="badge-tag tag-section">عن بعد (Online)</span>
-                  </div>
-                  <div class="course-meta-details">
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      3 ساعات معتمدة (منصة التعلم الذكي)
-                    </span>
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                      أ. خالد بن سلمان (المقرر والواجبات)
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="course-actions-wrap">
-                <button type="button" class="btn-action-pill" onclick="alert('المذاكرة المسجلة متاحة عبر منصة التعلم الذكي')">مذاكرة مسجلة متاحة</button>
-                <button type="button" class="btn-icon-action" title="عرض تفاصيل المساق">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-                <button type="button" class="btn-icon-action btn-trash" title="إلغاء تنزيل المقرر" onclick="removeCourseRow(this, 'اللغة الإنجليزية التخصصية التقنية')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- الفصل الدراسي الثاني: ربيع 2025 -->
-        <div class="semester-block" data-semester="sem2">
-          <div class="semester-header">
-            <div class="sem-title-right">
-              <span class="sem-num-badge">2</span>
-              <div class="sem-title-text">
-                <h2 class="sem-heading">الفصل الدراسي الثاني — ربيع 2025</h2>
-                <p class="sem-time-meta">الفترة المتوقعة: فبراير 2025 - يونيو 2025</p>
-              </div>
-            </div>
-            <div class="sem-badges-left">
-              <span class="pill-badge pill-cyan">6 ساعات معتمدة</span>
-              <span class="pill-badge pill-blue-soft">مقرر للتسجيل المبكر</span>
-            </div>
-          </div>
-
-          <div class="courses-list">
-            <!-- مساق 1 -->
-            <div class="course-card-row" data-code="CS 102" data-name="البرمجة الكائنية المتقدمة OOP">
-              <div class="course-main-info">
-                <span class="course-code-badge">CS 102</span>
-                <div class="course-texts">
-                  <div class="course-title-row">
-                    <h4 class="course-title">البرمجة الكائنية المتقدمة (OOP)</h4>
-                    <span class="badge-tag tag-major">إجباري تخصص</span>
-                    <span class="badge-tag tag-req">متطلب: CS 101</span>
-                  </div>
-                  <div class="course-meta-details">
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      3 ساعات معتمدة
-                    </span>
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                      مسجل في الخطة المستقبلية
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="course-actions-wrap">
-                <button type="button" class="btn-action-pill" onclick="alert('تعديل الشعبة متاح أثناء فترة الحذف والإضافة')">تعديل الشعبة</button>
-                <button type="button" class="btn-icon-action" title="عرض تفاصيل المساق">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- مساق 2 -->
-            <div class="course-card-row" data-code="MTH 120" data-name="الجبر الخطي والتفاضل والتكامل المتقدم">
-              <div class="course-main-info">
-                <span class="course-code-badge">MTH 120</span>
-                <div class="course-texts">
-                  <div class="course-title-row">
-                    <h4 class="course-title">الجبر الخطي والتفاضل والتكامل المتقدم</h4>
-                    <span class="badge-tag tag-faculty">إجباري كلية</span>
-                    <span class="badge-tag tag-req">متطلب: MTH 110</span>
-                  </div>
-                  <div class="course-meta-details">
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      3 ساعات معتمدة
-                    </span>
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
-                      مقرر ضمن المعتمد مبدئياً
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="course-actions-wrap">
-                <button type="button" class="btn-action-pill" onclick="alert('تعديل الشعبة متاح أثناء فترة الحذف والإضافة')">تعديل الشعبة</button>
-                <button type="button" class="btn-icon-action" title="عرض تفاصيل المساق">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- الفصل الدراسي الثالث: الفصل الصيفي المكثف 2025 -->
-        <div class="semester-block" data-semester="sem3">
-          <div class="semester-header">
-            <div class="sem-title-right">
-              <span class="sem-num-badge">3</span>
-              <div class="sem-title-text">
-                <h2 class="sem-heading">الفصل الصيفي المكثف — 2025</h2>
-                <p class="sem-time-meta">الفترة المتوقعة: يوليو - أغسطس 2025</p>
-              </div>
-            </div>
-            <div class="sem-badges-left">
-              <span class="pill-badge pill-cyan">3 ساعات معتمدة</span>
-              <span class="pill-badge pill-amber">تسجيل اختياري مقترح</span>
-            </div>
-          </div>
-
-          <div class="courses-list">
-            <!-- مساق 1 -->
-            <div class="course-card-row" data-code="GE 210" data-name="مهارات القيادة وريادة الأعمال التكنولوجية">
-              <div class="course-main-info">
-                <span class="course-code-badge">GE 210</span>
-                <div class="course-texts">
-                  <div class="course-title-row">
-                    <h4 class="course-title">مهارات القيادة وريادة الأعمال التكنولوجية</h4>
-                    <span class="badge-tag tag-elective">اختياري عام</span>
-                  </div>
-                  <div class="course-meta-details">
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      3 ساعات معتمدة
-                    </span>
-                    <span class="meta-item">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                      مساق مهدى مع بداية الفصل الصيفي
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="course-actions-wrap">
-                <button type="button" class="btn-action-pill" onclick="alert('تم تسجيل رغبتك الصيفية وسيقوم النظام بتأكيد الشعبة قريباً!')">تأكيد الرغبة الصيفية</button>
-                <button type="button" class="btn-icon-action" title="عرض تفاصيل المساق">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div> <!-- /#semestersContainer -->
-
-      <!-- ز. شريط التنبيه الإرشادي السفلي (Bottom Advisory Box) -->
-      <section class="bottom-advisory-box">
-        <div class="bottom-adv-info">
-          <div class="bottom-adv-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="16" x2="12" y2="12"/>
-              <line x1="12" y1="8" x2="12.01" y2="8"/>
-            </svg>
-          </div>
-          <span class="bottom-adv-text">
-            <strong>تنبيه إرشادي:</strong> يسمح للطالب بتعديل المقررات المسجلة ذاتياً في موسم الحذف والإضافة، ومراجعة المرشد الأكاديمي في حال وجود تعارض في الساعات أو المشاكل التي تمنع التسجيل الأكاديمي.
-          </span>
-        </div>
-        <a href="../help.html" class="bottom-adv-link">دليل الحذف والإضافة</a>
-      </section>
+      </div>
 
     </main>
 
-    <!-- ================= 3. القائمة الجانبية (Sidebar) المعتمدة في الصورة ================= -->
+    <!-- ================= 3. القائمة الجانبية المعتمدة لصفحات الطالب ================= -->
     <aside class="sidebar">
-      <!-- شارة المنصة العلوية -->
-      <div class="sidebar-brand-card">
-        <span class="sidebar-brand-name">NextStep AI</span>
-        <span class="sidebar-brand-status">نشط 🟢</span>
-      </div>
-
-      <!-- القائمة الرئيسية -->
       <div class="group-label">القائمة الرئيسية</div>
       <nav>
         <a href="../student/student-dashboard.html" class="nav-item">
@@ -500,7 +149,7 @@
         </a>
         <a href="../../fronted/student/course-modal.html" class="nav-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          توصيات التخصصات
+          التوصيات
         </a>
         <a href="../../fronted/quiz.html" class="nav-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
@@ -508,66 +157,30 @@
         </a>
         <a href="../universities.html" class="nav-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
-          الجامعات الشريكة
+          الجامعات
         </a>
-      </nav>
-
-      <!-- أدواتي الأكاديمية -->
-      <div class="group-label">أدواتي الأكاديمية</div>
-      <nav>
-        <a href="study-plan.html" class="nav-item active">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          الخطة الدراسية
-        </a>
-        <a href="../../fronted/student/favorites.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
-          المقررات المفضلة
+        <a href="../chatbot.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          المساعد الذكي
         </a>
         <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-          بوابة المنح الدراسية
+          المنح
+        </a>
+        <a href="../student/study-plan.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          الخطة الدراسية
         </a>
       </nav>
 
-      <!-- بطاقة المرشد الأكاديمي الذكي د. نايف -->
-      <div class="sidebar-ai-widget">
-        <div class="ai-widget-header">
-          <div class="ai-widget-avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-          </div>
-          <span class="ai-widget-name">مساعدك الذكي د. نايف</span>
-        </div>
-        <p class="ai-widget-desc">مساعدك الأكاديمي لمتابعة تقدم خطتك والتأكد من استيفاء متطلبات التخرج بمعدل امتياز 3.75.</p>
-        <a href="../chatbot.html" class="ai-widget-btn">
-          <span>بدء محادثة تدقيق الخطة</span>
-          <span>💬</span>
+      <div class="group-label">أدواتي</div>
+      <nav>
+        <a href="../../fronted/student/favorites.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+          المفضلة
         </a>
-      </div>
+      </nav>
 
-      <!-- صندوق المواعيد الحرجة -->
-      <div class="sidebar-critical-dates">
-        <h4 class="critical-dates-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-            <line x1="16" y1="2" x2="16" y2="6"/>
-            <line x1="8" y1="2" x2="8" y2="6"/>
-            <line x1="3" y1="10" x2="21" y2="10"/>
-          </svg>
-          <span>المواعيد الحرجة (سبتمبر 2024)</span>
-        </h4>
-        <div class="critical-item">
-          <span class="crit-name">آخر موعد لتأكيد تسجيل المقررات</span>
-          <span class="crit-time">12 سبتمبر 2024 (متبقي 4 أيام)</span>
-        </div>
-        <div class="critical-item green-border">
-          <span class="crit-name">فترة الحذف والإضافة المجانية</span>
-          <span class="crit-time">حتى 18 سبتمبر 2024</span>
-        </div>
-      </div>
-
-      <!-- حسابي -->
       <div class="group-label">حسابي</div>
       <nav>
         <a href="../../fronted/student/student-profile.html" class="nav-item">
@@ -588,7 +201,227 @@
 
   </div> <!-- /.layout -->
 
-  <!-- ================= 4. الأزرار العائمة (Floating Action Widgets) ================= -->
+  <!-- ================= 4. منطق الجافاسكريبت والمزامنة التفاعلية ================= -->
+  <script>
+    // الخطة النموذجية الشاملة المعتمدة لتخصص علوم الحاسوب (CS)
+    const DEFAULT_ENROLLED_COURSES = [
+      // السنة الأولى - الفصل الأول (مكتمل)
+      { id: 'c1', year: 'year-1', semester: 'السنة الأولى — الفصل الأول (خريف 2024)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'CS101', name: 'مقدمة في البرمجة (Python)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c2', year: 'year-1', semester: 'السنة الأولى — الفصل الأول (خريف 2024)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'MATH101', name: 'تفاضل وتكامل 1 (Calculus I)', hours: 3, type: 'إجباري كلية' },
+      { id: 'c3', year: 'year-1', semester: 'السنة الأولى — الفصل الأول (خريف 2024)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'ENG101', name: 'مهارات اللغة الإنجليزية 1', hours: 2, type: 'متطلب جامعة' },
+
+      // السنة الأولى - الفصل الثاني (مكتمل)
+      { id: 'c4', year: 'year-1', semester: 'السنة الأولى — الفصل الثاني (ربيع 2025)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'CS102', name: 'البرمجة كائنية التوجه (OOP Java)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c5', year: 'year-1', semester: 'السنة الأولى — الفصل الثاني (ربيع 2025)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'MATH102', name: 'تفاضل وتكامل 2 (Calculus II)', hours: 3, type: 'إجباري كلية' },
+      { id: 'c6', year: 'year-1', semester: 'السنة الأولى — الفصل الثاني (ربيع 2025)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'MTH110', name: 'رياضيات متقطعة (Discrete Math)', hours: 3, type: 'إجباري تخصص' },
+
+      // السنة الثانية - الفصل الأول (قيد الدراسة حالياً)
+      { id: 'c7', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'CS201', name: 'هياكل البيانات والخوارزميات (Data Structures)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c8', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'CS220', name: 'نظم إدارة قواعد البيانات (Database Systems)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c9', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'MATH201', name: 'الجبر الخطي (Linear Algebra)', hours: 3, type: 'إجباري كلية' },
+      { id: 'c10', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'SWE210', name: 'تطوير تطبيقات الويب الحديثة', hours: 3, type: 'اختياري تخصص' },
+      { id: 'c11', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'ENG201', name: 'الكتابة الفنية والتواصل التقني', hours: 2, type: 'متطلب جامعة' },
+
+      // السنة الثانية - الفصل الثاني (مقترح)
+      { id: 'c12', year: 'year-2', semester: 'السنة الثانية — الفصل الثاني (ربيع 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-cyan', code: 'CS204', name: 'تصميم وتحليل الخوارزميات (Algorithms)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c13', year: 'year-2', semester: 'السنة الثانية — الفصل الثاني (ربيع 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-cyan', code: 'CS301', name: 'نظم التشغيل (Operating Systems)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c14', year: 'year-2', semester: 'السنة الثانية — الفصل الثاني (ربيع 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-cyan', code: 'STAT201', name: 'الاحتمالات والإحصاء لعلوم الحاسوب', hours: 3, type: 'إجباري كلية' },
+
+      // السنة الثالثة (مقترح)
+      { id: 'c15', year: 'year-3', semester: 'السنة الثالثة — الفصل الأول (خريف 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-gray', code: 'AI301', name: 'مقدمة في الذكاء الاصطناعي (AI & Machine Learning)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c16', year: 'year-3', semester: 'السنة الثالثة — الفصل الأول (خريف 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-gray', code: 'CS310', name: 'شبكات الحاسوب والاتصالات (Computer Networks)', hours: 3, type: 'إجباري تخصص' },
+
+      // السنة الرابعة (مشروع التخرج)
+      { id: 'c17', year: 'year-4', semester: 'السنة الرابعة — الفصل الأول (خريف 2027)', status: 'upcoming', statusLabel: 'سنة التخرج', badgeClass: 'badge-gray', code: 'CS498', name: 'مشروع التخرج 1 (Senior Project I)', hours: 3, type: 'متطلب تخرج' }
+    ];
+
+    let currentEnrolled = [];
+    let currentFilterTab = 'all';
+    let currentSearchQuery = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. تحميل المواد من التخزين المحلي أو استخدام النموذج الافتراضي
+      const stored = localStorage.getItem('studyPlanEnrolledList');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            if (typeof parsed[0] === 'object' && parsed[0] !== null && parsed[0].name) {
+              currentEnrolled = parsed;
+            } else {
+              const codes = new Set(parsed.map(p => (typeof p === 'string' ? p : p?.code)).filter(Boolean));
+              currentEnrolled = DEFAULT_ENROLLED_COURSES.filter(c => codes.has(c.code));
+              if (currentEnrolled.length === 0) {
+                currentEnrolled = [...DEFAULT_ENROLLED_COURSES];
+              }
+            }
+          } else {
+            currentEnrolled = [...DEFAULT_ENROLLED_COURSES];
+            localStorage.setItem('studyPlanEnrolledList', JSON.stringify(currentEnrolled));
+          }
+        } catch (e) {
+          currentEnrolled = [...DEFAULT_ENROLLED_COURSES];
+        }
+      } else {
+        currentEnrolled = [...DEFAULT_ENROLLED_COURSES];
+        localStorage.setItem('studyPlanEnrolledList', JSON.stringify(currentEnrolled));
+      }
+
+      // 2. تفعيل البحث
+      const searchInput = document.getElementById('courseSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          currentSearchQuery = e.target.value.trim().toLowerCase();
+          renderEnrolledCourses();
+        });
+      }
+
+      // 3. تفعيل التبويبات
+      const tabBtns = document.querySelectorAll('.plan-tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilterTab = btn.dataset.tab;
+          renderEnrolledCourses();
+        });
+      });
+
+      // 4. زر تحميل الخطة PDF
+      const btnPdf = document.getElementById('btnDownloadPdf');
+      if (btnPdf) {
+        btnPdf.addEventListener('click', () => {
+          window.print();
+        });
+      }
+
+      // 5. الرسم الأولي
+      renderEnrolledCourses();
+    });
+
+    // دالة حذف المادة من القائمة المنزلة
+    window.removeCourse = function (courseId) {
+      currentEnrolled = currentEnrolled.filter(c => c.id !== courseId && c.code !== courseId);
+      localStorage.setItem('studyPlanEnrolledList', JSON.stringify(currentEnrolled));
+      renderEnrolledCourses();
+    };
+
+    // دالة رسم المقررات وتحديث الإحصاءات
+    function renderEnrolledCourses() {
+      const container = document.getElementById('enrolledContainer');
+      if (!container) return;
+
+      // تطبيق الفلترة حسب التبويب والبحث
+      let filtered = currentEnrolled.filter(course => {
+        if (!course) return false;
+        const cName = (course.name || '').toLowerCase();
+        const cCode = (course.code || '').toLowerCase();
+        const cSem = (course.semester || '').toLowerCase();
+        const cYear = course.year || '';
+
+        const matchesTab = (currentFilterTab === 'all') || (cYear === currentFilterTab);
+        const matchesSearch = !currentSearchQuery || 
+          cName.includes(currentSearchQuery) || 
+          cCode.includes(currentSearchQuery) ||
+          cSem.includes(currentSearchQuery);
+
+        return matchesTab && matchesSearch;
+      });
+
+      // تحديث بطاقات الإحصاءات
+      updateStats();
+
+      // حالة عدم وجود نتائج
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <h3>لا توجد مواد مسجلة مطابقة</h3>
+            <p>لم يتم العثور على مواد منزلة في هذا الفصل أو حسب معايير البحث.</p>
+            <a href="study-plan.html" class="btn-compare" style="font-size: 13.5px; padding: 8px 18px;">الذهاب للخطة الدراسية لإضافة مواد</a>
+          </div>
+        `;
+        return;
+      }
+
+      // تجميع المواد حسب الفصل
+      const grouped = filtered.reduce((acc, course) => {
+        if (!acc[course.semester]) {
+          acc[course.semester] = {
+            statusLabel: course.statusLabel || 'مسجل',
+            badgeClass: course.badgeClass || 'badge-blue',
+            courses: []
+          };
+        }
+        acc[course.semester].courses.push(course);
+        return acc;
+      }, {});
+
+      let html = '';
+      for (const [semesterTitle, groupData] of Object.entries(grouped)) {
+        const semesterHours = groupData.courses.reduce((sum, c) => sum + (parseInt(c.hours) || 3), 0);
+        html += `
+          <div class="semester-block">
+            <div class="semester-block-header">
+              <div class="semester-title-wrap">
+                <h3 class="semester-block-title">${semesterTitle}</h3>
+              </div>
+              <div class="semester-tags-wrap">
+                <span class="badge-pill badge-cyan">${semesterHours} ساعات معتمدة</span>
+                <span class="badge-pill ${groupData.badgeClass}">${groupData.statusLabel}</span>
+              </div>
+            </div>
+
+            <div class="courses-container">
+              ${groupData.courses.map(course => `
+                <div class="course-row">
+                  <div class="course-info-right">
+                    <span class="course-code-badge">${course.code}</span>
+                    <span class="course-name-text">${course.name}</span>
+                  </div>
+                  <div class="course-meta-left">
+                    <span class="course-type-tag">${course.type || 'إجباري تخصص'}</span>
+                    <span class="course-hours-tag">${course.hours} س</span>
+                    <button type="button" class="btn-remove-course" title="إلغاء تنزيل المادة" onclick="removeCourse('${course.id || course.code}')">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // دالة تحديث الأرقام الإحصائية
+    function updateStats() {
+      const statCoursesCount = document.getElementById('statCoursesCount');
+      const statHoursCount = document.getElementById('statHoursCount');
+      const statProgressBar = document.getElementById('statProgressBar');
+
+      const count = currentEnrolled.length;
+      const totalHours = currentEnrolled.reduce((sum, c) => sum + (parseInt(c.hours) || 3), 0);
+      const percent = Math.min(100, Math.round((count / 44) * 100));
+
+      const heroStatCoursesCount = document.getElementById('heroStatCoursesCount');
+      if (heroStatCoursesCount) heroStatCoursesCount.textContent = count + ' مادة';
+      if (statCoursesCount) statCoursesCount.textContent = count;
+      if (statHoursCount) statHoursCount.textContent = totalHours;
+      if (statProgressBar) statProgressBar.style.width = percent + '%';
+    }
+  </script>
+
+  <!-- ================= الأزرار العائمة (Floating Widgets) ================= -->
   <div class="floating-widgets">
     <!-- أيقونة المرشد الذكي -->
     <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
@@ -605,165 +438,5 @@
     </a>
   </div>
 
-  <!-- ================= 5. إشعار التنبيه المنبثق (Toast) ================= -->
-  <div id="toastAlert" style="position: fixed; bottom: 24px; right: 24px; background: #173873; color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transform: translateY(120px); opacity: 0; transition: all 0.3s ease; z-index: 10000; font-family: var(--font-main);">
-    <span id="toastText">تم تحديث الخطة بنجاح</span>
-  </div>
-
-  <!-- ================= 6. الكود التفاعلي (Interactive JavaScript) ================= -->
-  <script>
-    // 1. طباعة الجدول بصيغة PDF
-    document.getElementById('btnPrintSchedule')?.addEventListener('click', () => {
-      window.print();
-    });
-
-    // 2. إظهار إشعار Toast
-    function showToast(msg) {
-      const toast = document.getElementById('toastAlert');
-      const text = document.getElementById('toastText');
-      if (!toast || !text) return;
-      text.innerText = msg;
-      toast.style.transform = 'translateY(0)';
-      toast.style.opacity = '1';
-      setTimeout(() => {
-        toast.style.transform = 'translateY(120px)';
-        toast.style.opacity = '0';
-      }, 3000);
-    }
-
-    // 3. حذف / إلغاء تنزيل المقرر
-    function removeCourseRow(btn, courseName) {
-      if (confirm(`هل أنت متأكد من رغبتك في إلغاء تنزيل المقرر: (${courseName}) من خطتك؟`)) {
-        const row = btn.closest('.course-card-row');
-        if (row) {
-          row.style.opacity = '0';
-          row.style.transform = 'translateX(20px)';
-          setTimeout(() => {
-            row.remove();
-            showToast(`تم إلغاء تنزيل مقرر: ${courseName}`);
-            updateTotalCount();
-          }, 300);
-        }
-      }
-    }
-
-    function updateTotalCount() {
-      const allRows = document.querySelectorAll('.course-card-row');
-      const count = allRows.length;
-      const countAllEl = document.getElementById('countAll');
-      const totalCoursesNum = document.getElementById('totalCoursesNum');
-      if (countAllEl) countAllEl.innerText = count;
-      if (totalCoursesNum) totalCoursesNum.innerText = count;
-    }
-
-    // 4. تبديل تبويبات الفصول (Tabs Filtering)
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const semesterBlocks = document.querySelectorAll('.semester-block');
-
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-
-        semesterBlocks.forEach(block => {
-          const sem = block.getAttribute('data-semester');
-          if (filter === 'all' || filter === sem) {
-            block.style.display = 'flex';
-          } else {
-            block.style.display = 'none';
-          }
-        });
-      });
-    });
-
-    // 5. البحث الفوري بالاسم أو الرمز (Live Search)
-    const searchInput = document.getElementById('courseSearchInput');
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        const q = e.target.value.trim().toLowerCase();
-        const courseRows = document.querySelectorAll('.course-card-row');
-
-        courseRows.forEach(row => {
-          const code = (row.getAttribute('data-code') || '').toLowerCase();
-          const name = (row.getAttribute('data-name') || '').toLowerCase();
-
-          if (code.includes(q) || name.includes(q)) {
-            row.style.display = 'flex';
-          } else {
-            row.style.display = 'none';
-          }
-        });
-
-        // إخفاء الفصل بالكامل إذا كانت كل مواده مخفية
-        semesterBlocks.forEach(block => {
-          const visibleRows = block.querySelectorAll('.course-card-row[style*="display: flex"], .course-card-row:not([style*="display: none"])');
-          if (visibleRows.length === 0 && q !== '') {
-            block.style.display = 'none';
-          } else {
-            const activeTab = document.querySelector('.tab-btn.active')?.getAttribute('data-filter');
-            const sem = block.getAttribute('data-semester');
-            if (activeTab === 'all' || activeTab === sem) {
-              block.style.display = 'flex';
-            }
-          }
-        });
-      });
-    }
-
-    // 6. تحميل المقررات المضافة من study-plan.html إن وجدت في localStorage
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        const stored = JSON.parse(localStorage.getItem('enrolledCourses') || '[]');
-        if (stored && stored.length > 0) {
-          // دمج المواد المضافة في الفصل الأول إذا لم تكن موجودة بالفعل
-          const sem1List = document.querySelector('.semester-block[data-semester="sem1"] .courses-list');
-          if (sem1List) {
-            stored.forEach(c => {
-              const exists = sem1List.querySelector(`[data-code="${c.code}"]`);
-              if (!exists && c.name) {
-                const newRow = document.createElement('div');
-                newRow.className = 'course-card-row';
-                newRow.setAttribute('data-code', c.code || 'CS');
-                newRow.setAttribute('data-name', c.name);
-                newRow.innerHTML = `
-                  <div class="course-main-info">
-                    <span class="course-code-badge">${c.code || 'CS'}</span>
-                    <div class="course-texts">
-                      <div class="course-title-row">
-                        <h4 class="course-title">${c.name}</h4>
-                        <span class="badge-tag tag-major">مضاف حديثاً</span>
-                      </div>
-                      <div class="course-meta-details">
-                        <span class="meta-item">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                          ${c.hours || '3 ساعات معتمدة'}
-                        </span>
-                        <span class="meta-item">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                          مسجل من الخطة التفاعلية
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="course-actions-wrap">
-                    <button type="button" class="btn-action-pill" style="background:#ECFDF5; color:#059669; border-color:#A7F3D0;">مسجل ومؤكد ✓</button>
-                    <button type="button" class="btn-icon-action btn-trash" title="إلغاء تنزيل المقرر" onclick="removeCourseRow(this, '${c.name}')">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                    </button>
-                  </div>
-                `;
-                sem1List.appendChild(newRow);
-              }
-            });
-            updateTotalCount();
-          }
-        }
-      } catch (e) {
-        console.warn('Could not parse enrolledCourses from localStorage', e);
-      }
-    });
-  </script>
 </body>
 </html>

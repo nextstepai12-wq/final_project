@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../../css/app.css">
   <link rel="stylesheet" href="../../css/studentdashboard.css">
   <link rel="stylesheet" href="../../css/student-settings.css">
+
 </head>
 <body>
 
@@ -31,6 +32,18 @@
     <!-- ===== المحتوى الرئيسي لصفحة الإعدادات ===== -->
     <main class="main">
 
+      <!-- شريط فتح القائمة الجانبية للشاشات الصغيرة (Mobile Drawer Trigger) -->
+      <div class="mobile-sidebar-toggle-bar">
+        <button type="button" class="btn-mobile-sidebar-trigger" id="btnOpenMobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>تصفح القائمة والخدمات الرئيسية</span>
+        </button>
+      </div>
+
       <!-- ----------------------------------------------------
            أ. بطاقة رأس الصفحة ومؤشر اكتمال الملف (Hero Header Card)
            ---------------------------------------------------- -->
@@ -39,13 +52,11 @@
           <div class="settings-badge-title-row">
             <h1 class="settings-title">إعدادات الحساب والخصوصية</h1>
             <span class="verified-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
+              <span class="badge-dot"></span>
               حساب موثق رسمياً
             </span>
           </div>
-          <p class="settings-subtitle">قم بإدارة بياناتك الشخصية لتفضيلات الإرشاد الذكي، وإعدادات أمان حسابك الجامعي بسهولة.</p>
+          <p class="settings-subtitle">قم بإدارة بياناتك الشخصية لتفضيلات <span class="highlight-cyan">الإرشاد الذكي</span>، وإعدادات أمان حسابك الجامعي بسهولة.</p>
         </div>
 
         <!-- مؤشر اكتمال الملف المتوافق مع شارات الإنجاز في الهوية -->
@@ -196,7 +207,218 @@
       </section>
 
       <!-- ----------------------------------------------------
-           ج. بطاقة أمان الحساب وكلمة المرور (Security & Password)
+           ج. بطاقة المسار الأكاديمي والبيانات الجامعية (Academic Track)
+           ---------------------------------------------------- -->
+      <section class="settings-card">
+        <div class="card-title-group">
+          <div class="card-title-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <h2>المسار الأكاديمي والبيانات الجامعية</h2>
+        </div>
+
+        <!-- شبكة حقول المسار الأكاديمي -->
+        <div class="form-grid">
+          <!-- 1. فرع الثانوية العامة (التوجيهي) -->
+          <div class="form-group">
+            <label for="highSchoolBranch">
+              <span>فرع الثانوية العامة (التوجيهي)</span>
+              <span class="badge-verified-field">معتمد للقبول</span>
+            </label>
+            <div class="select-wrap">
+              <select id="highSchoolBranch" class="input-control">
+                <option value="scientific" selected>الفرع العلمي (تخصصات الهندسة، الحاسوب، والطب)</option>
+                <option value="literary">الفرع الأدبي (العلوم الإنسانية، اللغات، والإعلام)</option>
+                <option value="business">فرع الريادة والأعمال (التجارة، المحاسبة، والتسويق)</option>
+                <option value="industrial">الفرع الصناعي (الهندسة التطبيقية والتقنية)</option>
+                <option value="tech">الفرع التكنولوجي (البرمجة والاتصالات والشبكات)</option>
+                <option value="sharia">الفرع الشرعي</option>
+                <option value="agriculture">الفرع الزراعي</option>
+              </select>
+              <span class="select-chevron">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- 2. معدل التوجيهي -->
+          <div class="form-group">
+            <label for="highSchoolScore">
+              <span>معدل الثانوية العامة / التوجيهي</span>
+              <span class="badge-gpa-tier" id="gpaTierBadge">مرتبة امتياز 🌟</span>
+            </label>
+            <div class="input-with-icon">
+              <input type="number" id="highSchoolScore" class="input-control ltr-input" value="91.5" min="50" max="100" step="0.1" placeholder="مثال: 91.5">
+              <span class="input-affix text-affix">%</span>
+            </div>
+          </div>
+
+          <!-- 3. سنة التخرج -->
+          <div class="form-group">
+            <label for="graduationYear">سنة التخرج المقدرة</label>
+            <div class="select-wrap">
+              <select id="graduationYear" class="input-control">
+                <option value="2027">2027 (طالب حادي عشر / أول ثانوي)</option>
+                <option value="2026" selected>صيف 2026 (توجيهي الدفعة الحالية)</option>
+                <option value="2025">2025 (دفعة سابقة)</option>
+                <option value="2024">2024 فما قبل</option>
+              </select>
+              <span class="select-chevron">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- 4. المدرسة الثانوية -->
+          <div class="form-group">
+            <label for="schoolName">المدرسة الثانوية</label>
+            <div class="input-with-icon">
+              <input type="text" id="schoolName" class="input-control" value="مدرسة ابن رشد الثانوية للبنين">
+              <span class="input-affix">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- 5. الجامعة المفضلة / الحالية -->
+          <div class="form-group">
+            <label for="targetUniversity">الجامعة المرغوبة أو المقيد بها</label>
+            <div class="select-wrap">
+              <select id="targetUniversity" class="input-control">
+                <option value="birzeit" selected>جامعة بيرزيت (Birzeit University)</option>
+                <option value="najah">جامعة النجاح الوطنية - نابلس</option>
+                <option value="alquds">جامعة القدس - أبو ديس</option>
+                <option value="ppu">جامعة بوليتكنك فلسطين - الخليل</option>
+                <option value="aauj">الجامعة العربية الأمريكية (AAUP)</option>
+                <option value="ptuk">جامعة فلسطين التقنية - خضوري</option>
+                <option value="iugaza">الجامعة الإسلامية بغزة</option>
+                <option value="other">جامعة أخرى / خارج فلسطين</option>
+              </select>
+              <span class="select-chevron">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- 6. التخصص المستهدف -->
+          <div class="form-group">
+            <label for="targetMajor">التخصص الأكاديمي المرشح</label>
+            <div class="select-wrap">
+              <select id="targetMajor" class="input-control">
+                <option value="soft_eng" selected>هندسة البرمجيات والذكاء الاصطناعي</option>
+                <option value="cs">علوم الحاسوب وتطوير الأنظمة (CS)</option>
+                <option value="cyber">الأمن السيبراني والشبكات المتقدمة</option>
+                <option value="cis">نظم المعلومات الحاسوبية (CIS)</option>
+                <option value="data_sci">علم البيانات والذكاء الاصطناعي التطبيقي</option>
+                <option value="arch_eng">الهندسة المعمارية والتصميم المستدام</option>
+                <option value="med">الطب البشري والجراحة العامة</option>
+                <option value="dentistry">طب وجراحة الفم والأسنان</option>
+                <option value="pharm">الصيدلة السريرية والعلوم الصيدلانية</option>
+                <option value="fintech">التكنولوجيا المالية وإدارة الأعمال الرقمية</option>
+              </select>
+              <span class="select-chevron">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- 7. المستوى الأكاديمي -->
+          <div class="form-group">
+            <label for="academicLevel">المستوى الأكاديمي الحالي</label>
+            <div class="select-wrap">
+              <select id="academicLevel" class="input-control">
+                <option value="highschool_senior" selected>طالب ثانوية عامة / توجيهي (مرحلة التنسيق)</option>
+                <option value="freshman">سنة أولى جامعية (سنافر)</option>
+                <option value="sophomore">سنة ثانية جامعية</option>
+                <option value="junior">سنة ثالثة جامعية</option>
+                <option value="senior">سنة رابعة / سنة التخرج</option>
+                <option value="graduate">خريج جامعي يبحث عن دراسات عليا / منح</option>
+              </select>
+              <span class="select-chevron">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- 8. المعدل الجامعي GPA -->
+          <div class="form-group">
+            <label for="collegeGpa">
+              <span>المعدل الجامعي GPA (للطلبة الجامعيين)</span>
+              <span class="badge-optional-field">اختياري للجامعيين</span>
+            </label>
+            <div class="input-with-icon">
+              <input type="text" id="collegeGpa" class="input-control ltr-input" value="3.85 / 4.00" placeholder="مثال: 3.85 / 4.00 أو 88%">
+              <span class="input-affix">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- سحابة الميول والاهتمامات التخصصية -->
+        <div class="academic-interests-wrap">
+          <div class="interests-head">
+            <div class="interests-head-info">
+              <h4>الميول والاهتمامات التخصصية (Smart Matching Tags)</h4>
+              <p>تستخدمها خوارزمية NextStep AI لمطابقة التوصيات وفرص المنح والمعارض بدقة عالية.</p>
+            </div>
+            <span class="interests-badge-count" id="interestsCount">5 اهتمامات مفعلة</span>
+          </div>
+
+          <div class="tags-cloud" id="tagsCloud">
+            <button type="button" class="tag-chip active" data-tag="ai">
+              <span>الذكاء الاصطناعي وتعلّم الآلة</span>
+              <span class="tag-check">✓</span>
+            </button>
+            <button type="button" class="tag-chip active" data-tag="software">
+              <span>هندسة البرمجيات وتطبيقات الويب</span>
+              <span class="tag-check">✓</span>
+            </button>
+            <button type="button" class="tag-chip active" data-tag="cyber">
+              <span>الأمن السيبراني والتحقيق الرقمي</span>
+              <span class="tag-check">✓</span>
+            </button>
+            <button type="button" class="tag-chip active" data-tag="cloud">
+              <span>الحوسبة السحابية وهندسة البيانات</span>
+              <span class="tag-check">✓</span>
+            </button>
+            <button type="button" class="tag-chip active" data-tag="robotics">
+              <span>الروبوتات والأنظمة الذكية</span>
+              <span class="tag-check">✓</span>
+            </button>
+            <button type="button" class="tag-chip" data-tag="uiux">
+              <span>تصميم تجربة المستخدم UI/UX</span>
+              <span class="tag-check">+</span>
+            </button>
+            <button type="button" class="tag-chip" data-tag="fintech">
+              <span>الريادة الرقمية وإدارة الأعمال</span>
+              <span class="tag-check">+</span>
+            </button>
+            <button type="button" class="tag-chip" data-tag="healthtech">
+              <span>المعلوماتية الطبية والصحية</span>
+              <span class="tag-check">+</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- النبذة الشخصية (Bio) -->
+        <div class="student-bio-wrap">
+          <div class="bio-header-row">
+            <label for="studentBioInput">النبذة الشخصية والأهداف الأكاديمية (Bio)</label>
+            <span class="bio-char-counter" id="bioCharCounter">138 / 250 حرف</span>
+          </div>
+          <textarea id="studentBioInput" class="textarea-control" rows="3" maxlength="250" placeholder="اكتب نبذة مختصرة عن شغفك الدراسي، أهدافك المستقبلية...">طالب شغوف بعلوم البرمجة والذكاء الاصطناعي، أطمح لدراسة هندسة البرمجيات والمساهمة في بناء حلول تقنية تخدم المجتمع وسوق العمل العربي.</textarea>
+          <span class="bio-hint">تظهر هذه النبذة في ملفك التعريفي الأكاديمي وتساعد مستشاري الجامعات على التعرف على طموحك.</span>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------
+           د. بطاقة أمان الحساب وكلمة المرور (Security & Password)
            ---------------------------------------------------- -->
       <section class="settings-card">
         <div class="card-title-group">
@@ -371,11 +593,11 @@
           المساعد الذكي
         </a>
         <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
           المنح
         </a>
         <a href="../student/study-plan.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           الخطة الدراسية
         </a>
       </nav>
@@ -394,8 +616,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
           ملفي الشخصي
         </a>
-        <a href="../../fronted/student/student-settings.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
+        <a href="../../fronted/student/student-settings.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           الإعدادات
         </a>
         <hr>
@@ -408,19 +630,19 @@
 
   </div> <!-- /.layout -->
 
-  <!-- ================= 4. تذييل الصفحة (FOOTER) ================= -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-links">
-        <a href="../help.html">مركز المساعدة</a>
-        <a href="../privacy-policy.html">سياسة الخصوصية</a>
-        <a href="../Terms and Conditions.html">شروط الاستخدام</a>
+  <!-- درج القائمة الجانبية للشاشات الصغيرة (Mobile Drawer) -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+    <div class="mobile-drawer-container">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">القائمة والخدمات</span>
+        <button type="button" class="btn-close-drawer" id="btnCloseMobileDrawer" aria-label="إغلاق القائمة">✕</button>
       </div>
-      <div class="footer-copy">
-        <span>NextStep AI - جميع الحقوق محفوظة © 2026</span>
-      </div>
+      <div class="mobile-drawer-body sidebar" id="mobileDrawerBody"></div>
     </div>
-  </footer>
+  </div>
+
+  <!-- ================= 4. تذييل الصفحة (FOOTER) ================= -->
+ 
 
   <!-- ================= 5. نافذة تغيير كلمة المرور (MODAL) ================= -->
   <div class="modal-overlay" id="passwordModal">
@@ -639,6 +861,97 @@
       if (cancelChangesBtn) {
         cancelChangesBtn.addEventListener('click', function () {
           showToast('تم إلغاء التغييرات واستعادة البيانات السابقة.');
+        });
+      }
+
+      // 6. Academic Card: Score to GPA Tier Badge
+      const scoreInput = document.getElementById('highSchoolScore');
+      const gpaBadge = document.getElementById('gpaTierBadge');
+      function updateGpaBadge() {
+        if (!scoreInput || !gpaBadge) return;
+        const val = parseFloat(scoreInput.value);
+        if (isNaN(val)) {
+          gpaBadge.textContent = 'أدخل المعدل';
+          gpaBadge.style.background = '#F1F5F9';
+          gpaBadge.style.color = '#64748B';
+          return;
+        }
+        if (val >= 90) {
+          gpaBadge.textContent = 'مرتبة امتياز 🌟';
+          gpaBadge.style.background = 'var(--brand-mint-bg)';
+          gpaBadge.style.color = 'var(--brand-mint-dark)';
+        } else if (val >= 80) {
+          gpaBadge.textContent = 'جيد جداً مرتفع ✨';
+          gpaBadge.style.background = '#EFF6FF';
+          gpaBadge.style.color = 'var(--brand-blue)';
+        } else if (val >= 70) {
+          gpaBadge.textContent = 'جيد 👍';
+          gpaBadge.style.background = '#E0F2FE';
+          gpaBadge.style.color = '#0284C7';
+        } else {
+          gpaBadge.textContent = 'مقبول 🎯';
+          gpaBadge.style.background = '#FEF3C7';
+          gpaBadge.style.color = '#D97706';
+        }
+      }
+      if (scoreInput) {
+        scoreInput.addEventListener('input', updateGpaBadge);
+      }
+
+      // 7. Academic Interests Tags Cloud
+      const tagsCloud = document.getElementById('tagsCloud');
+      const interestsCount = document.getElementById('interestsCount');
+      if (tagsCloud) {
+        tagsCloud.addEventListener('click', function (e) {
+          const chip = e.target.closest('.tag-chip');
+          if (!chip) return;
+          chip.classList.toggle('active');
+          const checkSpan = chip.querySelector('.tag-check');
+          if (checkSpan) {
+            checkSpan.textContent = chip.classList.contains('active') ? '✓' : '+';
+          }
+          const activeCount = tagsCloud.querySelectorAll('.tag-chip.active').length;
+          if (interestsCount) {
+            interestsCount.textContent = `${activeCount} اهتمامات مفعلة`;
+          }
+        });
+      }
+
+      // 8. Student Bio Character Counter
+      const bioInput = document.getElementById('studentBioInput');
+      const bioCounter = document.getElementById('bioCharCounter');
+      if (bioInput && bioCounter) {
+        bioInput.addEventListener('input', function () {
+          bioCounter.textContent = `${bioInput.value.length} / 250 حرف`;
+        });
+      }
+
+      // 9. Mobile Drawer Logic
+      const btnOpenMobileDrawer = document.getElementById('btnOpenMobileDrawer');
+      const btnCloseMobileDrawer = document.getElementById('btnCloseMobileDrawer');
+      const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+      const mobileDrawerBody = document.getElementById('mobileDrawerBody');
+      const desktopSidebar = document.querySelector('aside.sidebar');
+
+      if (desktopSidebar && mobileDrawerBody) {
+        mobileDrawerBody.innerHTML = desktopSidebar.innerHTML;
+      }
+
+      function openDrawer() {
+        if (mobileDrawerOverlay) mobileDrawerOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        if (mobileDrawerOverlay) mobileDrawerOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (btnOpenMobileDrawer) btnOpenMobileDrawer.addEventListener('click', openDrawer);
+      if (btnCloseMobileDrawer) btnCloseMobileDrawer.addEventListener('click', closeDrawer);
+      if (mobileDrawerOverlay) {
+        mobileDrawerOverlay.addEventListener('click', function (e) {
+          if (e.target === mobileDrawerOverlay) closeDrawer();
         });
       }
     });

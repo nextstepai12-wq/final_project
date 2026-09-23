@@ -1,125 +1,203 @@
 /* ==========================================================================
-   study-plan.css — NextStep AI Official Brand Design
-   خطة دراسية ذكية متجاوبة بالكامل لجميع الشاشات
+   NextStep AI - Study Plan Stylesheet (الخطة الدراسية الذكية)
+   Official Brand Identity (دليل الهوية البصرية المعتمد) & 100% Responsive System
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. متغيرات الألوان وهوية NextStep AI
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   1. BRAND DESIGN TOKENS (الهوية البصرية الرسمية المعتمدة - NextStep AI)
+   ========================================================================== */
 :root {
-  --brand-navy: #173873;
-  --brand-navy-dark: #0D234D;
-  --brand-blue: #2261FE;
-  --brand-blue-hover: #174ed9;
-  --brand-blue-soft: #EEF4FF;
-  --brand-cyan: #35CBFD;
-  --brand-cyan-soft: #EBFBFF;
-  --brand-mint: #10B981;
-  --brand-mint-soft: #ECFDF5;
-  --brand-amber: #F59E0B;
-  --brand-amber-soft: #FFFBEB;
-  --brand-purple: #8B5CF6;
-  --brand-purple-soft: #F5F3FF;
-  --brand-danger: #EF4444;
-  --brand-danger-soft: #FEF2F2;
+  /* Brand Primary & Core Colors (مطابقة لدليل الهوية البصرية المعتمد) */
+  --navy: #173873;          /* Navy Blue */
+  --navy-dark: #0F2752;
+  --navy-royal: #173873;
+  --navy-deep: #0E2A4A;
+  --blue: #2F68FF;          /* Blue Primary */
+  --blue-hover: #2354D6;
+  --blue-light: #EFF6FF;
+  --cyan: #35D0FF;          /* Cyan */
+  --cyan-light: #E0F7FE;
+  --mint: #48EEB0;          /* Mint / Success */
+  --mint-dark: #0B754F;
+  --mint-light: #EBFDF7;
+  --amber: #F59E0B;
+  --amber-light: #FFFBEB;
+  --purple: #8B5CF6;
+  --purple-light: #FAF5FF;
+  --sky: #35D0FF;
 
-  --brand-bg: #F8FAFC;
-  --brand-card: #FFFFFF;
-  --brand-border: #E2E8F0;
-  --brand-border-light: #F1F5F9;
+  /* Neutrals & Surfaces (من دليل الهوية الرسمي) */
+  --bg-page: #F7FAFC;
+  --light: #F7FAFC;
+  --white: #FFFFFF;
+  --gray: #6B7280;
+  --dark: #1F2937;
+  --text-main: #1F2937;
+  --text-muted: #6B7280;
+  --text-light: #9CA3AF;
+  --border: #E5E7EB;
+  --border-light: #F1F5F9;
+  --light-blue: #F2F6FF;
 
-  --brand-text-dark: #0F172A;
-  --brand-text-body: #334155;
-  --brand-text-muted: #64748B;
-  --brand-text-light: #94A3B8;
+  /* Brand Gradients */
+  --gradient-brand: linear-gradient(135deg, #173873 0%, #2F68FF 100%);
+  --gradient-hero: linear-gradient(135deg, #0E2A4A 0%, #173873 50%, #1D4B8F 100%);
+  --gradient-blue: linear-gradient(135deg, #2F68FF 0%, #35D0FF 100%);
+  --gradient-mint: linear-gradient(135deg, #48EEB0 0%, #35D0FF 100%);
 
+  /* Shadows (الظلال الناعمة المعتمدة) */
+  --shadow-xs: 0 1px 3px rgba(23, 56, 115, 0.04);
+  --shadow-sm: 0 2px 8px rgba(23, 56, 115, 0.05);
+  --shadow: 0 4px 18px rgba(23, 56, 115, 0.06);
+  --shadow-card: 0 4px 20px rgba(23, 56, 115, 0.06);
+  --shadow-hover: 0 8px 28px rgba(23, 56, 115, 0.12);
+  --shadow-lg: 0 16px 36px rgba(23, 56, 115, 0.16);
+
+  /* Radii (الزوايا الدائرية الناعمة المعتمدة) */
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-full: 9999px;
-
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-card: 0 4px 18px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.02);
-  --shadow-hover: 0 10px 25px -4px rgba(47, 104, 255, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
-  --shadow-modal: 0 20px 40px -12px rgba(15, 23, 42, 0.25);
+  --radius-md: 10px;
+  --radius: 14px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
 }
 
-/* --------------------------------------------------------------------------
-   2. إعادة الضبط والأساسيات
-   -------------------------------------------------------------------------- */
-* {
+/* ==========================================================================
+   2. BASE & RESET & BACKGROUND
+   ========================================================================== */
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
 body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-page) !important;
+  background-image: radial-gradient(circle at top left, rgba(53, 208, 255, 0.15), transparent 28%),
+                    radial-gradient(circle at bottom right, rgba(47, 107, 255, 0.12), transparent 30%),
+                    linear-gradient(135deg, #f4f8ff 0%, #eef4ff 45%, #f8fbff 100%) !important;
+  color: var(--text-main);
   margin: 0;
-  padding: 0;
-  font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: radial-gradient(circle at top left, rgba(53, 208, 255, 0.16), transparent 30%),
-              radial-gradient(circle at bottom right, rgba(47, 107, 255, 0.14), transparent 32%),
-              linear-gradient(135deg, #f4f8ff 0%, #eef4ff 45%, #f8fbff 100%) !important;
-  color: var(--brand-text-dark);
   min-height: 100vh;
   direction: rtl;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
-/* --------------------------------------------------------------------------
-   3. المخطط العام المتناسق (Layout Grid & Main Container)
-   -------------------------------------------------------------------------- */
+/* الأرقام والرموز الإنجليزية بخط Poppins */
+.kpi-value,
+.course-code-badge,
+.course-hours-val,
+.stat-val,
+.meta-grid-val[dir="ltr"] {
+  font-family: 'Poppins', 'Cairo', sans-serif;
+}
+
+/* ==========================================================================
+   3. MAIN LAYOUT & GRID (تخطيط الشبكة المطابق لصفحات الطالب)
+   ========================================================================== */
 .layout {
   display: grid;
   grid-template-columns: 1fr 250px;
-  gap: 24px;
   max-width: 1400px;
   width: 100%;
   margin: 75px auto 40px !important;
-  padding: 24px 28px 40px !important;
+  gap: 24px !important;
+  padding: 24px 28px 60px !important;
   align-items: start;
+  direction: rtl;
   box-sizing: border-box;
 }
 
 .main {
   min-width: 0;
+  max-width: 100%;
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 24px;
+  box-sizing: border-box;
+  overflow-x: clip;
 }
 
-/* --------------------------------------------------------------------------
-   4. القائمة الجانبية الموحدة لصفحات الطالب (Sidebar) — مطابقة تماماً لـ student-dashboard
-   -------------------------------------------------------------------------- */
+/* زر شريط فتح القائمة الجانبية للشاشات الصغيرة */
+.mobile-sidebar-toggle-bar {
+  display: none;
+  margin-bottom: 4px;
+}
+
+.btn-mobile-sidebar-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--navy);
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-mobile-sidebar-trigger:hover {
+  background: var(--light-blue);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.btn-mobile-sidebar-trigger svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ==========================================================================
+   4. القائمة الجانبية لصفحات الطالب (Sidebar Navigation)
+   (مطابقة تماماً لصفحات student-settings و student-profile)
+   ========================================================================== */
 .sidebar {
-  background: var(--white, #FFFFFF) !important;
-  border-radius: var(--radius, 14px) !important;
-  border: 1px solid var(--border-gray, #E4ECF4) !important;
-  box-shadow: var(--sidebar-shadow, 0 4px 18px rgba(23, 55, 107, 0.06)) !important;
+  background: #FFFFFF !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border, #E5E7EB) !important;
+  box-shadow: 0 4px 18px rgba(23, 55, 107, 0.06) !important;
   padding: 20px 14px !important;
   position: sticky;
   top: 84px;
   height: 791px !important;
   width: 250px !important;
-  box-sizing: border-box !important;
-  transition: box-shadow 0.3s ease;
-  z-index: 10;
   display: flex !important;
   flex-direction: column !important;
+  box-sizing: border-box !important;
+  transition: box-shadow 0.3s ease !important;
+  z-index: 10;
+  margin: 0 !important;
 }
 
 .sidebar:hover {
-  box-shadow: var(--sidebar-shadow-hover, 0 8px 25px rgba(23, 55, 107, 0.08)) !important;
+  box-shadow: 0 8px 25px rgba(23, 55, 107, 0.08) !important;
 }
 
 .sidebar .group-label {
   font-size: 16px !important;
-  color: var(--gray, #5B6B79) !important;
+  color: var(--gray, #6B7280) !important;
   font-weight: 700 !important;
   padding: 6px 12px 8px !important;
-  letter-spacing: 0.3px !important;
   padding-bottom: 0px !important;
   font-family: 'Cairo', sans-serif !important;
+  letter-spacing: 0.3px !important;
+  text-align: right;
 }
 
 .sidebar nav {
@@ -127,6 +205,7 @@ body {
   flex-direction: column !important;
   gap: 4px !important;
   margin-bottom: 16px !important;
+  padding: 0 !important;
 }
 
 .sidebar .nav-item {
@@ -137,54 +216,58 @@ body {
   border-radius: 12px !important;
   font-size: 16px !important;
   font-weight: 600 !important;
-  color: var(--text-dark, #1F2937) !important;
+  color: var(--dark, #1F2937) !important;
   text-decoration: none !important;
   transition: all 0.2s ease !important;
   font-family: 'Cairo', sans-serif !important;
+  text-align: right;
 }
 
 .sidebar .nav-item svg {
   width: 18px !important;
   height: 18px !important;
-  color: var(--gray, #5B6B79) !important;
+  color: var(--gray, #6B7280) !important;
+  stroke: currentColor;
   flex-shrink: 0 !important;
   transition: color 0.2s ease !important;
 }
 
 .sidebar .nav-item:hover {
-  background: var(--blue-soft, rgba(47, 107, 255, 0.08)) !important;
-  color: var(--navy, #16233D) !important;
+  background: #EFF6FF !important;
+  color: var(--navy, #173873) !important;
   transform: translateX(-3px) !important;
 }
 
 .sidebar .nav-item:hover svg {
-  color: var(--blue, #2F6BFF) !important;
+  color: var(--blue, #2F68FF) !important;
 }
 
+/* العنصر النشط المعتمد - الخطة الدراسية */
 .sidebar .nav-item.active {
-  background: linear-gradient(135deg, var(--blue, #2F6BFF), var(--navy, #16233D)) !important;
-  color: #fff !important;
-  box-shadow: 0 6px 18px rgba(47, 107, 255, 0.2) !important;
+  background: linear-gradient(135deg, #173873 0%, #2F68FF 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(47, 107, 255, 0.22) !important;
   font-weight: 700 !important;
 }
 
 .sidebar .nav-item.active svg {
-  color: #fff !important;
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
 }
 
 .sidebar hr {
   border: none !important;
-  border-top: 1px solid var(--border-gray, #E4ECF4) !important;
-  margin: 12px 6px !important;
+  border-top: 1px solid var(--border, #E5E7EB) !important;
+  margin: 12px 4px !important;
 }
 
 .sidebar .nav-item.logout {
-  color: var(--danger, #EF4444) !important;
-  margin-top: 2px;
+  color: #EF4444 !important;
+  margin-top: 2px !important;
 }
 
 .sidebar .nav-item.logout svg {
-  color: var(--danger, #EF4444) !important;
+  color: #EF4444 !important;
 }
 
 .sidebar .nav-item.logout:hover {
@@ -192,130 +275,165 @@ body {
   color: #DC2626 !important;
 }
 
-/* --------------------------------------------------------------------------
-   5. البانر الرئيسي للخطة (Hero Banner) - مطابق تماماً لصورة المستخدم
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   5. البانر الترحيبي الذكي (Hero Banner) - الهوية الملكية الكحلية
+   ========================================================================== */
 .plan-hero {
-  background: #FFFFFF;
-  border: 1px solid #E4ECF4;
+  background: var(--gradient-hero);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-xl);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
-  padding: 26px 32px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
+  padding: 30px 34px;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: #FFFFFF;
+}
+
+/* إضاءات هيدر الهيرو الدائرية الشفافة */
+.plan-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: -40px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(53, 208, 255, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.plan-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -70px;
+  right: 15%;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(47, 104, 255, 0.22) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .plan-hero-info {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-width: 650px;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
 }
 
 .plan-ai-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #EAF2FF;
-  border: 1px solid rgba(34, 97, 254, 0.12);
-  color: #2261FE;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 16px;
-  border-radius: var(--radius-full);
   align-self: flex-start;
+  padding: 5px 14px;
+  background: rgba(53, 208, 255, 0.15);
+  border: 1px solid rgba(53, 208, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--cyan);
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.plan-ai-badge span {
+  line-height: 1.4;
 }
 
 .plan-ai-badge svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  color: #2261FE;
-  animation: pulseAi 2.5s infinite;
-}
-
-@keyframes pulseAi {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.15); opacity: 0.85; }
+  width: 15px;
+  height: 15px;
+  color: var(--cyan);
 }
 
 .plan-hero-title {
-  font-family: 'Cairo', sans-serif;
-  font-weight: 800;
   font-size: 24px;
-  color: var(--brand-navy);
-  margin: 4px 0 2px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
   line-height: 1.35;
+}
+
+.plan-hero-title .highlight-cyan {
+  color: var(--cyan);
 }
 
 .plan-hero-desc {
   font-size: 13.5px;
-  color: #64748B;
-  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
   margin: 0;
+  max-width: 780px;
 }
 
 .plan-hero-actions {
   display: flex;
   align-items: center;
   gap: 12px;
+  position: relative;
+  z-index: 2;
   flex-shrink: 0;
 }
 
 .btn-primary-action {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  background: #2261FE;
+  padding: 12px 20px;
+  background: var(--gradient-blue);
   color: #FFFFFF;
   border: none;
-  border-radius: var(--radius-md);
-  padding: 11px 22px;
+  border-radius: 12px;
   font-family: 'Cairo', sans-serif;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(34, 97, 254, 0.3);
+  box-shadow: 0 4px 16px rgba(47, 104, 255, 0.4);
   transition: all 0.2s ease;
+  text-decoration: none;
 }
 
 .btn-primary-action:hover {
-  background: #174ed9;
+  box-shadow: 0 6px 22px rgba(47, 104, 255, 0.6);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(34, 97, 254, 0.38);
 }
 
 .btn-secondary-action {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  background: #FFFFFF;
-  color: var(--brand-navy);
-  border: 1.5px solid var(--brand-border);
-  border-radius: var(--radius-md);
-  padding: 11px 20px;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 12px;
   font-family: 'Cairo', sans-serif;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
+  text-decoration: none;
 }
 
 .btn-secondary-action:hover {
-  background: #F8FAFC;
-  border-color: #2261FE;
-  color: #2261FE;
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
 }
 
-/* --------------------------------------------------------------------------
-   6. بطاقات المؤشرات الأكاديمية الأربعة (4 KPI Metric Cards)
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   6. بطاقات مؤشرات الأداء الأكاديمي (4 KPI Metric Cards)
+   ========================================================================== */
 .plan-kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -323,26 +441,35 @@ body {
 }
 
 .kpi-card {
-  background: #FFFFFF;
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
 }
 
 .kpi-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
+  border-color: #BFDBFE;
 }
 
 .kpi-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.kpi-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 .kpi-icon-wrap {
@@ -356,34 +483,35 @@ body {
 }
 
 .kpi-icon-wrap svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
 }
 
 .kpi-icon-blue {
-  background: rgba(34, 97, 254, 0.1);
-  color: #2261FE;
+  background: #EFF6FF;
+  color: var(--blue);
+  border: 1px solid #DBEAFE;
 }
 
 .kpi-icon-mint {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--brand-mint);
+  background: rgba(72, 238, 176, 0.15);
+  color: var(--mint-dark);
+  border: 1px solid rgba(72, 238, 176, 0.35);
 }
 
 .kpi-icon-cyan {
-  background: rgba(53, 203, 253, 0.14);
-  color: #0284c7;
+  background: #E0F7FE;
+  color: #0284C7;
+  border: 1px solid #BAE6FD;
 }
 
 .kpi-icon-purple {
-  background: rgba(139, 92, 246, 0.1);
-  color: var(--brand-purple);
-}
-
-.kpi-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--brand-text-muted);
+  background: #FAF5FF;
+  color: #7C3AED;
+  border: 1px solid #E9D5FF;
+  background: #EFF6FF;
+  color: var(--blue);
+  border: 1px solid #DBEAFE;
 }
 
 .kpi-value-row {
@@ -394,81 +522,82 @@ body {
 }
 
 .kpi-value {
-  font-family: 'Poppins', 'Cairo', sans-serif;
+  font-size: 28px;
   font-weight: 800;
-  font-size: 26px;
-  color: var(--brand-navy);
-  line-height: 1;
+  color: var(--navy);
+  line-height: 1.1;
 }
 
 .kpi-unit {
-  font-size: 13px;
+  font-size: 12px;
+  color: var(--text-muted);
   font-weight: 600;
-  color: var(--brand-text-muted);
 }
 
 .kpi-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
   font-size: 11px;
   font-weight: 700;
-  padding: 3px 8px;
-  border-radius: var(--radius-full);
+  white-space: nowrap;
 }
 
 .kpi-pill-mint {
-  background: var(--brand-mint-soft);
-  color: var(--brand-mint);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  background: rgba(72, 238, 176, 0.18);
+  color: var(--mint-dark);
+  border: 1px solid rgba(72, 238, 176, 0.35);
 }
 
-/* شريط التقدم داخل بطاقة الساعات */
 .kpi-progress {
   width: 100%;
   height: 6px;
-  background: #EDF2F7;
-  border-radius: 999px;
+  background: #F1F5F9;
+  border-radius: var(--radius-pill);
   overflow: hidden;
-  margin-top: 2px;
+  margin: 2px 0;
 }
 
 .kpi-progress-bar {
   height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-cyan) 0%, #2261FE 100%);
+  border-radius: var(--radius-pill);
+  background: var(--gradient-blue);
   transition: width 0.6s ease;
 }
 
 .kpi-subtext {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--brand-text-light);
+  font-size: 11.5px;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .kpi-subtext strong {
-  color: var(--brand-text-body);
+  color: var(--navy);
+  font-weight: 700;
 }
 
-/* --------------------------------------------------------------------------
-   7. شريط الفلاتر والبحث (Filter & Search Toolbar)
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   7. شريط البحث والتصفية (Toolbar & Search Filters)
+   ========================================================================== */
 .plan-toolbar {
-  background: #FFFFFF;
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 16px 20px;
   box-shadow: var(--shadow-card);
-  padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
 .search-box-wrap {
   flex: 1;
-  min-width: 260px;
+  min-width: 280px;
   position: relative;
 }
 
@@ -479,27 +608,27 @@ body {
   transform: translateY(-50%);
   width: 18px;
   height: 18px;
-  color: var(--brand-text-light);
+  color: var(--text-light);
   pointer-events: none;
 }
 
 .course-search-input {
   width: 100%;
-  background: #F8FAFC;
-  border: 1.5px solid var(--brand-border);
-  border-radius: var(--radius-md);
-  padding: 10px 42px 10px 14px;
+  padding: 11px 44px 11px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
   font-family: 'Cairo', sans-serif;
-  font-size: 13px;
-  color: var(--brand-text-dark);
-  transition: all 0.2s ease;
+  font-size: 13.5px;
+  background: #F8FAFC;
+  color: var(--text-main);
   outline: none;
+  transition: all 0.2s ease;
 }
 
 .course-search-input:focus {
   background: #FFFFFF;
-  border-color: #2261FE;
-  box-shadow: 0 0 0 3px rgba(34, 97, 254, 0.12);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 104, 255, 0.15);
 }
 
 .filter-pills {
@@ -510,101 +639,114 @@ body {
 }
 
 .filter-pill-btn {
-  background: #F8FAFC;
-  border: 1px solid var(--brand-border);
-  color: var(--brand-text-body);
-  border-radius: var(--radius-full);
-  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
   font-family: 'Cairo', sans-serif;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
   transition: all 0.2s ease;
-  white-space: nowrap;
 }
 
 .filter-pill-btn:hover {
-  background: var(--brand-blue-soft);
-  color: #2261FE;
-  border-color: rgba(34, 97, 254, 0.3);
+  background: var(--light-blue);
+  color: var(--blue);
+  border-color: #BFDBFE;
 }
 
 .filter-pill-btn.active {
-  background: #2261FE;
-  color: #FFFFFF;
-  border-color: #2261FE;
-  box-shadow: 0 2px 8px rgba(34, 97, 254, 0.28);
+  background: var(--blue) !important;
+  color: #FFFFFF !important;
+  border-color: var(--blue) !important;
+  box-shadow: 0 4px 14px rgba(47, 104, 255, 0.25) !important;
+  font-weight: 700;
 }
 
-/* --------------------------------------------------------------------------
+/* ==========================================================================
    8. تبويبات السنوات الدراسية (Academic Year Tabs)
-   -------------------------------------------------------------------------- */
+   ========================================================================== */
 .year-tabs-container {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
   overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: none;
-}
-
-.year-tabs-container::-webkit-scrollbar {
-  display: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
 }
 
 .year-tab-item {
-  display: inline-flex;
+  flex: 1;
+  min-width: 140px;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: #FFFFFF;
-  border: 1.5px solid var(--brand-border);
-  border-radius: var(--radius-md);
-  padding: 10px 18px;
+  padding: 10px 16px;
+  border-radius: 12px;
   font-family: 'Cairo', sans-serif;
   font-size: 13.5px;
-  font-weight: 700;
-  color: var(--brand-text-muted);
+  font-weight: 600;
+  color: var(--text-main);
+  background: transparent;
+  border: 1px solid transparent;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .year-tab-item:hover {
-  border-color: #2261FE;
-  color: var(--brand-navy);
+  background: var(--light-blue);
+  color: var(--blue);
 }
 
 .year-tab-item.active {
-  background: var(--brand-navy);
-  border-color: var(--brand-navy);
-  color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(23, 56, 115, 0.2);
+  background: var(--gradient-brand) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(47, 107, 255, 0.22) !important;
+  font-weight: 700 !important;
 }
 
 .year-badge-status {
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
   padding: 2px 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-pill);
+  font-size: 10.5px;
+  font-weight: 700;
 }
 
-.status-completed {
-  background: var(--brand-mint-soft);
-  color: var(--brand-mint);
-}
-
-.status-current {
-  background: rgba(255, 255, 255, 0.2);
+.year-tab-item.active .year-badge-status {
+  background: rgba(255, 255, 255, 0.22);
   color: #FFFFFF;
 }
 
-.year-tab-item:not(.active) .status-current {
-  background: var(--brand-blue-soft);
-  color: #2261FE;
+.status-completed {
+  background: rgba(72, 238, 176, 0.20);
+  color: var(--mint-dark);
 }
 
-/* --------------------------------------------------------------------------
-   9. كتل الفصول والمقررات وزر الإضافة (Courses & Add Button)
-   -------------------------------------------------------------------------- */
+.status-current {
+  background: #E0F7FE;
+  color: #0284C7;
+}
+
+/* ==========================================================================
+   9. فصول ومساقات الخطة الدراسية (Semesters & Courses)
+   ========================================================================== */
 .semester-section {
   display: flex;
   flex-direction: column;
@@ -612,8 +754,8 @@ body {
 }
 
 .semester-card {
-  background: #FFFFFF;
-  border: 1px solid var(--brand-border);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
   overflow: hidden;
@@ -625,9 +767,9 @@ body {
 }
 
 .semester-header {
-  padding: 18px 24px;
-  background: #F8FAFD;
-  border-bottom: 1px solid var(--brand-border);
+  padding: 16px 24px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -639,32 +781,29 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+  max-width: 100%;
 }
 
 .semester-accent-bar {
-  width: 4px;
-  height: 24px;
-  background: #2261FE;
-  border-radius: 4px;
+  width: 5px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
 }
 
 .semester-title {
   font-size: 16px;
   font-weight: 800;
-  color: var(--brand-navy);
+  color: var(--navy);
   margin: 0;
 }
 
 .semester-meta-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--brand-text-muted);
-  background: #EDF2F7;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-right: 6px;
 }
 
 .semester-header-left {
@@ -673,41 +812,130 @@ body {
   gap: 10px;
 }
 
+/* زر تثبيت جميع المقررات في الجدول المعتمد بالهوية البصرية */
+.btn-batch-register,
 .btn-batch-add {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: var(--brand-blue-soft);
-  border: 1px solid rgba(34, 97, 254, 0.25);
-  color: #2261FE;
-  border-radius: var(--radius-sm);
-  padding: 6px 12px;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: var(--gradient-brand);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-md);
   font-family: 'Cairo', sans-serif;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(23, 56, 115, 0.18);
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1.5;
 }
 
+.btn-batch-register svg,
+.btn-batch-add svg {
+  width: 15px;
+  height: 15px;
+  stroke: #FFFFFF;
+  stroke-width: 2.5;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-batch-register:hover,
 .btn-batch-add:hover {
-  background: #2261FE;
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #0E2A4A 0%, #2354D6 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 20px rgba(47, 104, 255, 0.28);
 }
 
-/* قائمة المساقات */
+.btn-batch-register:hover svg,
+.btn-batch-add:hover svg {
+  transform: rotate(90deg);
+}
+
+.btn-batch-register:active,
+.btn-batch-add:active {
+  transform: translateY(0);
+}
+
+/* حالة النجاح (زر نجاح النعناعي المعتمد من لوحة الهوية) */
+.btn-batch-register.registered,
+.btn-batch-add.registered {
+  background: var(--mint) !important;
+  color: #064E3B !important;
+  box-shadow: 0 4px 14px rgba(72, 238, 176, 0.35) !important;
+}
+
+.btn-batch-register.registered svg,
+.btn-batch-add.registered svg {
+  stroke: #064E3B !important;
+  transform: none !important;
+}
+
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-blue {
+  background: #EFF6FF;
+  color: var(--blue);
+  border: 1px solid #DBEAFE;
+}
+
+.tag-mint {
+  background: rgba(72, 238, 176, 0.16);
+  color: var(--mint-dark);
+  border: 1px solid rgba(72, 238, 176, 0.35);
+}
+
+.tag-cyan {
+  background: #E0F7FE;
+  color: #0284C7;
+  border: 1px solid #BAE6FD;
+}
+
+.tag-purple {
+  background: #FAF5FF;
+  color: #7C3AED;
+  border: 1px solid #E9D5FF;
+  background: #EFF6FF;
+  color: var(--blue);
+  border: 1px solid #DBEAFE;
+}
+
+.tag-gray {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #E2E8F0;
+
+}
+
+/* قائمة المواد */
 .courses-list {
   display: flex;
   flex-direction: column;
+  divide-y: 1px solid var(--border-light);
 }
 
 .course-item {
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--brand-border-light);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  transition: background-color 0.15s ease;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background 0.15s ease;
 }
 
 .course-item:last-child {
@@ -715,7 +943,7 @@ body {
 }
 
 .course-item:hover {
-  background-color: #FAFCFE;
+  background: #F8FAFD;
 }
 
 .course-item-main {
@@ -727,32 +955,18 @@ body {
 }
 
 .course-code-badge {
-  width: 72px;
+  width: 68px;
   height: 38px;
-  background: rgba(34, 97, 254, 0.08);
-  border: 1px solid rgba(34, 97, 254, 0.2);
-  color: #2261FE;
-  border-radius: var(--radius-md);
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
-  font-size: 13.5px;
+  border-radius: 10px;
+  background: #EFF6FF;
+  color: var(--blue);
+  border: 1.5px solid #BFDBFE;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
   flex-shrink: 0;
-  letter-spacing: 0.5px;
-}
-
-.course-code-math {
-  background: rgba(139, 92, 246, 0.08);
-  border-color: rgba(139, 92, 246, 0.2);
-  color: var(--brand-purple);
-}
-
-.course-code-ai {
-  background: rgba(53, 203, 253, 0.12);
-  border-color: rgba(53, 203, 253, 0.3);
-  color: #0284c7;
 }
 
 .course-details-wrap {
@@ -772,50 +986,15 @@ body {
 .course-name {
   font-size: 15px;
   font-weight: 700;
-  color: var(--brand-text-dark);
-}
-
-.badge-tag {
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: var(--radius-full);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.tag-blue {
-  background: var(--brand-blue-soft);
-  color: #2261FE;
-}
-
-.tag-mint {
-  background: var(--brand-mint-soft);
-  color: var(--brand-mint);
-}
-
-.tag-amber {
-  background: var(--brand-amber-soft);
-  color: #B45309;
-}
-
-.tag-purple {
-  background: var(--brand-purple-soft);
-  color: var(--brand-purple);
-}
-
-.tag-gray {
-  background: #F1F5F9;
-  color: var(--brand-text-muted);
+  color: var(--navy);
 }
 
 .course-sub-info {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 12.5px;
-  color: var(--brand-text-muted);
+  font-size: 12px;
+  color: var(--text-muted);
   flex-wrap: wrap;
 }
 
@@ -826,13 +1005,11 @@ body {
 }
 
 .course-meta-item svg {
-  width: 14px;
-  height: 14px;
-  color: var(--brand-text-light);
-  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  color: var(--text-light);
 }
 
-/* منطقة الأزرار الخاصة بكل مساق */
 .course-item-actions {
   display: flex;
   align-items: center;
@@ -842,32 +1019,36 @@ body {
 
 .course-hours-badge {
   text-align: center;
-  min-width: 62px;
+  padding: 4px 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 52px;
 }
 
 .course-hours-val {
-  font-family: 'Cairo', 'Poppins', sans-serif;
+  font-size: 13.5px;
   font-weight: 800;
-  font-size: 14px;
-  color: var(--brand-navy);
-  line-height: 1.2;
+  color: var(--navy);
+  line-height: 1;
 }
 
 .course-hours-label {
-  font-size: 11px;
-  color: var(--brand-text-light);
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
-/* زر إضافة المساق التفاعلي بجانب كل مادة */
+/* زر إضافة المساق التفاعلي - مطابق للهوية الرسمية */
 .btn-add-course {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #EEF4FF;
-  border: 1.5px solid rgba(34, 97, 254, 0.3);
-  color: #2261FE;
-  border-radius: var(--radius-sm);
-  padding: 7px 14px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #EFF6FF;
+  border: 1.5px solid #BFDBFE;
+  color: var(--blue);
   font-family: 'Cairo', sans-serif;
   font-size: 12.5px;
   font-weight: 700;
@@ -877,69 +1058,62 @@ body {
 }
 
 .btn-add-course:hover {
-  background: #2261FE;
-  color: #FFFFFF;
-  border-color: #2261FE;
+  background: #DBEAFE;
+  border-color: #93C5FD;
   transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgba(34, 97, 254, 0.25);
 }
 
+/* عندما تصبح المادة مضافة - زر نجاح باللون النعناعي الرسمي المعتمد */
 .btn-add-course.added {
-  background: #ECFDF5 !important;
-  border-color: #10B981 !important;
-  color: #059669 !important;
+  background: var(--mint) !important;
+  color: #0B3829 !important;
+  border: 1.5px solid #34D399 !important;
+  box-shadow: 0 4px 14px rgba(72, 238, 176, 0.35) !important;
+  font-weight: 800 !important;
 }
 
 .btn-add-course.added:hover {
-  background: #FEF2F2 !important;
-  border-color: #EF4444 !important;
-  color: #DC2626 !important;
+  background: #3ee2a6 !important;
+  transform: translateY(-1px);
 }
 
 .btn-course-action {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--brand-border);
-  background: #FFFFFF;
-  color: var(--brand-text-muted);
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .btn-course-action:hover {
-  background: var(--brand-blue-soft);
-  color: #2261FE;
-  border-color: #2261FE;
+  background: var(--light-blue);
+  color: var(--blue);
+  border-color: #BFDBFE;
 }
 
-/* --------------------------------------------------------------------------
-   10. بطاقة مسار الذكاء الاصطناعي التخصصي (AI Specialization Track Card)
-   -------------------------------------------------------------------------- */
+.btn-course-action svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ==========================================================================
+   10. كرت التخصص الدقيق المقترح (Suggested Track Card)
+   ========================================================================== */
 .ai-track-card {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F5F9FF 100%);
-  border: 1.5px solid rgba(34, 97, 254, 0.25);
+  background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+  border: 1px solid #BFDBFE;
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
-  padding: 24px 28px;
+  padding: 22px 26px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 14px;
-  position: relative;
-  overflow: hidden;
-}
-
-.ai-track-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 6px;
-  background: linear-gradient(180deg, #2261FE 0%, var(--brand-cyan) 100%);
 }
 
 .ai-track-header {
@@ -956,179 +1130,168 @@ body {
   gap: 10px;
 }
 
-.ai-track-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #2261FE 0%, var(--brand-cyan) 100%);
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.ai-track-icon svg {
-  width: 20px;
-  height: 20px;
+.ai-track-title-wrap svg {
+  width: 22px;
+  height: 22px;
+  color: var(--blue);
 }
 
 .ai-track-title {
   font-size: 16px;
   font-weight: 800;
-  color: var(--brand-navy);
+  color: var(--navy);
   margin: 0;
 }
 
-.ai-track-match {
-  background: var(--brand-mint-soft);
-  color: var(--brand-mint);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  font-size: 12px;
-  font-weight: 800;
+.ai-track-badge {
+  display: inline-flex;
+  align-items: center;
   padding: 4px 12px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-pill);
+  background: rgba(72, 238, 176, 0.2);
+  color: var(--mint-dark);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(72, 238, 176, 0.4);
 }
 
 .ai-track-desc {
-  font-size: 13.5px;
-  color: var(--brand-text-body);
-  line-height: 1.65;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
   margin: 0;
 }
 
-.ai-track-courses-row {
+.ai-track-courses {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  padding-top: 4px;
 }
 
-.ai-course-pill {
-  background: #FFFFFF;
-  border: 1px solid var(--brand-border);
-  padding: 6px 12px;
-  border-radius: var(--radius-md);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--brand-navy);
+.ai-track-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  padding: 5px 12px;
+  background: var(--white);
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
 }
 
-.ai-course-pill span {
-  color: #2261FE;
-  font-family: 'Poppins', sans-serif;
-  font-size: 11.5px;
-}
-
-/* --------------------------------------------------------------------------
-   11. أسفل الخطة وزر الانتقال للمساقات المسجلة
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   11. شريط الجدول الدراسي والمساقات المسجلة (Bottom Schedule Bar)
+   ========================================================================== */
 .plan-bottom-bar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  background: #FFFFFF;
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-lg);
-  padding: 18px 24px;
-  box-shadow: var(--shadow-card);
+  gap: 20px;
   flex-wrap: wrap;
 }
 
 .plan-bottom-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .plan-bottom-info svg {
   width: 24px;
   height: 24px;
-  color: #2261FE;
-  flex-shrink: 0;
+  color: var(--blue);
 }
 
-.plan-bottom-text h4 {
-  margin: 0 0 2px;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--brand-navy);
-}
-
-.plan-bottom-text p {
+.plan-bottom-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
   margin: 0;
+}
+
+.plan-bottom-desc {
   font-size: 12.5px;
-  color: var(--brand-text-muted);
+  color: var(--text-muted);
+  margin: 0;
 }
 
 .btn-view-schedule {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--brand-navy);
-  color: #FFFFFF;
-  border: none;
-  border-radius: var(--radius-md);
   padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #FFFFFF;
   font-family: 'Cairo', sans-serif;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(23, 56, 115, 0.25);
 }
 
 .btn-view-schedule:hover {
-  background: var(--brand-navy-dark);
-  transform: translateY(-2px);
+  background: var(--navy-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(23, 56, 115, 0.35);
 }
 
-/* --------------------------------------------------------------------------
-   12. النافذة المنبثقة لتفاصيل المساق (Course Details Modal)
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   12. نافذة تفاصيل المساق (Course Details Modal)
+   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.5);
-  backdrop-filter: blur(4px);
-  display: none;
+  background: rgba(14, 42, 74, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 10000;
+  display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
-  padding: 16px;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .modal-backdrop.active {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
 }
 
 .course-modal-box {
-  background: #FFFFFF;
+  background: var(--white);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-modal);
+  max-width: 540px;
   width: 100%;
-  max-width: 580px;
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
-  animation: modalIn 0.25s ease-out;
+  transform: scale(0.95);
+  transition: transform 0.25s ease;
 }
 
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(0.94); }
-  to { opacity: 1; transform: scale(1); }
+.modal-backdrop.active .course-modal-box {
+  transform: scale(1);
 }
 
 .course-modal-header {
-  padding: 20px 24px;
-  background: #F8FAFD;
-  border-bottom: 1px solid var(--brand-border);
+  padding: 18px 24px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .modal-title-group {
@@ -1138,31 +1301,37 @@ body {
 }
 
 .modal-title-group h3 {
-  margin: 0;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
-  color: var(--brand-navy);
+  color: var(--navy);
+  margin: 0;
 }
 
 .modal-close-btn {
-  background: none;
+  background: #F1F5F9;
   border: none;
-  font-size: 20px;
-  color: var(--brand-text-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  padding: 4px;
-  transition: color 0.2s;
+  transition: all 0.15s ease;
 }
 
 .modal-close-btn:hover {
-  color: var(--brand-danger);
+  background: #E2E8F0;
+  color: var(--dark);
 }
 
 .course-modal-body {
-  padding: 24px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .modal-meta-grid {
@@ -1170,27 +1339,26 @@ body {
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   background: #F8FAFC;
-  padding: 14px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--brand-border-light);
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
 }
 
 .meta-grid-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .meta-grid-label {
   font-size: 11.5px;
-  color: var(--brand-text-light);
-  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .meta-grid-val {
   font-size: 13px;
-  color: var(--brand-navy);
   font-weight: 700;
+  color: var(--navy);
 }
 
 .modal-desc-box {
@@ -1200,22 +1368,60 @@ body {
 }
 
 .modal-desc-box h4 {
-  margin: 0;
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--brand-navy);
+  color: var(--navy);
+  margin: 0;
 }
 
 .modal-desc-box p {
-  margin: 0;
   font-size: 13px;
-  color: var(--brand-text-body);
+  color: var(--text-main);
   line-height: 1.6;
+  margin: 0;
 }
 
-/* --------------------------------------------------------------------------
-   13. أزرار التواصل العائمة (Floating Widgets) - مطابقة تماماً لصفحات الطالب
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   13. إشعار التنبيه العائم (Toast Notification)
+   ========================================================================== */
+.toast-notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--navy-deep);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 14px 22px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  z-index: 10001;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.toast-notification.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.toast-notification svg {
+  width: 18px;
+  height: 18px;
+  color: var(--mint);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   14. الأزرار العائمة (FLOATING ACTION WIDGETS)
+   (مطابقة تماماً لصفحات student-settings و student-profile)
+   ========================================================================== */
 .floating-widgets {
   position: fixed;
   bottom: 28px;
@@ -1240,6 +1446,8 @@ body {
   margin: 0 !important;
   cursor: pointer;
   text-decoration: none;
+  border: none;
+  outline: none;
 }
 
 .float-btn:hover {
@@ -1248,27 +1456,30 @@ body {
 }
 
 .float-btn.ai-guide-btn {
-  background: linear-gradient(135deg, #2261FE, #35CBFD);
-  padding: 2px;
+  background: linear-gradient(135deg, #2261FE, #35CBFD) !important;
+  padding: 2px !important;
+  border: none !important;
 }
 
 .float-btn.ai-guide-btn .ai-guide-avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 2px solid #FFFFFF;
-  display: block;
-  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  border: 2px solid #FFFFFF !important;
+  display: block !important;
+  object-fit: cover !important;
 }
 
 .float-btn.whatsapp-btn {
-  background-color: #25D366;
-  color: #FFFFFF;
+  background-color: #25D366 !important;
+  color: #FFFFFF !important;
+  border: none !important;
 }
 
 .float-btn.whatsapp-btn svg {
-  width: 32px;
-  height: 32px;
+  width: 32px !important;
+  height: 32px !important;
+  fill: currentColor !important;
 }
 
 .float-btn .tooltip {
@@ -1287,6 +1498,7 @@ body {
   visibility: hidden;
   transition: opacity 0.2s ease, visibility 0.2s ease;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 10;
 }
 
 .float-btn:hover .tooltip {
@@ -1294,294 +1506,291 @@ body {
   visibility: visible;
 }
 
-/* --------------------------------------------------------------------------
-   14. إشعار التنبيه العائم (Toast Notification)
-   -------------------------------------------------------------------------- */
-.toast-notification {
+/* ==========================================================================
+   15. الدرج المتنقل للشاشات الصغيرة (Mobile Drawer)
+   ========================================================================== */
+.mobile-drawer-overlay {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  background: #0F172A;
-  color: #FFFFFF;
-  padding: 14px 22px;
-  border-radius: 12px;
-  font-family: 'Cairo', sans-serif;
-  font-size: 13.5px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  z-index: 99999;
-  transform: translateY(100px);
+  inset: 0;
+  background: rgba(15, 39, 82, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9998;
   opacity: 0;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.toast-notification.active {
-  transform: translateY(0);
+.mobile-drawer-overlay.active {
   opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer-body {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 290px;
+  max-width: 85vw;
+  background: #FFFFFF;
+  box-shadow: -8px 0 32px rgba(15, 39, 82, 0.25);
+  z-index: 9999;
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  direction: rtl;
+}
+
+.mobile-drawer-body.active {
+  transform: translateX(0);
+  visibility: visible;
   pointer-events: auto;
 }
 
-.toast-notification svg {
-  color: #10B981;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+.mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.mobile-drawer-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+}
+
+.mobile-drawer-close {
+  background: #F1F5F9;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ==========================================================================
-   15. استجابة التصميم لجميع مقاسات الشاشات (Full Responsive Design)
+   16. التجاوب الكامل مع جميع الشاشات (Responsive Breakpoints)
    ========================================================================== */
 
-/* شاشات اللابتوب الصغيرة والمتوسطة (1080px فما دون) */
-@media (max-width: 1080px) {
+/* أجهزة اللابتوب والشاشات المتوسطة (1200px فما دون) */
+@media (max-width: 1200px) {
   .layout {
-    grid-template-columns: 1fr 220px;
+    grid-template-columns: 1fr 240px;
+    padding: 20px 20px 50px !important;
     gap: 18px !important;
-    padding: 20px !important;
-    margin-top: 70px !important;
-  }
-
-  .sidebar {
-    width: 220px !important;
   }
 
   .plan-kpis {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .plan-hero {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .plan-hero-actions {
-    width: 100%;
-    justify-content: flex-start;
-  }
 }
 
-/* شاشات التابلت (768px فما دون) */
-@media (max-width: 768px) {
-  header.site-header {
-    width: 100% !important;
-    max-width: 100vw !important;
-    overflow: hidden !important;
-  }
-
-  header.site-header .nav-inner {
-    width: 100% !important;
-    max-width: 100vw !important;
-    padding: 8px 14px !important;
-    box-sizing: border-box !important;
-  }
-
-  header.site-header .brand-mark {
-    padding: 4px 6px !important;
-    gap: 6px !important;
-  }
-
-  header.site-header .brand-mark .brand-logo {
-    width: 32px !important;
-    height: 32px !important;
-  }
-
-  header.site-header .brand-mark .brand-text {
-    font-size: 17px !important;
-  }
-
-  header.site-header .icon-btn.notif-btn {
-    display: none !important;
-  }
-
-  header.site-header .account-meta {
-    display: none !important;
-  }
-
-  header.site-header .account-trigger .chevron {
-    display: none !important;
-  }
-
-  header.site-header .account-trigger {
-    padding: 4px !important;
-  }
-
+/* الأجهزة اللوحية (960px فما دون) — انتقال السايدبار للدرج المتنقل */
+@media (max-width: 960px) {
   .layout {
     display: flex !important;
     flex-direction: column !important;
     width: 100% !important;
-    max-width: 100vw !important;
-    padding: 14px 16px 40px !important;
-    margin-top: 70px !important;
+    max-width: 100% !important;
+    padding: 14px 18px 40px !important;
+    margin-top: 72px !important;
     box-sizing: border-box !important;
     overflow-x: hidden !important;
+  }
+
+  aside.sidebar {
+    display: none !important;
+  }
+
+  .mobile-sidebar-toggle-bar {
+    display: block !important;
+  }
+}
+
+/* الهواتف الكبيرة والمتوسطة (768px فما دون) */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+  }
+
+  header.site-header {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow: hidden !important;
+    z-index: 2000 !important;
+  }
+
+  .site-header .header-orb {
+    display: none !important;
+  }
+
+  header.site-header .nav-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  header.site-header .icon-btn.notif-btn,
+  header.site-header .account-meta,
+  header.site-header .account-trigger .chevron,
+  header.site-header .nav-center,
+  header.site-header .nav-menu {
+    display: none !important;
+  }
+
+  .layout {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
   }
 
   .main {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    box-sizing: border-box !important;
   }
 
-  .sidebar {
-    display: none !important;
-  }
-
+  /* Hero Section Stacking */
   .plan-hero {
-    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 20px;
+    gap: 18px;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
-  .plan-hero-title {
-    font-size: 20px;
+  .plan-hero-actions {
+    flex-direction: row;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .plan-hero-actions button,
+  .plan-hero-actions a {
+    flex: 1;
+    justify-content: center;
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+
+  .plan-kpis {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .kpi-card {
+    min-width: 0;
+  }
+
+  .kpi-value {
+    font-size: 24px;
   }
 
   .plan-toolbar {
     flex-direction: column;
     align-items: stretch;
+    gap: 14px;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .search-box-wrap {
     width: 100%;
-    min-width: 0;
+    min-width: 0 !important;
   }
 
   .filter-pills {
-    overflow-x: auto;
-    padding-bottom: 4px;
-    flex-wrap: nowrap;
-    scrollbar-width: none;
-  }
-
-  .filter-pills::-webkit-scrollbar {
-    display: none;
-  }
-
-  .course-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .course-item-main {
     width: 100%;
+    max-width: 100%;
   }
 
-  .course-item-actions {
-    width: 100%;
-    justify-content: space-between;
-    padding-top: 10px;
-    border-top: 1px dashed var(--brand-border-light);
-  }
-}
-
-/* شاشات الهواتف الذكية (480px فما دون - iPhone / Galaxy) */
-@media (max-width: 480px) {
-  body {
-    overflow-x: hidden !important;
+  .year-tabs-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
   }
 
-  .layout {
-    padding: 12px 10px 30px !important;
-    gap: 16px !important;
+  .year-tab-item {
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
   }
 
-  .plan-hero {
-    padding: 18px 16px;
-    border-radius: var(--radius-lg);
+  .semester-section {
+    max-width: 100%;
   }
 
-  .plan-hero-title {
-    font-size: 18px;
-    line-height: 1.4;
-  }
-
-  .plan-hero-desc {
-    font-size: 13px;
-  }
-
-  .plan-hero-actions {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .plan-hero-actions button {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .plan-kpis {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .kpi-card {
-    padding: 15px 16px;
-  }
-
-  .kpi-value {
-    font-size: 23px;
+  .semester-card {
+    max-width: 100%;
   }
 
   .semester-header {
-    padding: 14px 16px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .semester-header-left {
-    width: 100%;
-    justify-content: flex-start;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .course-item {
-    padding: 14px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .course-item-main {
-    align-items: flex-start;
-  }
-
-  .course-code-badge {
-    width: 60px;
-    height: 32px;
-    font-size: 12px;
-  }
-
-  .course-name {
-    font-size: 14px;
-  }
-
-  .course-sub-info {
-    font-size: 12px;
-    gap: 8px;
-  }
-
-  .ai-track-card {
-    padding: 18px 16px;
-  }
-
-  .ai-track-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .plan-bottom-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px;
-  }
-
-  .btn-view-schedule {
     width: 100%;
+  }
+
+  .course-details-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .course-item-actions {
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .btn-add-course {
+    flex: 1;
     justify-content: center;
   }
 
+  .ai-track-card {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .plan-bottom-bar {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Floating Widgets on Mobile */
   .floating-widgets {
     bottom: 16px;
     left: 16px;
@@ -1593,16 +1802,122 @@ body {
     height: 48px;
   }
 
-  .whatsapp-btn svg {
-    width: 26px;
-    height: 26px;
+  .float-btn.whatsapp-btn svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .float-btn .tooltip {
+    display: none !important;
   }
 
   .toast-notification {
-    bottom: 16px !important;
-    right: 16px !important;
-    left: 16px !important;
-    font-size: 13px !important;
-    padding: 12px 16px !important;
+    right: 16px;
+    left: 16px;
+    bottom: 20px;
+    justify-content: center;
+  }
+}
+
+/* الهواتف الصغيرة (560px فما دون) */
+@media (max-width: 560px) {
+  .layout {
+    padding: 12px 14px 36px !important;
+    margin-top: 66px !important;
+  }
+
+  .plan-hero {
+    padding: 20px 16px;
+    border-radius: var(--radius-lg);
+  }
+
+  .plan-hero-title {
+    font-size: 18px !important;
+    line-height: 1.4 !important;
+    word-break: break-word !important;
+  }
+
+  .plan-ai-badge {
+    white-space: normal !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  .plan-hero-actions {
+    flex-direction: column;
+  }
+
+  .plan-hero-actions button,
+  .plan-hero-actions a {
+    width: 100%;
+  }
+
+  .plan-kpis {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .kpi-card {
+    padding: 16px 18px;
+    border-radius: var(--radius-lg);
+  }
+
+  .filter-pill-btn {
+    font-size: 11.5px !important;
+    padding: 6px 12px !important;
+  }
+
+  .semester-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .semester-header-right {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+
+  .semester-header-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .course-item {
+    padding: 14px 16px;
+  }
+
+  .course-title-row {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .course-name {
+    font-size: 13.5px !important;
+    word-break: break-word !important;
+  }
+
+  .course-sub-info {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .course-code-badge {
+    width: 56px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .plan-bottom-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .btn-view-schedule {
+    width: 100%;
+    justify-content: center;
   }
 }

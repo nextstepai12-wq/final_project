@@ -3,17 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الخطة الدراسية الذكية — NextStep AI</title>
+  <title>الخطة الدراسية الذكية | NextStep AI - خطوتك الذكية لمستقبلك الجامعي</title>
+  
+  <!-- Google Fonts: Cairo للعناوين والنصوص العربية، Poppins للإنجليزية والأرقام -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <!-- ملفات التنسيق الموحدة لهوية NextStep AI وصفحات الطالب -->
   <link rel="stylesheet" href="../../css/header.css">
   <link rel="stylesheet" href="../../css/header-dashboard-account.css">
   <link rel="stylesheet" href="../../css/app.css">
   <link rel="stylesheet" href="../../css/studentdashboard.css">
   <link rel="stylesheet" href="../../css/study-plan.css">
+
+  <style>
+    html, body {
+      background-color: #F7FAFC !important;
+      background-image: none !important;
+      color: #1F2937 !important;
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif !important;
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+    }
+    .sidebar {
+      height: 791px !important;
+      border: 1px solid #E5E7EB !important;
+      background: #FFFFFF !important;
+      box-shadow: 0 4px 18px rgba(23, 56, 115, 0.05) !important;
+      border-radius: 16px !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -26,18 +50,30 @@
     <!-- ================= المحتوى الرئيسي للخطة الدراسية ================= -->
     <main class="main">
 
-      <!-- 1. البانر الترحيبي الذكي (Hero Banner) - مطابق لـ media_1789821755804.png -->
+      <!-- شريط فتح القائمة الجانبية للشاشات الصغيرة (Mobile Drawer Trigger) -->
+      <div class="mobile-sidebar-toggle-bar">
+        <button type="button" class="btn-mobile-sidebar-trigger" id="btnOpenMobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>تصفح القائمة والخدمات الرئيسية</span>
+        </button>
+      </div>
+
+      <!-- 1. البانر الترحيبي الذكي (Hero Banner) - الهوية الملكية الكحلية المعتمدة -->
       <section class="plan-hero">
         <div class="plan-hero-info">
           <div class="plan-ai-badge">
-            <span>خطة مخصصة بالذكاء الاصطناعي لمسارك الجامعي</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
             </svg>
+            <span>خطة استباقية مخصصة بالذكاء الاصطناعي لمسارك الجامعي</span>
           </div>
-          <h1 class="plan-hero-title">الخطة الدراسية المقترحة: بكالوريوس علوم الحاسوب (CS)</h1>
+          <h1 class="plan-hero-title">الخطة الدراسية المقترحة: <span class="highlight-cyan">بكالوريوس علوم الحاسوب (CS)</span></h1>
           <p class="plan-hero-desc">
-            تم بناء هذه الخطة وفق أحدث متطلبات الاعتماد الأكاديمي، وبناءً على نتائج اختبار الميول وتوزيع ساعات التخرج المتوازن لتحقيق أقصى معدل امتياز.
+            تم بناء هذه الخطة وفق أحدث معايير الاعتماد الأكاديمي، وبناءً على نتائج اختبار الميول وتوزيع ساعات التخرج المتوازن لتحقيق أقصى معدل امتياز وتفوق تنافسي.
           </p>
         </div>
 
@@ -416,7 +452,7 @@
               <span class="semester-meta-tag">مجموع الساعات المقترحة: 17 ساعة معتمدة</span>
             </div>
             <div class="semester-header-left">
-              <button type="button" class="btn-batch-add" id="btnBatchRegister">
+              <button type="button" class="btn-batch-register" id="btnBatchRegister">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15">
                   <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
@@ -630,11 +666,11 @@
           المساعد الذكي
         </a>
         <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
           المنح
         </a>
-        <a href="../student/study-plan.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        <a href="../student/study-plan.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           الخطة الدراسية
         </a>
       </nav>
@@ -654,7 +690,7 @@
           ملفي الشخصي
         </a>
         <a href="../../fronted/student/student-settings.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           الإعدادات
         </a>
         <hr>
@@ -732,7 +768,74 @@
     </a>
   </div>
 
-  <!-- ================= 7. الأكواد التفاعلية (Interactive JavaScript) ================= -->
+  <!-- ================= 7. القائمة الجانبية للشاشات الصغيرة (Mobile Drawer) ================= -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+  <div class="mobile-drawer-body" id="mobileDrawerBody">
+    <div class="mobile-drawer-head">
+      <h3 class="mobile-drawer-title">القائمة والخدمات الرئيسية</h3>
+      <button type="button" class="mobile-drawer-close" id="btnCloseMobileDrawer">&times;</button>
+    </div>
+    <aside class="sidebar" style="height:auto !important; box-shadow:none !important; border:none !important; padding:0 !important; width:100% !important;">
+      <div class="group-label">القائمة الرئيسية</div>
+      <nav>
+        <a href="../student/student-dashboard.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          لوحة الطالب
+        </a>
+        <a href="../../fronted/student/course-modal.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          التوصيات
+        </a>
+        <a href="../../fronted/quiz.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+          الاختيار الذكي
+        </a>
+        <a href="../universities.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+          الجامعات
+        </a>
+        <a href="../chatbot.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          المساعد الذكي
+        </a>
+        <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          المنح
+        </a>
+        <a href="../student/study-plan.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          الخطة الدراسية
+        </a>
+      </nav>
+
+      <div class="group-label">أدواتي</div>
+      <nav>
+        <a href="../../fronted/student/favorites.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+          المفضلة
+        </a>
+      </nav>
+
+      <div class="group-label">حسابي</div>
+      <nav>
+        <a href="../../fronted/student/student-profile.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
+          ملفي الشخصي
+        </a>
+        <a href="../../fronted/student/student-settings.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          الإعدادات
+        </a>
+        <hr>
+        <a href="../../index.html" class="nav-item logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          تسجيل الخروج
+        </a>
+      </nav>
+    </aside>
+  </div>
+
+  <!-- ================= 8. الأكواد التفاعلية (Interactive JavaScript) ================= -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       // دالة التنبيه Toast Helper
@@ -757,7 +860,7 @@
       const btnAcademicCalendar = document.getElementById('btnAcademicCalendar');
       if (btnAcademicCalendar) {
         btnAcademicCalendar.addEventListener('click', () => {
-          alert('التقويم الأكاديمي للعام الجامعي 2025/2026 متاح رسمياً.\nفترة الامتحانات النصفية تبدأ في 15 نوفمبر.');
+          showToast('التقويم الأكاديمي: فترة الامتحانات النصفية تبدأ في 15 نوفمبر.');
         });
       }
 
@@ -842,20 +945,38 @@
         }
       });
 
-      // 7. تثبيت جميع المقررات في الجدول
+      // 7. إدارة المواد وحالة التسجيل التفاعلية (Course Enrollment & Batch Registration)
       const btnBatchRegister = document.getElementById('btnBatchRegister');
-      if (btnBatchRegister) {
-        btnBatchRegister.addEventListener('click', function () {
-          btnBatchRegister.innerHTML = '✓ تم تثبيت المقررات بنجاح';
-          btnBatchRegister.style.background = '#ECFDF5';
-          btnBatchRegister.style.color = '#10B981';
-          btnBatchRegister.style.borderColor = '#10B981';
-          showToast('تم تثبيت جميع مقررات الفصل الثاني المقترحة في جدولك الدراسي بنجاح!');
-        });
+      const upcomingCourses = ['CS204', 'AI201', 'CS250'];
+
+      let enrolledList = [];
+      try {
+        const stored = JSON.parse(localStorage.getItem('studyPlanEnrolledList') || '[]');
+        enrolledList = Array.isArray(stored) ? stored.map(item => (typeof item === 'object' && item ? item.code : item)).filter(Boolean) : [];
+      } catch (e) {
+        enrolledList = [];
       }
 
-      // 8. زر إضافة المادة التفاعلي لكل مادة مع تخزين الحالة في localStorage
-      let enrolledList = JSON.parse(localStorage.getItem('studyPlanEnrolledList')) || [];
+      function isAllUpcomingEnrolled() {
+        return upcomingCourses.every(c => enrolledList.includes(c));
+      }
+
+      function updateBatchBtn() {
+        if (!btnBatchRegister) return;
+        if (isAllUpcomingEnrolled()) {
+          btnBatchRegister.classList.add('registered');
+          btnBatchRegister.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>تم تثبيت جميع المقررات ✓</span>
+          `;
+        } else {
+          btnBatchRegister.classList.remove('registered');
+          btnBatchRegister.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>تثبيت جميع المقررات في الجدول</span>
+          `;
+        }
+      }
 
       function updateAddButtonsState() {
         document.querySelectorAll('.btn-add-course').forEach(btn => {
@@ -866,7 +987,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14">
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
-              <span>مضاف للخطة</span>
+              <span>مضاف للخطة ✓</span>
             `;
           } else {
             btn.classList.remove('added');
@@ -880,8 +1001,11 @@
         });
       }
 
+      // تهيئة الحالات الأولية
       updateAddButtonsState();
+      updateBatchBtn();
 
+      // أحداث أزرار إضافة وحذف المساقات
       document.querySelectorAll('.btn-add-course').forEach(btn => {
         btn.addEventListener('click', function () {
           const code = this.dataset.code;
@@ -891,15 +1015,64 @@
             enrolledList = enrolledList.filter(item => item !== code);
             localStorage.setItem('studyPlanEnrolledList', JSON.stringify(enrolledList));
             updateAddButtonsState();
+            updateBatchBtn();
             showToast(`تمت إزالة مساق (${name}) من خطتك الدراسية.`);
           } else {
             enrolledList.push(code);
             localStorage.setItem('studyPlanEnrolledList', JSON.stringify(enrolledList));
             updateAddButtonsState();
+            updateBatchBtn();
             showToast(`تمت إضافة مساق (${name}) بنجاح إلى خطتك!`);
           }
         });
       });
+
+      // حدث زر التثبيت الجماعي للمقررات المقترحة
+      if (btnBatchRegister) {
+        btnBatchRegister.addEventListener('click', function () {
+          if (isAllUpcomingEnrolled()) {
+            enrolledList = enrolledList.filter(c => !upcomingCourses.includes(c));
+            localStorage.setItem('studyPlanEnrolledList', JSON.stringify(enrolledList));
+            updateAddButtonsState();
+            updateBatchBtn();
+            showToast('تم إلغاء تثبيت مقررات الفصل المقترح من الجدول.');
+          } else {
+            upcomingCourses.forEach(c => {
+              if (!enrolledList.includes(c)) enrolledList.push(c);
+            });
+            localStorage.setItem('studyPlanEnrolledList', JSON.stringify(enrolledList));
+            updateAddButtonsState();
+            updateBatchBtn();
+            showToast('تم بنجاح تثبيت جميع مقررات الفصل المقترح في جدولك الدراسي!');
+          }
+        });
+      }
+
+      // 9. الدرج المتنقل للشاشات الصغيرة (Mobile Drawer)
+      const btnOpenDrawer = document.getElementById('btnOpenMobileDrawer');
+      const drawerOverlay = document.getElementById('mobileDrawerOverlay');
+      const drawerBody = document.getElementById('mobileDrawerBody');
+      const btnCloseDrawer = document.getElementById('btnCloseMobileDrawer');
+
+      function openDrawer() {
+        if (drawerOverlay && drawerBody) {
+          drawerOverlay.classList.add('active');
+          drawerBody.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeDrawer() {
+        if (drawerOverlay && drawerBody) {
+          drawerOverlay.classList.remove('active');
+          drawerBody.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      }
+
+      if (btnOpenDrawer) btnOpenDrawer.addEventListener('click', openDrawer);
+      if (btnCloseDrawer) btnCloseDrawer.addEventListener('click', closeDrawer);
+      if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
     });
   </script>
 </body>

@@ -13,7 +13,7 @@
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- External CSS Stylesheets (نفس تسلسل هيدر وسايدبار المشروع) -->
+  <!-- External CSS Stylesheets (نفس تسلسل هيدر وسايدبار المشروع المعتمد في student-settings) -->
   <link rel="stylesheet" href="../../css/header.css">
   <link rel="stylesheet" href="../../css/header-dashboard-account.css">
   <link rel="stylesheet" href="../../css/app.css">
@@ -26,6 +26,7 @@
       background-image: none !important;
       color: #1F2937 !important;
       min-height: 100vh;
+      font-family: 'Cairo', sans-serif !important;
     }
     .sidebar {
       height: 791px !important;
@@ -33,19 +34,32 @@
       background: #FFFFFF !important;
       box-shadow: 0 4px 18px rgba(23, 56, 115, 0.05) !important;
       border-radius: 16px !important;
+      height: 798px;
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= 1. الهيدر القديم الموحد لمنظومة NextStep AI ================= -->
+  <!-- ================= 1. الهيدر الموحد لمنظومة NextStep AI ================= -->
   <script src="../../js/header-dashboard.js"></script>
 
-  <!-- ================= 2. هيكل الصفحة (Layout: المحتوى الرئيسي + القائمة الجانبية القديمة) ================= -->
+  <!-- ================= 2. هيكل الصفحة (Layout: المحتوى الرئيسي + القائمة الجانبية) ================= -->
   <div class="layout">
 
-    <!-- ================= المحتوى الرئيسي للملف الشخصي (مطابق للسكرين شوت بدقة) ================= -->
+    <!-- ================= المحتوى الرئيسي للملف الشخصي ================= -->
     <main class="main">
+
+      <!-- شريط فتح القائمة الجانبية للشاشات الصغيرة (Mobile Drawer Trigger) -->
+      <div class="mobile-sidebar-toggle-bar">
+        <button type="button" class="btn-mobile-sidebar-trigger" id="btnOpenMobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>تصفح القائمة والخدمات الرئيسية</span>
+        </button>
+      </div>
 
       <!-- ----------------------------------------------------
            أ. بطاقة الملف الشخصي العلوية (Hero Profile Card)
@@ -54,16 +68,13 @@
         <div class="prof-hero-top">
           <!-- تفاصيل الطالب وصورته -->
           <div class="prof-user-wrap">
-            <div class="prof-avatar-box">
-              <img src="../../assets/student.png" alt="أحمد محمد" class="prof-avatar-img" id="studentAvatarImg" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80'">
+            <div class="prof-avatar-box" id="profAvatarBox">
+              <span class="prof-avatar-initials" id="profAvatarInitials" style="display:none;">أم</span>
+              <img src="../../assets/student.png" alt="أحمد محمد" class="prof-avatar-img" id="studentAvatarImg" onerror="this.style.display='none'; document.getElementById('profAvatarInitials').style.display='flex';">
               <!-- شارة التوثيق الخضراء أعلى اليمين -->
-              <div class="prof-verified-badge" title="حساب معتمد وموثق">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              </div>
+              
               <!-- زر تغيير الصورة أسفل اليسار -->
-              <button class="prof-cam-btn" id="btnChangeAvatar" title="تغيير الصورة الشخصية" aria-label="تغيير الصورة الشخصية">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              </button>
+              
               <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
             </div>
 
@@ -81,167 +92,25 @@
               </p>
 
               <!-- الشارات الثلاث للحالة -->
-              <div class="prof-status-badges">
-                <span class="prof-status-badge badge-mint">
-                  <span class="badge-dot"></span>
-                  <span>اكتمال الملف 85%</span>
-                </span>
-                
-                <span class="prof-status-badge badge-muted">
-                  <span class="badge-dot"></span>
-                  <span>وحدة المساندة الأكاديمية</span>
-                </span>
-              </div>
+             
             </div>
           </div>
 
           <!-- أزرار الإجراءات العلوية -->
           <div class="prof-hero-actions">
-            <button class="prof-btn prof-btn-primary" id="btnShareProfile">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-              <span>مشاركة الملف</span>
-            </button>
-            <button class="prof-btn prof-btn-outline" id="btnEditProfile">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-              <span>تعديل السيرة الذاتية</span>
-            </button>
+           
+           
           </div>
         </div>
 
         <!-- شريط البيانات الخمسة السفلية داخل بطاقة الهيرو -->
-        <div class="prof-contact-grid">
-          <!-- 1. البريد الإلكتروني -->
-          <div class="contact-box">
-            <div class="contact-box-icon icon-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </div>
-            <div class="contact-box-content">
-              <span class="contact-box-label">البريد الأكاديمي</span>
-              <span class="contact-box-val" id="studentEmailVal">ahmed.m@example.com</span>
-            </div>
-          </div>
-
-          <!-- 2. الهاتف -->
-          <div class="contact-box">
-            <div class="contact-box-icon icon-mint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
-            <div class="contact-box-content">
-              <span class="contact-box-label">رقم الجوال</span>
-              <span class="contact-box-val" id="studentPhoneVal" dir="ltr">+970 59-912-3456</span>
-            </div>
-          </div>
-
-          <!-- 3. تاريخ الميلاد -->
-          <div class="contact-box">
-            <div class="contact-box-icon icon-cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <div class="contact-box-content">
-              <span class="contact-box-label">تاريخ الميلاد</span>
-              <span class="contact-box-val">12 أبريل 2006 (18 سنة)</span>
-            </div>
-          </div>
-
-          <!-- 4. المحافظة / الإقامة -->
-          <div class="contact-box">
-            <div class="contact-box-icon icon-amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-7-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div class="contact-box-content">
-              <span class="contact-box-label">المحافظة / الإقامة</span>
-              <span class="contact-box-val" id="studentLocationVal">غزة، فلسطين</span>
-            </div>
-          </div>
-
-          <!-- 5. المدرسة الثانوية -->
-          <div class="contact-box">
-            <div class="contact-box-icon icon-purple">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            </div>
-            <div class="contact-box-content">
-              <span class="contact-box-label">المدرسة الثانوية</span>
-              <span class="contact-box-val" id="studentSchoolVal">مدرسة ابن رشد الثانوية</span>
-            </div>
-          </div>
-        </div>
+        
       </section>
 
       <!-- ----------------------------------------------------
            ب. شبكة المؤشرات الأربعة الرئيسية (4 KPI Cards Row)
            ---------------------------------------------------- -->
-      <section class="prof-kpis-grid">
-        <!-- 1. المعدل التراكمي المتوقع -->
-        <div class="prof-kpi-card">
-          <div class="kpi-header">
-            <div class="kpi-icon-wrap icon-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>
-            </div>
-            <span class="kpi-label">المعدل التراكمي المتوقع</span>
-          </div>
-          <div class="kpi-body">
-            <div class="kpi-val-row">
-              <span class="kpi-val" id="studentGpaVal">91%</span>
-              <span class="kpi-tag tag-mint">مرتبة امتياز</span>
-            </div>
-            <p class="kpi-desc">الحد الأدنى للفرع العلمي: <strong>65%</strong></p>
-          </div>
-        </div>
-
-        <!-- 2. التخرج المتوقع -->
-        <div class="prof-kpi-card">
-          <div class="kpi-header">
-            <div class="kpi-icon-wrap icon-mint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <span class="kpi-label">التخرج المتوقع</span>
-          </div>
-          <div class="kpi-body">
-            <div class="kpi-val-row">
-              <span class="kpi-val text-navy">صيف 2026</span>
-              <span class="kpi-tag tag-cyan">الفصل القادم</span>
-            </div>
-            <p class="kpi-desc">متبقي على التقديم: <strong>130 يوماً</strong></p>
-          </div>
-        </div>
-
-        <!-- 3. الجاهزية الجامعية العامة -->
-        <div class="prof-kpi-card">
-          <div class="kpi-header">
-            <div class="kpi-icon-wrap icon-cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            </div>
-            <span class="kpi-label">الجاهزية الجامعية العامة</span>
-          </div>
-          <div class="kpi-body">
-            <div class="kpi-val-row">
-              <span class="kpi-val text-blue">92%</span>
-              <span class="kpi-tag tag-blue">توافق نوعي فائق</span>
-            </div>
-            <a href="../../fronted/student/course-modal.html" class="kpi-link">استعراض مصفوفة القدرات ←</a>
-          </div>
-        </div>
-
-        <!-- 4. تقييم الميول الذكي -->
-        <div class="prof-kpi-card">
-          <div class="kpi-header">
-            <div class="kpi-icon-wrap icon-purple">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            </div>
-            <span class="kpi-label">تقييم الميول الذكي</span>
-          </div>
-          <div class="kpi-body">
-            <div class="kpi-val-row">
-              <div class="kpi-val-text">
-                <span class="status-dot-green"></span>
-                <span>مكتمل ومُحدَّث</span>
-              </div>
-              <span class="kpi-tag tag-purple">نمط RIASEC معتمد وموثق</span>
-            </div>
-            <a href="javascript:void(0)" class="kpi-link" id="btnDownloadReport">تحميل التقرير التفصيلي (PDF)</a>
-          </div>
-        </div>
-      </section>
+      
 
       <!-- ----------------------------------------------------
            ج. الشبكة الرئيسية ثنائية الأعمدة (Two-Column Main Grid)
@@ -252,110 +121,7 @@
         <div class="prof-col-main">
 
           <!-- 1. أبعاد التقييم الستة للطالب -->
-          <section class="prof-card">
-            <div class="prof-card-head">
-              <div class="prof-card-title-group">
-                <div class="prof-card-icon-title">
-                  <h2 class="prof-card-title">أبعاد التقييم الستة للطالب</h2>
-                </div>
-                <p class="prof-card-subtitle">تحليل دقيق وموضوعي لقدرات الطالب المتوسطة والعميقة استناداً لاختبار الميول المعتمد.</p>
-              </div>
-              <span class="prof-badge-outlined">نموذج التوافق الأكاديمي 4.0</span>
-            </div>
-
-            <!-- قائمة الأبعاد الستة مع أشرطة التقدم والشرح الدقيق -->
-            <div class="dimensions-list">
-              <!-- 1. البعد المنطقي والرياضي -->
-              <div class="dim-item">
-                <div class="dim-head">
-                  <div class="dim-title-wrap">
-                    <span class="dim-icon-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    <span class="dim-name">البعد المنطقي والرياضي (Analytical)</span>
-                  </div>
-                  <span class="dim-score score-mint">90%</span>
-                </div>
-                <div class="dim-bar-track">
-                  <div class="dim-bar-fill fill-mint" style="width: 90%;"></div>
-                </div>
-                <p class="dim-desc">قدرة استثنائية في الربط بين المعادلات الحسابية المتقدمة واستخراج الأنماط العددية والمعادلات الهندسية المعقدة.</p>
-              </div>
-
-              <!-- 2. البعد التقني والتكنولوجي -->
-              <div class="dim-item">
-                <div class="dim-head">
-                  <div class="dim-title-wrap">
-                    <span class="dim-icon-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    <span class="dim-name">البعد التقني والتكنولوجي (Technical)</span>
-                  </div>
-                  <span class="dim-score score-blue">85%</span>
-                </div>
-                <div class="dim-bar-track">
-                  <div class="dim-bar-fill fill-blue" style="width: 85%;"></div>
-                </div>
-                <p class="dim-desc">استيعاب سريع للأنظمة الرقمية، لغات البرمجة، وبناء وتعديل قواعد البيانات وتفكيك المشكلات المنطقية للنظم البرمجية.</p>
-              </div>
-
-              <!-- 3. البعد الإبداعي والابتكاري -->
-              <div class="dim-item">
-                <div class="dim-head">
-                  <div class="dim-title-wrap">
-                    <span class="dim-icon-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    <span class="dim-name">البعد الإبداعي والابتكاري (Creative)</span>
-                  </div>
-                  <span class="dim-score score-cyan">78%</span>
-                </div>
-                <div class="dim-bar-track">
-                  <div class="dim-bar-fill fill-cyan" style="width: 78%;"></div>
-                </div>
-                <p class="dim-desc">مرونة عالية وتفكير مرن في توليد حلول غير نمطية وتصميم تجارب مستخدم متميزة وتخيل تصاميم برمجية تفاعلية جديدة.</p>
-              </div>
-
-              <!-- 4. البعد العملي والتطبيقي -->
-              <div class="dim-item">
-                <div class="dim-head">
-                  <div class="dim-title-wrap">
-                    <span class="dim-icon-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    <span class="dim-name">البعد العملي والتطبيقي (Practical)</span>
-                  </div>
-                  <span class="dim-score score-sky">70%</span>
-                </div>
-                <div class="dim-bar-track">
-                  <div class="dim-bar-fill fill-sky" style="width: 70%;"></div>
-                </div>
-                <p class="dim-desc">إمكانية تحويل المفاهيم النظرية إلى نماذج محاكاة ومشاريع عملية واقعية، واستعداد لاختبار أدوات الذكاء الاصطناعي.</p>
-              </div>
-
-              <!-- 5. البعد التواصلي والاجتماعي -->
-              <div class="dim-item">
-                <div class="dim-head">
-                  <div class="dim-title-wrap">
-                    <span class="dim-icon-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    <span class="dim-name">البعد التواصلي والاجتماعي (Communication)</span>
-                  </div>
-                  <span class="dim-score score-amber">60%</span>
-                </div>
-                <div class="dim-bar-track">
-                  <div class="dim-bar-fill fill-amber" style="width: 60%;"></div>
-                </div>
-                <p class="dim-desc">مستوى مقبول في العرض والتقديم ومشاركة الأفكار ومناقشتها ضمن فرق العمل وتنسيق المهام مع الزملاء بفاعلية.</p>
-              </div>
-
-              <!-- 6. البعد القيادي واتخاذ القرار -->
-              <div class="dim-item">
-                <div class="dim-head">
-                  <div class="dim-title-wrap">
-                    <span class="dim-icon-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    <span class="dim-name">البعد القيادي واتخاذ القرار (Leadership)</span>
-                  </div>
-                  <span class="dim-score score-purple">55%</span>
-                </div>
-                <div class="dim-bar-track">
-                  <div class="dim-bar-fill fill-purple" style="width: 55%;"></div>
-                </div>
-                <p class="dim-desc">إمكانات فردية واعدة قابلة للتطوير والممارسة في تنظيم الوقت وإدارة الأولويات وتوجيه الجهود نحو الأهداف الأكاديمية المرسومة.</p>
-              </div>
-            </div>
-          </section>
+         
 
           <!-- 2. تحليل المستشار الذكي NextStep AI Core -->
           <section class="prof-ai-core-card">
@@ -380,7 +146,6 @@
                 <span>استعراض الجامعات المتطابقة (18 جامعة)</span>
                 <span>←</span>
               </a>
-              <a href="javascript:void(0)" class="ai-core-link" onclick="showToast('تم فتح محدد المعايير المرجحة')">تخصيص المعايير المرجحة</a>
             </div>
           </section>
 
@@ -439,26 +204,11 @@
 
           <!-- 1. خطتك الأكاديمية المصممة (بطاقة ملكية كحلية مميزة) -->
           <section class="prof-plan-card">
-            <span class="plan-card-badge">التخطيط المتزامن ذكياً • 130 يوماً متبقية</span>
             <h3 class="plan-card-title">خطتك الأكاديمية المصممة</h3>
-            <p class="plan-card-desc">
-              أعد المستشار الذكي خطة عمل تسريعية لـ 130 يوماً لبلوغ التفوق التنافسي في كليات الهندسة والحاسوب الموصوفة.
-            </p>
+            
 
-            <ul class="plan-checklist">
-              <li class="check-item done">
-                <span class="check-icon">✓</span>
-                <span>اختبار مواءمة المقاييس (مكتمل)</span>
-              </li>
-              <li class="check-item done">
-                <span class="check-icon">✓</span>
-                <span>تجربة الاختبار التدريبي التجريبي بالذكاء الاصطناعي</span>
-              </li>
-              <li class="check-item pending">
-                <span class="check-icon">○</span>
-                <span>حجز جلسة إرشاد وتوجيه مباشر مخصص</span>
-              </li>
-            </ul>
+            
+              
 
             <a href="study-plan.html" class="prof-btn-plan">
               <span>عرض الخطة الدراسية الكاملة</span>
@@ -469,104 +219,10 @@
           </section>
 
           <!-- 2. أعلى التخصصات مطابقة -->
-          <section class="prof-card">
-            <div class="prof-side-card-head">
-              <h3 class="prof-side-title">أعلى التخصصات مطابقة</h3>
-              <span class="prof-badge-outlined">حسب ملفك</span>
-            </div>
-
-            <div class="spec-matches-list">
-              <!-- تخصص 1 -->
-              <div class="spec-match-item">
-                <div class="spec-match-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                </div>
-                <div class="spec-match-info">
-                  <div class="spec-match-name">هندسة البرمجيات</div>
-                  <span class="spec-match-univ">الجامعة الإسلامية / بيرزيت</span>
-                </div>
-                <span class="spec-match-pct pct-mint">95% توافق تام</span>
-              </div>
-
-              <!-- تخصص 2 -->
-              <div class="spec-match-item">
-                <div class="spec-match-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-                </div>
-                <div class="spec-match-info">
-                  <div class="spec-match-name">علوم الحاسوب والذكاء الاصطناعي</div>
-                  <span class="spec-match-univ">الجامعة الإسلامية / بيرزيت</span>
-                </div>
-                <span class="spec-match-pct pct-blue">92% توافق عالي</span>
-              </div>
-
-              <!-- تخصص 3 -->
-              <div class="spec-match-item">
-                <div class="spec-match-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                </div>
-                <div class="spec-match-info">
-                  <div class="spec-match-name">الأمن السيبراني والتحري الرقمي</div>
-                  <span class="spec-match-univ">جامعة بوليتكنك فلسطين</span>
-                </div>
-                <span class="spec-match-pct pct-cyan">88% توافق قوي</span>
-              </div>
-            </div>
-
-            <a href="../../fronted/student/course-modal.html" class="spec-all-link">
-              <span>استعراض كافة التخصصات والجامعات المتاحة (18)</span>
-              <span>←</span>
-            </a>
-          </section>
+          
 
           <!-- 3. إعدادات الحساب والأمان السريعة -->
-          <section class="prof-card">
-            <div class="prof-side-card-head">
-              <h3 class="prof-side-title">إعدادات الحساب والأمان</h3>
-            </div>
-
-            <div class="settings-quick-list">
-              <a href="student-settings.html" class="setting-quick-row">
-                <div class="setting-row-content">
-                  <div class="setting-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  </div>
-                  <span>تعديل بيانات الحساب الأكاديمي</span>
-                </div>
-                <span class="row-arrow">›</span>
-              </a>
-
-              <a href="notifications.html" class="setting-quick-row">
-                <div class="setting-row-content">
-                  <div class="setting-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                  </div>
-                  <span>تفضيلات الإشعارات والتنبيهات</span>
-                </div>
-                <span class="row-arrow">›</span>
-              </a>
-
-              <a href="student-settings.html#security" class="setting-quick-row">
-                <div class="setting-row-content">
-                  <div class="setting-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  </div>
-                  <span>كلمة المرور والأمان الذاتي</span>
-                </div>
-                <span class="row-arrow">›</span>
-              </a>
-
-              <a href="javascript:void(0)" class="setting-quick-row" onclick="showToast('جاري تحضير ملف السجل الأكاديمي الرقمي...')">
-                <div class="setting-row-content">
-                  <div class="setting-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  </div>
-                  <span>تنزيل التقرير الأكاديمي الشامل (PDF)</span>
-                </div>
-                <span class="row-arrow">›</span>
-              </a>
-            </div>
-          </section>
+          
 
         </div>
 
@@ -606,18 +262,20 @@
             <span>منصة استشارات جامعية معتمدة من هيئة تقييم التعليم والتدريب © 2026 NextStep AI • جميع الحقوق محفوظة</span>
           </div>
           <div class="legal-links">
-            <a href="../../support.html">مركز الدعم والمساندة</a>
+            <a href="../help.html">مركز المساعدة</a>
             <span class="sep">•</span>
-            <a href="../../privacy.html">سياسة الخصوصية</a>
+            <a href="../privacy-policy.html">سياسة الخصوصية</a>
             <span class="sep">•</span>
-            <a href="../../terms.html">شروط وأحكام الاستخدام</a>
+            <a href="../Terms and Conditions.html">شروط الاستخدام</a>
           </div>
         </div>
       </footer>
 
     </main>
 
-  <aside class="sidebar">
+    <!-- ================= 3. القائمة الجانبية الموحدة لصفحات الطالب (SIDEBAR) ================= -->
+    <!-- متطابقة تماماً 100% مع صفحة student-settings.html ومعايير الهوية البصرية -->
+    <aside class="sidebar">
       <div class="group-label">القائمة الرئيسية</div>
       <nav>
         <a href="../student/student-dashboard.html" class="nav-item">
@@ -641,11 +299,11 @@
           المساعد الذكي
         </a>
         <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
           المنح
         </a>
         <a href="../student/study-plan.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           الخطة الدراسية
         </a>
       </nav>
@@ -660,12 +318,12 @@
 
       <div class="group-label">حسابي</div>
       <nav>
-        <a href="../../fronted/student/student-profile.html" class="nav-item">
+        <a href="../../fronted/student/student-profile.html" class="nav-item active">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
           ملفي الشخصي
         </a>
         <a href="../../fronted/student/student-settings.html" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           الإعدادات
         </a>
         <hr>
@@ -676,9 +334,21 @@
       </nav>
     </aside>
 
+  </div> <!-- /.layout -->
+
+  <!-- درج القائمة الجانبية للشاشات الصغيرة (Mobile Drawer) -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+    <div class="mobile-drawer-container">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">القائمة والخدمات</span>
+        <button type="button" class="btn-close-drawer" id="btnCloseMobileDrawer" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="mobile-drawer-body sidebar" id="mobileDrawerBody"></div>
+    </div>
   </div>
 
   <!-- ================= 4. الأزرار العائمة (FLOATING WIDGETS) ================= -->
+  <!-- متطابقة تماماً 100% مع صفحات الطالب student-settings و student-dashboard -->
   <div class="floating-widgets">
     <!-- أيقونة المرشد الذكي -->
     <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
@@ -747,7 +417,10 @@
 
         <div class="prof-modal-foot">
           <button type="button" class="prof-btn prof-btn-outline" id="btnCancelEdit">إلغاء</button>
-          <button type="submit" class="prof-btn prof-btn-primary">حفظ التغييرات</button>
+          <button type="submit" class="prof-btn prof-btn-primary">
+            <span>حفظ التغييرات</span>
+            <span class="btn-arrow">←</span>
+          </button>
         </div>
       </form>
     </div>
@@ -800,6 +473,7 @@
     const btnChangeAvatar = document.getElementById('btnChangeAvatar');
     const avatarFileInput = document.getElementById('avatarFileInput');
     const studentAvatarImg = document.getElementById('studentAvatarImg');
+    const profAvatarInitials = document.getElementById('profAvatarInitials');
 
     if (btnChangeAvatar && avatarFileInput) {
       btnChangeAvatar.addEventListener('click', () => avatarFileInput.click());
@@ -808,7 +482,11 @@
         if (file) {
           const reader = new FileReader();
           reader.onload = (event) => {
-            if (studentAvatarImg) studentAvatarImg.src = event.target.result;
+            if (studentAvatarImg) {
+              studentAvatarImg.src = event.target.result;
+              studentAvatarImg.style.display = 'block';
+            }
+            if (profAvatarInitials) profAvatarInitials.style.display = 'none';
             try {
               localStorage.setItem('nextstep_student_avatar', event.target.result);
             } catch(err){}
@@ -822,7 +500,11 @@
     // استرجاع الصورة المخزنة إن وجدت
     try {
       const savedAvatar = localStorage.getItem('nextstep_student_avatar');
-      if (savedAvatar && studentAvatarImg) studentAvatarImg.src = savedAvatar;
+      if (savedAvatar && studentAvatarImg) {
+        studentAvatarImg.src = savedAvatar;
+        studentAvatarImg.style.display = 'block';
+        if (profAvatarInitials) profAvatarInitials.style.display = 'none';
+      }
     } catch(e){}
 
     // نافذة تعديل السيرة الذاتية (Modal Controls)
@@ -957,6 +639,35 @@
           skillsContainer.appendChild(pill);
           showToast(`تمت إضافة "${newSkill.trim()}" بنجاح!`);
         }
+      });
+    }
+
+    // إدارة القائمة الجانبية للشاشات الصغيرة (Mobile Drawer)
+    const btnOpenMobileDrawer = document.getElementById('btnOpenMobileDrawer');
+    const btnCloseMobileDrawer = document.getElementById('btnCloseMobileDrawer');
+    const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+    const mobileDrawerBody = document.getElementById('mobileDrawerBody');
+    const desktopSidebar = document.querySelector('aside.sidebar');
+
+    if (desktopSidebar && mobileDrawerBody) {
+      mobileDrawerBody.innerHTML = desktopSidebar.innerHTML;
+    }
+
+    function openDrawer() {
+      if (mobileDrawerOverlay) mobileDrawerOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      if (mobileDrawerOverlay) mobileDrawerOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    if (btnOpenMobileDrawer) btnOpenMobileDrawer.addEventListener('click', openDrawer);
+    if (btnCloseMobileDrawer) btnCloseMobileDrawer.addEventListener('click', closeDrawer);
+    if (mobileDrawerOverlay) {
+      mobileDrawerOverlay.addEventListener('click', (e) => {
+        if (e.target === mobileDrawerOverlay) closeDrawer();
       });
     }
   </script>
