@@ -31,7 +31,6 @@ class RegisterRequest extends FormRequest
         if ($this->input('student_type') === 'new_student') {
             $rules['high_school_branch_id'] = ['required', 'exists:high_school_branches,id'];
             $rules['high_school_score'] = ['required', 'numeric', 'min:50', 'max:100'];
-            $rules['preferred_degree_type'] = ['nullable', 'in:bachelor,diploma,not_sure'];
         } elseif ($this->input('student_type') === 'university_student') {
             $rules['university_id'] = ['required', 'exists:universities,id'];
             $rules['major_id'] = ['required', 'exists:majors,id'];

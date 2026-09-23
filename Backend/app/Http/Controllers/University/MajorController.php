@@ -3,90 +3,108 @@
 namespace App\Http\Controllers\University;
 
 use App\Http\Controllers\Controller;
+use App\Models\Deanship;
+use App\Models\Faculty;
 use App\Models\Major;
-use App\Models\DeanshipFaculty;
+use App\Services\MajorService;
 use Illuminate\Http\Request;
 
 class MajorController extends Controller
 {
-    public function Majors()
-    {
-        $majors = Major::with('deanshipFaculty')->latest()->get();
-        $deanshipFaculties = DeanshipFaculty::latest()->get();
-
-        return view('university.Majors', compact('majors', 'deanshipFaculties'));
-    }
+  public function __construct(private readonly MajorService $majorService) {}
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'deanship_faculty_id' => ['required', 'exists:deanships_faculties,id'],
-            'title' => ['required', 'string', 'max:255'],
-            'min_high_school_score' => ['nullable', 'numeric', 'min:0', 'max:100'],
-            'credit_hour_fee' => ['nullable', 'numeric', 'min:0'],
-            'total_credit_hours' => ['nullable', 'integer', 'min:1'],
-            'description' => ['nullable', 'string'],
-            'career_opportunities' => ['nullable', 'string'],
-        ], [
-            'deanship_faculty_id.required' => 'يجب اختيار الكلية أو العمادة.',
-            'deanship_faculty_id.exists' => 'الكلية أو العمادة المحددة غير موجودة.',
-            'title.required' => 'اسم التخصص مطلوب.',
-            'title.string' => 'اسم التخصص يجب أن يكون نصًا.',
-            'title.max' => 'اسم التخصص يجب ألا يتجاوز 255 حرفًا.',
-            'min_high_school_score.numeric' => 'معدل الثانوية يجب أن يكون رقمًا.',
-            'min_high_school_score.min' => 'معدل الثانوية لا يمكن أن يكون أقل من 0.',
-            'min_high_school_score.max' => 'معدل الثانوية لا يمكن أن يتجاوز 100.',
-            'credit_hour_fee.numeric' => 'سعر الساعة يجب أن يكون رقمًا.',
-            'credit_hour_fee.min' => 'سعر الساعة لا يمكن أن يكون سالبًا.',
-            'total_credit_hours.integer' => 'عدد الساعات يجب أن يكون رقمًا صحيحًا.',
-            'total_credit_hours.min' => 'عدد الساعات يجب أن تكون ساعة واحدة على الأقل.',
-        ]);
+        try {
+            $major = $this->majorService->create($request);
 
-        Major::create($validated);
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['success' => true, 'message' => 'تم إضافة التخصص بنجاح.', 'data' => $major], 200);
+            }
 
-        return redirect()
-            ->route('university.Majors')
-            ->with('success', 'تم إضافة التخصص بنجاح.');
+            return redirect()->route('university.majors')->with('success', 'تم إضافة التخصص بنجاح.');
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['message' => 'تعذر حفظ البرنامج', 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'حدث خطأ أثناء الحفظ.', 'error' => $e->getMessage()], 422);
+        }
     }
 
+    public function create()
+    {
+        return $this->Majors();
+    }
+
+   public function edit(Major $major)
+{
+    $this->authorize('view', $major);
+
+    $universityId = auth()->user()->university_id;
+    $faculties = Faculty::where('university_id', $universityId)->get();
+    $deanships = Deanship::where('university_id', $universityId)->get();
+    $universityHasColleges = $faculties->isNotEmpty();
+
+    $major->load([
+        'currentStudyPlan.studyPlanCourses.prerequisites',
+    ]);
+
+    $currentStudyPlan = $major->currentStudyPlan; // ← الإضافة المطلوبة
+
+    return view('university.majors', compact(
+        'major', 'deanships', 'faculties', 'universityHasColleges', 'currentStudyPlan'
+    ));
+}
     public function update(Request $request, Major $major)
     {
-        $validated = $request->validate([
-            'deanship_faculty_id' => ['required', 'exists:deanships_faculties,id'],
-            'title' => ['required', 'string', 'max:255'],
-            'min_high_school_score' => ['nullable', 'numeric', 'min:0', 'max:100'],
-            'credit_hour_fee' => ['nullable', 'numeric', 'min:0'],
-            'total_credit_hours' => ['nullable', 'integer', 'min:1'],
-            'description' => ['nullable', 'string'],
-            'career_opportunities' => ['nullable', 'string'],
-        ], [
-            'deanship_faculty_id.required' => 'يجب اختيار الكلية أو العمادة.',
-            'deanship_faculty_id.exists' => 'الكلية أو العمادة المحددة غير موجودة.',
-            'title.required' => 'اسم التخصص مطلوب.',
-            'title.string' => 'اسم التخصص يجب أن يكون نصًا.',
-            'title.max' => 'اسم التخصص يجب ألا يتجاوز 255 حرفًا.',
-            'min_high_school_score.numeric' => 'معدل الثانوية يجب أن يكون رقمًا.',
-            'min_high_school_score.min' => 'معدل الثانوية لا يمكن أن يكون أقل من 0.',
-            'min_high_school_score.max' => 'معدل الثانوية لا يمكن أن يتجاوز 100.',
-            'credit_hour_fee.numeric' => 'سعر الساعة يجب أن يكون رقمًا.',
-            'credit_hour_fee.min' => 'سعر الساعة لا يمكن أن يكون سالبًا.',
-            'total_credit_hours.integer' => 'عدد الساعات يجب أن يكون رقمًا صحيحًا.',
-            'total_credit_hours.min' => 'عدد الساعات يجب أن تكون ساعة واحدة على الأقل.',
-        ]);
+        try {
+            $this->authorize('update', $major);
+            $major = $this->majorService->update($request, $major);
 
-        $major->update($validated);
-
-        return redirect()
-            ->route('university.Majors')
-            ->with('success', 'تم تعديل التخصص بنجاح.');
+            return response()->json([
+                'success' => true,
+                'message' => 'تم تحديث التخصص بنجاح.',
+                'data' => $major,
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['message' => 'تعذر حفظ البرنامج', 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'حدث خطأ أثناء الحفظ.', 'error' => $e->getMessage()], 422);
+        }
     }
 
     public function destroy(Major $major)
     {
+        $this->authorize('delete', $major);
         $major->delete();
 
-        return redirect()
-            ->route('university.Majors')
-            ->with('success', 'تم حذف التخصص بنجاح.');
+        return response()->json([
+            'success' => true,
+            'message' => 'تم حذف التخصص بنجاح.',
+        ]);
     }
+
+    public function Majors()
+    {
+        $universityId = auth()->user()->university_id;
+
+        $majors = Major::with(['deanship', 'faculty'])
+            ->where(function ($query) use ($universityId) {
+                $query
+                    ->whereHas('deanship', fn ($q) => $q->where('university_id', $universityId))
+                    ->orWhereHas('faculty', fn ($q) => $q->where('university_id', $universityId));
+            })
+            ->latest()
+            ->get();
+
+        $faculties = Faculty::where('university_id', $universityId)->get();
+        $deanships = Deanship::where('university_id', $universityId)->get();
+        $universityHasColleges = $faculties->isNotEmpty();
+
+        return view('university.majors', compact(
+            'majors', 'deanships', 'faculties', 'universityHasColleges'
+        ));
+    }
+
+
 }

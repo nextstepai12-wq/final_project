@@ -10,10 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- ====== CSS ====== -->
-  <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/dashboardcss/admin-shell.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/dashboardcss/programs.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/dashboardcss/browsedeanships.css') }}">
+  <link rel="stylesheet" href="{{ asset('Front_end/css/app.css') }}">
+  <link rel="stylesheet" href="{{ asset('Front_end/css/dashboardcss/admin-shell.css') }}">
+  <link rel="stylesheet" href="{{ asset('Front_end/css/dashboardcss/programs.css') }}">
+  <link rel="stylesheet" href="{{ asset('Front_end/css/dashboardcss/browsedeanships.css') }}">
 
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -142,7 +142,7 @@
           <!-- السنة الأكاديمية -->
           <div class="form-group">
             <label for="academic_year">السنة الأكاديمية اعتماد الخطة <span style="color:red;">*</span></label>
-            <input type="number" name="academic_year" id="academic_year" class="form-control"
+            <input type="number" name="academic_year" id="academic_year" class="form-control" 
                    value="{{ old('academic_year', date('Y')) }}" min="2000" max="2100" required>
           </div>
         </div>
@@ -210,7 +210,7 @@
 </style>
 
 <div id="admin-footer-slot"></div>
-<script src="{{ asset('js/admin-shell.js') }}"></script>
+<script src="{{ asset('Front_end/js/admin-shell.js') }}"></script>
 
 </body>
 </html>

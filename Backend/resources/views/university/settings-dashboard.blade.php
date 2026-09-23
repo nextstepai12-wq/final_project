@@ -1,0 +1,188 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات — NextStep AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ====== CSS ====== -->
+  <link rel="stylesheet" href="{{ asset("css/app.css") }}">
+  <link rel="stylesheet" href="{{ asset("css/dashboardcss/admin-shell.css") }}">
+  <link rel="stylesheet" href="{{ asset("css/dashboardcss/students.css") }}">
+    <link rel="stylesheet" href="{{ asset("css/dashboardcss/settings-dashboard.css") }}">
+</head>
+<body>
+
+<!-- ======================= TOP BAR ======================= -->
+<header class="admin-topbar" id="adminTopbar"></header>
+
+<!-- ======================= LAYOUT ======================= -->
+<div class="admin-layout">
+
+  <!-- ====== SIDEBAR ====== -->
+  <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main class="admin-main admin-main-content">
+
+    <!-- ====== PAGE HEADER ====== -->
+    <div class="admin-page-head">
+      <div>
+        <h1>الإعدادات</h1>
+        <p>إدارة ملف جامعتكم، المحتوى الأكاديمي، الفريق، والاشتراك على NextStep AI.</p>
+      </div>
+      <span class="ai-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2L3 14h7v8l10-12h-7z"/>
+        </svg>
+        بواسطة AI
+      </span>
+    </div>
+
+    <!-- ====== SETTINGS GRID ====== -->
+    <!-- ⚠️ تعديل: 7 كروت بدل 8، معاد بنائها بالكامل لتطابق منطق "إعدادات
+         جامعة واحدة" بدل الكروت العامة القديمة (نسخ احتياطي/تكاملات/مظهر
+         اتشالوا لأنه ما إلهم علاقة حقيقية بمنطق NextStep). "الذكاء الاصطناعي"
+         اندمجت جوا "المحتوى الأكاديمي" كتبويب "إعدادات Matching". -->
+    <div class="settings-dashboard-grid">
+
+      <!-- ====== CARD 1: الملف العام ====== -->
+      <div class="settings-card" onclick="window.location.href='{{ route('university.settings-general') }}'">
+        <div class="settings-card-icon" style="background:rgba(47,107,255,0.08);color:#2F6BFF;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L2 9l10 6 10-6-10-6z"/>
+            <path d="M2 15l10 6 10-6"/>
+          </svg>
+        </div>
+        <h3>الملف العام</h3>
+        <p>الشعار، صورة الغلاف، نبذة الجامعة، بيانات التواصل، وحالة النشر.</p>
+        <!-- المصدر: universities.is_published -->
+        <span class="settings-card-status" id="statusGeneral">—</span>
+        <span class="settings-card-arrow">→</span>
+      </div>
+
+      <!-- ====== CARD 2: المحتوى الأكاديمي ====== -->
+      <div class="settings-card" onclick="window.location.href='{{ route('university.academic-content') }}'">
+        <div class="settings-card-icon" style="background:rgba(22,192,136,0.08);color:#16C088;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L2 9l10 6 10-6-10-6z"/>
+            <path d="M2 15l10 6 10-6"/>
+            <path d="M2 21l10-6 10 6"/>
+          </svg>
+        </div>
+        <h3>المحتوى الأكاديمي</h3>
+        <p>الكليات، الأقسام، التخصصات، الخطط الدراسية، وإعدادات Matching.</p>
+        <!-- المصدر: COUNT(majors) لهاي الجامعة -->
+        <span class="settings-card-status" id="statusAcademic">—</span>
+        <span class="settings-card-arrow">→</span>
+      </div>
+
+      <!-- ====== CARD 3: الفريق والصلاحيات ====== -->
+ @if(auth()->user()->hasPermission('manage-team'))
+<div class="settings-card" onclick="window.location.href='{{ route('university.member-permissions') }}'">
+
+        <div class="settings-card-icon" style="background:rgba(53,208,255,0.08);color:#35D0FF;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3>الفريق والصلاحيات</h3>
+        <p>أعضاء الفريق الإداري، دعوة عضو جديد، والأدوار والصلاحيات.</p>
+        <!-- المصدر: COUNT(admin_users) WHERE status='active' -->
+        <span class="settings-card-status" id="statusTeam">—</span>
+        <span class="settings-card-arrow">→</span>
+      </div>
+@endif
+
+
+
+      <!-- ====== CARD 6: الإشعارات ====== -->
+      <div class="settings-card" onclick="window.location.href='{{ route('university.notifications') }}'">
+        <div class="settings-card-icon" style="background:rgba(91,107,121,0.08);color:#5B6B79;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </div>
+        <h3>الإشعارات</h3>
+        <p>تنبيهات التوصيات الجديدة، تذاكر الدعم، والملخص الأسبوعي.</p>
+        <!-- المصدر: notification_preferences -->
+        <span class="settings-card-status" id="statusNotifications">—</span>
+        <span class="settings-card-arrow">→</span>
+      </div>
+
+
+
+    </div>
+
+  </main>
+</div>
+
+<!-- ======================= SCRIPTS ======================= -->
+<script>
+  (function() {
+    'use strict';
+
+    // بيانات وهمية (Mock) لحالة كل كرت — اربطيها لاحقاً بالـ API الحقيقي
+    var MOCK_STATUS = {
+      isPublished: true,           // universities.is_published
+      majorsCount: 12,             // COUNT(majors)
+      activeTeamMembers: 4,        // COUNT(admin_users WHERE status='active')
+      subscriptionPlan: 'الباقة الاحترافية',
+      notificationsEnabled: 2      // عدد التفضيلات المفعّلة من notification_preferences
+    };
+
+    document.getElementById('statusGeneral').textContent = MOCK_STATUS.isPublished ? '✓ منشورة' : '● مسودة';
+    document.getElementById('statusAcademic').textContent = MOCK_STATUS.majorsCount + ' تخصص';
+    document.getElementById('statusTeam').textContent = MOCK_STATUS.activeTeamMembers + ' أعضاء';
+    document.getElementById('statusNotifications').textContent = MOCK_STATUS.notificationsEnabled + ' مفعّلة';
+
+    // تأثير hover إضافي على الكروت
+    document.querySelectorAll('.settings-card').forEach(function(card) {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-6px)';
+        this.style.boxShadow = 'var(--shadow-hover)';
+      });
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+        this.style.boxShadow = 'var(--shadow)';
+      });
+    });
+
+  })();
+</script>
+
+<div id="admin-footer-slot"></div>
+ <script>
+  window.NextStepRoutes = {
+    home:          "{{ route('home') }}",
+    overview:      "{{ route('university.overview') }}",
+    students:      "{{ route('university.students') }}",
+    programs:      "{{ route('university.academic-content') }}",
+    statistics:    "{{ route('university.statistics') }}",
+    support:       "{{route('university.support')}}",
+    settings:      "{{ route('university.settings') }}",
+    notifications: "{{ route('university.notifications')}}",
+    addProgram:    "{{ route('university.majors') }}",
+    addDeanship:   "{{ route('university.browse-deanships') }}",
+    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+
+    userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
+    userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",
+    logout:        "{{ route('logout') }}",
+    csrfToken:     "{{ csrf_token() }}"
+  };
+</script>
+<script src="{{ asset('js/admin-shell.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+[1mdiff --git a/Backend/routes/api.php b/Backend/routes/api.php[m
+[1mindex 45afdb8..f530f82 100644[m
+[1m--- a/Backend/routes/api.php[m
+[1m+++ b/Backend/routes/api.php[m
+[36m@@ -58,7 +58,7 @@[m
+     ]);[m
+ [m
+     $major = \App\Models\Major::findOrFail($request->major_id);[m
+[31m-    [m
+[32m+[m
+     // محاكاة مستخدم[m
+     $user = \App\Models\User::first();[m
+     if (!$user) {[m
+[36m@@ -76,7 +76,7 @@[m
+             academicYear: (int) $request->academic_year,[m
+             strict: (bool) $request->boolean('strict')[m
+         );[m
+[31m-        [m
+[32m+[m
+         return response()->json([[m
+             'status' => 'success',[m
+             'study_plan_id' => $studyPlan->id,[m
+[36m@@ -111,7 +111,7 @@[m
+ [m
+     // جلب التخصص[m
+     $major = \App\Models\Major::findOrFail($request->major_id);[m
+[31m-    [m
+[32m+[m
+     // محاكاة مستخدم (إن لم يكن هناك مستخدم مسجل الدخول)[m
+     // هذا مهم لأن الـ Service تتطلب User كـ uploader[m
+     $user = \App\Models\User::first();[m
+[36m@@ -131,7 +131,7 @@[m
+             academicYear: (int) $request->academic_year,[m
+             strict: (bool) $request->boolean('strict')[m
+         );[m
+[31m-        [m
+[32m+[m
+         return response()->json([[m
+             'status' => 'success',[m
+             'study_plan_id' => $studyPlan->id,[m
+[36m@@ -147,3 +147,22 @@[m
+         ], 500);[m
+     }[m
+ });[m
+[32m+[m
+[32m+[m
+[32m+[m
+[32m+[m
+[32m+[m
+[32m+[m
+[32m+[m
+[32m+[m[32muse App\Http\Controllers\API\UniversityAdmin\StudentController;[m
+[32m+[m[32muse App\Http\Controllers\API\UniversityAdmin\UniversityAdminLookupController;[m
+[32m+[m
+[32m+[m[32mRoute::prefix('university-admin')->group(function () {[m
+[32m+[m[32m    Route::get('/students', [StudentController::class, 'index']);[m
+[32m+[m
+[32m+[m[32m    Route::prefix('lookup')->group(function () {[m
+[32m+[m[32m        Route::get('/faculties', [UniversityAdminLookupController::class, 'faculties']);[m
+[32m+[m[32m        Route::get('/deanships', [UniversityAdminLookupController::class, 'deanships']);[m
+[32m+[m[32m        Route::get('/majors', [UniversityAdminLookupController::class, 'majors']);[m
+[32m+[m[32m    });[m
+[32m+[m[32m});[m
