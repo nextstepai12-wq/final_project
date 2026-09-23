@@ -262,7 +262,7 @@ header.topbar:hover{ box-shadow: 0 4px 20px rgba(18, 54, 116, .05); }
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid var(--blue);
+
   box-shadow: 0 4px 20px rgba(37, 99, 235, 0.2);
 }
 
@@ -273,7 +273,6 @@ header.topbar:hover{ box-shadow: 0 4px 20px rgba(18, 54, 116, .05); }
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--gradient-primary);
   border: 3px solid #fff;
   color: #fff;
   display: flex;
@@ -284,6 +283,10 @@ header.topbar:hover{ box-shadow: 0 4px 20px rgba(18, 54, 116, .05); }
   transition: all 0.3s ease;
   padding: 0;
   box-shadow: 0 2px 12px rgba(37, 99, 235, 0.3);
+  background: var(--gradient-blue);
+  color: #fff;
+  border: 2px solid #fff;
+  
 }
 
 .photo-edit-btn:hover {
@@ -1161,3 +1164,62 @@ header.topbar:hover{ box-shadow: 0 4px 20px rgba(18, 54, 116, .05); }
 background: var(--white);
   border-radius: var(--radius);
 }
+.sidebar{
+height: 791px;}
+/* تنسيق زر المرشد الذكي العائم مع الصورة */
+.float-btn.ai-guide-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--sky, #2E8FE6), var(--navy, #0E2A4A));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(14, 42, 74, 0.3);
+  z-index: 1000;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  padding: 3px; /* لإعطاء إطار جمالي متدرج حول الصورة */
+  margin: 93px 10px;
+}
+
+/* تنسيق الصورة داخل الزر */
+.float-btn.ai-guide-btn .ai-guide-avatar {
+  width: 100%;
+  height: 100%;
+  
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+/* تأثير التحويم (Hover) */
+.float-btn.ai-guide-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(46, 143, 230, 0.45);
+}
+
+/* تنسيق التلميح النصي (Tooltip) */
+
+
+.float-btn.ai-guide-btn:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* التجاوب مع الشاشات الصغيرة (الجوال) */
+@media (max-width: 480px) {
+  .float-btn.ai-guide-btn {
+    bottom: 16px;
+    left: 16px;
+    width: 52px;
+    height: 52px;
+  }
+  .float-btn.ai-guide-btn .tooltip {
+    display: none; /* إخفاء التلميح على الموبايل لعدم إعاقة الشاشة */
+  }
+}
+.sidebar{
+height: 791px;}

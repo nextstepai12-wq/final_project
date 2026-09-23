@@ -18,102 +18,112 @@
 <script src="../js/header-index.js"></script>
 
 <!-- ======================= QUIZ ======================= -->
-<div class="quiz-wrap">
-  <div class="ring-wrap" id="ringWrap">
-    <div class="quiz-card" id="quizCard">
+<div class="quiz-container-wrapper">
+  <!-- Top Stepper / Progress Bar -->
+  <div class="quiz-header-section">
+    <h2>الاستبيان الذكي</h2>
+    <p class="quiz-subtitle">أجب بصدق للحصول على نتائج أدق</p>
+    <div class="steps-indicator" id="stepsIndicator"></div>
+  </div>
 
-      <div id="questionView">
-        <div class="card-top">
-          <div class="mini-path" id="miniPath"></div>
-          <div class="q-counter"><b id="qNum">1</b>/6</div>
+  <div class="quiz-main-layout">
+    <!-- AI Assistant Box on the left -->
+    <div class="ai-assistant-box">
+      <div class="speech-bubble">
+        نحن هنا لنساعدك على اكتشاف أفضل مستقبل لك
+      </div>
+      <div class="ai-robot-graphic">
+        <svg viewBox="0 0 200 200" width="140" height="140">
+          <!-- Simple inline illustration placeholder for the robot -->
+          <circle cx="100" cy="100" r="60" fill="#eef2ff"/>
+          <rect x="70" y="80" width="60" height="45" rx="12" fill="#2f6bff"/>
+          <circle cx="85" cy="100" r="8" fill="#48e6b0"/>
+          <circle cx="115" cy="100" r="8" fill="#48e6b0"/>
+          <path d="M90 115 Q100 125 110 115" stroke="#fff" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Quiz Card Wrapper -->
+    <div class="ring-wrap" id="ringWrap">
+      <div class="quiz-card" id="quizCard">
+
+        <div id="questionView">
+          <div class="quiz-question" id="qText"></div>
+          <div class="quiz-instruction">اختر درجة واحدة</div>
+          <div class="quiz-options vertical-cards" id="qOptions"></div>
+
+          <div class="quiz-nav">
+            <button class="quiz-nav-btn" id="btnPrev" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+              السابق
+            </button>
+            <button class="quiz-finish-btn" id="btnFinish" type="button" style="display:none;" disabled>
+              إنهاء الاختبار
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+            </button>
+            <button class="quiz-nav-btn primary" id="btnNext" type="button">
+              التالي
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="quiz-question" id="qText"></div>
-        <div class="quiz-options" id="qOptions"></div>
-
-        <div class="quiz-nav">
-          <button class="quiz-nav-btn" id="btnPrev" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
-            السابق
-          </button>
-          <button   href="../fronted/results.html" class="quiz-finish-btn" id="btnFinish" type="button" disabled>
-            إنهاء الاختبار
+        <!-- Completion state -->
+        <div class="quiz-done" id="doneView" style="display:none;">
+          <div class="done-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-          </button>
-          <button class="quiz-nav-btn primary" id="btnNext" type="button">
-            التالي
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="rgb(252, 250, 255)" d="M41.4 297.4C28.9 309.9 28.9 330.2 41.4 342.7L169.4 470.7C181.9 483.2 202.2 483.2 214.7 470.7C227.2 458.2 227.2 437.9 214.7 425.4L141.3 352L576 352C593.7 352 608 337.7 608 320C608 302.3 593.7 288 576 288L141.3 288L214.7 214.6C227.2 202.1 227.2 181.8 214.7 169.3C202.2 156.8 181.9 156.8 169.4 169.3L41.4 297.3z"/></svg>
-          </button>
+          </div>
+          <h2>خلصنا! 🎉</h2>
+          <p>جاوبت على كل الأسئلة. راح نحلل إجاباتك ونطلعلك أنسب التخصصات المناسبة لك.</p>
+          <a href="results.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;">
+            شوف النتيجة
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
         </div>
-      </div>
 
-      <!-- Completion state -->
-      <div class="quiz-done" id="doneView" style="display:none;">
-        <div class="done-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-        </div>
-        <h2>خلصنا! 🎉</h2>
-        <p>جاوبت على كل الأسئلة. راح نحلل إجاباتك ونطلعلك أنسب التخصصات المناسبة لك.</p>
-        <a href="results.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;">
-          شوف النتيجة
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
       </div>
-
     </div>
   </div>
 </div>
 
 <!-- ======================= FOOTER ======================= -->
+<script src="../../Frontend/js/footer-student.js"></script>
 
-    <script src="../../Frontend/js/footer-student.js"></script>
-
-
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const trigger = document.querySelector(".soon-trigger");
-    const wrapper = document.querySelector(".popover-wrapper");
-
-    trigger.addEventListener("click", function (e) {
-      e.preventDefault();
-
-      wrapper.classList.toggle("active");
-    });
-
-    // إغلاق القائمة عند الضغط خارجها
-    document.addEventListener("click", function (e) {
-      if (!wrapper.contains(e.target)) {
-        wrapper.classList.remove("active");
-      }
-    });
-  });
-</script>
 <script>
 /* ======================= QUIZ DATA ======================= */
+const categories = ["المهارات", "الاهتمامات", "الشخصية", "القيم", "بيئة العمل", "الإنجاز"];
+
 const questions = [
   {
-    text: "شو أكتر نشاط بتحس فيه بالمتعة والحماس؟",
-    options: ["حل مسائل رياضية أو منطقية معقدة", "الرسم أو التصميم أو الكتابة الإبداعية", "التحدث مع الناس ومساعدتهم", "تفكيك جهاز ومعرفة كيف بيشتغل"]
+    category: "المهارات",
+    text: "ما مدى مهارتك في حل المشكلات المعقدة؟",
+    options: ["ضعيفة", "متوسطة", "جيدة", "جيدة جداً", "ممتازة"]
   },
   {
-    text: "لو خيّروك تشتغل بمشروع جماعي، أي دور بتحب تاخده؟",
-    options: ["قائد الفريق ومنظّم الخطة", "المسؤول عن الأفكار الإبداعية", "المسؤول عن التنفيذ والتفاصيل الدقيقة", "المسؤول عن البحث وجمع المعلومات"]
+    category: "الاهتمامات",
+    text: "ما مدى اهتمامك بالأنشطة البحثية والتحليلية؟",
+    options: ["ضعيفة", "متوسطة", "جيدة", "جيدة جداً", "ممتازة"]
   },
   {
-    text: "أي مادة دراسية كانت الأقرب لقلبك؟",
-    options: ["الرياضيات والفيزياء", "الأحياء والكيمياء", "اللغة العربية أو الإنجليزية", "الحاسوب والتكنولوجيا"]
+    category: "الشخصية",
+    text: "كيف تقيّم قدرتك على قيادة الفريق وإدارة المشاريع؟",
+    options: ["ضعيفة", "متوسطة", "جيدة", "جيدة جداً", "ممتازة"]
   },
   {
-    text: "كيف بتحب تقضي وقت فراغك؟",
-    options: ["قراءة كتب أو مقالات علمية", "مشاهدة أفلام أو تصميم محتوى", "التطوع أو العمل مع مجموعات", "بناء أو برمجة شي جديد"]
+    category: "القيم",
+    text: "ما مدى أهمية التأثير المجتمعي ومساعدة الآخرين بالنسبة لك؟",
+    options: ["ضعيفة", "متوسطة", "جيدة", "جيدة جداً", "ممتازة"]
   },
   {
-    text: "شو أكتر شي بيحفزك بالشغل المستقبلي؟",
-    options: ["الاستقرار المادي والراتب الجيد", "الإبداع وحرية التعبير", "مساعدة الناس والتأثير الإيجابي", "الابتكار وتطوير حلول جديدة"]
+    category: "بيئة العمل",
+    text: "ما مدى تفضيلك للعمل ضمن فريق مقارنة بالعمل الفردي؟",
+    options: ["ضعيفة", "متوسطة", "جيدة", "جيدة جداً", "ممتازة"]
   },
   {
-    text: "لو واجهتك مشكلة صعبة، شو أول رد فعل إلك؟",
-    options: ["أحلل المشكلة خطوة بخطوة بمنطق", "أفكر بحل غير تقليدي وخارج الصندوق", "أستشير حدا واسأل عن رأيه", "أبحث عن حلول مشابهة جربها غيري"]
+    category: "الإنجاز",
+    text: "ما مدى التزامك بتحقيق الأهداف الصعبة ضمن المواعيد المحددة؟",
+    options: ["ضعيفة", "متوسطة", "جيدة", "جيدة جداً", "ممتازة"]
   }
 ];
 
@@ -125,8 +135,7 @@ const answers = new Array(questions.length).fill(null);
 
 /* ======================= DOM ======================= */
 const ringWrap = document.getElementById('ringWrap');
-const miniPath = document.getElementById('miniPath');
-const qNum = document.getElementById('qNum');
+const stepsIndicator = document.getElementById('stepsIndicator');
 const qText = document.getElementById('qText');
 const qOptions = document.getElementById('qOptions');
 const btnPrev = document.getElementById('btnPrev');
@@ -136,41 +145,56 @@ const questionView = document.getElementById('questionView');
 const doneView = document.getElementById('doneView');
 const quizCard = document.getElementById('quizCard');
 
-function buildMiniPath(){
-  miniPath.innerHTML = '';
-  questions.forEach((_, i) => {
-    const dot = document.createElement('span');
-    dot.className = 'mini-dot';
-    dot.dataset.index = i;
-    miniPath.appendChild(dot);
+function buildStepsIndicator(){
+  stepsIndicator.innerHTML = '';
+  categories.forEach((cat, i) => {
+    const stepItem = document.createElement('div');
+    stepItem.className = 'step-item' + (i === current ? ' active' : '') + (i < current ? ' completed' : '');
+    
+    stepItem.innerHTML = `
+      <div class="step-icon-circle">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="step-label">${cat}</span>
+    `;
+    stepsIndicator.appendChild(stepItem);
+    
+    if (i < categories.length - 1) {
+      const line = document.createElement('div');
+      line.className = 'step-line' + (i < current ? ' completed' : '');
+      stepsIndicator.appendChild(line);
+    }
   });
 }
 
-function updateMiniPath(){
-  const dots = miniPath.querySelectorAll('.mini-dot');
-  dots.forEach((dot, i) => {
-    dot.classList.remove('done', 'active');
-    if (i < current) dot.classList.add('done');
-    else if (i === current) dot.classList.add('active');
+function updateStepsIndicator(){
+  const items = stepsIndicator.querySelectorAll('.step-item');
+  const lines = stepsIndicator.querySelectorAll('.step-line');
+  items.forEach((item, i) => {
+    item.classList.remove('active', 'completed');
+    if (i < current) item.classList.add('completed');
+    else if (i === current) item.classList.add('active');
   });
-}
-
-function updateRing(){
-  const pct = Math.round(((current + 1) / questions.length) * 100);
-  ringWrap.style.setProperty('--progress', pct);
+  lines.forEach((line, i) => {
+    line.classList.toggle('completed', i < current);
+  });
 }
 
 function renderQuestion(){
   const q = questions[current];
-  qNum.textContent = current + 1;
   qText.textContent = q.text;
 
   qOptions.innerHTML = '';
   q.options.forEach((opt, i) => {
     const el = document.createElement('div');
-    el.className = 'quiz-option' + (answers[current] === i ? ' selected' : '');
-    el.innerHTML = '<span>' + opt + '</span><span class="opt-check"></span>';
-    el.addEventListener('click', (e) => {
+    el.className = 'quiz-option vertical-card' + (answers[current] === i ? ' selected' : '');
+    el.innerHTML = `
+      <div class="opt-check">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <span class="opt-text">${opt}</span>
+    `;
+    el.addEventListener('click', () => {
       answers[current] = i;
       spawnBurst(el);
       renderQuestion();
@@ -180,10 +204,16 @@ function renderQuestion(){
   });
 
   btnPrev.disabled = current === 0;
-  btnNext.style.display = current === questions.length - 1 ? 'none' : 'inline-flex';
+  
+  if (current === questions.length - 1) {
+    btnNext.style.display = 'none';
+    btnFinish.style.display = 'inline-flex';
+  } else {
+    btnNext.style.display = 'inline-flex';
+    btnFinish.style.display = 'none';
+  }
 
-  updateMiniPath();
-  updateRing();
+  updateStepsIndicator();
 }
 
 function updateFinishState(){
@@ -197,11 +227,11 @@ function spawnBurst(targetEl){
   const originX = rect.left - cardRect.left + rect.width / 2;
   const originY = rect.top - cardRect.top + rect.height / 2;
 
-  for (let i = 0; i < 10; i++){
+  for (let i = 0; i < 8; i++){
     const dot = document.createElement('span');
     dot.className = 'burst-dot';
-    const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
-    const dist = 34 + Math.random() * 26;
+    const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
+    const dist = 30 + Math.random() * 20;
     const fx = Math.cos(angle) * dist;
     const fy = Math.sin(angle) * dist;
     dot.style.left = originX + 'px';
@@ -245,7 +275,7 @@ btnFinish.addEventListener('click', () => {
   spawnConfetti();
 });
 
-buildMiniPath();
+buildStepsIndicator();
 renderQuestion();
 updateFinishState();
 </script>
