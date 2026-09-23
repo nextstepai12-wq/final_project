@@ -62,8 +62,10 @@ html {
 }
 
 body {
-  background-color: var(--brand-light) !important;
-  background-image: none !important;
+  font-family: var(--font-arabic);
+  background: radial-gradient(circle at top left, rgba(53,208,255,0.18), transparent 28%),
+              radial-gradient(circle at bottom right, rgba(47,107,255,0.16), transparent 30%),
+              linear-gradient(135deg, #f4f8ff 0%, #eef4ff 45%, #f8fbff 100%) !important;
   color: var(--brand-text-dark);
   min-height: 100vh;
   direction: rtl;
@@ -148,78 +150,84 @@ header.site-header {
   background: #FFFFFF !important;
   border-radius: 16px !important;
   border: 1px solid var(--brand-border, #E5E7EB) !important;
-  box-shadow: var(--shadow-card) !important;
-  padding: 18px 14px !important;
+  box-shadow: 0 4px 18px rgba(23, 55, 107, 0.06) !important;
+  padding: 20px 14px !important;
   position: sticky;
   top: 84px;
   height: 791px !important;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  transition: box-shadow 0.25s ease;
+  width: 250px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  transition: box-shadow 0.3s ease !important;
   z-index: 10;
+  margin: 0 !important;
 }
 
 .sidebar:hover {
-  box-shadow: var(--shadow-card-hover) !important;
+  box-shadow: 0 8px 25px rgba(23, 55, 107, 0.08) !important;
 }
 
 .sidebar .group-label {
-  font-size: 11px;
-  color: var(--brand-text-gray);
-  font-weight: 700;
-  padding: 6px 10px 8px;
-  font-family: var(--font-arabic);
-  letter-spacing: -0.2px;
+  font-size: 16px !important;
+  color: var(--brand-text-gray) !important;
+  font-weight: 700 !important;
+  padding: 6px 12px 8px !important;
+  padding-bottom: 0px !important;
+  font-family: var(--font-arabic) !important;
+  letter-spacing: 0.3px !important;
+  text-align: right;
 }
 
 .sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  margin-bottom: 14px;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin-bottom: 16px !important;
+  padding: 0 !important;
 }
 
 .sidebar .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--brand-text-dark);
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  font-family: var(--font-arabic);
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--brand-text-dark) !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  font-family: var(--font-arabic) !important;
+  text-align: right;
 }
 
 .sidebar .nav-item svg {
-  width: 18px;
-  height: 18px;
-  color: var(--brand-text-gray);
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--brand-text-gray) !important;
   stroke: currentColor;
-  flex-shrink: 0;
-  transition: color 0.2s ease;
+  flex-shrink: 0 !important;
+  transition: color 0.2s ease !important;
 }
 
 .sidebar .nav-item:hover {
-  background: #EFF6FF;
-  color: var(--brand-navy);
-  transform: translateX(-3px);
+  background: #EFF6FF !important;
+  color: var(--brand-navy) !important;
+  transform: translateX(-3px) !important;
 }
 
 .sidebar .nav-item:hover svg {
-  color: var(--brand-blue);
-  stroke: var(--brand-blue);
+  color: var(--brand-blue) !important;
+  stroke: var(--brand-blue) !important;
 }
 
 /* العنصر النشط: الإعدادات */
 .sidebar .nav-item.active {
-  background: var(--brand-blue) !important;
+  background: linear-gradient(135deg, #173873 0%, #2F68FF 100%) !important;
   color: #FFFFFF !important;
-  box-shadow: var(--shadow-btn-primary) !important;
-  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(47, 107, 255, 0.22) !important;
+  font-weight: 700 !important;
 }
 
 .sidebar .nav-item.active svg {
@@ -228,123 +236,284 @@ header.site-header {
 }
 
 .sidebar hr {
-  border: none;
-  border-top: 1px solid var(--brand-border);
-  margin: 10px 0;
+  border: none !important;
+  border-top: 1px solid var(--brand-border) !important;
+  margin: 12px 6px !important;
 }
 
 .sidebar .nav-item.logout {
-  color: #EF4444;
-  margin-top: 2px;
+  color: #EF4444 !important;
+  margin-top: 2px !important;
 }
 
 .sidebar .nav-item.logout svg {
-  color: #EF4444;
-  stroke: #EF4444;
+  color: #EF4444 !important;
+  stroke: #EF4444 !important;
 }
 
 .sidebar .nav-item.logout:hover {
-  background: #FEF2F2;
-  color: #DC2626;
+  background: #FEF2F2 !important;
+  color: #DC2626 !important;
+}
+
+/* ==========================================================================
+   4.1 شريط فتح القائمة الجانبية للشاشات الصغيرة والدرج المتنقل (Mobile Drawer)
+   ========================================================================== */
+.mobile-sidebar-toggle-bar {
+  display: none;
+  margin-bottom: 6px;
+}
+
+.btn-mobile-sidebar-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: var(--brand-card-bg);
+  border: 1.5px solid var(--brand-border);
+  color: var(--brand-navy);
+  font-family: var(--font-arabic);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-mobile-sidebar-trigger svg {
+  width: 19px;
+  height: 19px;
+  color: var(--brand-blue);
+}
+
+.btn-mobile-sidebar-trigger:hover {
+  background: #EFF6FF;
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+}
+
+/* درج القائمة الجانبية المتنقل (Mobile Drawer Overlay) */
+.mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 39, 82, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.mobile-drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer-container {
+  width: 285px;
+  max-width: 85vw;
+  height: 100%;
+  background: var(--brand-card-bg);
+  box-shadow: -4px 0 25px rgba(0, 0, 0, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mobile-drawer-overlay.active .mobile-drawer-container {
+  transform: translateX(0);
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--brand-border);
+  background: #F8FAFC;
+}
+
+.mobile-drawer-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--brand-navy);
+}
+
+.btn-close-drawer {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--brand-text-gray);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-close-drawer:hover {
+  background: #E2E8F0;
+  color: var(--brand-text-dark);
+}
+
+.mobile-drawer-body.sidebar {
+  height: calc(100% - 60px) !important;
+  width: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  position: static !important;
+  box-shadow: none !important;
+  padding: 16px 14px !important;
+  overflow-y: auto !important;
 }
 
 /* ==========================================================================
    5. بطاقة رأس صفحة الإعدادات ومؤشر اكتمال الملف (Hero Header Card)
+   (مطابقة تماماً للهوية البصرية لبطاقة الترحيب في لوحة الطالب dash-hero)
    ========================================================================== */
 .settings-hero-card {
-  background: var(--brand-card-bg);
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-lg);
-  padding: 24px 28px;
-  box-shadow: var(--shadow-card);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  transition: var(--transition-smooth);
+  background: radial-gradient(circle at 20% 30%, rgba(53, 203, 253, 0.18), transparent 30rem),
+              linear-gradient(135deg, #0B1F3A 0%, #113567 52%, #1B4E8C 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 20px !important;
+  padding: 32px 36px !important;
+  box-shadow: 0 10px 32px rgba(11, 31, 58, 0.12) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 24px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  color: #FFFFFF !important;
+  transition: var(--transition-smooth) !important;
+  box-sizing: border-box !important;
 }
 
 .settings-hero-card:hover {
-  box-shadow: var(--shadow-card-hover);
+  box-shadow: 0 12px 36px rgba(18, 54, 116, 0.22) !important;
 }
 
 .settings-hero-card::after {
   content: '';
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 5px;
-  height: 100%;
-  background: var(--grad-blue);
-  border-radius: 4px 0 0 4px;
+  top: -80px;
+  left: -80px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(53, 203, 253, 0.15) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .settings-hero-info {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 75%;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  max-width: 680px !important;
+  position: relative;
+  z-index: 2;
 }
 
 .settings-badge-title-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .settings-title {
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--brand-navy);
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
   letter-spacing: -0.3px;
-  line-height: 1.3;
+  line-height: 1.35;
+  margin: 0;
 }
 
 .verified-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--brand-mint-bg);
-  border: 1px solid var(--brand-mint-border);
-  color: var(--brand-mint-dark);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10) !important;
+}
+
+.verified-badge .badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #35CBFD;
+  box-shadow: 0 0 8px rgba(53, 203, 253, 0.8);
+  animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
 }
 
 .verified-badge svg {
   width: 14px;
   height: 14px;
-  stroke: var(--brand-mint-dark);
+  stroke: #35CBFD !important;
 }
 
 .settings-subtitle {
-  font-size: 14px;
-  color: var(--brand-text-gray);
-  line-height: 1.6;
+  font-size: 14.5px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  line-height: 1.75 !important;
+  margin: 0;
 }
 
-/* مؤشر اكتمال الملف بتصميم الهوية المعتمدة */
+.settings-subtitle .highlight-cyan {
+  color: #35CBFD;
+  font-weight: 700;
+}
+
+/* مؤشر اكتمال الملف بتصميم زجاجي فاخر مع الهوية المعتمدة */
 .completion-box {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 20px;
-  border-radius: 14px;
-  background: #F8FAFC;
-  border: 1px solid #EEF2F6;
-  flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(23, 56, 115, 0.03);
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 16px 22px !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16) !important;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.completion-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22) !important;
+  border-color: rgba(53, 203, 253, 0.35) !important;
 }
 
 .completion-ring-wrap {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -358,18 +527,19 @@ header.site-header {
 }
 
 .completion-ring-bg {
-  stroke: #E2E8F0;
+  stroke: rgba(255, 255, 255, 0.15) !important;
   stroke-width: 3.5;
   fill: none;
 }
 
 .completion-ring-bar {
-  stroke: var(--brand-blue);
+  stroke: #35CBFD !important;
   stroke-width: 3.5;
   stroke-linecap: round;
   fill: none;
   stroke-dasharray: 100;
   stroke-dashoffset: 10;
+  filter: drop-shadow(0 0 4px rgba(53, 203, 253, 0.6));
   transition: stroke-dashoffset 0.8s ease;
 }
 
@@ -378,23 +548,25 @@ header.site-header {
   font-family: var(--font-english);
   font-size: 16px;
   font-weight: 800;
-  color: var(--brand-blue);
+  color: #FFFFFF !important;
+  text-shadow: 0 0 10px rgba(53, 203, 253, 0.5);
 }
 
 .completion-meta {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .completion-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--brand-navy);
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
 }
 
 .completion-desc {
-  font-size: 11px;
-  color: var(--brand-text-gray);
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.75) !important;
 }
 
 /* ==========================================================================
@@ -681,6 +853,204 @@ header.site-header {
   font-family: var(--font-english);
   font-size: 15px;
   font-weight: 700;
+}
+
+/* ==========================================================================
+   7.5. عناصر بطاقة المسار الأكاديمي والبيانات الجامعية (Academic Elements)
+   ========================================================================== */
+select.input-control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  background-color: #FFFFFF;
+  padding-left: 40px !important;
+}
+
+.select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.select-chevron {
+  position: absolute;
+  left: 14px;
+  pointer-events: none;
+  color: var(--brand-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.select-wrap select:focus ~ .select-chevron {
+  color: var(--brand-blue);
+  transform: rotate(180deg);
+}
+
+.badge-verified-field {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand-mint-dark);
+  background: var(--brand-mint-bg);
+  border: 1px solid var(--brand-mint-border);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.badge-optional-field {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand-text-muted);
+  background: #F1F5F9;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.badge-gpa-tier {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brand-mint-dark);
+  background: var(--brand-mint-bg);
+  border: 1px solid var(--brand-mint-border);
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+
+/* سحابة الميول والاهتمامات التخصصية */
+.academic-interests-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-md);
+}
+
+.interests-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.interests-head-info h4 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 2px;
+}
+
+.interests-head-info p {
+  font-size: 12px;
+  color: var(--brand-text-gray);
+}
+
+.interests-badge-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand-blue);
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-input);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-text-dark);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  user-select: none;
+}
+
+.tag-chip:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: #EFF6FF;
+  transform: translateY(-1px);
+}
+
+.tag-chip.active {
+  background: var(--grad-primary);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(47, 104, 255, 0.22);
+}
+
+.tag-chip .tag-check {
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* النبذة الشخصية */
+.student-bio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bio-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bio-header-row label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.bio-char-counter {
+  font-size: 12px;
+  color: var(--brand-text-muted);
+  font-family: var(--font-english), var(--font-arabic);
+}
+
+.textarea-control {
+  width: 100%;
+  min-height: 86px;
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-input);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--brand-text-dark);
+  outline: none;
+  font-family: var(--font-arabic);
+  line-height: 1.6;
+  resize: vertical;
+  transition: var(--transition-smooth);
+  box-sizing: border-box;
+}
+
+.textarea-control:focus {
+  border-color: var(--brand-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.bio-hint {
+  font-size: 12px;
+  color: var(--brand-text-muted);
 }
 
 /* ==========================================================================
@@ -1065,15 +1435,16 @@ input:checked + .slider:before {
 
 /* ==========================================================================
    12. الأزرار العائمة التفاعلية (Floating Widgets)
+   (مطابقة تماماً لصفحة لوحة تحكم الطالب student-dashboard)
    ========================================================================== */
 .floating-widgets {
   position: fixed;
   bottom: 28px;
   left: 28px;
+  z-index: 1000;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  z-index: 9999;
   direction: ltr;
 }
 
@@ -1084,44 +1455,46 @@ input:checked + .slider:before {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8px 24px rgba(14, 42, 74, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative !important;
+  margin: 0 !important;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   text-decoration: none;
   border: none;
   outline: none;
-  position: relative;
 }
 
 .float-btn:hover {
-  transform: translateY(-5px) scale(1.08);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 12px 28px rgba(14, 42, 74, 0.35);
 }
 
-.ai-guide-btn {
-  background: var(--grad-primary);
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  overflow: hidden;
+.float-btn.ai-guide-btn {
+  background: linear-gradient(135deg, #2261FE, #35CBFD) !important;
+  padding: 2px !important;
+  border: none !important;
 }
 
-.ai-guide-avatar {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  display: block;
+.float-btn.ai-guide-btn .ai-guide-avatar {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  border: 2px solid #FFFFFF !important;
+  display: block !important;
+  object-fit: cover !important;
 }
 
-.whatsapp-btn {
-  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-  color: #FFFFFF;
-  border: 2px solid rgba(255, 255, 255, 0.85);
+.float-btn.whatsapp-btn {
+  background-color: #25D366 !important;
+  color: #FFFFFF !important;
+  border: none !important;
 }
 
-.whatsapp-btn svg {
-  width: 32px;
-  height: 32px;
-  fill: currentColor;
+.float-btn.whatsapp-btn svg {
+  width: 32px !important;
+  height: 32px !important;
+  fill: currentColor !important;
 }
 
 .float-btn .tooltip {
@@ -1132,32 +1505,20 @@ input:checked + .slider:before {
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 12px;
-  font-family: var(--font-arabic);
   font-weight: 700;
+  font-family: var(--font-arabic);
   white-space: nowrap;
+  pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  pointer-events: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transform: translateX(-8px);
-}
-
-.float-btn .tooltip::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  margin-top: -5px;
-  border-width: 5px;
-  border-style: solid;
-  border-color: transparent #0E2A4A transparent transparent;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 10;
 }
 
 .float-btn:hover .tooltip {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0);
 }
 
 /* ==========================================================================
@@ -1359,32 +1720,18 @@ input:checked + .slider:before {
    14. التجاوب الكامل مع جميع الشاشات (Full Responsive Rules)
    ========================================================================== */
 
-/* الشاشات المتوسطة والأجهزة اللوحية العريضة (1080px فما دون) */
-@media (max-width: 1080px) {
-  .layout {
-    grid-template-columns: 1fr !important;
-    padding: 20px 22px 40px !important;
-    margin: 75px auto 30px !important;
-    gap: 24px !important;
-  }
-
-  .sidebar {
-    position: static !important;
-    height: auto !important;
-    order: 2;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  .main {
-    order: 1;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-
 /* الأجهزة اللوحية (992px فما دون) */
 @media (max-width: 992px) {
+  .layout {
+    grid-template-columns: 1fr !important;
+    padding: 16px 14px 40px !important;
+    margin: 80px auto 30px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 20px !important;
+  }
+
   header.site-header nav.main-nav {
     display: none !important;
   }
@@ -1394,14 +1741,32 @@ input:checked + .slider:before {
     padding: 10px 18px !important;
     box-sizing: border-box !important;
   }
+
+  aside.sidebar {
+    display: none !important;
+  }
+
+  .mobile-sidebar-toggle-bar {
+    display: block !important;
+  }
 }
 
 /* الشاشات اللوحية والمحمولة (768px فما دون) */
 @media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+
   header.site-header {
     width: 100% !important;
     max-width: 100vw !important;
     overflow: hidden !important;
+    z-index: 2000 !important;
+  }
+
+  .site-header .header-orb {
+    display: none !important;
   }
 
   header.site-header .nav-inner {
@@ -1409,6 +1774,7 @@ input:checked + .slider:before {
     max-width: 100vw !important;
     padding: 8px 14px !important;
     box-sizing: border-box !important;
+    overflow: hidden !important;
   }
 
   header.site-header .brand-mark {
@@ -1425,20 +1791,17 @@ input:checked + .slider:before {
     font-size: 17px !important;
   }
 
-  header.site-header .icon-btn.notif-btn {
-    display: none !important;
-  }
-
-  header.site-header .account-meta {
-    display: none !important;
-  }
-
-  header.site-header .account-trigger .chevron {
+  header.site-header .icon-btn.notif-btn,
+  header.site-header .account-meta,
+  header.site-header .account-trigger .chevron,
+  header.site-header .nav-center,
+  header.site-header .nav-menu {
     display: none !important;
   }
 
   header.site-header .account-trigger {
     padding: 4px !important;
+    cursor: pointer !important;
   }
 
   .layout {
