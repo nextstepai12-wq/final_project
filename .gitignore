@@ -1,1 +1,28 @@
+<<<<<<< HEAD
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+__pycache__/
+*.pyc
+
+chat_service/models/
+Ai_Services/uploaded_plans/
+=======
 	Frontend/assets/NextStep12-AI.rar
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d
