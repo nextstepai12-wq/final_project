@@ -14,8 +14,7 @@
         rel="stylesheet"
     >
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth-extra.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth-updates.css') }}">
+
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
 </head>
 
@@ -1071,7 +1070,6 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <!-- ======================= FOOTER ======================= -->
-<script src="{{ asset('js/footer-index.js') }}"></script>
 
 </body>
 </html>

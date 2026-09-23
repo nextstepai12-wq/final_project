@@ -49,7 +49,19 @@ class LookupController extends Controller
         if (!$university) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'University not found'
+                'message' => 'University not
+
+
+
+
+
+
+
+
+
+
+
+                '
             ], 404);
         }
 

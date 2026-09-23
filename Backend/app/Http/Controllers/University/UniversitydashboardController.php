@@ -124,7 +124,7 @@ private function calcTrend($current, $previous): string
      * (المحتوى منقول من ملف dashboard.blade.php القديم اللي كان
      * فيه هالصفحة بالغلط).
      */
- 
+
 
     /*
     الطلاب

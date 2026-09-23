@@ -1,3 +1,6 @@
+
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -81,7 +84,9 @@
       </div>
 
       <!-- ====== CARD 3: الفريق والصلاحيات ====== -->
-      <div class="settings-card" onclick="window.location.href='settings-team.html'">
+ @if(auth()->user()->hasPermission('manage-team'))
+<div class="settings-card" onclick="window.location.href='{{ route('university.member-permissions') }}'">
+
         <div class="settings-card-icon" style="background:rgba(53,208,255,0.08);color:#35D0FF;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -96,38 +101,12 @@
         <span class="settings-card-status" id="statusTeam">—</span>
         <span class="settings-card-arrow">→</span>
       </div>
+@endif
 
-      <!-- ====== CARD 4: الاشتراك ====== -->
-      <div class="settings-card" onclick="window.location.href='settings-subscription.html'">
-        <div class="settings-card-icon" style="background:rgba(180,121,12,0.08);color:#B4790C;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-            <path d="M1 10h22"/>
-          </svg>
-        </div>
-        <h3>الاشتراك</h3>
-        <p>الباقة الحالية، تاريخ التجديد، وسجل الفواتير.</p>
-        <!-- المصدر: university_subscriptions.status -->
-        <span class="settings-card-status" id="statusSubscription">—</span>
-        <span class="settings-card-arrow">→</span>
-      </div>
 
-      <!-- ====== CARD 5: الخصوصية ====== -->
-      <div class="settings-card" onclick="window.location.href='settings-privacy.html'">
-        <div class="settings-card-icon" style="background:rgba(198,40,40,0.08);color:#C62828;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </div>
-        <h3>الخصوصية</h3>
-        <p>كلمة المرور، المصادقة الثنائية، وسجلات الدخول.</p>
-        <span class="settings-card-status">🔒 آمن</span>
-        <span class="settings-card-arrow">→</span>
-      </div>
 
       <!-- ====== CARD 6: الإشعارات ====== -->
-      <div class="settings-card" onclick="window.location.href='settings-notifications.html'">
+      <div class="settings-card" onclick="window.location.href='{{ route('university.notifications') }}'">
         <div class="settings-card-icon" style="background:rgba(91,107,121,0.08);color:#5B6B79;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -165,7 +144,6 @@
     document.getElementById('statusGeneral').textContent = MOCK_STATUS.isPublished ? '✓ منشورة' : '● مسودة';
     document.getElementById('statusAcademic').textContent = MOCK_STATUS.majorsCount + ' تخصص';
     document.getElementById('statusTeam').textContent = MOCK_STATUS.activeTeamMembers + ' أعضاء';
-    document.getElementById('statusSubscription').textContent = MOCK_STATUS.subscriptionPlan;
     document.getElementById('statusNotifications').textContent = MOCK_STATUS.notificationsEnabled + ' مفعّلة';
 
     // تأثير hover إضافي على الكروت
@@ -184,19 +162,24 @@
 </script>
 
 <div id="admin-footer-slot"></div>
-<script>
+ <script>
   window.NextStepRoutes = {
     home:          "{{ route('home') }}",
     overview:      "{{ route('university.overview') }}",
     students:      "{{ route('university.students') }}",
     programs:      "{{ route('university.academic-content') }}",
-    statistics:    "{{ Route::has('university.statistics') ? route('university.statistics') : route('coming.soon') }}",
-    support:       "{{ Route::has('university.support') ? route('university.support') : route('coming.soon') }}",
-    settings:      "{{ Route::has('university.settings-dashboard') ? route('university.settings-dashboard') : route('coming.soon') }}",
-    notifications: "{{ Route::has('university.notifications') ? route('university.notifications') : route('coming.soon') }}",
-    addProgram:    "{{ route('coming.soon') }}",
-    addDeanship:   "{{ route('coming.soon') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}"
+    statistics:    "{{ route('university.statistics') }}",
+    support:       "{{route('university.support')}}",
+    settings:      "{{ route('university.settings') }}",
+    notifications: "{{ route('university.notifications')}}",
+    addProgram:    "{{ route('university.majors') }}",
+    addDeanship:   "{{ route('university.browse-deanships') }}",
+    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+
+    userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
+    userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",
+    logout:        "{{ route('logout') }}",
+    csrfToken:     "{{ csrf_token() }}"
   };
 </script>
 <script src="{{ asset('js/admin-shell.js') }}"></script>

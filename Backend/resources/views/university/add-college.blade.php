@@ -674,23 +674,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </script>
 
-<script>
+ <script>
   window.NextStepRoutes = {
     home:          "{{ route('home') }}",
     overview:      "{{ route('university.overview') }}",
     students:      "{{ route('university.students') }}",
     programs:      "{{ route('university.academic-content') }}",
-    statistics:    "{{ Route::has('university.statistics') ? route('university.statistics') : route('coming.soon') }}",
-    support:       "{{ Route::has('university.support') ? route('university.support') : route('coming.soon') }}",
-    settings:      "{{ Route::has('university.settings.general') ? route('university.settings.general') : route('coming.soon') }}",
-    notifications: "{{ Route::has('university.notifications') ? route('university.notifications') : route('coming.soon') }}",
-    addProgram:    "{{ route('coming.soon') }}",
-    addCollege:    "{{ route('coming.soon') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}"
+    statistics:    "{{ route('university.statistics') }}",
+    support:       "{{route('university.support')}}",
+    settings:      "{{ route('university.settings') }}",
+    notifications: "{{ route('university.notifications')}}",
+    addProgram:    "{{ route('university.majors') }}",
+    addDeanship:   "{{ route('university.browse-deanships') }}",
+    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+
+    userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
+    userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",
+    logout:        "{{ route('logout') }}",
+    csrfToken:     "{{ csrf_token() }}"
   };
 </script>
-<div id="admin-footer-slot"></div>
 <script src="{{ asset('js/admin-shell.js') }}"></script>
-
 </body>
 </html>

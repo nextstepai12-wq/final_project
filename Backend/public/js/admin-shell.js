@@ -20,7 +20,8 @@
   var CURRENT_USER = {
     name: ROUTES.userName || 'أدمن الجامعة',
     email: ROUTES.userEmail || 'admin@university.edu.ps',
-    logoutUrl: ROUTES.logout || '#'
+    logoutUrl: ROUTES.logout || '#',
+    csrfToken: ROUTES.csrfToken || ''
   };
 
 
@@ -82,13 +83,7 @@
       roles: ['admin'],
       icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'
     },
-    {
-      id: 'programs',
-      routeKey: 'programs',
-      label: 'المحتوى الأكاديمي',
-      roles: ['admin', 'editor'],
-      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>'
-    },
+
     {
       id: 'statistics',
       routeKey: 'statistics',
@@ -212,7 +207,7 @@
         '<input type="text" placeholder="ابحث عن طالب، برنامج، أو طلب...">' +
       '</div>' +
 
-      '<div class="admin-user-actions" style="display:flex; align-items:center; gap:12px;">' +
+      '<div class="admin-user-actions" style="display:flex; align-items:center; gap:12px; margin-inline-start:auto;">' +
 
         // 1. زر الدعم الفني
         '<a href="' + routeUrl('support') + '" class="admin-icon-btn" aria-label="المساعدة" style="text-decoration:none; color:inherit;">' +
@@ -255,14 +250,14 @@
               '<div style="font-size:12px; color:#777; margin-top:2px; word-break:break-all;">' + CURRENT_USER.email + '</div>' +
             '</div>' +
 
-            '<a href="' + CURRENT_USER.logoutUrl + '" style="display:flex; align-items:center; gap:8px; padding:8px; color:#d32f2f; text-decoration:none; font-size:13px; font-weight:600; border-radius:6px; transition:background 0.2s;" onmouseover="this.style.background=\'#ffebee\'" onmouseout="this.style.background=\'transparent\'">' +
+            '<button type="button" id="logoutBtn" style="width:100%; display:flex; align-items:center; gap:8px; padding:8px; color:#d32f2f; text-decoration:none; font-size:13px; font-weight:600; border-radius:6px; transition:background 0.2s; background:transparent; border:none; cursor:pointer; font-family:inherit; text-align:right;" onmouseover="this.style.background=\'#ffebee\'" onmouseout="this.style.background=\'transparent\'">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px;">' +
                 '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>' +
                 '<polyline points="16 17 21 12 16 7"/>' +
                 '<line x1="21" y1="12" x2="9" y2="12"/>' +
               '</svg>' +
               'تسجيل الخروج' +
-            '</a>' +
+            '</button>' +
 
           '</div>' +
 
@@ -302,7 +297,7 @@
       '</button>' +
       '<button type="button" class="admin-sidebar-cta" onclick="window.location.href=\'' + routeUrl('addDeanship') + '\'">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>' +
-        'إضافة عمادة' +
+        ' استعراض التخصصات ' +
       '</button>';
   }
 
@@ -343,6 +338,26 @@
 
       menu.addEventListener('click', function (e) {
         e.stopPropagation();
+      });
+    }
+
+    // معالج زر تسجيل الخروج — يبني فورم مؤقتة خارج أي فورم موجودة بالصفحة ويرسلها
+    var logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function () {
+        var form = document.createElement('form');
+        form.method = 'POST';
+        form.action = CURRENT_USER.logoutUrl;
+        form.style.display = 'none';
+
+        var csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = '_token';
+        csrfInput.value = CURRENT_USER.csrfToken;
+        form.appendChild(csrfInput);
+
+        document.body.appendChild(form);
+        form.submit();
       });
     }
   }

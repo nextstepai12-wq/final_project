@@ -17,11 +17,18 @@ class StudyPlan extends Model
         'ucas_code',
         'total_credit_hours',
         'is_current',
+
+        // مصدر الخطة
         'source_pdf_path',
         'source_pdf_original_name',
+        'input_method',
+
+        // AI processing
         'status',
         'processing_error',
         'raw_extracted_data',
+
+        // Users
         'uploaded_by',
         'confirmed_by',
         'confirmed_at',
@@ -34,6 +41,12 @@ class StudyPlan extends Model
         'raw_extracted_data' => 'array',
         'confirmed_at' => 'datetime',
     ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+    */
 
     public function major(): BelongsTo
     {
@@ -57,10 +70,18 @@ class StudyPlan extends Model
 
     public function studyPlanCourses(): HasMany
     {
-        return $this->hasMany(StudyPlanCourse::class)->orderBy('year_number')->orderBy('semester_number')->orderBy('order_index');
+        return $this->hasMany(StudyPlanCourse::class)
+            ->orderBy('year_number')
+            ->orderBy('semester_number')
+            ->orderBy('order_index');
     }
 
-    // ── Helpers لحالة المعالجة ──
+    /*
+    |--------------------------------------------------------------------------
+    | Helpers
+    |--------------------------------------------------------------------------
+    */
+
     public function isEditable(): bool
     {
         return in_array($this->status, ['extracted', 'failed']);
@@ -70,4 +91,18 @@ class StudyPlan extends Model
     {
         return $this->status === 'confirmed';
     }
+
+    public function isAiImported(): bool
+    {
+        return $this->input_method === 'ai';
+    }
+
+    public function isManual(): bool
+    {
+        return $this->input_method === 'manual';
+    }
+
+
+
+    
 }

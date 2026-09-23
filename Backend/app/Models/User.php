@@ -64,4 +64,36 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Center::class);
     }
+
+
+public function organizationMemberships(): HasMany
+{
+    return $this->hasMany(OrganizationMember::class);
+}
+
+public function hasPermission(string $permission): bool
+{
+    if ($this->role !== 'university' || is_null($this->university_id)) {
+        return false;
+    }
+
+    $membership = $this->organizationMemberships()
+        ->where('organization_type', 'university')
+        ->where('organization_id', $this->university_id)
+        ->where('status', 'active')
+        ->first();
+
+    if (! $membership) {
+        return false;
+    }
+
+    return match ($membership->role) {
+        'admin'  => true,
+        'editor' => in_array($permission, [
+            'manage-academic-content', // بس هاي مسموحة للـ editor
+        ], true),
+        default  => false,
+    };
+}
+
 }

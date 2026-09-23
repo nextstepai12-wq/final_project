@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Controllers\API\UniversityAdmin\NotificationController;
 use App\Http\Controllers\Auth\WebAuthController;
 use App\Http\Controllers\Center\CenterDashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NotificationPageController;
+use App\Http\Controllers\OrganizationInvitationController;
 use App\Http\Controllers\University\AcademicContentController;
 use App\Http\Controllers\University\BrowseDeanshipsController;
 use App\Http\Controllers\University\DeanshipController;
@@ -12,11 +15,11 @@ use App\Http\Controllers\University\ScholarshipController;
 use App\Http\Controllers\University\Settingsdashboardcontroller;
 use App\Http\Controllers\University\StatisticsController;
 use App\Http\Controllers\University\StudyPlanController;
+use App\Http\Controllers\University\SupportDashboardController;
 use App\Http\Controllers\University\UniversitydashboardController;
 use App\Http\Controllers\University\UniversityProfileController;
+use App\Models\OrganizationInvitation;
 use Illuminate\Support\Facades\Route;
-
-
 /*
 |--------------------------------------------------------------------------
 | الصفحة الرئيسية
@@ -63,6 +66,8 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/forgot-password', [WebAuthController::class, 'sendResetLink'])
         ->name('forgot-password.send');
+
+
 });
 
 
@@ -82,16 +87,16 @@ Route::get('/universities', [HomeController::class, 'universities'])
 // تفاصيل جامعة
 Route::get('/universities/{university}', [HomeController::class, 'showUniversity'])
     ->name('universities.show');
-
+/** */
 // Coming Soon
 Route::get('/coming-soon', function () {
     return view('university.coming-soon');
-})->name('coming.soon');
+})->name('coming-soon');
 
 
 /*
 |--------------------------------------------------------------------------
-| المستخدم المسجل دخول
+| المستخدم المسجل دخولط
 |--------------------------------------------------------------------------
 | Routes مشتركة بين أنواع الحسابات المختلفة
 |--------------------------------------------------------------------------
@@ -99,40 +104,27 @@ Route::get('/coming-soon', function () {
 
 Route::middleware('auth')->group(function () {
 
-    /*
-    |--------------------------------------------------------------------------
-    | تسجيل الخروج
-    |--------------------------------------------------------------------------
-    | جميع الحسابات:
-    | طالب / جامعة / مركز / أدمن
-    | وبعد تسجيل الخروج يرجع للرئيسية
-    |--------------------------------------------------------------------------
-    */
-
     Route::post('/logout', [WebAuthController::class, 'logout'])
         ->name('logout');
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | تغيير كلمة المرور
-    |--------------------------------------------------------------------------
-    */
 
     Route::get('/change-password', [WebAuthController::class, 'showChangePassword'])
         ->name('change-password.show');
 
     Route::post('/change-password', [WebAuthController::class, 'changePassword'])
         ->name('change-password.submit');
+
 });
+                Route::get('/verify-reset-code', function () {
+    return view('auth.verify-reset-code');
+})->name('verify-reset-code');
+
+Route::get('/reset-password', function () {
+    return view('auth.reset-password');
+})->name('reset-password');
 
 
 /*
-|--------------------------------------------------------------------------
 | Student Routes
-|--------------------------------------------------------------------------
-| جميع صفحات الطالب تحتاج:
-| auth + student middleware
 |--------------------------------------------------------------------------
 */
 
@@ -140,92 +132,38 @@ Route::middleware(['auth', 'student'])
     ->prefix('student')
     ->group(function () {
 
-        /*
-        |--------------------------------------------------------------------------
-        | لوحة الطالب العادي
-        |--------------------------------------------------------------------------
-        */
-
         Route::get('/dashboard', function () {
             return view('student.dashboard');
         })->name('student.dashboard');
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | لوحة الطالب الجامعي
-        |--------------------------------------------------------------------------
-        */
 
         Route::get('/university-dashboard', function () {
             return view('student.university-dashboard');
         })->name('student.university.dashboard');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | الاستبيان / الاختبار
-        |--------------------------------------------------------------------------
-        */
-
         Route::get('/questionnaire', function () {
             return view('pages.quiz');
         })->name('pages.quiz');
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | الملف الشخصي
-        |--------------------------------------------------------------------------
-        */
 
         Route::get('/profile', function () {
             return view('pages.profile');
         })->name('pages.profile');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | إعدادات الطالب
-        |--------------------------------------------------------------------------
-        */
-
         Route::get('/settings', function () {
             return view('pages.student-settings');
         })->name('pages.settings');
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | المفضلة
-        |--------------------------------------------------------------------------
-        */
 
         Route::get('/favorites', function () {
             return view('pages.favorites');
         })->name('pages.favorites');
     });
 
-
-
-
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | الاستبيان / النتيجة
-        |--------------------------------------------------------------------------
-        */
-
-        Route::get('/results', function () {
-            return view('pages.results');
-        })->name('pages.results');
+Route::get('/results', function () {
+    return view('pages.results');
+})->name('pages.results');
 
 /*
 |--------------------------------------------------------------------------
 | Admin Routes
-|--------------------------------------------------------------------------
-| الأدمن فقط
 |--------------------------------------------------------------------------
 */
 
@@ -233,7 +171,6 @@ Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->group(function () {
 
-        // لوحة تحكم الأدمن
         Route::get('/dashboard', function () {
             return view('admin.dashboard');
         })->name('admin.dashboard');
@@ -244,19 +181,11 @@ Route::middleware(['auth', 'admin'])
 |--------------------------------------------------------------------------
 | University Routes
 |--------------------------------------------------------------------------
-| حساب الجامعة فقط
-|--------------------------------------------------------------------------
 */
 
 Route::middleware(['auth', 'university'])
     ->prefix('university')
     ->group(function () {
-
-        /*
-        |--------------------------------------------------------------------------
-        | Dashboard
-        |--------------------------------------------------------------------------
-        */
 
         Route::get('/', [UniversitydashboardController::class, 'dashboard'])
             ->name('university.dashboard');
@@ -267,6 +196,54 @@ Route::middleware(['auth', 'university'])
         Route::get('/students', [UniversitydashboardController::class, 'students'])
             ->name('university.students');
 
+        Route::get('/support', [SupportDashboardController::class, 'index'])
+            ->name('university.support');
+
+        Route::post('/support', [SupportDashboardController::class, 'store'])
+            ->name('university.support.store');
+
+        Route::post('/support/draft', [SupportDashboardController::class, 'draft'])
+             ->name('university.support.draft');
+
+        Route::get('/support/drafts', [SupportDashboardController::class, 'drafts'])
+            ->name('university.support.drafts');
+
+        Route::patch('/support/{id}/send', [SupportDashboardController::class, 'send'])
+                 ->name('university.support.send');
+
+        Route::patch('/support/{id}/close', [SupportDashboardController::class, 'close'])
+                     ->name('university.support.close');
+
+Route::get('/member-permissions', function () {
+    return view('university.university-member-permissions');
+})->name('university.member-permissions')
+  ->middleware('permission:manage-team');
+
+        /*
+        |--------------------------------------------------------------------------
+        | الإشعارات - Notifications
+        |--------------------------------------------------------------------------
+        */
+
+        // صفحة الإشعارات نفسها (Blade)
+        Route::get('/notifications', [NotificationPageController::class, 'show'])
+            ->name('university.notifications');
+
+        // بيانات الإشعارات (JSON) — مسار مختلف عن صفحة العرض حتى ما يصير تعارض
+        Route::get('/notifications/data', [NotificationController::class, 'index'])
+            ->name('university.notifications.data');
+
+        Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])
+            ->name('university.notifications.mark-all-read');
+
+        Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead'])
+            ->name('university.notifications.read');
+
+        Route::get('/notification-preferences', [NotificationController::class, 'getPreferences'])
+            ->name('university.notification-preferences.show');
+
+        Route::put('/notification-preferences', [NotificationController::class, 'updatePreferences'])
+            ->name('university.notification-preferences.update');
 
         /*
         |--------------------------------------------------------------------------
@@ -277,6 +254,12 @@ Route::middleware(['auth', 'university'])
         Route::get('/majors', [MajorController::class, 'Majors'])
             ->name('university.majors');
 
+        Route::get('/majors/create', [MajorController::class, 'create'])
+            ->name('university.majors.create');
+
+        Route::get('/majors/{major}/edit', [MajorController::class, 'edit'])
+            ->name('university.majors.edit');
+
         Route::post('/majors', [MajorController::class, 'store'])
             ->name('university.majors.store');
 
@@ -285,7 +268,6 @@ Route::middleware(['auth', 'university'])
 
         Route::delete('/majors/{major}', [MajorController::class, 'destroy'])
             ->name('university.majors.destroy');
-
 
         /*
         |--------------------------------------------------------------------------
@@ -311,7 +293,6 @@ Route::middleware(['auth', 'university'])
         Route::delete('/scholarships/{scholarship}', [ScholarshipController::class, 'destroy'])
             ->name('university.scholarships.destroy');
 
-
         /*
         |--------------------------------------------------------------------------
         | Browse Deanships
@@ -324,7 +305,6 @@ Route::middleware(['auth', 'university'])
         Route::get('/browse/deanships/{deanship}/majors', [BrowseDeanshipsController::class, 'majors'])
             ->name('university.browse.majors');
 
-
         /*
         |--------------------------------------------------------------------------
         | Academic Content
@@ -334,7 +314,6 @@ Route::middleware(['auth', 'university'])
         Route::get('/academic-content', [AcademicContentController::class, 'index'])
             ->name('university.academic-content');
 
-
         /*
         |--------------------------------------------------------------------------
         | University Settings
@@ -343,7 +322,6 @@ Route::middleware(['auth', 'university'])
 
         Route::get('/settings', [Settingsdashboardcontroller::class, 'index'])
             ->name('university.settings');
-
 
         /*
         |--------------------------------------------------------------------------
@@ -363,7 +341,6 @@ Route::middleware(['auth', 'university'])
         Route::post('/settings-general/cover', [UniversityProfileController::class, 'updateCover'])
             ->name('university.settings-general.cover');
 
-
         /*
         |--------------------------------------------------------------------------
         | Statistics - الإحصائيات
@@ -372,7 +349,6 @@ Route::middleware(['auth', 'university'])
 
         Route::get('/statistics', [StatisticsController::class, 'index'])
             ->name('university.statistics');
-
 
         /*
         |--------------------------------------------------------------------------
@@ -400,7 +376,6 @@ Route::middleware(['auth', 'university'])
                     ->name('destroy');
             });
 
-
         /*
         |--------------------------------------------------------------------------
         | Deanships - العمادات
@@ -427,7 +402,6 @@ Route::middleware(['auth', 'university'])
                     ->name('destroy');
             });
 
-
         /*
         |--------------------------------------------------------------------------
         | Study Plans - الخطط الدراسية
@@ -438,28 +412,35 @@ Route::middleware(['auth', 'university'])
             ->name('university.study-plans.')
             ->group(function () {
 
-                // عرض الخطط
                 Route::get('/', [StudyPlanController::class, 'index'])
                     ->name('index');
 
-                // إضافة خطة
                 Route::get('/create', [StudyPlanController::class, 'create'])
                     ->name('create');
 
                 Route::post('/', [StudyPlanController::class, 'store'])
                     ->name('store');
 
-                // مراجعة الخطة
+                Route::post('/preview', [StudyPlanController::class, 'preview'])
+                    ->name('preview');
+
+                Route::post('/manual', [StudyPlanController::class, 'manual'])
+                    ->name('manual');
+
                 Route::get('/{studyPlan}/review', [StudyPlanController::class, 'review'])
                     ->name('review');
 
-                // التحقق من بيانات الخطة
                 Route::post('/{studyPlan}/validate', [StudyPlanController::class, 'validateData'])
                     ->name('validate');
 
-                // اعتماد الخطة
                 Route::post('/{studyPlan}/confirm', [StudyPlanController::class, 'confirm'])
                     ->name('confirm');
+
+                Route::post('/{studyPlan}/confirm-json', [StudyPlanController::class, 'confirmJson'])
+                    ->name('confirm-json');
+
+                Route::get('/{studyPlan}/show-json', [StudyPlanController::class, 'showJson'])
+                    ->name('show-json');
             });
     });
 
@@ -468,15 +449,48 @@ Route::middleware(['auth', 'university'])
 |--------------------------------------------------------------------------
 | Center Routes
 |--------------------------------------------------------------------------
-| حساب المركز فقط
-|--------------------------------------------------------------------------
 */
 
 Route::middleware(['auth', 'center'])
     ->prefix('center')
     ->group(function () {
 
-        // لوحة تحكم المركز
         Route::get('/', [CenterDashboardController::class, 'dashboard'])
             ->name('center.dashboard');
     });
+
+
+/*
+|--------------------------------------------------------------------------
+|  الدعوة للاعضاء
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('organization/invitation/{token}')->name('organization.invitation.')->group(function () {
+    Route::get('/', [OrganizationInvitationController::class, 'show'])->name('show');
+    Route::post('/accept', [OrganizationInvitationController::class, 'accept'])->name('accept');
+    Route::get('/waiting', [OrganizationInvitationController::class, 'waiting'])->name('waiting');
+    Route::post('/send-code', [OrganizationInvitationController::class, 'sendCode'])->name('send-code');
+    Route::get('/code', [OrganizationInvitationController::class, 'showVerifyCode'])->name('code.show');
+    Route::post('/code', [OrganizationInvitationController::class, 'verifyCode'])->name('code.verify');
+    Route::get('/password', [OrganizationInvitationController::class, 'showSetPassword'])->name('password.show');
+    Route::post('/password', [OrganizationInvitationController::class, 'setPassword'])->name('password.set');
+});
+
+
+/// للتجربة
+Route::get('/preview-invitation-password', function () {
+
+    $invitation = new OrganizationInvitation([
+        'name' => 'أحمد محمد',
+        'email' => 'ahmed@example.com',
+    ]);
+
+    $token = 'preview-token';
+
+    return view('organization.invitation-set-password', [
+        'invitation' => $invitation,
+        'token' => $token,
+    ]);
+
+})->name('preview.invitation.password');

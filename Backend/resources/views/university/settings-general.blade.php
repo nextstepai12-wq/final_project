@@ -864,25 +864,22 @@
 
                         </div>
 
-                        <div class="field-group">
+                 <div class="field-group">
 
-                            <label for="uniType">
-                                نوع الجامعة
-                            </label>
+    <label for="uniType">
+        نوع الجهة
+    </label>
 
-                            <input
-                                type="text"
-                                id="uniType"
-                                name="type"
-                                value="{{ old('type', $university->type) }}"
-                                placeholder="مثال: حكومية، خاصة، أهلية..."
-                            >
+    <select id="uniType" name="type">
+        <option value="university" @selected(old('type', $university->type) === 'university')>جامعة</option>
+        <option value="college" @selected(old('type', $university->type) === 'college')>كلية مستقلة</option>
+    </select>
 
-                            <p class="field-hint">
-                                نوع الجامعة كما يظهر في بياناتها العامة.
-                            </p>
+    <p class="field-hint">
+        يحدد إذا كان الكيان جامعة أو كلية مستقلة.
+    </p>
 
-                        </div>
+</div>
 
                         <div class="form-actions">
 
@@ -1045,19 +1042,24 @@
 
 })();
 </script>
-<script>
+ <script>
   window.NextStepRoutes = {
     home:          "{{ route('home') }}",
     overview:      "{{ route('university.overview') }}",
     students:      "{{ route('university.students') }}",
     programs:      "{{ route('university.academic-content') }}",
-    statistics:    "{{ Route::has('university.statistics') ? route('university.statistics') : route('coming.soon') }}",
-    support:       "{{ Route::has('university.support') ? route('university.support') : route('coming.soon') }}",
-    settings:      "{{ Route::has('university.settings-dashboard') ? route('university.settings-dashboard') : route('coming.soon') }}",
-    notifications: "{{ Route::has('university.notifications') ? route('university.notifications') : route('coming.soon') }}",
-    addProgram:    "{{ route('coming.soon') }}",
-    addDeanship:   "{{ route('coming.soon') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}"
+    statistics:    "{{ route('university.statistics') }}",
+    support:       "{{route('university.support')}}",
+    settings:      "{{ route('university.settings') }}",
+    notifications: "{{ route('university.notifications')}}",
+    addProgram:    "{{ route('university.majors') }}",
+    addDeanship:   "{{ route('university.browse-deanships') }}",
+    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+
+    userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
+    userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",
+    logout:        "{{ route('logout') }}",
+    csrfToken:     "{{ csrf_token() }}"
   };
 </script>
 <script src="{{ asset('js/admin-shell.js') }}"></script>

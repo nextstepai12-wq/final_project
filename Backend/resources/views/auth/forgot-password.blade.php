@@ -4,8 +4,12 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth-extra.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth-updates.css') }}">
+    <style>
+        /* إخفاء الفوتر القادم من القالب الرئيسي layouts.app */
+        footer {
+            display: none !important;
+        }
+    </style>
 @endpush
 
 @section('content')
@@ -24,20 +28,10 @@
                 <p>أدخلي بريدك الإلكتروني المسجّل وسنرسل لكِ كوداً لإعادة تعيين كلمة المرور</p>
             </div>
 
-            {{-- رسائل التنبيه والخطأ من Session و Validation --}}
-            @if (session('status'))
-                <div class="alert alert-success" style="background: rgba(75,230,176,0.12); color: #1C8F63; padding: 10px 14px; border-radius: 8px; margin-bottom: 15px;">
-                    {{ session('status') }}
-                </div>
-            @endif
+            {{-- هذا الـ div بيستخدمه الـ JS لعرض رسائل النجاح/الخطأ القادمة من الـ API --}}
+            <div id="forgotAlert" style="display:none;padding:10px 14px;border-radius:8px;margin-bottom:15px;"></div>
 
-            @if ($errors->any())
-                <div class="alert alert-danger" style="background: #FDEDEE; color: #C62828; padding: 10px 14px; border-radius: 8px; margin-bottom: 15px;">
-                    {{ $errors->first() }}
-                </div>
-            @endif
-
-<form method="POST" action="{{ route('forgot-password.send') }}" class="login-form">
+            <form method="POST" id="forgotPasswordForm" class="login-form">
                 @csrf
 
                 <div class="form-group">
@@ -51,10 +45,9 @@
                         </span>
                         <input
                             type="email"
-                            class="form-input @error('email') is-invalid @enderror"
+                            class="form-input"
                             id="email"
                             name="email"
-                            value="{{ old('email') }}"
                             placeholder="example@email.com"
                             required
                             autofocus
@@ -62,7 +55,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="login-button">
+                <button type="submit" class="login-button" id="forgotSubmitBtn">
                     <span>إرسال الكود <span aria-hidden="true">←</span></span>
                 </button>
 
@@ -138,4 +131,70 @@
     </section>
 
 </main>
+
+<script>
+    const API_BASE_URL = @json(url('/api'));
+
+    const forgotForm = document.getElementById('forgotPasswordForm');
+    const forgotAlert = document.getElementById('forgotAlert');
+    const forgotSubmitBtn = document.getElementById('forgotSubmitBtn');
+    const emailInput = document.getElementById('email');
+
+    function showForgotAlert(message, type) {
+        forgotAlert.textContent = message;
+        forgotAlert.style.display = 'block';
+        if (type === 'error') {
+            forgotAlert.style.background = '#FDEDEE';
+            forgotAlert.style.color = '#C62828';
+        } else {
+            forgotAlert.style.background = 'rgba(75,230,176,0.12)';
+            forgotAlert.style.color = '#1C8F63';
+        }
+    }
+
+    forgotForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const email = emailInput.value.trim();
+        if (!email) {
+            showForgotAlert('يرجى إدخال البريد الإلكتروني.', 'error');
+            return;
+        }
+
+        forgotSubmitBtn.disabled = true;
+        const originalContent = forgotSubmitBtn.innerHTML;
+        forgotSubmitBtn.textContent = 'جارٍ الإرسال...';
+        forgotAlert.style.display = 'none';
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/forgot-password`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({ email }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.status === 'success') {
+                showForgotAlert(data.message || 'تم إرسال الكود إلى بريدك الإلكتروني', 'success');
+                setTimeout(() => {
+                    window.location.href =
+                        `{{ route('verify-reset-code') }}?email=${encodeURIComponent(email)}`;
+                }, 900);
+            } else {
+                showForgotAlert(data.message || 'تعذر إرسال الكود، حاول لاحقاً', 'error');
+                forgotSubmitBtn.disabled = false;
+                forgotSubmitBtn.innerHTML = originalContent;
+            }
+        } catch (err) {
+            showForgotAlert('تعذر الاتصال بالسيرفر. تأكد إنه الباك اند شغال.', 'error');
+            console.error('Forgot password error:', err);
+            forgotSubmitBtn.disabled = false;
+            forgotSubmitBtn.innerHTML = originalContent;
+        }
+    });
+</script>
 @endsection

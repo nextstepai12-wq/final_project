@@ -15,6 +15,7 @@
 
 @stack('styles')
 </head>
+@include('partials.header')
 <body>
 
 @include('partials.header')

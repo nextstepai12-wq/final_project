@@ -7,6 +7,7 @@ use App\Models\University;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class UniversityProfileController extends Controller
 {
@@ -22,20 +23,29 @@ class UniversityProfileController extends Controller
 
     /**
      * تحديث البيانات العامة للجامعة
+     *
+     * ملاحظة: نفس الراوت بيستقبل فورمين مختلفين بالصفحة:
+     *  - فورم الهوية: name, description, vision_mission
+     *  - فورم التواصل: phone, email, location, website_url, type
+     * عشان هيك "name" لازم تكون sometimes|required، لأن فورم التواصل ما فيه name.
      */
     public function update(Request $request)
     {
         $university = $this->getUniversity();
 
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'location' => ['nullable', 'string', 'max:255'],
-            'website_url' => ['nullable', 'url', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:50'],
-            'email' => ['nullable', 'email', 'max:255'],
+            'name'           => ['sometimes', 'required', 'string', 'max:255'],
+            'description'    => ['nullable', 'string'],
+            'vision_mission' => ['nullable', 'string'],
+            'location'       => ['nullable', 'string', 'max:255'],
+            'website_url'    => ['nullable', 'url', 'max:255'],
+            'phone'          => ['nullable', 'string', 'max:50'],
+            'email'          => ['nullable', 'email', 'max:255'],
+            // type قيمة تحدد نوع الكيان (isCollege() بالمودل بتعتمد على 'college')، مش نص حر
+            'type'           => ['nullable', Rule::in(['university', 'college'])],
         ]);
 
+        // بتحدّث بس الحقول اللي إجت بالطلب (الحقول الغايبة ما بتتمسح)
         $university->update($validated);
 
         return redirect()

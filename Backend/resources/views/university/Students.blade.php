@@ -175,7 +175,7 @@
 </div>
 
 <div id="admin-footer-slot"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
@@ -922,23 +922,24 @@
 
   })();
 </script>
-<script>
+ <script>
   window.NextStepRoutes = {
     home:          "{{ route('home') }}",
     overview:      "{{ route('university.overview') }}",
     students:      "{{ route('university.students') }}",
     programs:      "{{ route('university.academic-content') }}",
-    statistics:    "{{ Route::has('university.statistics') ? route('university.statistics') : route('coming.soon') }}",
-    support:       "{{ Route::has('university.support') ? route('university.support') : route('coming.soon') }}",
-    settings:      "{{ Route::has('university.settings') ? route('university.settings') : route('coming.soon') }}",
-    notifications: "{{ Route::has('university.notifications') ? route('university.notifications') : route('coming.soon') }}",
-    addProgram:    "{{ route('coming.soon') }}",
-    addDeanship:   "{{ route('coming.soon') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}"
-    // إضافة بيانات المستخدم ديناميكياً من Laravel
-    userName: "{{ auth()->user()->name ?? 'أدمن الجامعة' }}",
-    userEmail: "{{ auth()->user()->email ?? 'admin@university.edu.ps' }}",
-    logout: "{{ route('logout') }}"
+    statistics:    "{{ route('university.statistics') }}",
+    support:       "{{route('university.support')}}",
+    settings:      "{{ route('university.settings') }}",
+    notifications: "{{ route('university.notifications')}}",
+    addProgram:    "{{ route('university.majors') }}",
+    addDeanship:   "{{ route('university.browse-deanships') }}",
+    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+
+    userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
+    userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",
+    logout:        "{{ route('logout') }}",
+    csrfToken:     "{{ csrf_token() }}"
   };
 </script>
 <script src="{{ asset('js/admin-shell.js') }}"></script>

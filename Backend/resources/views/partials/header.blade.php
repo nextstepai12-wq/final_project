@@ -14,7 +14,7 @@
             </div>
         </a>
 
-        @unless(request()->routeIs(['login', 'signup']))
+        @unless(request()->routeIs(['login', 'signup' , 'forgot-password', 'verify-reset-code', 'reset-password']))
         <nav class="main-nav">
             <ul>
                 <li>
@@ -26,7 +26,7 @@
                     </a>
                 </li>
                 <li>
-                      <a href="{{ auth()->check() ? route('universities') : route('login') }}">
+                      <a href="{{ auth()->check() ? route('universities.index') : route('login') }}">
                         <span>الجامعات</span>
                         <span class="nav-icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg>
@@ -55,7 +55,7 @@
 
         <div class="nav-actions">
 @guest
-    @if(request()->routeIs(['login', 'signup']))
+    @if(request()->routeIs(['login', 'signup' , 'forgot-password', 'verify-reset-code', 'reset-password']))
     <a href="{{ route('home') }}" class="back-home-link">
         <span class="back-home-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
