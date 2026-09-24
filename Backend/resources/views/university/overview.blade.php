@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظرة عامة — لوحة تحكم الإدارة | NextStep AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="{{ asset('css/app.css') }}" rel="stylesheet">
+<link href="{{ asset('css/dashboardcss/admin-shell.css') }}" rel="stylesheet">
+<link href="{{ asset('css/dashboardcss/overview.css') }}" rel="stylesheet">
+<style>
+  .pill-btn:disabled { opacity:0.55; cursor:not-allowed; }
+  .pill-btn .btn-spinner {
+    width:14px; height:14px; border-radius:50%;
+    border:2px solid rgba(255,255,255,0.4); border-top-color:#fff;
+    animation:pill-spin .7s linear infinite; display:inline-block;
+  }
+  @keyframes pill-spin { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body data-page="dashboard">
+
+<!-- ======================= TOP BAR ======================= -->
+<header class="admin-topbar" id="adminTopbar"></header>
+<!-- ======================= LAYOUT ======================= -->
+<div class="admin-layout">
+
+  <!-- ======================= MAIN CONTENT ======================= -->
+  <aside class="admin-sidebar" id="adminSidebar"></aside>
+  <!-- ======================= SIDEBAR ======================= -->
+  <main class="admin-main admin-main-content">
+
+    <div class="admin-page-head">
+      <div>
+        <h1>نظرة عامة على الكلية</h1>
+        <p>مرحباً بك في لوحة تحكم الإدارة الأكاديمية — ملخص الأداء والإحصائيات الحالية.</p>
+      </div>
+      <span class="ai-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7v8l10-12h-7z"/></svg>
+        بواسطة AI
+      </span>
+    </div>
+
+    <div class="overview-toolbar">
+      <span class="pill-btn ai-live">
+        <span class="dot-live"></span>
+        محدّث بالذكاء الاصطناعي
+      </span>
+      <button type="button" class="pill-btn" id="exportBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        <span id="exportBtnLabel">تصدير التقرير</span>
+      </button>
+    </div>
+
+    <!-- ======================= STAT CARDS ======================= -->
+  <div class="stat-grid" id="statGrid">
+
+    <div class="stat-card" data-stat-label="طلاب مرشّحون لجامعتكم" data-stat-value="{{ $stats['candidates']['value'] }}" data-stat-trend="{{ $stats['candidates']['trend'] }}">
+        <div class="stat-card-top">
+            <span class="stat-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+            </span>
+            <span class="trend-badge {{ str_starts_with($stats['candidates']['trend'], '-') ? 'down' : ($stats['candidates']['trend'] === '0%' ? 'flat' : 'up') }}">
+                {{ $stats['candidates']['trend'] }}
+            </span>
+        </div>
+        <div class="stat-label">طلاب مرشّحون لجامعتكم</div>
+        <div class="stat-value">{{ number_format($stats['candidates']['value']) }}</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:38%"></div></div>
+    </div>
+
+    <div class="stat-card" data-stat-label="متوسط نسبة التوافق" data-stat-value="{{ $stats['avgMatch']['value'] }}%" data-stat-trend="{{ $stats['avgMatch']['trend'] }}">
+        <div class="stat-card-top">
+            <span class="stat-icon mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span class="trend-badge {{ str_starts_with($stats['avgMatch']['trend'], '-') ? 'down' : ($stats['avgMatch']['trend'] === '0%' ? 'flat' : 'up') }}">
+                {{ $stats['avgMatch']['trend'] }}
+            </span>
+        </div>
+        <div class="stat-label">متوسط نسبة التوافق</div>
+        <div class="stat-value">{{ $stats['avgMatch']['value'] }}%</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:{{ min($stats['avgMatch']['value'], 100) }}%"></div></div>
+    </div>
+
+    <div class="stat-card" data-stat-label="البرامج الأكاديمية النشطة" data-stat-value="{{ $stats['activePrograms']['value'] }}" data-stat-trend="{{ $stats['activePrograms']['trend'] }}">
+        <div class="stat-card-top">
+            <span class="stat-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
+            </span>
+            <span class="trend-badge {{ str_starts_with($stats['activePrograms']['trend'], '-') ? 'down' : ($stats['activePrograms']['trend'] === '0%' ? 'flat' : 'up') }}">
+                {{ $stats['activePrograms']['trend'] }}
+            </span>
+        </div>
+        <div class="stat-label">البرامج الأكاديمية النشطة</div>
+        <div class="stat-value">{{ $stats['activePrograms']['value'] }}</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:60%"></div></div>
+    </div>
+
+    <div class="stat-card" data-stat-label="إجمالي الطلاب المسجّلين" data-stat-value="{{ $stats['enrolledStudents']['value'] }}" data-stat-trend="{{ $stats['enrolledStudents']['trend'] }}">
+        <div class="stat-card-top">
+            <span class="stat-icon navy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="trend-badge {{ str_starts_with($stats['enrolledStudents']['trend'], '-') ? 'down' : ($stats['enrolledStudents']['trend'] === '0%' ? 'flat' : 'up') }}">
+                {{ $stats['enrolledStudents']['trend'] }}
+            </span>
+        </div>
+        <div class="stat-label">إجمالي الطلاب المسجّلين</div>
+        <div class="stat-value">{{ number_format($stats['enrolledStudents']['value']) }}</div>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:74%"></div></div>
+    </div>
+
+</div>
+
+    <!-- ======================= أعلى 3 تخصصات إقبالاً (معاينة فقط) ======================= -->
+    <!-- بدل الرسومتين البيانيتين وجدول النشاط بالكامل: معاينة مختصرة (Top 3 بس،
+         عمودين بس) بدل نسخة كاملة، عشان نتجنب تكرار جدول "أفضل التخصصات إقبالاً"
+         الكامل الموجود بصفحة statistics.html. زر "التفاصيل الكاملة" بيوديك
+         للجدول الكامل هناك، مش نسخة ثانية منه هون. -->
+    <div class="admin-panel">
+      <div class="activity-head">
+        <div class="chart-card-title" style="margin-bottom:0;">أعلى 3 تخصصات إقبالاً</div>
+        <a href="{{ Route::has('university.browse-deanships') ? route('university.browse-deanships') : '#' }}" class="link-view-all">التفاصيل الكاملة</a>
+      </div>
+
+      <!-- المصدر: COUNT من recommendation_results GROUP BY major_id، مرتبة تنازلياً، LIMIT 3 -->
+    <table class="top-programs-table" id="topProgramsTable">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>التخصص</th>
+            <th>الاتجاه</th>
+        </tr>
+    </thead>
+    <tbody>
+        @forelse($topMajors as $item)
+        <tr data-rank="{{ $item['rank'] }}" data-name="{{ $item['name'] }}" data-trend="{{ $item['trend'] }}">
+            <td><span class="rank-badge {{ $item['rank'] == 1 ? 'top' : '' }}">{{ $item['rank'] }}</span></td>
+            <td><strong>{{ $item['name'] }}</strong></td>
+            <td>
+                <span class="mini-trend {{ str_starts_with($item['trend'], '-') ? 'down' : 'up' }}">
+                    @if(str_starts_with($item['trend'], '-'))
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 7l9 9M16 8v8H8"/></svg>
+                    @else
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17l9-9M8 8h8v8"/></svg>
+                    @endif
+                    {{ ltrim($item['trend'], '+-') }}
+                </span>
+            </td>
+        </tr>
+        @empty
+        <tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">ما في بيانات كافية بعد</td></tr>
+        @endforelse
+    </tbody>
+</table>
+    </div>
+
+  </main>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  // ==========================================================================
+  // زر تصدير التقرير
+  // ملاحظة مهمة: jsPDF ما بيدعم رسم النص العربي بشكل صحيح (خط Helvetica
+  // الافتراضي ما إله حروف عربية، وحتى لو ضفنا خط عربي فـ jsPDF ما بيعمل
+  // "تشكيل" الحروف ببعضها). عشان هيك بنبني التقرير كـ HTML عادي (المتصفح
+  // بيرسم العربي صح تلقائياً)، وباستخدام html2canvas بناخد "صورة" منه،
+  // وبعدين نحط الصورة جوا ملف PDF عبر jsPDF. النتيجة نص عربي واضح ومظبوط.
+  // ==========================================================================
+  (function () {
+    var exportBtn = document.getElementById('exportBtn');
+    var exportBtnLabel = document.getElementById('exportBtnLabel');
+
+    function collectStats() {
+      return Array.from(document.querySelectorAll('#statGrid .stat-card')).map(function (card) {
+        return {
+          label: card.dataset.statLabel,
+          value: card.dataset.statValue,
+          trend: card.dataset.statTrend
+        };
+      });
+    }
+
+    function collectTopPrograms() {
+      return Array.from(document.querySelectorAll('#topProgramsTable tbody tr')).map(function (row) {
+        return {
+          rank: row.dataset.rank,
+          name: row.dataset.name,
+          trend: row.dataset.trend
+        };
+      });
+    }
+
+    function trendColor(trend) {
+      if (trend.indexOf('-') === 0) return '#C62828';
+      if (trend === '0%') return '#5B6B79';
+      return '#16C088';
+    }
+
+    function buildReportHtml(stats, topPrograms, generatedAt) {
+      var statsRows = stats.map(function (s) {
+        return (
+          '<tr>' +
+            '<td style="padding:12px 16px;border-bottom:1px solid #EDEFF2;">' + s.label + '</td>' +
+            '<td style="padding:12px 16px;border-bottom:1px solid #EDEFF2;font-weight:700;">' + s.value + '</td>' +
+            '<td style="padding:12px 16px;border-bottom:1px solid #EDEFF2;color:' + trendColor(s.trend) + ';font-weight:700;">' + s.trend + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+
+      var programRows = topPrograms.map(function (p) {
+        return (
+          '<tr>' +
+            '<td style="padding:12px 16px;border-bottom:1px solid #EDEFF2;">' + p.rank + '</td>' +
+            '<td style="padding:12px 16px;border-bottom:1px solid #EDEFF2;font-weight:700;">' + p.name + '</td>' +
+            '<td style="padding:12px 16px;border-bottom:1px solid #EDEFF2;color:' + trendColor(p.trend) + ';font-weight:700;">' + p.trend + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+
+      return (
+        '<div dir="rtl" style="width:760px;padding:40px;font-family:Cairo,Arial,sans-serif;background:#fff;color:#16233D;">' +
+          '<h1 style="margin:0 0 4px;font-size:24px;">تقرير النظرة العامة</h1>' +
+          '<p style="margin:0 0 24px;color:#5B6B79;font-size:13px;">تاريخ التوليد: ' + generatedAt + '</p>' +
+
+          '<h2 style="font-size:16px;margin:0 0 10px;">الإحصائيات العامة</h2>' +
+          '<table style="width:100%;border-collapse:collapse;margin-bottom:28px;font-size:14px;">' +
+            '<thead><tr style="background:#2F6BFF;color:#fff;">' +
+              '<th style="padding:12px 16px;text-align:right;">المؤشر</th>' +
+              '<th style="padding:12px 16px;text-align:right;">القيمة</th>' +
+              '<th style="padding:12px 16px;text-align:right;">الاتجاه</th>' +
+            '</tr></thead>' +
+            '<tbody>' + statsRows + '</tbody>' +
+          '</table>' +
+
+          '<h2 style="font-size:16px;margin:0 0 10px;">أعلى التخصصات إقبالاً</h2>' +
+          '<table style="width:100%;border-collapse:collapse;font-size:14px;">' +
+            '<thead><tr style="background:#2F6BFF;color:#fff;">' +
+              '<th style="padding:12px 16px;text-align:right;">#</th>' +
+              '<th style="padding:12px 16px;text-align:right;">التخصص</th>' +
+              '<th style="padding:12px 16px;text-align:right;">الاتجاه</th>' +
+            '</tr></thead>' +
+            '<tbody>' + programRows + '</tbody>' +
+          '</table>' +
+        '</div>'
+      );
+    }
+
+    exportBtn.addEventListener('click', function () {
+      var jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+      if (!jsPDFCtor || !window.html2canvas) {
+        alert('تعذر تحميل مكتبات التصدير. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.');
+        return;
+      }
+
+      exportBtn.disabled = true;
+      var originalLabel = exportBtnLabel.textContent;
+      exportBtnLabel.textContent = 'جارٍ التصدير...';
+
+      var stats = collectStats();
+      var topPrograms = collectTopPrograms();
+      var generatedAt = new Date().toISOString().slice(0, 10);
+
+      // كونتينر مخفي خارج الشاشة نستخدمه فقط للتصوير، ما بيظهر للمستخدم
+      var container = document.createElement('div');
+      container.style.position = 'fixed';
+      container.style.top = '0';
+      container.style.left = '-99999px';
+      container.style.zIndex = '-1';
+      container.innerHTML = buildReportHtml(stats, topPrograms, generatedAt);
+      document.body.appendChild(container);
+
+      html2canvas(container, { scale: 2, backgroundColor: '#ffffff' })
+        .then(function (canvas) {
+          var imgData = canvas.toDataURL('image/png');
+          var doc = new jsPDFCtor({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+
+          var pageWidth = doc.internal.pageSize.getWidth();
+          var margin = 30;
+          var imgWidth = pageWidth - margin * 2;
+          var imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+          var pageHeight = doc.internal.pageSize.getHeight();
+          var heightLeft = imgHeight;
+          var position = margin;
+
+          doc.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight);
+          heightLeft -= (pageHeight - margin * 2);
+
+          // لو التقرير أطول من صفحة وحدة، بنكمل بصفحات إضافية
+          while (heightLeft > 0) {
+            position = heightLeft - imgHeight + margin;
+            doc.addPage();
+            doc.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight);
+            heightLeft -= (pageHeight - margin * 2);
+          }
+
+          doc.save('overview_report_' + generatedAt + '.pdf');
+        })
+        .catch(function (err) {
+          console.error('Export overview PDF error:', err);
+          alert('صار خطأ أثناء توليد ملف الـ PDF. حاول مرة أخرى.');
+        })
+        .finally(function () {
+          document.body.removeChild(container);
+          exportBtn.disabled = false;
+          exportBtnLabel.textContent = originalLabel;
+        });
+    });
+  })();
+</script>
+<div id="admin-footer-slot"></div>
+ <script>
+  window.NextStepRoutes = {
+    home:          "{{ route('home') }}",
+    overview:      "{{ route('university.overview') }}",
+    students:      "{{ route('university.students') }}",
+    programs:      "{{ route('university.academic-content') }}",
+    statistics:    "{{ route('university.statistics') }}",
+    support:       "{{route('university.support')}}",
+    settings:      "{{ route('university.settings') }}",
+    notifications: "{{ route('university.notifications')}}",
+    addProgram:    "{{ route('university.majors') }}",
+    addDeanship:   "{{ route('university.browse-deanships') }}",
+    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+
+    userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
+    userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",
+    logout:        "{{ route('logout') }}",
+    csrfToken:     "{{ csrf_token() }}"
+  };
+</script>
+<script src="{{ asset('js/admin-shell.js') }}"></script>
+</body>
+</html>
