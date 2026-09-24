@@ -140,7 +140,8 @@
 .site-header .dropdown {
   position: absolute;
   top: calc(100% + 10px);
-  left: 0;
+  right: 0;
+  left: auto;
   min-width: 230px;
   background: var(--white, #fff);
   border-radius: 14px;
@@ -149,6 +150,7 @@
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
+  display: none;
   transform: translateY(-6px);
   transition: opacity .16s ease, transform .16s ease, visibility .16s;
   z-index: 200;
@@ -157,6 +159,7 @@
 .site-header .dropdown.open {
   opacity: 1;
   visibility: visible;
+  display: block;
   transform: translateY(0);
 }
 

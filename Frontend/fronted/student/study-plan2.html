@@ -1,530 +1,442 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المواد المسجلة بالفصول — NextStep AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/studentdashboard.css">
-<link href="../../css/header.css" rel="stylesheet">
-<link href="../../css/footer.css" rel="stylesheet">
-<link rel="stylesheet" href="../../css/app.css">
-<link rel="stylesheet" href="../../css/home.css">
-<link rel="stylesheet" href="../../css/header-dashboard-account.css">
-<link href="../../css/study-plan.css" rel="stylesheet">
-<link rel="stylesheet" href="../../css/favorites.css">
-
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المواد الدراسية المنزلة بالفصول — NextStep AI</title>
   
-
-/* الاستجابة للشاشات الصغيرة */
-@media (max-width: 960px) {
-  .plan-layout { grid-template-columns: 1fr; }
-  .plan-stats { flex-direction: row; flex-wrap: wrap; }
-  .plan-stats .stat-card { flex: 1; min-width: 140px; }
-  .progress-track { order: 3; }
-  .sidebar { display: none; } /* يمكن تخصيص قائمة مجهزة للهواتف لاحقاً */
-}
-@media (max-width: 640px) {
-  .semesters-grid { grid-template-columns: 1fr; }
-  .schedule-row { grid-template-columns: repeat(2, 1fr); }
-  .plan-stats { flex-direction: column; }
-  .course-modal-meta-grid { grid-template-columns: repeat(2, 1fr); }
-}
-/* الحاضن الرئيسي لترتيب الشريط والمحتوى أفقياً */
-.app-layout {
-  display: flex;
-  min-height: 100vh;
-  background-color: #f8f9fa;
-  direction: rtl; /* لضمان ظهور الشريط في اليمين أو اليسار حسب التصميم */
-}
-
-/* تنسيق الشريط الجانبي */
-.sidebar {
-  width: 260px;
-  background-color: #ffffff;
-  border-left: 1px solid #eaeaea;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-
-}
-
-.sidebar-title {
-  font-size: 12px;
-  color: #888;
-  margin-bottom: 10px;
-  display: block;
-}
-
-.sidebar-item {
-  display: flex;
-  align-items: center;
-  padding: 10px 12px;
-  color: #333;
-  text-decoration: none;
-  border-radius: 8px;
-  font-size: 14px;
-  transition: background 0.2s;
-  margin-bottom: 5px;
-}
-
-/* العنصر النشط (المحدد) مثل "ملفي الشخصي" في الصورة */
-.sidebar-item.active {
-  background-color: #1e3a8a; /* لون أزرق غامق */
-  color: #ffffff;
-}
-
-.sidebar-item:hover:not(.active) {
-  background-color: #f1f5f9;
-}
-
-.sidebar-item.logout {
-  color: #ef4444;
-}
-
-/* منطقة المحتوى بجانب الشريط */
-.main-content {
-  flex: 1;
-  padding: 30px;
-  overflow-y: auto;
-}
-@media (max-width: 768px) {
-  .sidebar {
-    transform: translateX(-100%);
-    position: fixed;
-    z-index: 1000;
-    transition: transform 0.3s ease;
-  }
+  <!-- Fonts: Cairo for Arabic text, Poppins for course codes & numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  .sidebar.active {
-    transform: translateX(0);
-  }
-
-  .main-content {
-    margin-right: 0 !important;
-    padding: 15px;
-  }
-
-  .favorites-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tabs-container {
-    overflow-x: auto;
-    white-space: nowrap;
-    padding-bottom: 5px;
-  }
-}
-.sidebar:hover {
-    box-shadow: var(--sidebar-shadow-hover);
-}
-.sidebar .group-label {
-    font-size: 16px;
-    color: var(--gray);
-    font-weight: 700;
-    padding: 6px 12px 8px;
-    letter-spacing: 0.3px;
-    padding-bottom: 0px;
-
-}
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 16px;
-}
-.sidebar .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 11px 14px;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-dark);
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-.sidebar .nav-item svg {
-    width: 18px;
-    height: 18px;
-    color: var(--gray);
-    flex-shrink: 0;
-    transition: color 0.2s ease;
-}
-.sidebar .nav-item:hover {
-    background: var(--blue-soft);
-    color: var(--navy);
-    transform: translateX(-3px);
-}
-.sidebar .nav-item:hover svg {
-    color: var(--blue);
-}
-.sidebar .nav-item.active {
-    background: linear-gradient(135deg, var(--blue), var(--navy));
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(47, 107, 255, 0.2);
-}
-.sidebar .nav-item.active svg {
-    color: #fff;
-}
-.sidebar hr {
-    border: none;
-    border-top: 1px solid var(--border-gray);
-    margin: 12px 6px;
-}
-.sidebar .nav-item.logout {
-    color: var(--danger);
-}
-.sidebar .nav-item.logout svg {
-    color: var(--danger);
-}
-/* =====================================================================
-   تنسيقات الهيكل والشريط الجانبي (على اليمين)
-   ==================================================================== */
-
-.student-layout {
-  display: flex;
-  min-height: 100vh;
-  background-color: var(--light, #F7FAFD);
-  direction: rtl; /* ضمان اتجاه الصفحة من اليمين لليسار */
-}
-
-/* الشريط الجانبي مثبت على اليمين */
-.sidebar {
-  width: 260px;
-  background-color: #ffffff;
-  /* تم تغيير الحد من اليسار إلى اليمين ليفصل الشريط الجانبي عن المحتوى */
-  border-left: none;
-  border-right: 1px solid var(--border, #E4ECF4);
-  display: flex;
-  flex-direction: column;
-  padding: 20px 15px;
-  height: 100vh;
-  position: sticky;
-  top: 0;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  overflow-y: auto;
-  order: 1; /* لضمان ظهوره كأول عنصر من اليمين في الـ Flexbox */
-}
-
-/* محتوى الصفحة الرئيسي بجانب الشريط الجانبي */
-.plan-wrap {
-  flex: 1;
-  box-sizing: border-box;
-  overflow-x: hidden;
-
-}
-
-
-/* جعل عناصر مسار التقدم تفاعلية */
-.progress-track .level-item {
-  cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.progress-track .level-item:hover {
-  transform: translateX(-4px);
-  opacity: 0.85;
-}
-
-.floating-widgets {
-  position: fixed;
-  bottom: 30px;
-  left: 30px; /* تم التغيير من right إلى left لتصبح في الجهة اليسار */
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  direction: ltr;
-}
-
-.float-btn {
-  width: 65px;  /* تم تكبير الحجم من 55px إلى 65px */
-  height: 65px; /* تم تكبير الحجم من 55px إلى 65px */
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  position: relative;
-  cursor: pointer;
-  animation: floatWidget 3s ease-in-out infinite;
-}
-
-.ai-guide-btn {
-  background: linear-gradient(135deg, #2F6BFF 0%, #35D0FF 100%);
-  color: #ffffff;
-  animation-delay: 0s;
-}
-
-.whatsapp-btn {
-  background-color: #25D366;
-  color: #ffffff;
-  animation-delay: 1.5s;
-}
-
-.float-btn svg {
-  width: 34px;  /* تم تكبير أيقونة الداخله ل تتناسب مع الحجم الجديد */
-  height: 34px;
-}
-
-.float-btn:hover {
-  transform: scale(1.1) translateY(-3px);
-  box-shadow: 0 12px 25px rgba(53, 208, 255, 0.4);
-  animation-play-state: paused;
-}
-
-@keyframes floatWidget {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.float-btn .tooltip {
-  position: absolute;
-  left: 75px; /* تم تغييرها لتظهر إلى اليمين من الأيقونة بما أنها أصبحت على اليسار */
-  background-color: #173873;
-  color: #fff;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-family: 'Cairo', sans-serif;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-  pointer-events: none;
-}
-
-.float-btn:hover .tooltip {
-  opacity: 1;
-  visibility: visible;
-}
-
-@media (max-width: 768px) {
-  .sidebar {
-    transform: translateX(-100%);
-    position: fixed;
-    z-index: 1000;
-    transition: transform 0.3s ease;
-  }
-  
-  .sidebar.active {
-    transform: translateX(0);
-  }
-
-  .main-content {
-    margin-right: 0 !important;
-    padding: 15px;
-  }
-
-  .favorites-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tabs-container {
-    overflow-x: auto;
-    white-space: nowrap;
-    padding-bottom: 5px;
-  }
-}
-/* تعديل حاوية الصفحة الرئيسية لتكون من اليسار لليمين */
-.page-container {
-  display: flex;
-  flex-direction: row-reverse; /* لضمان تمركز المحتوى بجانب الشريط الجانبي الأيسر */
-  min-height: 100vh;
-  direction: rtl; /* الحفاظ على اتجاه النصوص العربية بشكل صحيح */
-}
-
-/* تخصيص الشريط الجانبي ليصطف على اليسار */
-.student-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 28px;
-  align-items: start;
-  direction: rtl;
-  padding: 24px 28px 60px;
-  box-sizing: border-box;
-}
-
-.plan-wrap {
-  grid-column: 1;
-  width: 100%;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 24px 0 60px;
-  box-sizing: border-box;
-  direction: rtl;
-  grid-column: 1;
-  width: 75%;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 126px 241px 103px;
-  box-sizing: border-box;
-  direction: rtl;
-  
-}
-
-.sidebar {
-  grid-column: 2;
-  grid-row: 1;
-  width: 260px;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  position: sticky;
-  top: 96px;
-  overflow: visible !important;
-  overflow-y: visible !important;
-  box-sizing: border-box;
-  direction: rtl;
-  margin: 76px -301px;
- padding: 13px 15px;
-}
-.sidebar{
-height: 791px;}
-</style>
+  <!-- Core portal stylesheets -->
+  <link rel="stylesheet" href="../../css/header.css">
+  <link rel="stylesheet" href="../../css/header-dashboard-account.css">
+  <link rel="stylesheet" href="../../css/app.css">
+  <link rel="stylesheet" href="../../css/studentdashboard.css">
+  <link rel="stylesheet" href="../../css/study-plan2.css">
 </head>
-
 <body>
-<script src="../../js/header-dashboard.js"></script>
 
-<div class="student-layout">
-  <div class="plan-wrap">
-    <div class="plan-head">
-      <h1>المواد الدراسية المنزلة بالفصول</h1>
-      <p>قائمة المواد التي قمت بإضافتها من خطتك الدراسية مصنفة حسب الفصل</p>
-    </div>
+  <!-- ================= 1. الهيدر الموحد لمنظومة NextStep AI ================= -->
+  <script src="../../js/header-dashboard.js"></script>
 
-    <div class="plan-table-wrap">
-      <div id="enrolledContainer" class="semesters-grid">
-        <!-- سيتم تعبئة المواد هنا ديناميكياً عبر الجافاسكريبت -->
+  <!-- ================= 2. المخطط الشبكي الرئيسي (Layout Grid) ================= -->
+  <div class="layout">
+
+    <!-- ================= المحتوى الرئيسي للمواد المنزلة بالفصول ================= -->
+    <main class="main">
+
+      <!-- ================= البانر الرئيسي الذكي لمطابقة صفحات الطالب (Figma Hero Banner) ================= -->
+      <section class="plan-hero-banner">
+        <div class="hero-text-content">
+          <div class="hero-ai-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+            </svg>
+            <span>منظومة المقررات الذكية • NextStep AI</span>
+          </div>
+          <h1 class="hero-title">المواد الدراسية المنزلة <span class="highlight-cyan">بالفصول</span></h1>
+          <p class="hero-desc">قائمة المواد التي قمت بإضافتها من خطتك الدراسية مصنفة حسب الفصل والسنوات الدراسية</p>
+        </div>
+        
+        <!-- البطاقة الإحصائية الزجاجية المعتمدة في صفحات الطالب -->
+        <div class="hero-stats-card">
+          <div class="hero-stat-row">
+            <div class="stat-icon-circle blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-val" id="heroStatCoursesCount">17 مادة</div>
+              <div class="stat-lbl">مسجلة بالفصول</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- شريط البحث في المساقات (.course-search-row) -->
+      <div class="course-search-row">
+        <label for="courseSearchInput">البحث في المواد المنزلة:</label>
+        <div class="search-input-wrapper">
+          <input type="text" id="courseSearchInput" placeholder="ابحث برمز المساق أو اسمه (مثل: CS101 أو هياكل البيانات)...">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
       </div>
-    </div>
-    
-    <div style="margin-top: 20px;">
-      <a href="study-plan.html" class="btn-compare">العودة للخطة الدراسية</a>
-    </div>
-  </div>
-  <aside class="sidebar">
-    <div class="group-label">القائمة الرئيسية</div>
-    <nav>
+
+      <!-- تبويبات الفصول الأفقية ذات الخط السفلي (.plan-tabs) -->
+      <div class="plan-tabs" role="tablist">
+        <button type="button" class="plan-tab-btn active" data-tab="all">جميع الفصول</button>
+        <button type="button" class="plan-tab-btn" data-tab="year-1">السنة الأولى</button>
+        <button type="button" class="plan-tab-btn" data-tab="year-2">السنة الثانية (الحالية)</button>
+        <button type="button" class="plan-tab-btn" data-tab="year-3">السنة الثالثة</button>
+        <button type="button" class="plan-tab-btn" data-tab="year-4">السنة الرابعة</button>
+      </div>
+
+      <!-- المخطط الثنائي: قائمة الفصول على اليمين، والإحصاءات على اليسار -->
+      <div class="plan-layout">
+
+        <!-- العمود الأيمن: كتل الفصول والمقررات -->
+        <div class="plan-table-wrap">
+          <div id="enrolledContainer" class="semesters-grid">
+            <!-- سيتم ملء المقررات ديناميكياً بواسطة JavaScript -->
+          </div>
+        </div>
+
+        <!-- العمود الأيسر: بطاقات الإحصاءات وزر تحميل PDF -->
+        <div class="plan-stats">
+          <div class="stat-card">
+            <div class="stat-value">
+              <span id="statCoursesCount">11</span>
+              <span class="stat-unit">/ 44 مادة</span>
+            </div>
+            <div class="stat-label">المواد المسجلة بالفصول</div>
+            <div class="stat-progress-bar">
+              <div class="stat-progress-fill" id="statProgressBar" style="width: 25%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value">
+              <span id="statHoursCount">34</span>
+              <span class="stat-unit">ساعة</span>
+            </div>
+            <div class="stat-label">إجمالي الساعات المنزلة</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value">3.82</div>
+            <div class="stat-label">المعدل التراكمي المتوقع</div>
+          </div>
+
+          <button class="btn-download-pdf" id="btnDownloadPdf" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
+              <path d="M4 17v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+            </svg>
+            <span>تحميل الخطة PDF</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- زر العودة للخطة الدراسية أسفل الصفحة -->
+      <div class="bottom-actions-row">
+        <a href="study-plan.html" class="btn-compare">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          <span>العودة للخطة الدراسية</span>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- ================= 3. القائمة الجانبية المعتمدة لصفحات الطالب ================= -->
+    <aside class="sidebar">
+      <div class="group-label">القائمة الرئيسية</div>
+      <nav>
         <a href="../student/student-dashboard.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-            لوحة الطالب
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          لوحة الطالب
         </a>
         <a href="../../fronted/student/course-modal.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           التوصيات
         </a>
         <a href="../../fronted/quiz.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
-            الاختيار الذكي
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+          الاختيار الذكي
         </a>
         <a href="../universities.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
-            الجامعات
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+          الجامعات
         </a>
-       
         <a href="../chatbot.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-            المساعد الذكي
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          المساعد الذكي
         </a>
-         <a href="../student/index.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-     المنح
+        <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          المنح
         </a>
-    </nav>
+        <a href="../student/study-plan.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          الخطة الدراسية
+        </a>
+      </nav>
 
-    <div class="group-label">أدواتي</div>
-    <nav>
+      <div class="group-label">أدواتي</div>
+      <nav>
         <a href="../../fronted/student/favorites.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
-            المفضلة
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+          المفضلة
         </a>
-       
-    </nav>
+      </nav>
 
-    <div class="group-label">حسابي</div>
-    <nav>
+      <div class="group-label">حسابي</div>
+      <nav>
         <a href="../../fronted/student/student-profile.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
-            ملفي الشخصي
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
+          ملفي الشخصي
         </a>
-       
         <a href="../../fronted/student/student-settings.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
-            الإعدادات
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
+          الإعدادات
         </a>
         <hr>
         <a href="../../index.html" class="nav-item logout">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-            تسجيل الخروج
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          تسجيل الخروج
         </a>
-    </nav>
-</aside>
-</div>
+      </nav>
+    </aside>
 
-<div class="floating-widgets">
-  <!-- أيقونة المرشد الذكي -->
-  <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
-    <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
-    <span class="tooltip">المرشد الذكي</span>
-</a>
+  </div> <!-- /.layout -->
 
-  <!-- أيقونة واتساب -->
-  <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-    </svg>
-    <span class="tooltip">تواصل عبر واتساب</span>
-  </a>
-</div>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const container = document.getElementById('enrolledContainer');
-  const enrolled = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
+  <!-- ================= 4. منطق الجافاسكريبت والمزامنة التفاعلية ================= -->
+  <script>
+    // الخطة النموذجية الشاملة المعتمدة لتخصص علوم الحاسوب (CS)
+    const DEFAULT_ENROLLED_COURSES = [
+      // السنة الأولى - الفصل الأول (مكتمل)
+      { id: 'c1', year: 'year-1', semester: 'السنة الأولى — الفصل الأول (خريف 2024)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'CS101', name: 'مقدمة في البرمجة (Python)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c2', year: 'year-1', semester: 'السنة الأولى — الفصل الأول (خريف 2024)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'MATH101', name: 'تفاضل وتكامل 1 (Calculus I)', hours: 3, type: 'إجباري كلية' },
+      { id: 'c3', year: 'year-1', semester: 'السنة الأولى — الفصل الأول (خريف 2024)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'ENG101', name: 'مهارات اللغة الإنجليزية 1', hours: 2, type: 'متطلب جامعة' },
 
-  if (enrolled.length === 0) {
-    container.innerHTML = '<p style="color: var(--muted); grid-column: span 2; text-align: center;">لم تقم بإضافة أي مادة بعد.</p>';
-    return;
-  }
+      // السنة الأولى - الفصل الثاني (مكتمل)
+      { id: 'c4', year: 'year-1', semester: 'السنة الأولى — الفصل الثاني (ربيع 2025)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'CS102', name: 'البرمجة كائنية التوجه (OOP Java)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c5', year: 'year-1', semester: 'السنة الأولى — الفصل الثاني (ربيع 2025)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'MATH102', name: 'تفاضل وتكامل 2 (Calculus II)', hours: 3, type: 'إجباري كلية' },
+      { id: 'c6', year: 'year-1', semester: 'السنة الأولى — الفصل الثاني (ربيع 2025)', status: 'completed', statusLabel: '✓ مكتمل', badgeClass: 'badge-mint', code: 'MTH110', name: 'رياضيات متقطعة (Discrete Math)', hours: 3, type: 'إجباري تخصص' },
 
-  // تجميع المواد حسب الفصل
-  const grouped = enrolled.reduce((acc, course) => {
-    acc[course.semester] = acc[course.semester] || [];
-    acc[course.semester].push(course);
-    return acc;
-  }, {});
+      // السنة الثانية - الفصل الأول (قيد الدراسة حالياً)
+      { id: 'c7', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'CS201', name: 'هياكل البيانات والخوارزميات (Data Structures)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c8', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'CS220', name: 'نظم إدارة قواعد البيانات (Database Systems)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c9', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'MATH201', name: 'الجبر الخطي (Linear Algebra)', hours: 3, type: 'إجباري كلية' },
+      { id: 'c10', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'SWE210', name: 'تطوير تطبيقات الويب الحديثة', hours: 3, type: 'اختياري تخصص' },
+      { id: 'c11', year: 'year-2', semester: 'السنة الثانية — الفصل الأول (خريف 2025 - الحالي)', status: 'current', statusLabel: '● قيد الدراسة', badgeClass: 'badge-blue', code: 'ENG201', name: 'الكتابة الفنية والتواصل التقني', hours: 2, type: 'متطلب جامعة' },
 
-  let html = '';
-  for (const [semester, courses] of Object.entries(grouped)) {
-    html += `
-      <div class="semester-block">
-        <h3>${semester}</h3>
-        ${courses.map(c => `
-          <div class="course-row">
-            <span class="course-name">${c.name}</span>
-            <span class="course-meta">
-              <span class="course-code">${c.code}</span>
-              <span class="course-hours">${c.hours}</span>
-            </span>
+      // السنة الثانية - الفصل الثاني (مقترح)
+      { id: 'c12', year: 'year-2', semester: 'السنة الثانية — الفصل الثاني (ربيع 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-cyan', code: 'CS204', name: 'تصميم وتحليل الخوارزميات (Algorithms)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c13', year: 'year-2', semester: 'السنة الثانية — الفصل الثاني (ربيع 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-cyan', code: 'CS301', name: 'نظم التشغيل (Operating Systems)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c14', year: 'year-2', semester: 'السنة الثانية — الفصل الثاني (ربيع 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-cyan', code: 'STAT201', name: 'الاحتمالات والإحصاء لعلوم الحاسوب', hours: 3, type: 'إجباري كلية' },
+
+      // السنة الثالثة (مقترح)
+      { id: 'c15', year: 'year-3', semester: 'السنة الثالثة — الفصل الأول (خريف 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-gray', code: 'AI301', name: 'مقدمة في الذكاء الاصطناعي (AI & Machine Learning)', hours: 3, type: 'إجباري تخصص' },
+      { id: 'c16', year: 'year-3', semester: 'السنة الثالثة — الفصل الأول (خريف 2026)', status: 'upcoming', statusLabel: 'مقترح', badgeClass: 'badge-gray', code: 'CS310', name: 'شبكات الحاسوب والاتصالات (Computer Networks)', hours: 3, type: 'إجباري تخصص' },
+
+      // السنة الرابعة (مشروع التخرج)
+      { id: 'c17', year: 'year-4', semester: 'السنة الرابعة — الفصل الأول (خريف 2027)', status: 'upcoming', statusLabel: 'سنة التخرج', badgeClass: 'badge-gray', code: 'CS498', name: 'مشروع التخرج 1 (Senior Project I)', hours: 3, type: 'متطلب تخرج' }
+    ];
+
+    let currentEnrolled = [];
+    let currentFilterTab = 'all';
+    let currentSearchQuery = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. تحميل المواد من التخزين المحلي أو استخدام النموذج الافتراضي
+      const stored = localStorage.getItem('studyPlanEnrolledList');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            if (typeof parsed[0] === 'object' && parsed[0] !== null && parsed[0].name) {
+              currentEnrolled = parsed;
+            } else {
+              const codes = new Set(parsed.map(p => (typeof p === 'string' ? p : p?.code)).filter(Boolean));
+              currentEnrolled = DEFAULT_ENROLLED_COURSES.filter(c => codes.has(c.code));
+              if (currentEnrolled.length === 0) {
+                currentEnrolled = [...DEFAULT_ENROLLED_COURSES];
+              }
+            }
+          } else {
+            currentEnrolled = [...DEFAULT_ENROLLED_COURSES];
+            localStorage.setItem('studyPlanEnrolledList', JSON.stringify(currentEnrolled));
+          }
+        } catch (e) {
+          currentEnrolled = [...DEFAULT_ENROLLED_COURSES];
+        }
+      } else {
+        currentEnrolled = [...DEFAULT_ENROLLED_COURSES];
+        localStorage.setItem('studyPlanEnrolledList', JSON.stringify(currentEnrolled));
+      }
+
+      // 2. تفعيل البحث
+      const searchInput = document.getElementById('courseSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          currentSearchQuery = e.target.value.trim().toLowerCase();
+          renderEnrolledCourses();
+        });
+      }
+
+      // 3. تفعيل التبويبات
+      const tabBtns = document.querySelectorAll('.plan-tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilterTab = btn.dataset.tab;
+          renderEnrolledCourses();
+        });
+      });
+
+      // 4. زر تحميل الخطة PDF
+      const btnPdf = document.getElementById('btnDownloadPdf');
+      if (btnPdf) {
+        btnPdf.addEventListener('click', () => {
+          window.print();
+        });
+      }
+
+      // 5. الرسم الأولي
+      renderEnrolledCourses();
+    });
+
+    // دالة حذف المادة من القائمة المنزلة
+    window.removeCourse = function (courseId) {
+      currentEnrolled = currentEnrolled.filter(c => c.id !== courseId && c.code !== courseId);
+      localStorage.setItem('studyPlanEnrolledList', JSON.stringify(currentEnrolled));
+      renderEnrolledCourses();
+    };
+
+    // دالة رسم المقررات وتحديث الإحصاءات
+    function renderEnrolledCourses() {
+      const container = document.getElementById('enrolledContainer');
+      if (!container) return;
+
+      // تطبيق الفلترة حسب التبويب والبحث
+      let filtered = currentEnrolled.filter(course => {
+        if (!course) return false;
+        const cName = (course.name || '').toLowerCase();
+        const cCode = (course.code || '').toLowerCase();
+        const cSem = (course.semester || '').toLowerCase();
+        const cYear = course.year || '';
+
+        const matchesTab = (currentFilterTab === 'all') || (cYear === currentFilterTab);
+        const matchesSearch = !currentSearchQuery || 
+          cName.includes(currentSearchQuery) || 
+          cCode.includes(currentSearchQuery) ||
+          cSem.includes(currentSearchQuery);
+
+        return matchesTab && matchesSearch;
+      });
+
+      // تحديث بطاقات الإحصاءات
+      updateStats();
+
+      // حالة عدم وجود نتائج
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <h3>لا توجد مواد مسجلة مطابقة</h3>
+            <p>لم يتم العثور على مواد منزلة في هذا الفصل أو حسب معايير البحث.</p>
+            <a href="study-plan.html" class="btn-compare" style="font-size: 13.5px; padding: 8px 18px;">الذهاب للخطة الدراسية لإضافة مواد</a>
           </div>
-        `).join('')}
-      </div>
-    `;
-  }
-  container.innerHTML = html;
-});
-</script>
+        `;
+        return;
+      }
+
+      // تجميع المواد حسب الفصل
+      const grouped = filtered.reduce((acc, course) => {
+        if (!acc[course.semester]) {
+          acc[course.semester] = {
+            statusLabel: course.statusLabel || 'مسجل',
+            badgeClass: course.badgeClass || 'badge-blue',
+            courses: []
+          };
+        }
+        acc[course.semester].courses.push(course);
+        return acc;
+      }, {});
+
+      let html = '';
+      for (const [semesterTitle, groupData] of Object.entries(grouped)) {
+        const semesterHours = groupData.courses.reduce((sum, c) => sum + (parseInt(c.hours) || 3), 0);
+        html += `
+          <div class="semester-block">
+            <div class="semester-block-header">
+              <div class="semester-title-wrap">
+                <h3 class="semester-block-title">${semesterTitle}</h3>
+              </div>
+              <div class="semester-tags-wrap">
+                <span class="badge-pill badge-cyan">${semesterHours} ساعات معتمدة</span>
+                <span class="badge-pill ${groupData.badgeClass}">${groupData.statusLabel}</span>
+              </div>
+            </div>
+
+            <div class="courses-container">
+              ${groupData.courses.map(course => `
+                <div class="course-row">
+                  <div class="course-info-right">
+                    <span class="course-code-badge">${course.code}</span>
+                    <span class="course-name-text">${course.name}</span>
+                  </div>
+                  <div class="course-meta-left">
+                    <span class="course-type-tag">${course.type || 'إجباري تخصص'}</span>
+                    <span class="course-hours-tag">${course.hours} س</span>
+                    <button type="button" class="btn-remove-course" title="إلغاء تنزيل المادة" onclick="removeCourse('${course.id || course.code}')">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // دالة تحديث الأرقام الإحصائية
+    function updateStats() {
+      const statCoursesCount = document.getElementById('statCoursesCount');
+      const statHoursCount = document.getElementById('statHoursCount');
+      const statProgressBar = document.getElementById('statProgressBar');
+
+      const count = currentEnrolled.length;
+      const totalHours = currentEnrolled.reduce((sum, c) => sum + (parseInt(c.hours) || 3), 0);
+      const percent = Math.min(100, Math.round((count / 44) * 100));
+
+      const heroStatCoursesCount = document.getElementById('heroStatCoursesCount');
+      if (heroStatCoursesCount) heroStatCoursesCount.textContent = count + ' مادة';
+      if (statCoursesCount) statCoursesCount.textContent = count;
+      if (statHoursCount) statHoursCount.textContent = totalHours;
+      if (statProgressBar) statProgressBar.style.width = percent + '%';
+    }
+  </script>
+
+  <!-- ================= الأزرار العائمة (Floating Widgets) ================= -->
+  <div class="floating-widgets">
+    <!-- أيقونة المرشد الذكي -->
+    <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+      <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
+      <span class="tooltip">المرشد الذكي</span>
+    </a>
+
+    <!-- أيقونة واتساب -->
+    <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+      </svg>
+      <span class="tooltip">تواصل عبر واتساب</span>
+    </a>
+  </div>
 
 </body>
 </html>
