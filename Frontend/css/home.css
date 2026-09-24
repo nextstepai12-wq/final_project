@@ -417,7 +417,7 @@ background: linear-gradient(135deg, #2F6BFF 0%, #35D0FF 100%);  color:#fff;
 .btn-outline:hover {
   background-color: rgba(255, 255, 255, 0.12); /* تفاعل خفيف عند المرور */
   border-color: #35D0FF; /* يتغير لون الإطار إلى لون الـ Cyan الخاص بالهوية */
- color: #fff;/* يتغير لون النص إلى السماوي */
+  color: #35D0FF; /* يتغير لون النص إلى السماوي */
   transform: translateY(-2px);
 }
 

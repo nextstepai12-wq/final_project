@@ -1,4 +1,5 @@
-services:
+﻿services:
+
   ai_services:
     build: ./Ai_Services
     env_file: ./Ai_Services/.env
@@ -11,8 +12,13 @@ services:
   chat_service:
     build: ./chat_service
     env_file: ./chat_service/.env
-    expose:
-      - "8000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - "${USERPROFILE}/.cache/huggingface:/home/appuser/.cache/huggingface:ro"
+    environment:
+      - HF_HOME=/home/appuser/.cache/huggingface
+      - HF_HUB_OFFLINE=1
     restart: unless-stopped
     depends_on:
       - ai_services
