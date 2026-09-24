@@ -149,7 +149,7 @@
         <h2>جاهز لاتخاذ خطوتك الذكية؟</h2>
         <p>انضم إلى آلاف الطلاب الذين اكتشفوا مسارهم الجامعي المناسب مع NextStep AI.</p>
         <div class="cta-buttons">
-            <a href="{{ route('signup') }}" class="btn-primary">أنشئ حسابك مجاناً ←</a>
+            <a href="{{ route('register') }}" class="btn-primary">أنشئ حسابك مجاناً ←</a>
             <a href="{{ route('login') }}" class="btn-outline">لدي حساب بالفعل</a>
         </div>
     </div>

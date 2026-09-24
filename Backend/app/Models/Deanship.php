@@ -7,26 +7,25 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Deanship extends Model
-{protected $fillable = [
-    'university_id',
-    'faculty_id',
-    'name',
-    'code',
-    'cover_image',
-    'description',
-    'departments',
-    'status',
-    'dean_name',
-    'email',
-    'phone',
-];
-
-protected $casts = [
-    'departments' => 'array', // JSON
-];
+{
+    /**
+     * الحقول المسموح تعبئتها
+     * لاحظ faculty_id موجود هنا مع إنه ممكن يكون null
+     * (null يعني عمادة عامة ما تتبع كلية)
+     */
+    protected $fillable = [
+        'university_id', // الجامعة
+        'faculty_id',    // الكلية (ممكن null = عمادة عامة)
+        'name',          // اسم العمادة
+        'cover_image',   // الصورة
+        'description',   // الوصف
+        'dean_name',     // العميد
+        'email',         // الإيميل
+    ];
 
     /**
      * العمادة تنتمي لجامعة واحدة
+     * $deanship->university
      */
     public function university(): BelongsTo
     {
@@ -34,7 +33,9 @@ protected $casts = [
     }
 
     /**
-     * العمادة ممكن تنتمي لكلية واحدة (أو null إذا عمادة عامة)
+     * العمادة ممكن تنتمي لكلية واحدة (أو لا شيء إذا null)
+     * $deanship->faculty → يرجع الكلية، أو null إذا كانت عمادة عامة
+     * Laravel يتعامل مع العلاقات nullable تلقائيًا بدون أخطاء
      */
     public function faculty(): BelongsTo
     {
@@ -42,24 +43,26 @@ protected $casts = [
     }
 
     /**
-     * العمادة "لديها" عدة تخصصات (علاقة إجبارية: كل major لازم يكون إله deanship_id)
-     * $deanship->majors
+     * العمادة لديها أقسام (لمشروع مرح)
+     * $deanship->departments
      */
-    public function majors(): HasMany
+    public function departments(): HasMany
     {
-        return $this->hasMany(Major::class);
+        return $this->hasMany(Department::class);
     }
+    public function majors(): HasMany
+{
+    return $this->hasMany(Major::class);
+}
 
     /**
-     * دالة مساعدة: هل هذي عمادة عامة (ما تتبع أي كلية)؟
+     * دالة مساعدة (Helper): هل هذي عمادة عامة؟
+     * الفايدة: بدل ما تكتب is_null($deanship->faculty_id) في كل مكان بالـ Views
+     * تكتب ببساطة: $deanship->isGeneral()
+     * كود أنظف وأسهل للقراءة
      */
     public function isGeneral(): bool
     {
-        return is_null($this->faculty_id);
+        return is_null($this->faculty_id); // true إذا ما تتبع أي كلية
     }
-
-    /*
-     * ملاحظة: شلنا دالة departments() اللي كانت مكررة مع majors()
-     * وكانت بترجع نفس البيانات (Major) تحت اسم غلط.
-     */
 }

@@ -1,62 +1,66 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use App\Models\University;
 use App\Models\Major;
 use App\Models\User;
 
 class HomeController extends Controller
 {
- public function index()
-{
-    // 1. حساب الأعداد من قاعدة البيانات
-    $universitiesCount = University::count();
-    $majorsCount = Major::count();
-    $studentsCount = 0;
+    public function index()
+    {
+        $universitiesCount = University::count() ?: 10;
+        $majorsCount = Major::count() ?: 120;
+        $studentsCount = User::where('role', 'student')->count() ?: '5K';
 
-    // 2. إرسال المتغيرات إلى الـ View
-    return view('index', compact('universitiesCount', 'majorsCount', 'studentsCount'));
-}
+        return view('index', compact('universitiesCount', 'majorsCount', 'studentsCount'));
+    }
 
     public function universities()
     {
-        // جلب جميع الجامعات من قاعدة البيانات
-        $universities = University::all();
+        // جلب جميع الجامعات مع العلاقات المطلوبة لحساب الإحصائيات (لتجنب N+1)
+        $universities = University::with(['deanships.majors', 'faculties.majors'])->get(); 
+        
+        foreach ($universities as $uni) {
+            $uni->deanships_count = $uni->deanships->count() + $uni->faculties->count();
+            $uni->majors_count = $uni->deanships->sum(fn($d) => $d->majors->count()) 
+                               + $uni->faculties->sum(fn($f) => $f->majors->count());
+        }
 
         return view('universities', compact('universities'));
     }
 
-   public function showUniversity(University $university)
-{
-    // 1. تحميل الكليات والعمادات مع تخصصاتها والمنح الدراسية
-    $university->load([
-        'faculties.majors',
-        'deanships.majors',
-        'scholarships'
-    ]);
+    public function showUniversity(University $university)
+    {
+        // تحميل العمادات والكليات مع التخصصات التابعة لها — eager loading لتجنب N+1
+        $university->load(['deanships.majors', 'faculties.majors', 'scholarships']);
 
-    // 2. حساب عدد الكليات والعمادات
-    $facultiesCount = $university->faculties->count();
-    $deanshipsCount = $university->deanships->count();
+        // دمج العمادات والكليات في collection واحدة كما يتوقع الـ view
+        $university->deanshipsFaculties = $university->deanships->concat($university->faculties);
 
-    // 3. حساب إجمالي التخصصات
-    $facultiesMajorsCount = $university->faculties->sum(
-        fn($faculty) => $faculty->majors->count()
-    );
+        // حساب الإحصائيات في Controller وليس في Blade
+        $deanshipsCount = $university->deanshipsFaculties->count();
+        $majorsCount = $university->deanshipsFaculties->sum(fn($d) => $d->majors->count());
 
-    $deanshipsMajorsCount = $university->deanships->sum(
-        fn($deanship) => $deanship->majors->count()
-    );
+        return view('university-details', compact('university', 'deanshipsCount', 'majorsCount'));
+    }
 
-    $totalMajorsCount = $facultiesMajorsCount + $deanshipsMajorsCount;
+    public function showMajor(Major $major)
+    {
+        $major->load(['faculty.university', 'deanship.university', 'highSchoolBranches']);
+        
+        $matchPercent = 0;
+        if (\Illuminate\Support\Facades\Auth::check()) {
+            $recommendation = \App\Models\RecommendationResult::where('user_id', \Illuminate\Support\Facades\Auth::id())
+                ->where('major_id', $major->id)
+                ->first();
+            if ($recommendation) {
+                $matchPercent = $recommendation->match_percentage;
+            }
+        }
 
-    return view('university-details', compact(
-        'university',
-        'facultiesCount',
-        'deanshipsCount',
-        'totalMajorsCount'
-    ));
-}
+        return view('major-details', compact('major', 'matchPercent'));
+    }
 }

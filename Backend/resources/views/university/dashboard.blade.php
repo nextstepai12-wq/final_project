@@ -579,26 +579,6 @@
 
   })();
 </script>
- <script>
-  window.NextStepRoutes = {
-    home:          "{{ route('home') }}",
-    overview:      "{{ route('university.overview') }}",
-    students:      "{{ route('university.students') }}",
-    programs:      "{{ route('university.academic-content') }}",
-    statistics:    "{{ route('university.statistics') }}",
-    support:       "{{route('university.support')}}",
-    settings:      "{{ route('university.settings') }}",
-    notifications: "{{ route('university.notifications')}}",
-    addProgram:    "{{ route('university.majors') }}",
-    addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
 
-    userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
-    userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",
-    logout:        "{{ route('logout') }}",
-    csrfToken:     "{{ csrf_token() }}"
-  };
-</script>
-<script src="{{ asset('js/admin-shell.js') }}"></script>
 </body>
 </html>

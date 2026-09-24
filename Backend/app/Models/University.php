@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * نموذج الجامعة الأكاديمية[cite: 2]
+ */
 class University extends Model
 {
     protected $fillable = [
@@ -15,21 +18,23 @@ class University extends Model
         'description',
         'vision_mission',
         'website_url',
-        'phone',
-        'email',
-        'type',
+        'contact_info',
+        'type', // النوع: 'university' أو 'college'
+
     ];
 
-    /**
-     * الجامعة لديها عدة منح
-     */
+    // علاقة (واحد لمتعدد) مع العمادات والكليات التابعة للجامعة[cite: 2]
+
+
+    // علاقة (واحد لمتعدد) مع المنح المقدمة من الجامعة[cite: 2]
     public function scholarships(): HasMany
     {
         return $this->hasMany(Scholarship::class);
     }
-
     /**
      * الجامعة لديها عدة كليات
+     * $university->faculties → كل كليات الجامعة
+     * للكلية الجامعية هذي القائمة بتكون فاضية (طبيعي)
      */
     public function faculties(): HasMany
     {
@@ -38,6 +43,7 @@ class University extends Model
 
     /**
      * الجامعة لديها عدة عمادات
+     * $university->deanships
      */
     public function deanships(): HasMany
     {
@@ -45,26 +51,21 @@ class University extends Model
     }
 
     /**
-     * هل الكيان كلية مستقلة؟
+     * هل هذا الكيان "كلية مستقلة" مو جامعة؟
+     * تستخدمها بالواجهة:
+     * if ($university->isCollege()) → اعرض العمادات فقط، أخفِ قسم الكليات
      */
     public function isCollege(): bool
     {
         return $this->type === 'college';
     }
-
-    /**
-     * الجامعة لديها عدة مقررات
-     */
     public function courses(): HasMany
-    {
-        return $this->hasMany(Course::class);
-    }
+{
+    return $this->hasMany(Course::class);
+}
 
-    /**
-     * الجامعة لديها عدة خطط دراسية
-     */
-    public function studyPlans(): HasMany
-    {
-        return $this->hasMany(StudyPlan::class);
-    }
+public function studyPlans(): HasMany
+{
+    return $this->hasMany(StudyPlan::class);
+}
 }

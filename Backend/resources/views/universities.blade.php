@@ -1,24 +1,12 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دليل الجامعات — NextStep AI</title>
+@section('title', 'دليل الجامعات — NextStep AI')
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+@section('css')
+<link rel="stylesheet" href="{{ asset('css/universities.css') }}">
+@endsection
 
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/app.css') }}">ببيثثثث  ؟
-<link rel="stylesheet" href="{{ asset('css/header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/universities.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
-</head>
-
-<body>
-
-@include('partials.header')
+@section('content')
 
     <!-- ================= HERO ================= -->
     <section class="uni-hero">
@@ -140,8 +128,8 @@
             <div class="uni-image">
                 <img
                     class="uni-card-cover"
-                    src="{{ !empty($uni->cover_image) ? $uni->cover_image : asset('Front_end/assets/universities/'.$uni->id.'/cover.jpg') }}"
-                    data-fallback="{{ asset('Front_end/assets/default-cover.jpg') }}"
+                    src="{{ !empty($uni->cover_image) ? $uni->cover_image : asset('assets/universities/'.$uni->id.'/cover.jpg') }}"
+                    data-fallback="{{ asset('assets/default-cover.jpg') }}"
                     alt="{{ $uni->name }}"
                     loading="lazy">
 
@@ -167,7 +155,7 @@
             <div class="uni-logo">
                 <img
                     class="uni-logo-img"
-                    src="{{ !empty($uni->logo) ? $uni->logo : asset('Front_end/assets/universities/'.$uni->id.'/logo.png') }}"
+                    src="{{ !empty($uni->logo) ? $uni->logo : asset('assets/universities/'.$uni->id.'/logo.png') }}"
                     alt=""
                     style="display:none;">
                 <span class="uni-logo-fallback">
@@ -367,10 +355,8 @@
         </div>
     </div>
 
-   @include('partials.footer')
-<script src="{{ asset('js/footer-index.js') }}"></script>
-    <!-- ملف الـ JS الآن سيعمل على البطاقات التي تم إنشاؤها من قاعدة البيانات -->
-    <script src="{{ asset('Front_end/js/universities.js') }}" defer></script>
+@endsection
 
-</body>
-</html>
+@section('scripts')
+<script src="{{ asset('js/universities.js') }}"></script>
+@endsection

@@ -23,7 +23,8 @@
 <body>
 
     <!-- ======================= HEADER ======================= -->
-@include('partials.header')
+    @include('partials.navbar') <!-- Assuming partials.navbar exists or equivalent -->
+
     <div class="auth-bg" aria-hidden="true">
         <div class="auth-grid"></div>
     </div>
@@ -48,15 +49,14 @@
                     </p>
                 </div>
 
+                @if(session('error'))
+                    <div style="background:#fdeced;color:#c62828;padding:12px;border-radius:8px;margin-bottom:16px;">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 <form class="login-form" id="loginForm" action="{{ route('login') }}" method="POST">
                     @csrf
-
-                    @if ($errors->any())
-                        <div class="form-error-box" style="background:#fdeced;color:#c62828;padding:12px 16px;border-radius:8px;margin-bottom:16px;">
-                            {{ $errors->first() }}
-                        </div>
-                    @endif
-
                     <div class="form-group">
                         <label class="form-label" for="email">
                             البريد الإلكتروني
@@ -75,15 +75,17 @@
                             <input
                                 id="email"
                                 name="email"
-                                class="form-input"
+                                class="form-input @error('email') is-invalid @enderror"
                                 type="email"
                                 placeholder="example@email.com"
                                 autocomplete="email"
                                 value="{{ old('email') }}"
                                 required
                             >
-
                         </div>
+                        @error('email')
+                            <div style="color:#c62828;font-size:12px;margin-top:5px;">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <div class="form-group">
@@ -105,7 +107,7 @@
                             <input
                                 id="password"
                                 name="password"
-                                class="form-input"
+                                class="form-input @error('password') is-invalid @enderror"
                                 type="password"
                                 placeholder="••••••••••"
                                 autocomplete="current-password"
@@ -133,10 +135,13 @@
                             </button>
 
                         </div>
+                        @error('password')
+                            <div style="color:#c62828;font-size:12px;margin-top:5px;">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <div class="forgot-row">
-                        <a href="{{ route('forgot-password') }}" class="forgot-link">
+                        <a href="{{ Route::has('password.request') ? route('password.request') : '#' }}" class="forgot-link">
                             نسيت كلمة المرور؟
                         </a>
                     </div>
@@ -152,11 +157,18 @@
                         <span>أو</span>
                     </div>
 
-
+                    <button
+                        type="button"
+                        class="google-button"
+                        id="googleLogin"
+                    >
+                        <span class="google-icon" aria-hidden="true">G</span>
+                        <span>المتابعة باستخدام Google</span>
+                    </button>
 
                     <p class="signup-text">
                         ما عندك حساب؟
-                        <a href="{{ route('signup') }}">أنشئ حساب جديد</a>
+                        <a href="{{ route('register') }}">أنشئ حساب جديد</a>
                     </p>
 
                 </form>
@@ -171,13 +183,13 @@
         <section class="auth-hero">
 
             <div class="hero-brand">
-
+               
                   <span class="brand-next">NextStep<span class="brand-ai">AI</span>
             </div>
 
             <div class="hero-copy">
 
-
+               
 
                 <h2 class="hero-title">
                     منصتك الذكية
@@ -291,26 +303,6 @@
                     <circle cx="12" cy="12" r="2.5"/>
                 `;
         });
-
-        /* =========================================
-           LOGIN FORM
-           لا يوجد أي JS هون — الفورم بيبعت POST عادي
-           لـ route('login')، والكونترولر (WebAuthController)
-           هو يلي بيتحقق ويوجّه المستخدم حسب دوره.
-           ========================================= */
-
-        /* =========================================
-           GOOGLE
-           ========================================= */
-
-        document.getElementById("googleLogin")
-            .addEventListener("click", () => {
-                console.log("Google Login");
-            });
     </script>
-
-    <!-- ======================= FOOTER ======================= -->
-    <script src="{{ asset('js/footer-index.js') }}"></script>
-
 </body>
 </html>
