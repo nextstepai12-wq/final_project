@@ -88,8 +88,7 @@
   height: auto !important;
 }
 
-
-
+/* --- تحسينات للطباعة --- */
 @media print {
   .admin-topbar,
   .admin-sidebar,

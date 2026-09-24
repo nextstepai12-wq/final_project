@@ -1,6 +1,4 @@
-# PHP / Laravel
-vendor/
-
+<<<<<<< HEAD
 # Python
 venv/
 .venv/
@@ -20,14 +18,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# App-specific
+__pycache__/
+*.pyc
+
 chat_service/models/
 Ai_Services/uploaded_plans/
-
-# Compressed files (never track these)
-*.zip
-*.rar
-*.7z
-*.tar
-*.tar.gz
-*.gz
+=======
+	Frontend/assets/NextStep12-AI.rar
+>>>>>>> e8174b7d2c9cd5c22fcb83c71454669583db3c8d

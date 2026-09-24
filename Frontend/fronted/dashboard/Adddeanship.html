@@ -681,7 +681,80 @@ document.addEventListener('DOMContentLoaded', () => {
     !!editId;
 
 
-  /* ==================================================
+  /* =========================================================
+     MOCK DATA — الكليات والعمادات
+  ========================================================= */
+
+  const MOCK_COLLEGES = [
+    { id: 1, name: 'كلية الهندسة وتكنولوجيا المعلومات' },
+    { id: 2, name: 'كلية العلوم' },
+    { id: 3, name: 'كلية الآداب' },
+    { id: 4, name: 'كلية إدارة الأعمال والاقتصاد' },
+    { id: 5, name: 'كلية العلوم الطبية' },
+    { id: 6, name: 'كلية الشريعة والدراسات الإسلامية' }
+  ];
+
+
+  const MOCK_DEANSHIPS = {
+
+    1: {
+      college_id: 1,
+      name: 'عمادة كلية الهندسة وتكنولوجيا المعلومات',
+      dean_name: 'د. أحمد العلي',
+      code: 'ENG',
+      email: 'engineering@university.edu',
+      phone: '00970 59 123 4567',
+      description: 'عمادة كلية الهندسة وتكنولوجيا المعلومات تشرف على التخصصات الهندسية والتقنية وتقدّم برامج أكاديمية متطورة.',
+      departments: ['قسم هندسة البرمجيات', 'قسم علوم الحاسوب', 'قسم الهندسة الكهربائية'],
+      logo: null
+    },
+
+    2: {
+      college_id: 2,
+      name: 'عمادة كلية العلوم',
+      dean_name: 'د. سلمى حماد',
+      code: 'SCI',
+      email: 'science@university.edu',
+      phone: '00970 59 765 4321',
+      description: 'عمادة كلية العلوم تُعنى بالتخصصات العلمية الأساسية والتطبيقية.',
+      departments: ['قسم الفيزياء', 'قسم الكيمياء', 'قسم الأحياء'],
+      logo: null
+    }
+
+  };
+
+
+  /* =========================================================
+     ELEMENTS
+  ========================================================= */
+
+  const deanshipForm =
+    document.getElementById('deanshipForm');
+
+  const saveBtn =
+    document.getElementById('saveBtn');
+
+  const saveBtnLabel =
+    document.getElementById('saveBtnLabel');
+
+  const draftBtn =
+    document.getElementById('draftBtn');
+
+  const deanCollege =
+    document.getElementById('deanCollege');
+
+  const pageHeadTitle =
+    document.getElementById('pageHeadTitle');
+
+  const pageHeadDesc =
+    document.getElementById('pageHeadDesc');
+
+  const breadcrumbCurrent =
+    document.getElementById('breadcrumbCurrent');
+
+  const pageTitleTag =
+    document.getElementById('pageTitleTag');
+
 
   /* =========================================================
      MODAL
@@ -998,7 +1071,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  /* ==================================================     TAGS
+  /* =========================================================
+     TAGS
   ========================================================= */
 
   function addTag(
@@ -1657,7 +1731,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  /* ==================================================     SUBMIT
+  /* =========================================================
+     SUBMIT
   ========================================================= */
 
   async function submitDeanship(
@@ -2001,7 +2076,28 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
 
-  /* ==================================================  });
+  /* =========================================================
+     INIT
+  ========================================================= */
+
+  (async function init() {
+
+    await loadColleges();
+
+    if (isEditMode) {
+
+      applyEditModeUI();
+
+      await loadDeanshipForEdit(
+        editId
+      );
+
+    }
+
+  })();
+
+
+  });
 
 </script>
 <div id="admin-footer-slot"></div>

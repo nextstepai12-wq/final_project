@@ -16,7 +16,393 @@
   <link rel="stylesheet" href="../../css/dashboardcss/browsedeanships.css">
 
   <style>
-    /* ==================================================</head>
+    /* =========================================================
+       فلتر الكلية + البحث عن العمادة
+       ========================================================= */
+    .deanship-filters {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .deanship-filters.no-colleges {
+      grid-template-columns: 1fr;
+    }
+
+    .deanship-filter-select {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .deanship-filter-select.hidden {
+      display: none !important;
+    }
+
+    .deanship-filter-select select {
+      width: 100%;
+      height: 48px;
+      padding: 0 42px 0 42px;
+      border: 1px solid #e4e7ef;
+      border-radius: 12px;
+      background: #fff;
+      color: #252a3a;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: .2s ease;
+    }
+
+    .deanship-filter-select select:focus {
+      border-color: rgba(14,174,123,.55);
+      box-shadow: 0 0 0 3px rgba(14,174,123,.08);
+    }
+
+    .deanship-filter-select .filter-icon {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      width: 18px;
+      height: 18px;
+      transform: translateY(-50%);
+      color: #0EAE7B;
+      pointer-events: none;
+    }
+
+    .deanship-filter-select .filter-chevron {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      color: #8b92a5;
+      pointer-events: none;
+    }
+
+    .deanship-filter-select .filter-label {
+      position: absolute;
+      top: -8px;
+      right: 14px;
+      padding: 0 6px;
+      background: #fff;
+      color: #7b8295;
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    /* ====== رسالة توضيحية عند عدم وجود كليات ====== */
+    .no-colleges-notice {
+      display: none;
+      background: #f7f9fb;
+      border: 1px solid #e4e7ef;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #6b6f80;
+      text-align: right;
+    }
+
+    .no-colleges-notice.visible {
+      display: block;
+    }
+
+    .no-colleges-notice strong {
+      color: #0EAE7B;
+    }
+
+    @media (max-width: 700px) {
+      .deanship-filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================
+       باقي الستايلات (نفسها ما تغيرت)
+       ========================================================= */
+    .plan-extra-block {
+      margin: 20px 0;
+      padding: 18px 20px;
+      border: 1px solid #e4e7ef;
+      border-radius: 14px;
+      background: #fbfbfd;
+    }
+
+    .plan-extra-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #252a3a;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-extra-title svg {
+      width: 18px;
+      height: 18px;
+      color: #0EAE7B;
+    }
+
+    .plan-extra-text {
+      font-size: 13.5px;
+      line-height: 1.9;
+      color: #4b4f5e;
+      white-space: pre-line;
+    }
+
+    .plan-detail-skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .plan-detail-skill-card {
+      background: #fff;
+      border: 1px solid #e9ebf1;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .plan-detail-skill-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: #252a3a;
+      margin-bottom: 4px;
+    }
+
+    .plan-detail-skill-card span {
+      font-size: 12.5px;
+      color: #6b6f80;
+      line-height: 1.7;
+    }
+
+    .plan-journey-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-journey-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid #e9ebf1;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .plan-journey-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(14,174,123,.12);
+      color: #0EAE7B;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .plan-journey-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: #252a3a;
+      margin-bottom: 3px;
+    }
+
+    .plan-journey-item span {
+      font-size: 12.5px;
+      color: #6b6f80;
+      line-height: 1.7;
+    }
+
+    .plan-extra-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .plan-extra-info-item {
+      background: #fff;
+      border: 1px solid #e9ebf1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .plan-extra-info-item strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0EAE7B;
+      margin-bottom: 4px;
+    }
+
+    .plan-extra-info-item span {
+      font-size: 12px;
+      color: #6b6f80;
+    }
+
+    .plan-extra-empty {
+      font-size: 12.5px;
+      color: #9199ab;
+    }
+
+    .plan-semesters-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 14px;
+    }
+
+    .plan-semesters-head h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #252a3a;
+      margin: 0;
+    }
+
+    .plan-semesters-head .dual-filter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .plan-semesters-head .dual-filter select {
+      height: 40px;
+      padding: 0 32px 0 14px;
+      border: 1px solid #e4e7ef;
+      border-radius: 10px;
+      background: #fff;
+      color: #252a3a;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: .2s ease;
+      min-width: 130px;
+    }
+
+    .plan-semesters-head .dual-filter select:focus {
+      border-color: rgba(14,174,123,.55);
+      box-shadow: 0 0 0 3px rgba(14,174,123,.08);
+    }
+
+    .plan-semesters-head .dual-filter .select-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .plan-semesters-head .dual-filter .select-wrapper::after {
+      content: "▾";
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: #8b92a5;
+      pointer-events: none;
+    }
+
+    .plan-semesters-head .dual-filter .select-wrapper label {
+      position: absolute;
+      top: -8px;
+      right: 12px;
+      background: #fff;
+      padding: 0 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #7b8295;
+      z-index: 1;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 700px) {
+      .plan-semesters-head {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .plan-semesters-head .dual-filter {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+      .plan-semesters-head .dual-filter .select-wrapper {
+        width: 100%;
+      }
+      .plan-semesters-head .dual-filter select {
+        width: 100%;
+        min-width: unset;
+      }
+    }
+
+    .delete-auth-field {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .delete-auth-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #4b4f5e;
+      margin-bottom: 6px;
+    }
+
+    .delete-auth-field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid #e4e7ef;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #252a3a;
+      outline: none;
+      transition: .2s ease;
+      box-sizing: border-box;
+    }
+
+    .delete-auth-field input:focus {
+      border-color: rgba(220,53,69,.55);
+      box-shadow: 0 0 0 3px rgba(220,53,69,.08);
+    }
+
+    .delete-auth-error {
+      display: none;
+      background: rgba(220,53,69,.08);
+      color: #dc3545;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .delete-auth-error.is-visible {
+      display: block;
+    }
+  </style>
+
+</head>
 <body>
 
 <!-- ======================= TOP BAR ======================= -->
@@ -336,7 +722,15 @@
 (function () {
   'use strict';
 
-  /* =====================================================  const USE_MOCK_DATA = true;
+  /* ============================================================
+     تحديد حالة الجامعة (نفس منطق add-program.html)
+  ============================================================= */
+  const UNIVERSITY_HAS_COLLEGES =
+    typeof window.NEXTSTEP_UNIVERSITY_HAS_COLLEGES === 'boolean'
+      ? window.NEXTSTEP_UNIVERSITY_HAS_COLLEGES
+      : localStorage.getItem('nextstep_university_has_colleges') !== 'true';     /////////////////////////////
+
+  const USE_MOCK_DATA = true;
 
   /* ============================================================
      MODAL — نفس الأسلوب المستخدم بباقي صفحات لوحة التحكم
@@ -522,7 +916,182 @@
     if (e.target === courseModalOverlay) closeCourseModal();
   });
 
-  /* =====================================================  ============================================================= */
+  /* ============================================================
+     DELETE AUTH MODAL
+  ============================================================= */
+  const MOCK_ADMIN_CREDENTIALS = {
+    username: 'admin',
+    password: 'admin123'
+  };
+
+  const deleteAuthModalOverlay = document.getElementById('deleteAuthModalOverlay');
+  const deleteAuthMessage = document.getElementById('deleteAuthMessage');
+  const deleteAuthError = document.getElementById('deleteAuthError');
+  const deleteAuthUsername = document.getElementById('deleteAuthUsername');
+  const deleteAuthPassword = document.getElementById('deleteAuthPassword');
+  const deleteAuthActions = document.getElementById('deleteAuthActions');
+
+  let pendingDeleteCtx = null;
+
+  function closeDeleteAuthModal() {
+    deleteAuthModalOverlay.classList.remove('is-open');
+    deleteAuthUsername.value = '';
+    deleteAuthPassword.value = '';
+    deleteAuthError.classList.remove('is-visible');
+    deleteAuthError.textContent = '';
+    pendingDeleteCtx = null;
+  }
+
+  function showDeleteAuthError(message) {
+    deleteAuthError.textContent = message;
+    deleteAuthError.classList.add('is-visible');
+  }
+
+  function verifyDeleteCredentials(username, password) {
+    return username === MOCK_ADMIN_CREDENTIALS.username &&
+           password === MOCK_ADMIN_CREDENTIALS.password;
+  }
+
+  function requestDeleteCourse(semesterNumber, uid, courseName) {
+    pendingDeleteCtx = { semesterNumber, uid, courseName };
+
+    deleteAuthMessage.textContent =
+      `لتأكيد حذف مادة "${courseName}" من الخطة الدراسية، لازم تدخلي اسم المستخدم وكلمة المرور الخاصين فيكِ. هالإجراء ما ممكن التراجع عنه.`;
+    deleteAuthError.classList.remove('is-visible');
+    deleteAuthError.textContent = '';
+    deleteAuthUsername.value = '';
+    deleteAuthPassword.value = '';
+
+    deleteAuthActions.innerHTML = '';
+
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'course-modal-btn cm-secondary';
+    cancelBtn.textContent = 'إلغاء';
+    cancelBtn.addEventListener('click', closeDeleteAuthModal);
+
+    const confirmBtn = document.createElement('button');
+    confirmBtn.type = 'button';
+    confirmBtn.className = 'course-modal-btn cm-primary';
+    confirmBtn.textContent = 'تأكيد الحذف';
+    confirmBtn.addEventListener('click', handleDeleteAuthConfirm);
+
+    deleteAuthActions.appendChild(cancelBtn);
+    deleteAuthActions.appendChild(confirmBtn);
+
+    deleteAuthModalOverlay.classList.add('is-open');
+    deleteAuthUsername.focus();
+  }
+
+  function handleDeleteAuthConfirm() {
+    if (!pendingDeleteCtx) return;
+
+    const username = deleteAuthUsername.value.trim();
+    const password = deleteAuthPassword.value;
+
+    if (!username || !password) {
+      showDeleteAuthError('لازم تعبّي اسم المستخدم وكلمة المرور.');
+      return;
+    }
+
+    if (!verifyDeleteCredentials(username, password)) {
+      showDeleteAuthError('اسم المستخدم أو كلمة المرور غير صحيحة.');
+      deleteAuthPassword.value = '';
+      deleteAuthPassword.focus();
+      return;
+    }
+
+    const { semesterNumber, uid } = pendingDeleteCtx;
+    closeDeleteAuthModal();
+    deleteCourse(semesterNumber, uid);
+  }
+
+  deleteAuthModalOverlay.addEventListener('click', function (e) {
+    if (e.target === deleteAuthModalOverlay) closeDeleteAuthModal();
+  });
+
+  [deleteAuthUsername, deleteAuthPassword].forEach(function (field) {
+    field.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleDeleteAuthConfirm();
+      }
+    });
+  });
+
+  function deleteCourse(semesterNumber, uid) {
+    if (!currentPlan) return;
+    const sem = currentPlan.semesters.find(s => s.number === semesterNumber);
+    if (!sem) return;
+
+    sem.courses = sem.courses.filter(c => c._uid !== uid);
+
+    recalcPlanTotals();
+    renderSemesterBlocks();
+    renderPlanStats();
+
+    openModal({ type: 'success', title: 'تم الحذف', message: 'تم حذف المادة من الخطة الدراسية.' });
+  }
+
+  /* ============================================================
+     MOCK DATA — العمادات (مع حقل college)
+  ============================================================= */
+  const MOCK_DEANSHIPS = [
+    {
+      id: 1,
+      name: 'عمادة كلية الهندسة وتكنولوجيا المعلومات',
+      college: 'كلية الهندسة وتكنولوجيا المعلومات',
+      dean_name: 'د. أحمد العلي',
+      code: 'ENG'
+    },
+    {
+      id: 2,
+      name: 'عمادة كلية العلوم',
+      college: 'كلية العلوم',
+      dean_name: 'د. سلمى خليل',
+      code: 'SCI'
+    },
+    {
+      id: 3,
+      name: 'عمادة كلية الطب',
+      college: 'كلية الطب',
+      dean_name: 'د. ياسر حمدان',
+      code: 'MED'
+    },
+    {
+      id: 4,
+      name: 'عمادة كلية الأعمال والاقتصاد',
+      college: 'كلية الأعمال والاقتصاد',
+      dean_name: 'د. ريم صالح',
+      code: 'BUS'
+    },
+    {
+      id: 5,
+      name: 'عمادة كلية الآداب',
+      college: 'كلية الآداب',
+      dean_name: 'د. مازن أبو دية',
+      code: 'ART'
+    },
+    // عمادات مستقلة (بدون كلية) — تظهر فقط إذا الجامعة ما فيها كليات
+    {
+      id: 6,
+      name: 'عمادة العلوم والتكنولوجيا',
+      college: null,
+      dean_name: 'د. سامي النجار',
+      code: 'TECH'
+    },
+    {
+      id: 7,
+      name: 'عمادة الإدارة والاقتصاد',
+      college: null,
+      dean_name: 'د. ليلى قاسم',
+      code: 'MGT'
+    }
+  ];
+
+  /* ============================================================
+     MOCK DATA — التخصصات لكل عمادة
+  ============================================================= */
   const MOCK_MAJORS_BY_DEANSHIP = {
     1: [
       { id: 101, name: 'علوم الحاسوب', degree: 'بكالوريوس', duration_years: 4, hasPlan: true },
@@ -654,7 +1223,34 @@
   let selectedAcademicYear = 'all';
   let selectedVersionYear = 'all';
 
-  /* =====================================================
+  /* ============================================================
+     التحكم في إظهار/إخفاء فلتر الكلية حسب حالة الجامعة
+  ============================================================= */
+  function toggleCollegeFilter() {
+    const filterWrap = document.getElementById('collegeFilterWrap');
+    const filtersContainer = document.getElementById('deanshipFilters');
+    const notice = document.getElementById('noCollegesNotice');
+    const subtitle = document.getElementById('pageSubtitle');
+
+    if (!UNIVERSITY_HAS_COLLEGES) {
+      // إخفاء فلتر الكلية
+      if (filterWrap) filterWrap.classList.add('hidden');
+      if (filtersContainer) filtersContainer.classList.add('no-colleges');
+      if (notice) notice.classList.add('visible');
+      if (subtitle) {
+        subtitle.textContent = 'تصفّحي العمادات المستقلة، ادخلي على أي عمادة لعرض تخصصاتها، وبضغطة وحدة شوفي الخطة الدراسية الكاملة لأي تخصص.';
+      }
+    } else {
+      // إظهار فلتر الكلية
+      if (filterWrap) filterWrap.classList.remove('hidden');
+      if (filtersContainer) filtersContainer.classList.remove('no-colleges');
+      if (notice) notice.classList.remove('visible');
+      if (subtitle) {
+        subtitle.textContent = 'تصفّحي كل العمادات المسجّلة، ادخلي على أي عمادة لعرض تخصصاتها، وبضغطة وحدة شوفي الخطة الدراسية الكاملة لأي تخصص.';
+      }
+    }
+  }
+
   /* ============================================================
      TRAIL (Breadcrumb)
   ============================================================= */

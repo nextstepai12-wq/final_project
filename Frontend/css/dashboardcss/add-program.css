@@ -624,7 +624,95 @@ body {
 }
 
 
-/* =====================================================   MULTI-SELECT (الفرع الدراسي)
+/* ============================================================
+   COLLEGE / DEANSHIP — النافذة المنبثقة (أول خطوة)
+============================================================ */
+
+.cd-modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 6000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(10, 25, 40, .55);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity .2s ease,
+    visibility .2s ease;
+}
+
+
+.cd-modal-overlay.is-open {
+  opacity: 1;
+
+  visibility: visible;
+}
+
+
+.cd-modal {
+  width: min(440px, 100%);
+
+  padding: 30px;
+
+  border-radius: 18px;
+
+  background: #fff;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, .22);
+}
+
+
+.cd-modal h3 {
+  margin: 0 0 8px;
+
+  color: var(--add-text);
+
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+
+.cd-modal p {
+  margin: 0 0 22px;
+
+  color: var(--add-muted);
+
+  font-size: .8rem;
+
+  line-height: 1.85;
+}
+
+
+.cd-modal .field-group {
+  margin-bottom: 18px;
+}
+
+
+.cd-modal-actions {
+  margin-top: 6px;
+}
+
+
+.cd-modal-actions .btn-save-primary {
+  width: 100%;
+
+  justify-content: center;
+}
+
+
+/* ============================================================
+   MULTI-SELECT (الفرع الدراسي)
 ============================================================ */
 
 .multi-select {

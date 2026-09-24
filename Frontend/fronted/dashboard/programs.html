@@ -291,7 +291,66 @@
     //    نفس المتغيّر المستخدم بصفحة إضافة تخصص جديد (add-program.html)
     //    عشان الاتساق بين الصفحتين. لو الجامعة ما إلها كليات، بنخبي
     //    حقل الكلية بالكامل ونحمّل العمادات مباشرة.
-    // =================================================================    // ========================================================================
+    // ========================================================================
+    const UNIVERSITY_HAS_COLLEGES =
+      typeof window.NEXTSTEP_UNIVERSITY_HAS_COLLEGES === 'boolean'
+        ? window.NEXTSTEP_UNIVERSITY_HAS_COLLEGES
+
+        ///  اذا الجامعة لاتحتاج الى العمادات 
+     //   : localStorage.getItem('nextstep_university_has_colleges') === 'true';
+
+       : localStorage.getItem('nextstep_university_has_colleges') === 'false';
+    // ========================================================================
+    // 1. STEPPER - خطوة نشطة/مكتملة/مقفلة + إظهار محتوى كل خطوة لحالها
+    // ========================================================================
+    const stepCards = document.querySelectorAll('.admin-step-card');
+    const stepPanels = document.querySelectorAll('[data-step-panel]');
+
+    let currentStep = 1;
+    let maxUnlockedStep = 1; // أعلى خطوة مسموح توصلها الإدارة لحسب البيانات المكتملة
+
+    const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><path d="M20 6L9 17l-5-5"/></svg>';
+
+    function updateStepperUI() {
+      stepCards.forEach(card => {
+        const step = Number(card.dataset.step);
+        const numEl = card.querySelector('.step-num');
+
+        card.classList.toggle('active', step === currentStep);
+        card.classList.toggle('completed', step < maxUnlockedStep);
+        card.classList.toggle('locked', step > maxUnlockedStep);
+
+        numEl.innerHTML = step < maxUnlockedStep ? CHECK_ICON : String(step);
+      });
+
+      stepPanels.forEach(panel => {
+        panel.hidden = Number(panel.dataset.stepPanel) !== currentStep;
+      });
+    }
+
+    function goToStep(step) {
+      if (step > maxUnlockedStep) {
+        openModal({
+          type: 'error',
+          title: 'كملي الخطوة الحالية أولاً',
+          message: 'لازم تخلّصي البيانات المطلوبة بهاي الخطوة قبل ما تنتقلي للي بعدها.'
+        });
+        return;
+      }
+      currentStep = step;
+      updateStepperUI();
+      document.querySelector('.admin-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    stepCards.forEach(card => {
+      card.addEventListener('click', function() {
+        goToStep(Number(this.dataset.step));
+      });
+    });
+
+    updateStepperUI();
+
+    // ========================================================================
     // 2. MODAL - نافذة منبثقة موحدة
     // ========================================================================
     const modalOverlay = document.getElementById('appModalOverlay');
@@ -360,7 +419,38 @@
     // ========================================================================
     // 3. CASCADING SELECTS - الكلية → العمادة → التخصص
     //    (أو العمادة → التخصص مباشرة لو الجامعة ما إلها كليات)
-    // =================================================================    const MOCK_MAJORS_BY_DEANSHIP = {
+    // ========================================================================
+    const USE_MOCK_DATA = true;
+
+    // قائمة الكليات نفسها (يُستخدم فقط لما UNIVERSITY_HAS_COLLEGES = true)
+    const MOCK_COLLEGES = [
+      { id: 1, name: 'كلية العلوم الهندسية والتطبيقية' },
+      { id: 2, name: 'كلية العلوم الطبية' },
+      { id: 3, name: 'كلية العلوم الإنسانية والاجتماعية' },
+    ];
+
+    // كل كلية بتضم عمادة أو أكثر (يُستخدم فقط لما UNIVERSITY_HAS_COLLEGES = true)
+    const MOCK_DEANSHIPS_BY_COLLEGE = {
+      1: [ // كلية العلوم الهندسية والتطبيقية
+        { id: 1, name: 'عمادة كلية الهندسة وتكنولوجيا المعلومات' },
+        { id: 2, name: 'عمادة كلية العلوم' },
+      ],
+      2: [ // كلية العلوم الطبية
+        { id: 3, name: 'عمادة كلية الطب' },
+      ],
+      3: [ // كلية العلوم الإنسانية والاجتماعية
+        { id: 4, name: 'عمادة كلية الأعمال والاقتصاد' },
+        { id: 5, name: 'عمادة كلية الآداب' },
+      ],
+    };
+
+    // عمادات مباشرة بدون كلية (يُستخدم فقط لما UNIVERSITY_HAS_COLLEGES = false)
+    const MOCK_DEANSHIPS_NO_COLLEGE = [
+      { id: 6, name: 'عمادة العلوم والتكنولوجيا' },
+      { id: 7, name: 'عمادة الإدارة والاقتصاد' },
+    ];
+
+    const MOCK_MAJORS_BY_DEANSHIP = {
       1: [
         { id: 101, name: 'علوم الحاسوب' },
         { id: 102, name: 'هندسة البرمجيات' },
@@ -894,7 +984,12 @@
       });
     }
 
-    // =================================================================    // ========================================================================
+    // ========================================================================
+    // 7. وضع التحديث من الرابط: ?college=X&deanship=Y&major=Z
+    //    (جاي غالباً من صفحة الاستعراض browse-deanships.html)
+    //    مدعوم كمان الرابط القديم بدون college (بنكتشف الكلية تلقائياً من العمادة)
+    //    ولو الجامعة أصلاً ما إلها كليات، بنتجاهل باراميتر college كلياً.
+    // ========================================================================
     (function initFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const deanshipParam = params.get('deanship');
