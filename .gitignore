@@ -22,3 +22,6 @@ __pycache__/
 
 chat_service/models/
 Ai_Services/uploaded_plans/
+
+vendor/
+Backend/vendor/
