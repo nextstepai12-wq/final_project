@@ -14,7 +14,7 @@ class ScholarshipController extends Controller
     public function index(Request $request)
     {
         $query = Scholarship::with(['university', 'major', 'faculty', 'deanship'])
-            ->where('is_active', true);
+            ->where('is_active', 'true');
 
         // Filter by level / academic degree
         if ($request->filled('level') && $request->level !== 'all') {
@@ -32,6 +32,8 @@ class ScholarshipController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
                   ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhere('provider', 'like', "%{$search}%")
+                  ->orWhere('location', 'like', "%{$search}%")
                   ->orWhereHas('university', function ($u) use ($search) {
                       $u->where('name', 'like', "%{$search}%");
                   })
@@ -43,12 +45,95 @@ class ScholarshipController extends Controller
 
         $allScholarships = $query->latest()->get();
 
+        // Calculate dynamic match and prepare rich payload
+        $studentGpa = auth()->check() && auth()->user()->studentProfile ? auth()->user()->studentProfile->gpa : null;
+
+        $transformed = $allScholarships->map(function ($item) use ($studentGpa) {
+            $match = 94;
+            if ($studentGpa) {
+                if ($studentGpa >= $item->min_score) {
+                    $match = min(98, round(88 + (($studentGpa - $item->min_score) / max(1, 100 - $item->min_score)) * 10));
+                } else {
+                    $match = max(70, round(85 - (($item->min_score - $studentGpa) * 1.5)));
+                }
+            } elseif ($item->discount_percentage >= 100) {
+                $match = 96;
+            } elseif ($item->discount_percentage >= 75) {
+                $match = 94;
+            } else {
+                $match = 89;
+            }
+
+            $coverage = $item->discount_percentage >= 100 
+                ? 'تمويل كامل' 
+                : ($item->discount_percentage > 0 ? 'إعفاء ' . (int)$item->discount_percentage . '%' : 'تمويل جزئي');
+
+            return [
+                'id' => (string)$item->id,
+                'title' => $item->title,
+                'provider' => $item->provider ?: ($item->university?->name ?? 'NextStep AI'),
+                'country' => $item->country ?: ($item->is_external ? 'دولي' : 'فلسطين'),
+                'location' => $item->location ?: ($item->is_external ? 'جامعات معتمدة' : 'فلسطين'),
+                'category' => $item->is_external ? 'دولية' : 'محلية',
+                'degree' => $item->type ?: 'بكالوريوس',
+                'field' => $item->major?->title ?: 'جميع التخصصات',
+                'deadline' => $item->deadline ?: 'مفتوحة الآن',
+                'coverage' => $coverage,
+                'discount_percentage' => (float)$item->discount_percentage,
+                'match' => $match,
+                'status' => $item->is_active ? 'مفتوحة' : 'مغلقة',
+                'description' => $item->description ?: 'فرصة أكاديمية متميزة للطلبة المؤهلين.',
+                'benefits' => $item->benefits ?: ['إعفاء من الرسوم الدراسية', 'دعم أكاديمي مخصص'],
+                'eligibility' => $item->eligibility ?: [
+                    $item->min_score ? "معدل لا يقل عن {$item->min_score}%" : 'استيفاء شروط القبول',
+                    'الانتظام بالدراسة والحفاظ على المعدل المطلوب'
+                ],
+                'documents' => $item->documents ?: [
+                    'كشف علامات وشهادة مصدقة',
+                    'صورة عن الهوية الشخصية'
+                ],
+                'steps' => $item->steps ?: [
+                    'تجهيز المستندات والبيانات',
+                    'تقديم الطلب الرسمي',
+                    'التدقيق والفرز',
+                    'إعلان النتائج النهائية'
+                ],
+                'applyUrl' => $item->apply_url ?: route('register'),
+            ];
+        });
+
         $internalScholarships = $allScholarships->where('is_external', false);
         $externalScholarships = $allScholarships->where('is_external', true);
+        $scholarshipsJson = $transformed->values()->all();
+
+        $user = auth()->user() 
+            ?? \App\Models\User::where('role', 'student')->with('profile.currentMajor', 'profile.highSchoolBranch')->first()
+            ?? \App\Models\User::with('profile.currentMajor', 'profile.highSchoolBranch')->first();
+        
+        $profile = $user?->profile;
+
+        $studentName = $user?->name ?? 'أحمد محمد';
+        $studentMajor = $profile?->currentMajor?->title 
+            ?? ($profile?->highSchoolBranch?->name ? 'طالب ' . $profile->highSchoolBranch->name : 'علوم الحاسوب');
+
+        $avatarUrl = null;
+        if ($profile && $profile->avatar_path) {
+            $avatarUrl = str_starts_with($profile->avatar_path, 'http') 
+                ? $profile->avatar_path 
+                : asset('storage/' . $profile->avatar_path);
+        } else {
+            $avatarUrl = asset('assets/picture/ahmed.jpeg');
+        }
 
         return view('pages.scholarships', compact(
+            'allScholarships',
             'internalScholarships',
-            'externalScholarships'
+            'externalScholarships',
+            'scholarshipsJson',
+            'studentName',
+            'studentMajor',
+            'avatarUrl',
+            'user'
         ));
     }
 
@@ -59,27 +144,33 @@ class ScholarshipController extends Controller
     {
         $scholarship->load(['university', 'major', 'faculty', 'deanship']);
 
-        if (request()->wantsJson() || request()->ajax()) {
-            return response()->json([
-                'id' => $scholarship->id,
-                'title' => $scholarship->title,
-                'institution' => $scholarship->university?->name ?? 'منحة دولية',
-                'logo' => $scholarship->university?->logo ?? $scholarship->cover_image,
-                'level' => $scholarship->type,
-                'funding' => $scholarship->discount_percentage >= 100 
-                    ? '100% تغطية للرسوم' 
-                    : ($scholarship->discount_percentage > 0 ? "خصم {$scholarship->discount_percentage}%" : 'تمويل جزئي'),
-                'meta' => ($scholarship->university?->name ? $scholarship->university->name . ' • ' : '') . 
-                          ($scholarship->major?->title ?? $scholarship->type),
-                'min_score' => $scholarship->min_score,
-                'max_score' => $scholarship->max_score,
-                'note' => $scholarship->description ?? 'منحة للطلاب المتفوقين والراغبين في متابعة مسيرتهم الأكاديمية.',
-                'apply_url' => $scholarship->apply_url ?: route('register'),
-                'deadline' => $scholarship->deadline,
-                'is_external' => $scholarship->is_external,
-            ]);
-        }
-
-        return redirect()->route('scholarships.index');
+        return response()->json([
+            'id' => (string)$scholarship->id,
+            'title' => $scholarship->title,
+            'provider' => $scholarship->provider ?: ($scholarship->university?->name ?? 'منحة دراسية معتمدة'),
+            'institution' => $scholarship->university?->name ?? $scholarship->provider ?? 'منحة دراسية معتمدة',
+            'logo' => $scholarship->university?->logo ?? $scholarship->cover_image,
+            'country' => $scholarship->country,
+            'location' => $scholarship->location,
+            'level' => $scholarship->type,
+            'degree' => $scholarship->type,
+            'coverage' => $scholarship->discount_percentage >= 100 ? 'تمويل كامل' : 'إعفاء ' . (int)$scholarship->discount_percentage . '%',
+            'funding' => $scholarship->discount_percentage >= 100 
+                ? '100% تغطية للرسوم' 
+                : ($scholarship->discount_percentage > 0 ? "خصم {$scholarship->discount_percentage}%" : 'تمويل جزئي'),
+            'meta' => ($scholarship->university?->name ? $scholarship->university->name . ' • ' : '') . 
+                      ($scholarship->major?->title ?? $scholarship->type),
+            'min_score' => $scholarship->min_score,
+            'max_score' => $scholarship->max_score,
+            'benefits' => $scholarship->benefits ?: [],
+            'eligibility' => $scholarship->eligibility ?: [],
+            'documents' => $scholarship->documents ?: [],
+            'steps' => $scholarship->steps ?: [],
+            'note' => $scholarship->description ?? 'منحة للطلاب المتفوقين والراغبين في متابعة مسيرتهم الأكاديمية.',
+            'description' => $scholarship->description,
+            'applyUrl' => $scholarship->apply_url ?: route('register'),
+            'deadline' => $scholarship->deadline,
+            'is_external' => $scholarship->is_external,
+        ]);
     }
 }

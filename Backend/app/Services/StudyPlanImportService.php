@@ -435,7 +435,7 @@ class StudyPlanImportService
             // جعل الخطة الجديدة هي الحالية
             StudyPlan::where('major_id', $studyPlan->major_id)
                 ->where('id', '!=', $studyPlan->id)
-                ->update(['is_current' => false]);
+                ->update(['is_current' => 'false']);
 
             // في حالة إعادة التأكيد نحذف المقررات السابقة
             $studyPlan->studyPlanCourses()->delete();
@@ -480,6 +480,18 @@ class StudyPlanImportService
 
             $raw['data']['years'] = $normalizedYears;
 
+<<<<<<< HEAD
+            $updateData = [
+                'status'              => 'confirmed',
+                'is_current'          => 'true',
+                'total_credit_hours'  => $totalCalculatedHours,
+                'confirmed_by'        => $confirmedBy->id,
+                'confirmed_at'        => now(),
+                'raw_extracted_data'  => $raw,
+            ];
+
+            $studyPlan->update($updateData);
+=======
             $studyPlan->update([
                 'status' => 'confirmed',
                 'is_current' => true,
@@ -488,6 +500,7 @@ class StudyPlanImportService
                 'confirmed_at' => now(),
                 'raw_extracted_data' => $raw,
             ]);
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
         });
 
         Log::info('StudyPlan: saving completed', [

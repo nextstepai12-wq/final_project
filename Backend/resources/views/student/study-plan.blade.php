@@ -1,6 +1,122 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<<<<<<< HEAD
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخطة الدراسية — NextStep AI</title>
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('css/header.css') }}">
+<link rel="stylesheet" href="{{ asset('css/header-dashboard-account.css') }}">
+<link rel="stylesheet" href="{{ asset('css/student-profile.css') }}">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}">
+<link rel="stylesheet" href="{{ asset('css/home.css') }}">
+<link rel="stylesheet" href="{{ asset('css/favorites.css') }}">
+<link rel="stylesheet" href="{{ asset('css/studentdashboard.css') }}">
+<link rel="stylesheet" href="{{ asset('css/sidebar-student.css') }}">
+<link rel="stylesheet" href="{{ asset('css/study-plan.css') }}?v={{ time() }}">
+<style>
+  .btn-action {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .btn-action:hover {
+    background: rgba(0,0,0,0.05);
+  }
+  /* بادج اسم التخصص */
+  .major-name-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(46,143,230,0.10), rgba(53,208,255,0.10));
+    border: 1.5px solid rgba(46,143,230,0.25);
+    color: var(--navy, #0E2A4A);
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .major-name-badge svg {
+    color: var(--sky, #2E8FE6);
+    flex-shrink: 0;
+  }
+  .major-name-badge strong {
+    color: var(--sky, #2E8FE6);
+    font-weight: 800;
+  }
+  /* تنسيقات السنوات والفصول */
+  .year-item {
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .year-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .year-header:hover {
+    background: var(--light, #F7FAFD);
+  }
+  .semesters-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 36px;
+    margin-top: 6px;
+  }
+  .semester-btn {
+    background: var(--light, #F7FAFD);
+    border: 1px solid var(--border, #E4ECF4);
+    color: var(--navy, #0E2A4A);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .semester-btn:hover, .semester-btn.active {
+    background: var(--sky, #2E8FE6);
+    color: #fff;
+    border-color: var(--sky, #2E8FE6);
+  }
+  /* إصلاح تخطيط plan-layout ليبقى السايدبار جانب الجدول */
+  .plan-layout {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .plan-table-wrap {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .semesters-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .progress-track {
+    flex: 0 0 200px !important;
+    order: 0 !important;
+  }
+</style>
+</head>
+<body>
+
+@include('partials.navbar')
+=======
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -42,6 +158,7 @@
 
   <!-- ================= 1. الهيدر الموحد لمنظومة NextStep AI ================= -->
   <script src="{{ asset('js/header-dashboard.js') }}"></script>
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
 
 @php
   $user = $user ?? Auth::user();

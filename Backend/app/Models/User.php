@@ -65,6 +65,13 @@ class User extends Authenticatable
         return $this->belongsTo(Center::class);
     }
 
+<<<<<<< HEAD
+    public function skills()
+    {
+        return $this->belongsToMany(Skill::class, 'student_skills');
+    }
+}
+=======
 
 public function organizationMemberships(): HasMany
 {
@@ -97,3 +104,4 @@ public function hasPermission(string $permission): bool
 }
 
 }
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0

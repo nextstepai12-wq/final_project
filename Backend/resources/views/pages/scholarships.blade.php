@@ -1,389 +1,562 @@
 @extends('layouts.app')
-
-@section('title', 'المنح الدراسية - NextStep AI')
+@section('title', '????? ???????? � NextStep AI')
 
 @section('css')
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="{{ asset('css/header-dashboard-account.css') }}">
-<link rel="stylesheet" href="{{ asset('css/student-profile.css') }}">
-<link rel="stylesheet" href="{{ asset('css/home.css') }}">
-<link rel="stylesheet" href="{{ asset('css/favorites.css') }}">
-<link rel="stylesheet" href="{{ asset('css/scholarships.css') }}">
-<style>
-  .app-page { background-color: var(--surface); }
-  .modal-open { overflow: hidden; }
-</style>
+    <link rel="stylesheet" href="{{ asset('css/scholarships.css') }}" />
 @endsection
 
 @section('content')
-<!-- TOP APP BAR (Shared Component) - Navbar is already included via layout -->
-
-<div class="nav-container pt-16">
-    <a href="{{ auth()->check() ? route('student.dashboard') : route('home') }}" class="back-btn" aria-label="الرجوع">
-         <span class="arrow">&#10095;</span>
-    </a>
-    <span class="back-text">الرجوع</span>
-</div>
-
-<div class="dashboard-layout">
-    <!-- MAIN CONTENT AREA -->
-    <main class="w-full max-w-7xl mx-auto px-4 md:px-8 mb-24">
-        <!-- Page Header & Tabs -->
-        <div class="scholarships">
-            <div class="flex items-center mb-6">
-                <h1 class="font-headline-md text-headline-md text-primary-container">المنح الدراسية</h1>
-            </div>
-            <!-- TABS -->
-            <div class="flex bg-surface-container-low p-1 rounded-lg mb-6 max-w-md mx-auto md:mx-0 scholarship-tabs" role="tablist" aria-label="نوع المنح">
-                <button aria-controls="content-internal" aria-selected="true" class="flex-1 py-2 px-4 rounded-md text-center font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest text-primary-container shadow-sm border border-outline-variant is-active" id="tab-internal" onclick="switchTab('internal')" role="tab" type="button">
-                    منح الجامعات
-                </button>
-                <button aria-controls="content-external" aria-selected="false" class="flex-1 py-2 px-4 rounded-md text-center font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-primary-container" id="tab-external" onclick="switchTab('external')" role="tab" type="button">
-                    منح خارجية
-                </button>
-            </div>
+<div class="shell" style="margin-top: 80px;">
+      <div class="portal-subnav-wrap">
+        <div class="portal-subnav-title">
+          <h2>بوابة المنح الدراسية</h2>
+          <span class="badge status-open">NextStep Scholarships</span>
         </div>
 
-        <!-- FILTERS -->
-        <div class="flex overflow-x-auto no-scrollbar gap-3 mb-8 pb-2 scholarship-filters" aria-label="تصفية المنح">
-            <button class="filter-chip is-active whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md bg-primary-container text-surface-container-lowest border border-primary-container" data-filter="all" type="button">الكل</button>
-            <button class="filter-chip whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-secondary-container hover:text-primary-container transition-colors" data-filter="بكالوريوس" type="button">بكالوريوس</button>
-            <button class="filter-chip whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-secondary-container hover:text-primary-container transition-colors" data-filter="ماجستير" type="button">ماجستير</button>
-            <!-- <button class="filter-chip whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-secondary-container hover:text-primary-container transition-colors flex items-center gap-1" data-filter="saudi" type="button">
-                <span class="material-symbols-outlined text-[18px]">location_on</span>
-                المملكة العربية السعودية
-            </button> -->
-            <button class="filter-chip whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-secondary-container hover:text-primary-container transition-colors flex items-center gap-1" data-filter="all" type="button">
-                <span class="material-symbols-outlined text-[18px]">tune</span>
-                المزيد
+        <nav class="portal-subnav">
+          <a class="portal-nav-link active" href="#home" data-nav="home">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>الرئيسية</span>
+          </a>
+          <a class="portal-nav-link" href="#domestic" data-nav="domestic">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+            <span>المنح المحلية</span>
+          </a>
+          <a class="portal-nav-link" href="#international" data-nav="international">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg>
+            <span>المنح الدولية</span>
+          </a>
+          <a class="portal-nav-link" href="#saved" data-nav="saved">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3-6 3z"/></svg>
+            <span>طلباتي المحفوظة</span>
+            <span class="portal-nav-count" id="header-saved-count">0</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- ================= MAIN CONTENT ================= -->
+      <main>
+        <!-- ================= VIEW 1: HOME ================= -->
+        <div id="view-home" class="page page-view active">
+          <!-- Hero Section -->
+          <section class="hero dot-pattern-bg">
+            <div class="hero-copy">
+              <span class="eyebrow">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.2 4.8L6 9l4.8 1.2L12 15l1.2-4.8L18 9l-4.8-1.2z"/><path d="m19 15-.6 2.4L16 18l2.4.6L19 21l.6-2.4L22 18l-2.4-.6z"/></svg>
+                فرص مناسبة لك، في مكان واحد
+              </span>
+              <h1>خطوتك القادمة تبدأ<br><span class="text-gradient">بفرصة تستحقها</span></h1>
+              <p>اكتشف المنح التي تناسب رحلتك الأكاديمية، واحفظ تفاصيلها، وتابع طلبك خطوة بخطوة — بدون أن تضيع منك الصورة الكبيرة.</p>
+              
+              <div class="button-row">
+                <a class="button button-primary" href="#domestic" data-route="domestic">
+                  استكشف المنح
+                  <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </a>
+                <a class="button button-secondary" href="#international" data-route="international">
+                  الفرص الدولية
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg>
+                </a>
+              </div>
+            </div>
+            
+           
+          </section>
+
+          <!-- 4 Brand Pillars (ركائز الهوية البصرية الأربعة من دليل الهوية) -->
+          <section class="brand-pillars">
+            <div class="pillar-card">
+              <div class="pillar-icon smart">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+              </div>
+              <div class="pillar-text">
+                <h3>ذكي</h3>
+                <p>خوارزميات توفيق دقيقة للمنح بناءً على مسارك</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon trusted">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div class="pillar-text">
+                <h3>موثوق</h3>
+                <p>فرص رسمية ومعتمدة للجامعات المحلية والعالمية</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon inspiring">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg>
+              </div>
+              <div class="pillar-text">
+                <h3>ملهم</h3>
+                <p>دعم مسارك الأكاديمي والمهني نحو طموحك</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon futuristic">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
+              <div class="pillar-text">
+                <h3>مستقبلي</h3>
+                <p>ربط التخصصات والمنح بمتطلبات سوق العمل القادم</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Gateways Section -->
+          <section class="gateway-grid">
+            <a class="gateway" href="#domestic" data-route="domestic">
+              <div class="gateway-content">
+                <div>
+                  <span class="badge status-open">محدّثة باستمرار</span>
+                  <h2>منح داخل فلسطين</h2>
+                  <p>إعفاءات ومساعدات للطلبة في الجامعات الفلسطينية، مصممة لتقريب خطوتك التالية.</p>
+                </div>
+                <span class="gateway-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+                </span>
+              </div>
+              <span class="gateway-link">
+                استكشف المنح المحلية
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </span>
+            </a>
+
+            <a class="gateway international" href="#international" data-route="international">
+              <div class="gateway-content">
+                <div>
+                  <span class="badge">تمويل دولي</span>
+                  <h2>منح خارج فلسطين</h2>
+                  <p>فرص عالمية موثوقة للدراسة في أرقى الجامعات، مع إرشادات واضحة لكل خطوة.</p>
+                </div>
+                <span class="gateway-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg>
+                </span>
+              </div>
+              <span class="gateway-link">
+                استكشف المنح الدولية
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </span>
+            </a>
+          </section>
+
+          <!-- AI Guide Spotlight (البطاقة الرسمية من الهوية البصرية) -->
+          <section class="ai-guide-banner surface">
+            <div class="ai-guide-content">
+              <div class="ai-guide-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:32px;height:32px">
+                  <rect x="3" y="11" width="18" height="10" rx="3"/>
+                  <circle cx="12" cy="5" r="2"/>
+                  <path d="M12 7v4"/>
+                  <circle cx="8" cy="15" r="1" fill="currentColor"/>
+                  <circle cx="16" cy="15" r="1" fill="currentColor"/>
+                  <path d="M9 18h6"/>
+                </svg>
+              </div>
+              <div class="ai-guide-text">
+                <span class="ai-badge">
+                  <svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M13 2L3 14h7v8l10-12h-7z"/></svg>
+                  بواسطة الذكاء الاصطناعي
+                </span>
+                <h2>إرشاد ذكي وتوجيه مخصص</h2>
+                <p>احصل على إجابات دقيقة وتوصيات لمنحتك الأنسب من البوت الذكي المبني على تقنيات الذكاء الاصطناعي لمساعدتك في كل خطوة.</p>
+              </div>
+            </div>
+            <button class="button button-primary" type="button" id="btn-open-ai-advisor">
+              ابدأ الإرشاد الذكي
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             </button>
-        </div>
+          </section>
 
-        <!-- CONTENT: Internal Scholarships (Active) -->
-        <div aria-labelledby="tab-internal" class="tab-content active" id="content-internal" role="tabpanel">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                @forelse($internalScholarships as $scholarship)
-                <div class="scholarship-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 card-hover-shadow transition-all duration-300 flex flex-col relative overflow-hidden group" data-scholarship-id="{{ $scholarship->id }}" data-level="{{ $scholarship->type }}" data-country="{{ $scholarship->country ?? 'saudi' }}">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-secondary-container opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="w-16 h-16 rounded-lg border border-outline-variant p-1 bg-surface-container-lowest shrink-0 flex items-center justify-center bg-surface-container">
-                            @if($scholarship->university && $scholarship->university->logo)
-                                <img alt="University Logo" class="w-full h-full object-contain rounded-md" src="{{ asset($scholarship->university->logo) }}"/>
-                            @elseif($scholarship->cover_image)
-                                <img alt="Scholarship Cover" class="w-full h-full object-contain rounded-md" src="{{ asset($scholarship->cover_image) }}"/>
-                            @else
-                                <span class="material-symbols-outlined text-primary-container text-[32px]">account_balance</span>
-                            @endif
-                        </div>
-                        @if($scholarship->discount_percentage >= 100)
-                        <span class="bg-[rgba(53,208,255,0.14)] text-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
-                            <span class="material-symbols-outlined text-[14px]">bolt</span>
-                            فرصة مميزة
-                        </span>
-                        @else
-                        <span class="bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-full font-label-sm text-label-sm">
-                            {{ $scholarship->type }}
-                        </span>
-                        @endif
-                    </div>
-                    <h3 class="font-headline-sm text-headline-sm text-primary-container mb-1">{{ $scholarship->title }}</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">{{ $scholarship->university?->name ?? 'جامعة معتمدة' }}</p>
-                    <div class="mt-auto space-y-3">
-                        <div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
-                            <span class="material-symbols-outlined text-[18px] text-primary-container">menu_book</span>
-                            <span>التخصص: {{ $scholarship->major?->title ?? $scholarship->type }}</span>
-                        </div>
-                        <div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
-                            <span class="material-symbols-outlined text-[18px] text-primary-container">payments</span>
-                            <span class="font-bold text-primary-container">
-                                @if($scholarship->discount_percentage >= 100)
-                                    100% تغطية للرسوم
-                                @elseif($scholarship->discount_percentage > 0)
-                                    {{ (int)$scholarship->discount_percentage }}% تغطية للرسوم
-                                @else
-                                    تمويل جزئي
-                                @endif
-                            </span>
-                        </div>
-                    </div>
-                    <button class="mt-5 w-full py-2.5 rounded-lg border border-primary-container text-primary-container font-label-md text-label-md hover:bg-primary-container hover:text-surface-container-lowest transition-colors" data-action="details" type="button">
-                        عرض التفاصيل
-                    </button>
+          <!-- Recommended Opportunities Section -->
+          <section>
+            <div class="section-heading">
+              <div>
+                <div class="heading-accent">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.2 4.8L6 9l4.8 1.2L12 15l1.2-4.8L18 9l-4.8-1.2z"/><path d="m19 15-.6 2.4L16 18l2.4.6L19 21l.6-2.4L22 18l-2.4-.6z"/></svg>
+                  اختيارات تناسبك
                 </div>
-                @empty
-                <div class="col-span-full text-center py-12 text-on-surface-variant">
-                    <span class="material-symbols-outlined text-5xl mb-2 text-outline">school</span>
-                    <p>لا توجد منح جامعية معروضة حالياً.</p>
-                </div>
-                @endforelse
+                <h2>فرص مقترحة لك</h2>
+              </div>
+              <a class="link-text" href="#domestic" data-route="domestic">
+                عرض الكل
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </a>
             </div>
-        </div>
-
-        <!-- CONTENT: External Scholarships (Hidden initially) -->
-        <div aria-labelledby="tab-external" class="tab-content" id="content-external" role="tabpanel">
-            <div class="flex flex-col gap-4">
-                @forelse($externalScholarships as $scholarship)
-                <div class="scholarship-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 card-hover-shadow transition-all duration-300 flex flex-col md:flex-row gap-4 items-start md:items-center" data-scholarship-id="{{ $scholarship->id }}" data-level="{{ $scholarship->type }}" data-country="{{ $scholarship->country }}" data-primary-action="apply">
-                    <div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant shrink-0 relative flex items-center justify-center bg-surface-container">
-                        @if($scholarship->cover_image)
-                            <img alt="{{ $scholarship->title }}" class="w-full h-full object-cover" src="{{ asset($scholarship->cover_image) }}"/>
-                        @elseif($scholarship->country === 'uk')
-                            <span class="material-symbols-outlined text-primary-container text-[24px]">public</span>
-                        @elseif($scholarship->country === 'usa')
-                            <span class="material-symbols-outlined text-primary-container text-[24px]">public</span>
-                        @else
-                            <span class="material-symbols-outlined text-primary-container text-[24px]">public</span>
-                        @endif
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <h3 class="font-headline-sm text-headline-sm text-primary-container">{{ $scholarship->title }}</h3>
-                            <span class="bg-[rgba(72,230,176,0.16)] text-[#0f9169] px-2 py-0.5 rounded text-[10px] font-bold tracking-wide border border-[rgba(72,230,176,0.5)]">
-                                @if($scholarship->discount_percentage >= 100)
-                                    ممولة بالكامل
-                                @else
-                                    تمويل جزئي
-                                @endif
-                            </span>
-                        </div>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant mb-2">
-                            {{ $scholarship->country === 'uk' ? 'المملكة المتحدة' : ($scholarship->country === 'usa' ? 'الولايات المتحدة الأمريكية' : ($scholarship->country === 'europe' ? 'أوروبا' : 'دولية')) }} • {{ $scholarship->type }}
-                        </p>
-                        <div class="flex items-center gap-4 text-on-surface-variant font-body-sm text-[13px]">
-                            <div class="flex items-center gap-1">
-                                <span class="material-symbols-outlined text-[16px]">calendar_today</span>
-                                ينتهي التقديم: {{ $scholarship->deadline ?? 'طوال العام' }}
-                            </div>
-                        </div>
-                    </div>
-                    <button class="w-full md:w-auto mt-2 md:mt-0 px-6 py-2 rounded-lg bg-primary-container text-surface-container-lowest font-label-md text-label-md hover:opacity-90 transition-opacity whitespace-nowrap" data-action="details" data-primary-action="apply" type="button">
-                        التقديم الآن
-                    </button>
-                </div>
-                @empty
-                <div class="text-center py-12 text-on-surface-variant">
-                    <span class="material-symbols-outlined text-5xl mb-2 text-outline">public</span>
-                    <p>لا توجد منح خارجية معروضة حالياً.</p>
-                </div>
-                @endforelse
+            <div class="cards-grid" id="home-recommended-grid">
+              <!-- Rendered dynamically by JS with official Circular Match Gauges -->
             </div>
-        </div>
-    </main>
-</div>
+          </section>
 
-<!-- Scholarship details dialog -->
-<div class="scholarship-modal" id="scholarship-modal" aria-hidden="true">
-    <div class="scholarship-modal__backdrop" data-modal-close></div>
-    <section class="scholarship-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button class="scholarship-modal__close" type="button" aria-label="إغلاق التفاصيل" data-modal-close>
-            <span class="material-symbols-outlined">close</span>
-        </button>
-        <div class="scholarship-modal__eyebrow">
-            <span class="material-symbols-outlined">auto_awesome</span>
-            تفاصيل المنحة
+          <!-- Saved Preview Section -->
+          <section class="surface" style="margin-top:40px;padding:30px">
+            <div class="section-heading" style="margin:0 0 20px">
+              <div>
+                <div class="heading-accent">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>
+                  في طريقك إلى الهدف
+                </div>
+                <h2>طلباتك المحفوظة</h2>
+              </div>
+              <a class="link-text" href="#saved" data-route="saved">
+                إدارة كل الطلبات
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </a>
+            </div>
+            <div class="cards-grid three" id="home-saved-preview-grid">
+              <!-- Rendered dynamically by JS -->
+            </div>
+            <div class="empty-state is-hidden" id="home-saved-empty">
+              <p>لم تحفظ أي منحة بعد. ابدأ باستكشاف الفرص المقترحة.</p>
+            </div>
+          </section>
         </div>
-        <h2 id="modal-title"></h2>
-        <p class="scholarship-modal__institution" id="modal-institution"></p>
-        <div class="scholarship-modal__meta" id="modal-meta"></div>
-        <div class="scholarship-modal__info">
+
+        <!-- ================= VIEW 2: SCHOLARSHIPS LIST ================= -->
+        <div id="view-list" class="page page-view">
+          <!-- Banner -->
+          <section class="list-banner" id="list-banner">
+            <div class="list-banner-content">
+              <div>
+                <span class="badge status-open" id="list-badge">فرص داخل فلسطين</span>
+                <h1 id="list-title">المنح وإعفاءات الجامعات في فلسطين</h1>
+                <p id="list-desc">اكتشف فرص الدعم الأكاديمي والمالي الأقرب إليك، مع معلومات واضحة ومواعيد محدثة.</p>
+              </div>
+              <div class="count-box">
+                <span class="count-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="m8.5 13.2-1 8.3 4.5-2.5 4.5 2.5-1-8.3"/></svg>
+                </span>
+                <span>
+                  <strong class="mono" id="list-count">0</strong>
+                  <small>فرصة متاحة الآن</small>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Filter Box (حقول الإدخال طبقاً لدليل الهوية) -->
+          <section class="filter-box">
+            <div class="filter-row">
+              <label class="search-wrap">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                <input class="text-input" type="search" id="filter-query" placeholder="ابحث باسم المنحة، الجهة أو الدولة..." autocomplete="off">
+              </label>
+              <label class="select-wrap">
+                <select class="select" id="filter-field">
+                  <option value="الكل">كل التخصصات</option>
+                  <option value="جميع التخصصات">جميع التخصصات</option>
+                  <option value="تخصصات متنوعة">تخصصات متنوعة</option>
+                  <option value="الهندسة والعلوم والآداب">الهندسة والعلوم والآداب</option>
+                  <option value="جميع التخصصات عدا الطب">جميع التخصصات عدا الطب</option>
+                  <option value="التخصصات العلمية والإنسانية">التخصصات العلمية والإنسانية</option>
+                </select>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </label>
+              <label class="select-wrap">
+                <select class="select" id="filter-coverage">
+                  <option value="الكل">كل أنواع التغطية</option>
+                  <option value="تمويل كامل">تمويل كامل</option>
+                  <option value="إعفاء من الرسوم">إعفاء من الرسوم</option>
+                  <option value="إعفاء جزئي">إعفاء جزئي</option>
+                  <option value="دعم جزئي">دعم جزئي</option>
+                  <option value="دعم مالي">دعم مالي</option>
+                </select>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </label>
+            </div>
+            <div class="filter-meta">
+              <span>عرض <b id="filtered-count">0</b> منحة مطابقة</span>
+              <span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4.1 1.7c-1.2 1.1-1.8 1.3-1.8 3M12 17h.01"/></svg>
+                يتم تحديث الفرص دورياً بالتوافق مع متطلبات القبول
+              </span>
+            </div>
+          </section>
+
+          <!-- Section Heading -->
+          <div class="section-heading">
             <div>
-                <span class="material-symbols-outlined">school</span>
-                <span id="modal-level"></span>
+              <h2>الفرص المتاحة للتقديم</h2>
+              <p>معلومات مرتبة لتتخذ قرارك بثقة ووضوح</p>
             </div>
+          </div>
+
+          <!-- List Cards Grid (Rendered dynamically by JS) -->
+          <div class="cards-grid three" id="scholarships-list-grid"></div>
+
+          <!-- Empty Search State -->
+          <div class="empty-state is-hidden" id="list-empty-state">
+            <span class="empty-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            </span>
+            <h3>لم نعثر على منحة مطابقة للبحث</h3>
+            <p>جرّب استخدام كلمات بحث عامة أو تغيير خيارات التصفية.</p>
+            <button class="button button-primary" type="button" id="btn-reset-filters">إعادة ضبط الفلاتر</button>
+          </div>
+        </div>
+
+        <!-- ================= VIEW 3: SCHOLARSHIP DETAIL ================= -->
+        <div id="view-detail" class="page page-view">
+          <a class="breadcrumb" href="#domestic" id="detail-back-link">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            العودة إلى قائمة المنح
+          </a>
+
+          <div class="detail-layout">
             <div>
-                <span class="material-symbols-outlined">payments</span>
-                <span id="modal-funding"></span>
+              <!-- Detail Card -->
+              <section class="surface detail-card">
+                <div class="detail-head">
+                  <div class="detail-title-wrap">
+                    <span class="detail-icon">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg>
+                    </span>
+                    <div>
+                      <div class="badges" id="detail-badges">
+                        <span class="badge" id="detail-badge-cat">دولية</span>
+                        <span class="badge status-open" id="detail-badge-status">مفتوحة</span>
+                        <span id="detail-match-container"></span>
+                      </div>
+                      <h1 id="detail-title">عنوان المنحة</h1>
+                      <p id="detail-provider-location">الجهة المانحة · الموقع</p>
+                    </div>
+                  </div>
+                  <button class="save-detail" type="button" id="detail-save-btn" data-save="">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3-6 3z"/></svg>
+                    <span id="detail-save-text">حفظ المنحة</span>
+                  </button>
+                </div>
+
+                <p class="detail-description" id="detail-description">تفاصيل المنحة وصف كامل...</p>
+
+                <div class="stats-grid">
+                  <div class="stat">
+                    <span class="stat-icon blue">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>
+                    </span>
+                    <span>
+                      <small>آخر موعد للتقديم</small>
+                      <strong id="detail-deadline">20 فبراير 2025</strong>
+                    </span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-icon teal">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="m8.5 13.2-1 8.3 4.5-2.5 4.5 2.5-1-8.3"/></svg>
+                    </span>
+                    <span>
+                      <small>نسبة التوافق الذكي</small>
+                      <strong id="detail-match-percent">96%</strong>
+                    </span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-icon navy">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7h8"/></svg>
+                    </span>
+                    <span>
+                      <small>الدرجة العلمية</small>
+                      <strong id="detail-degree">بكالوريوس</strong>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="tag-row" id="detail-tags">
+                  <!-- Tags populated by JS -->
+                </div>
+              </section>
+
+              <!-- Tracker Section -->
+             
+
+              <!-- Info Grid: Benefits & Eligibility -->
+              <div class="info-grid">
+                <section class="surface info-box">
+                  <div class="info-heading">
+                    <span class="info-icon">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.4-8.8 10.1-8.8 10.1S3.2 14 3.2 8.6A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.2Z"/></svg>
+                    </span>
+                    <h2>ماذا تغطي المنحة؟</h2>
+                  </div>
+                  <ul id="detail-benefits-list"></ul>
+                </section>
+
+                <section class="surface info-box blue">
+                  <div class="info-heading blue">
+                    <span class="info-icon">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+                    </span>
+                    <h2>شروط الأهلية</h2>
+                  </div>
+                  <ul id="detail-eligibility-list"></ul>
+                </section>
+              </div>
+
+              <!-- Documents Checklist Section -->
+              <section class="surface detail-section docs">
+                <div class="docs-head">
+                  <div>
+                    <h2>الوثائق المطلوبة</h2>
+                    <p>حضّر هذه الملفات قبل بدء الطلب</p>
+                  </div>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+                </div>
+                <div class="docs-list" id="detail-docs-list"></div>
+              </section>
             </div>
-        </div>
-        <p class="scholarship-modal__note" id="modal-note"></p>
-        <div class="scholarship-modal__footer">
-            <button class="modal-nav-button" id="modal-prev" type="button">
-                <span class="material-symbols-outlined">arrow_forward</span>
-                السابق
-            </button>
-            <button class="brand-primary-button" id="modal-primary-action" type="button">عرض خطوات التقديم</button>
-            <button class="modal-nav-button" id="modal-next" type="button">
-                التالي
-                <span class="material-symbols-outlined">arrow_back</span>
-            </button>
-        </div>
-    </section>
-</div>
 
-<!-- Floating widgets -->
-<div class="floating-widgets">
-  <a href="{{ route('pages.quiz') ?? '#' }}" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
-    <img src="{{ asset('assets/chatbot.jpeg') }}" alt="المرشد الذكي" class="ai-guide-avatar">
-    <span class="tooltip">المرشد الذكي</span>
-  </a>
+            <!-- Detail Sidebar -->
+            <aside class="sidebar">
+              <section class="apply-card">
+                <div class="apply-top">
+                  <span>ابدأ الآن</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+                </div>
+                <h2>جاهز لاتخاذ خطوتك التالية؟</h2>
+                <p>انتقل إلى صفحة الجهة الرسمية وابدأ طلبك بكل ثقة ووضوح.</p>
+                <a class="button button-primary" id="detail-apply-link" href="#" target="_blank" rel="noopener noreferrer">
+                  الانتقال إلى التقديم
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+                </a>
+                <div class="external-note">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4.1 1.7c-1.2 1.1-1.8 1.3-1.8 3M12 17h.01"/></svg>
+                  ستفتح صفحة خارجية آمنة
+                </div>
+              </section>
 
-  <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-    </svg>
-    <span class="tooltip">تواصل عبر واتساب</span>
-  </a>
-</div>
+              <section class="surface reminder">
+                <div class="reminder-head">
+                  <span class="reminder-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>
+                  </span>
+                  تذكير بالموعد
+                </div>
+                <p>الموعد النهائي للتقديم هو <b id="detail-reminder-deadline">20 فبراير 2025</b>. احفظ المنحة ليبقى الموعد أمامك.</p>
+                <button type="button" id="detail-reminder-btn" data-save="">حفظ وتفعيل التذكير</button>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ================= VIEW 4: SAVED SCHOLARSHIPS ================= -->
+        <div id="view-saved" class="page page-view">
+          <div class="page-intro">
+            <div>
+              <span class="eyebrow">مساحتك الشخصية</span>
+              <h1>المنح المحفوظة وطلباتك</h1>
+              <p>كل فرصة لفتت انتباهك، مع آخر خطوة وصلت إليها لتواصل بسهولة.</p>
+            </div>
+            <span class="saved-pill">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3-6 3z"/></svg>
+              <span id="saved-pill-count">0 محفوظة</span>
+            </span>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-row">
+            <div class="stat">
+              <span class="stat-icon blue">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3-6 3z"/></svg>
+              </span>
+              <span>
+                <small>المنح المحفوظة</small>
+                <strong id="stats-saved-count">0</strong>
+              </span>
+            </div>
+            <div class="stat">
+              <span class="stat-icon teal">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>
+              </span>
+              <span>
+                <small>طلبات قيد المتابعة</small>
+                <strong id="stats-active-count">0</strong>
+              </span>
+            </div>
+            <div class="stat">
+              <span class="stat-icon navy">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              </span>
+              <span>
+                <small>طلبات مكتملة</small>
+                <strong id="stats-completed-count">0</strong>
+              </span>
+            </div>
+          </div>
+
+          <!-- Saved Grid (Rendered dynamically by JS) -->
+          <div class="saved-grid" id="saved-cards-grid"></div>
+
+          <!-- Saved Empty State -->
+          <div class="empty-state is-hidden" id="saved-empty-state">
+            <span class="empty-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3-6 3z"/></svg>
+            </span>
+            <h3>لم تحفظ أي منحة بعد</h3>
+            <p>احفظ الفرص التي تهمك لتظهر هنا وتتابعها بسهولة.</p>
+            <a class="button button-primary" href="#domestic" data-route="domestic">استكشف الفرص الآن</a>
+          </div>
+        </div>
+      </main>
+
+      <!-- ================= FLOATING AI ADVISOR (المرشد الذكي) ================= -->
+      
+
+      <!-- AI Advisor Drawer Modal -->
+      <div class="ai-advisor-drawer" id="ai-advisor-drawer">
+        <div class="drawer-head">
+          <div class="drawer-title-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;color:var(--cyan)">
+              <rect x="3" y="11" width="18" height="10" rx="3"/>
+              <circle cx="12" cy="5" r="2"/>
+              <path d="M12 7v4"/>
+              <circle cx="8" cy="15" r="1" fill="currentColor"/>
+              <circle cx="16" cy="15" r="1" fill="currentColor"/>
+              <path d="M9 18h6"/>
+            </svg>
+            <div>
+              <h4>المرشد الذكي</h4>
+              <p>NextStep AI Assistant</p>
+            </div>
+          </div>
+          <button class="drawer-close" type="button" id="btn-close-ai-drawer" aria-label="إغلاق">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <div class="chat-bubble-ai">
+            مرحباً بك! أنا <b>المرشد الأكاديمي الذكي</b> في NextStep AI. أستطيع مساعدتك في اختيار المنحة الأنسب لمعدلك وتخصصك ومتابعة متطلبات القبول بدقة.
+          </div>
+
+          <div class="quick-prompts">
+            <p style="font-size:11px;color:var(--gray);font-weight:700">أسئلة شائعة وسريعة:</p>
+            <button class="prompt-chip" type="button" data-prompt="ما هي شروط القبول في المنحة التركية 2025؟">
+              ما هي شروط القبول في المنحة التركية 2025؟
+            </button>
+            <button class="prompt-chip" type="button" data-prompt="أبحث عن منحة ممولة بالكامل لتخصص الهندسة">
+              أبحث عن منحة ممولة بالكامل لتخصص الهندسة
+            </button>
+            <button class="prompt-chip" type="button" data-prompt="ما هي مواعيد إعفاءات الجامعات في فلسطين؟">
+              ما هي مواعيد إعفاءات الجامعات في فلسطين؟
+            </button>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <a class="button button-primary" href="../chatbot.html">
+            محادثة كاملة مع المرشد الذكي
+            <svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
 @endsection
 
 @section('scripts')
 <script>
-const scholarshipDetails = {
-    @foreach($internalScholarships->concat($externalScholarships) as $s)
-    "{{ $s->id }}": {
-        title: @json($s->title),
-        institution: @json($s->university?->name ?? 'منحة دراسية معتمدة'),
-        level: @json($s->type),
-        funding: @json($s->discount_percentage >= 100 ? '100% تغطية للرسوم' : ($s->discount_percentage > 0 ? "خصم " . (int)$s->discount_percentage . "%" : 'تمويل جزئي')),
-        meta: @json(($s->university?->name ? $s->university->name . ' • ' : '') . ($s->major?->title ?? $s->type)),
-        note: @json($s->description ?: 'منحة تعليمية مميزة مقدمة للطلاب المؤهلين لاستكمال دراستهم الجامعية.'),
-        applyUrl: @json($s->apply_url ?: route('register'))
-    },
-    @endforeach
-};
-
-const modal = document.getElementById('scholarship-modal');
-const modalTitle = document.getElementById('modal-title');
-const modalInstitution = document.getElementById('modal-institution');
-const modalMeta = document.getElementById('modal-meta');
-const modalLevel = document.getElementById('modal-level');
-const modalFunding = document.getElementById('modal-funding');
-const modalNote = document.getElementById('modal-note');
-const visibleCards = () => [...document.querySelectorAll('.tab-content.active .scholarship-card:not(.is-filtered)')];
-let currentCardIndex = 0;
-let lastFocusedElement = null;
-
-function switchTab(tabId) {
-    document.querySelectorAll('[role="tab"]').forEach((tab) => {
-        const isActive = tab.id === 'tab-' + tabId;
-        tab.classList.toggle('is-active', isActive);
-        tab.classList.toggle('bg-surface-container-lowest', isActive);
-        tab.classList.toggle('text-primary-container', isActive);
-        tab.classList.toggle('shadow-sm', isActive);
-        tab.classList.toggle('border', isActive);
-        tab.classList.toggle('border-outline-variant', isActive);
-        
-        tab.classList.toggle('text-on-surface-variant', !isActive);
-        
-        tab.setAttribute('aria-selected', String(isActive));
-    });
-    document.querySelectorAll('.tab-content').forEach((content) => {
-        content.classList.toggle('active', content.id === 'content-' + tabId);
-    });
-    applyFilter(document.querySelector('.filter-chip.is-active')?.dataset.filter || 'all');
-}
-
-function openScholarship(card, index = 0) {
-    const id = card.dataset.scholarshipId;
-    const detail = scholarshipDetails[id];
-    if (!detail) return;
-    currentCardIndex = index;
-    lastFocusedElement = document.activeElement;
-    modalTitle.textContent = detail.title || 'تفاصيل المنحة';
-    modalInstitution.textContent = detail.institution || '';
-    modalMeta.textContent = detail.meta || '';
-    modalLevel.textContent = detail.level || '';
-    modalFunding.textContent = detail.funding || '';
-    modalNote.textContent = detail.note || '';
-    
-    document.getElementById('modal-primary-action').textContent =
-        card.dataset.primaryAction === 'apply' ? 'متابعة التقديم' : 'عرض خطوات التقديم';
-        
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    updateModalNavigation();
-    document.body.classList.add('modal-open');
-    document.querySelector('.scholarship-modal__close')?.focus();
-}
-
-function updateModalNavigation() {
-    const cards = visibleCards();
-    document.getElementById('modal-prev').disabled = cards.length < 2;
-    document.getElementById('modal-next').disabled = cards.length < 2;
-    document.getElementById('modal-prev').setAttribute('aria-label', cards.length > 1 ? 'الانتقال إلى المنحة السابقة' : 'لا توجد منح سابقة');
-    document.getElementById('modal-next').setAttribute('aria-label', cards.length > 1 ? 'الانتقال إلى المنحة التالية' : 'لا توجد منح تالية');
-}
-
-function moveScholarship(direction) {
-    const cards = visibleCards();
-    if (cards.length < 2) return;
-    currentCardIndex = (currentCardIndex + direction + cards.length) % cards.length;
-    openScholarship(cards[currentCardIndex], currentCardIndex);
-}
-
-function closeScholarshipModal() {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
-    lastFocusedElement?.focus();
-}
-
-function applyFilter(filter) {
-    document.querySelectorAll('.filter-chip').forEach((chip) => {
-        const isActive = chip.dataset.filter === filter;
-        chip.classList.toggle('is-active', isActive);
-        chip.classList.toggle('bg-primary-container', isActive);
-        chip.classList.toggle('text-surface-container-lowest', isActive);
-        chip.classList.toggle('border-primary-container', isActive);
-        
-        chip.classList.toggle('bg-surface-container-lowest', !isActive);
-        chip.classList.toggle('text-on-surface-variant', !isActive);
-        chip.classList.toggle('border-outline-variant', !isActive);
-        
-        chip.setAttribute('aria-pressed', String(isActive));
-    });
-    document.querySelectorAll('.scholarship-card').forEach((card) => {
-        const level = card.dataset.level || '';
-        const country = card.dataset.country || '';
-        const matches = filter === 'all' || level.includes(filter) || country === filter;
-        card.classList.toggle('is-filtered', !matches);
-    });
-}
-
-document.querySelectorAll('[role="tab"]').forEach((tab) => {
-    tab.setAttribute('aria-selected', tab.classList.contains('is-active') ? 'true' : 'false');
-});
-
-document.querySelectorAll('[data-action="details"]').forEach((button) => {
-    button.addEventListener('click', () => {
-        const card = button.closest('.scholarship-card');
-        openScholarship(card, visibleCards().indexOf(card));
-    });
-});
-
-document.querySelectorAll('.filter-chip').forEach((chip) => {
-    chip.addEventListener('click', () => applyFilter(chip.dataset.filter));
-});
-
-document.getElementById('modal-prev').addEventListener('click', () => moveScholarship(-1));
-document.getElementById('modal-next').addEventListener('click', () => moveScholarship(1));
-document.querySelectorAll('[data-modal-close]').forEach((element) => {
-    element.addEventListener('click', closeScholarshipModal);
-});
-document.addEventListener('keydown', (event) => {
-    if (!modal.classList.contains('is-open')) return;
-    if (event.key === 'Escape') closeScholarshipModal();
-    if (event.key === 'ArrowLeft') moveScholarship(1);
-    if (event.key === 'ArrowRight') moveScholarship(-1);
-});
-
-// Click on primary button in modal
-const modalPrimaryBtn = document.getElementById('modal-primary-action');
-if (modalPrimaryBtn) {
-    modalPrimaryBtn.addEventListener('click', () => {
-        const cards = visibleCards();
-        const currentCard = cards[currentCardIndex];
-        const id = currentCard?.dataset?.scholarshipId;
-        const detail = id ? scholarshipDetails[id] : null;
-        const targetUrl = detail?.applyUrl || "{{ route('register') }}";
-        if (targetUrl.startsWith('http')) {
-            window.open(targetUrl, '_blank');
-        } else {
-            window.location.href = targetUrl;
-        }
-    });
-}
-
-applyFilter('all');
+    window.scholarshipsData = @json($scholarshipsJson ?? []);
 </script>
+<script src="{{ asset('js/scholarships.js') }}"></script>
 @endsection

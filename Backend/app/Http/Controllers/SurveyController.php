@@ -29,7 +29,7 @@ class SurveyController extends Controller
         $preferredDegree = $profile?->preferred_degree_type;
 
         // جلب جميع المجالات النشطة
-        $allInterests = \App\Models\AcademicInterest::where('is_active', true)->get();
+        $allInterests = \App\Models\AcademicInterest::where('is_active', \Illuminate\Support\Facades\DB::raw('true'))->get();
 
         // فلترة المجالات الأكاديمية المؤهلة لمعدل وفرع ونوع درجة الطالب عبر استعلام مجمع فائق السرعة
         $eligibleFamilyCodes = [];
@@ -47,7 +47,25 @@ class SurveyController extends Controller
                     $mappedDegree = $preferredDegree;
                     if ($preferredDegree === 'bachelor') $mappedDegree = 'بكالوريوس';
                     if ($preferredDegree === 'diploma') $mappedDegree = 'دبلوم';
-                    $dq->where('degree_type', $mappedDegree);
+
+                    $dq->where(function ($subQ) use ($mappedDegree) {
+                        $subQ->where('degree_type', $mappedDegree);
+                        if ($mappedDegree === 'بكالوريوس') {
+                            $subQ->orWhere(function ($tq) {
+                                $tq->whereNull('degree_type')->where('title', 'not like', '%دبلوم%');
+                            });
+                        } elseif ($mappedDegree === 'دبلوم') {
+                            $subQ->orWhere(function ($tq) {
+                                $tq->whereNull('degree_type')->where('title', 'like', '%دبلوم%');
+                            });
+                        }
+                    });
+
+                    if ($mappedDegree === 'بكالوريوس') {
+                        $dq->where('title', 'not like', '%دبلوم%');
+                    } elseif ($mappedDegree === 'دبلوم') {
+                        $dq->where('title', 'not like', '%بكالوريوس%');
+                    }
                 });
 
             $eligibleFamilyCodes = $query
@@ -102,7 +120,7 @@ class SurveyController extends Controller
         }
 
         $query = SurveyQuestion::where('interest_id', $interestId)
-            ->where('is_active', true)
+            ->where('is_active', \Illuminate\Support\Facades\DB::raw('true'))
             ->has('options'); // استبعاد الأسئلة التي ليس لها خيارات
 
         $totalActive = (clone $query)->count();
@@ -126,17 +144,20 @@ class SurveyController extends Controller
             ->sortBy([['order_index', 'asc'], ['id', 'asc']])
             ->values();
 
-        // صياغة الاستجابة وتصفية الحقول الحساسة وتنظيف نصوص الأسئلة من أي بادئات
+        // صياغة الاستجابة وتصفية الحقول الحساسة وتنظيف نصوص الأسئلة والخيارات من أي بادئات أو شَرطات
         $formattedQuestions = $questions->map(function ($q) {
             $cleanText = trim(preg_replace('/^.*?Q\d+\s*[-—–:]\s*/u', '', $q->question_text));
+            $cleanText = preg_replace('/^[\s\-—–•]+/u', '', $cleanText);
+
             return [
                 'id' => $q->id,
                 'text' => $cleanText ?: $q->question_text,
                 'type' => $q->type,
                 'options' => $q->options->map(function ($opt) {
+                    $cleanOpt = preg_replace('/^[\s\-—–•]+/u', '', trim($opt->option_text));
                     return [
                         'id' => $opt->id,
-                        'text' => $opt->option_text,
+                        'text' => $cleanOpt ?: $opt->option_text,
                     ];
                 })->values()->toArray(),
             ];
@@ -146,6 +167,7 @@ class SurveyController extends Controller
             'user_id' => $user->id,
             'interest_id' => $interestId,
             'question_ids' => $questions->pluck('id')->values()->all(),
+            'start_time' => now()->timestamp,
         ], JSON_THROW_ON_ERROR));
 
         $activeInterest = $allInterests->firstWhere('id', $interestId);
@@ -162,7 +184,7 @@ class SurveyController extends Controller
 
 
     /**
-     * حفظ إجابات الطالب في قاعدة البيانات (تدعم اختيار إجابة واحدة أو إجابتين كحد أقصى لكل سؤال)
+     * حفظ إجابات الطالب في قاعدة البيانات (تدعم اختيار إجابة واحدة لكل سؤال)
      */
     public function submitResponses(Request $request)
     {
@@ -178,7 +200,7 @@ class SurveyController extends Controller
             'attempt_token' => 'required|string',
             'answers' => 'required|array|min:1',
             'answers.*.question_id' => 'required|integer',
-            'answers.*.selected_option_ids' => 'required|array|min:1|max:2',
+            'answers.*.selected_option_ids' => 'required|array|size:1',
             'answers.*.selected_option_ids.*' => 'required|integer',
         ]);
 
@@ -223,7 +245,7 @@ class SurveyController extends Controller
         // لا نقبل إلا الأسئلة التي كانت ضمن المجموعة الموقعة لهذه المحاولة.
         $validQuestionIds = SurveyQuestion::whereIn('id', $attemptQuestionIds)
             ->where('interest_id', $interestId)
-            ->where('is_active', true)
+            ->where('is_active', \Illuminate\Support\Facades\DB::raw('true'))
             ->pluck('id')
             ->toArray();
 
@@ -283,16 +305,21 @@ class SurveyController extends Controller
             }
         }
 
-        DB::transaction(function () use ($userId, $attemptQuestionIds, $insertRows) {
-            // حذف أي إجابات سابقة لنفس الأسئلة لمنع التراكم عند إعادة الاستبيان
-            StudentSurveyResponse::where('user_id', $userId)
-                ->whereIn('question_id', $attemptQuestionIds)
-                ->delete();
+        DB::transaction(function () use ($userId, $insertRows) {
+            // حذف أي إجابات سابقة للطالب بالكامل (تصفير الاستبيان) لمنع تراكم الأسئلة القديمة مع الجديدة
+            StudentSurveyResponse::where('user_id', $userId)->delete();
 
             if (!empty($insertRows)) {
                 StudentSurveyResponse::insert($insertRows);
             }
         });
+
+        // حساب وقت الاختبار
+        $durationMinutes = 5;
+        if (isset($attempt['start_time'])) {
+            $durationMinutes = max(1, (int) round((now()->timestamp - $attempt['start_time']) / 60));
+        }
+        \Illuminate\Support\Facades\Cache::put('survey_duration_' . $userId, $durationMinutes, now()->addDays(30));
 
         return response()->json([
             'status' => 'success',

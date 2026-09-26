@@ -281,6 +281,12 @@ class StudentDashboardController extends Controller
         return $dimensions;
     }
 
+    public function recommendations()
+    {
+        $trainingCourses = \App\Models\TrainingCourse::all();
+        return view('student.recommendations', compact('trainingCourses'));
+    }
+
     public function studyPlan()
     {
         $user = Auth::user()->load('profile.currentMajor', 'profile.currentUniversity');

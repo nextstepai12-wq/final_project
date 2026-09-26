@@ -12,9 +12,11 @@
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <link rel="stylesheet" href="{{ asset('css/favorites.css') }}">
 <link rel="stylesheet" href="{{ asset('css/studentdashboard.css') }}">
+<link rel="stylesheet" href="{{ asset('css/sidebar-student.css') }}">
 <link rel="stylesheet" href="{{ asset('css/study-plan.css') }}">
 </head>
 <body>
+@include('partials.navbar')
 <div class="layout">
   <main class="main">
     <div class="plan-wrap">

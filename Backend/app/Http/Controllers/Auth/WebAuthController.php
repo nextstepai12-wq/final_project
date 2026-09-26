@@ -178,8 +178,12 @@ class WebAuthController extends Controller
      */
     public function showRegister()
     {
+<<<<<<< HEAD
+        $branches = HighSchoolBranch::where('is_active', 'true')->get();
+=======
         $branches = HighSchoolBranch::where('is_active', true)->get();
 
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
         $universities = University::all();
 
         return view('auth.register', compact(

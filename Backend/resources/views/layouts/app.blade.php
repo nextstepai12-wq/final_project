@@ -11,6 +11,8 @@
 
 <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 <link href="{{ asset('css/header.css') }}" rel="stylesheet">
+<link href="{{ asset('css/header-dashboard-account.css') }}" rel="stylesheet">
+<link href="{{ asset('css/sidebar-student.css') }}" rel="stylesheet">
 <link href="{{ asset('css/footer.css') }}" rel="stylesheet">
 
 @stack('styles')

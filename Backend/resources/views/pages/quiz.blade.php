@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الاستبيان الذكي — NextStep AI</title>
@@ -15,92 +16,119 @@
 <body>
 
 <!-- ======================= HEADER ======================= -->
-@include('partials.header')
 <script src="{{ asset('js/header-index.js') }}"></script>
+
 <!-- ======================= QUIZ ======================= -->
 <div class="quiz-wrap">
-  <div class="ring-wrap" id="ringWrap">
-    <div class="quiz-card" id="quizCard">
 
-      <div id="questionView">
-        <div class="card-top">
-          <div class="mini-path" id="miniPath"></div>
-          <div class="q-counter"><b id="qNum">1</b>/6</div>
+  <!-- عنصر الروبوت الإرشادي على أقصى اليسار -->
+  <div class="robot-assistant">
+    <div class="robot-speech-bubble">
+      نحن هنا لمساعدتك على اكتشاف أفضل مستقبل لك
+    </div>
+    <div class="robot-img-container">
+      <img src="{{ asset('assets/chatbot.png') }}" alt="NextStep AI Robot" class="robot-character">
+    </div>
+  </div>
+
+  <!-- حاوية الاستبيان المركزية -->
+  <div class="quiz-container-center">
+    
+    <!-- عنوان ووصف الصفحة المضاف -->
+    <div class="quiz-page-header">
+      <h1>الاستبيان الذكي</h1>
+      <p>أجب بصدق للحصول على نتائج أدق</p>
+    </div>
+
+    <div class="ring-wrap" id="ringWrap">
+      <div class="quiz-card" id="quizCard">
+
+        <div id="questionView">
+          <div class="card-top">
+            <div class="mini-path" id="miniPath"></div>
+            <div class="q-counter"><b id="qNum">0</b>/<span id="qTotal">0</span></div>
+          </div>
+
+          <div class="quiz-question" id="qText"></div>
+          <div class="quiz-options" id="qOptions"></div>
+
+          <div class="quiz-nav">
+            <button class="quiz-nav-btn" id="btnPrev" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+              السابق
+            </button>
+            <button class="quiz-finish-btn" id="btnFinish" type="button" disabled>
+              إنهاء الاختبار
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+            </button>
+            <button class="quiz-nav-btn primary" id="btnNext" type="button">
+              التالي
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="rgb(252, 250, 255)" d="M41.4 297.4C28.9 309.9 28.9 330.2 41.4 342.7L169.4 470.7C181.9 483.2 202.2 483.2 214.7 470.7C227.2 458.2 227.2 437.9 214.7 425.4L141.3 352L576 352C593.7 352 608 337.7 608 320C608 302.3 593.7 288 576 288L141.3 288L214.7 214.6C227.2 202.1 227.2 181.8 214.7 169.3C202.2 156.8 181.9 156.8 169.4 169.3L41.4 297.3z"/></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="quiz-question" id="qText"></div>
-        <div class="quiz-options" id="qOptions"></div>
-
-        <div class="quiz-nav">
-          <button class="quiz-nav-btn" id="btnPrev" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
-            السابق
-          </button>
-          <button class="quiz-finish-btn" id="btnFinish" type="button" disabled>
-            إنهاء الاختبار
+        <!-- Completion state -->
+        <div class="quiz-done" id="doneView" style="display:none;">
+          <div class="done-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-          </button>
-          <button class="quiz-nav-btn primary" id="btnNext" type="button">
-            التالي
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="rgb(252, 250, 255)" d="M41.4 297.4C28.9 309.9 28.9 330.2 41.4 342.7L169.4 470.7C181.9 483.2 202.2 483.2 214.7 470.7C227.2 458.2 227.2 437.9 214.7 425.4L141.3 352L576 352C593.7 352 608 337.7 608 320C608 302.3 593.7 288 576 288L141.3 288L214.7 214.6C227.2 202.1 227.2 181.8 214.7 169.3C202.2 156.8 181.9 156.8 169.4 169.3L41.4 297.3z"/></svg>
-          </button>
+          </div>
+          <h2>خلصنا! 🎉</h2>
+          <p>جاوبت على كل الأسئلة. راح نحلل إجاباتك ونطلعلك أنسب التخصصات المناسبة لك.</p>
+          <a href="{{ route('pages.results') }}" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;">
+            شوف النتيجة
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
         </div>
-      </div>
 
-      <!-- Completion state -->
-      <div class="quiz-done" id="doneView" style="display:none;">
-        <div class="done-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-        </div>
-        <h2>خلصنا! 🎉</h2>
-        <p>جاوبت على كل الأسئلة. راح نحلل إجاباتك ونطلعلك أنسب التخصصات المناسبة لك.</p>
-        <a href="{{ route('pages.results') }}" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;">
-          أظهر النتيجة
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
       </div>
-
     </div>
   </div>
 </div>
 
 <!-- ======================= FOOTER ======================= -->
-<script src="{{ asset('js/footer-student.js') }}"></script>
-
+<script src="{{ asset('js/footer-index.js') }}"></script>
 <script>
 /* ======================= QUIZ DATA ======================= */
-const questions = [
-  {
-    text: "شو أكتر نشاط بتحس فيه بالمتعة والحماس؟",
-    options: ["حل مسائل رياضية أو منطقية معقدة", "الرسم أو التصميم أو الكتابة الإبداعية", "التحدث مع الناس ومساعدتهم", "تفكيك جهاز ومعرفة كيف بيشتغل"]
-  },
-  {
-    text: "لو خيّروك تشتغل بمشروع جماعي، أي دور بتحب تاخده؟",
-    options: ["قائد الفريق ومنظّم الخطة", "المسؤول عن الأفكار الإبداعية", "المسؤول عن التنفيذ والتفاصيل الدقيقة", "المسؤول عن البحث وجمع المعلومات"]
-  },
-  {
-    text: "أي مادة دراسية كانت الأقرب لقلبك؟",
-    options: ["الرياضيات والفيزياء", "الأحياء والكيمياء", "اللغة العربية أو الإنجليزية", "الحاسوب والتكنولوجيا"]
-  },
-  {
-    text: "كيف بتحب تقضي وقت فراغك؟",
-    options: ["قراءة كتب أو مقالات علمية", "مشاهدة أفلام أو تصميم محتوى", "التطوع أو العمل مع مجموعات", "بناء أو برمجة شي جديد"]
-  },
-  {
-    text: "شو أكتر شي بيحفزك بالشغل المستقبلي؟",
-    options: ["الاستقرار المادي والراتب الجيد", "الإبداع وحرية التعبير", "مساعدة الناس والتأثير الإيجابي", "الابتكار وتطوير حلول جديدة"]
-  },
-  {
-    text: "لو واجهتك مشكلة صعبة، شو أول رد فعل إلك؟",
-    options: ["أحلل المشكلة خطوة بخطوة بمنطق", "أفكر بحل غير تقليدي وخارج الصندوق", "أستشير حدا واسأل عن رأيه", "أبحث عن حلول مشابهة جربها غيري"]
-  }
-];
-
+let questions = [];
 const brandColors = ['#2f6bff', '#48e6b0', '#173b73'];
 
 /* ======================= STATE ======================= */
 let current = 0;
-const answers = new Array(questions.length).fill(null);
+let answers = [];
+let attemptToken = '';
+let interestId = null;
+
+async function loadQuestions() {
+  try {
+    const res = await fetch('/quiz/questions', {
+      headers: { 'Accept': 'application/json' }
+    });
+      if (res.status === 401) {
+        window.location.href = '/login';
+        return;
+      }
+      const data = await res.json();
+      if (data.status === 'success') {
+        questions = data.questions;
+        attemptToken = data.attempt_token;
+        interestId = data.interest_id;
+        answers = new Array(questions.length).fill(null);
+        
+        document.getElementById('qTotal').textContent = questions.length;
+        document.getElementById('qNum').textContent = "1";
+        
+        buildMiniPath();
+        renderQuestion();
+        updateFinishState();
+      } else {
+        alert('خطأ في تحميل الأسئلة: ' + data.message);
+      }
+  } catch (err) {
+    console.error(err);
+    alert('تعذر تحميل الأسئلة. يرجى تحديث الصفحة.');
+  }
+}
 
 /* ======================= DOM ======================= */
 const ringWrap = document.getElementById('ringWrap');
@@ -148,7 +176,7 @@ function renderQuestion(){
   q.options.forEach((opt, i) => {
     const el = document.createElement('div');
     el.className = 'quiz-option' + (answers[current] === i ? ' selected' : '');
-    el.innerHTML = '<span>' + opt + '</span><span class="opt-check"></span>';
+    el.innerHTML = '<span>' + opt.text + '</span><span class="opt-check"></span>';
     el.addEventListener('click', (e) => {
       answers[current] = i;
       spawnBurst(el);
@@ -216,17 +244,61 @@ btnPrev.addEventListener('click', () => {
 btnNext.addEventListener('click', () => {
   if (current < questions.length - 1){ current++; renderQuestion(); }
 });
-btnFinish.addEventListener('click', () => {
+btnFinish.addEventListener('click', async () => {
   if (btnFinish.disabled) return;
-  questionView.style.display = 'none';
-  doneView.style.display = 'block';
-  ringWrap.classList.add('complete');
-  spawnConfetti();
+  
+  btnFinish.disabled = true;
+  btnFinish.textContent = "جاري الحفظ...";
+
+  const payload = {
+    interest_id: interestId,
+    attempt_token: attemptToken,
+    answers: questions.map((q, idx) => ({
+      question_id: q.id,
+      selected_option_ids: [q.options[answers[idx]].id]
+    }))
+  };
+
+  try {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+    const res = await fetch('/quiz/responses', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'X-CSRF-TOKEN': csrfToken
+      },
+      body: JSON.stringify(payload)
+    });
+    
+    if (res.ok) {
+      await fetch('/quiz/generate-recommendations', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'X-CSRF-TOKEN': csrfToken
+        }
+      });
+      questionView.style.display = 'none';
+      doneView.style.display = 'block';
+      ringWrap.classList.add('complete');
+      spawnConfetti();
+    } else {
+      const data = await res.json();
+      alert('خطأ في إرسال الإجابات: ' + (data.message || 'Unknown error'));
+      btnFinish.disabled = false;
+      btnFinish.textContent = "إنهاء الاختبار";
+    }
+  } catch(err) {
+    console.error(err);
+    alert('تعذر إرسال الإجابات');
+    btnFinish.disabled = false;
+    btnFinish.textContent = "إنهاء الاختبار";
+  }
 });
 
-buildMiniPath();
-renderQuestion();
-updateFinishState();
+loadQuestions();
 </script>
 
 </body>

@@ -1860,12 +1860,20 @@ body {
 }
 
 .float-btn.ai-guide-btn .ai-guide-avatar {
+<<<<<<< HEAD
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  display: block;
+=======
   width: 100% !important;
   height: 100% !important;
   border-radius: 50% !important;
   border: 2px solid #FFFFFF !important;
   display: block !important;
   object-fit: cover !important;
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
 }
 
 .float-btn.whatsapp-btn {

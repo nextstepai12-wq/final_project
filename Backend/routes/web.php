@@ -40,97 +40,59 @@ Route::get('/', [HomeController::class, 'index'])
 
 Route::middleware('guest')->group(function () {
 
-    // صفحة تسجيل الدخول
-    Route::get('/login', [WebAuthController::class, 'showLogin'])
-        ->name('login');
-
-    // تنفيذ تسجيل الدخول
-    Route::post('/login', [WebAuthController::class, 'login'])
-        ->name('login.submit');
-
-
-    // صفحة إنشاء حساب طالب
-    Route::get('/signup', [WebAuthController::class, 'showRegister'])
-        ->name('signup');
-
-    // تنفيذ إنشاء حساب الطالب
-    Route::post('/signup', [WebAuthController::class, 'register'])
-        ->name('signup.submit');
-
-
-    // نسيت كلمة المرور
-    Route::get('/forgot-password', [WebAuthController::class, 'showForgotPassword'])
-        ->name('forgot-password');
-
-
-
-    Route::post('/forgot-password', [WebAuthController::class, 'sendResetLink'])
-        ->name('forgot-password.send');
-
-
-});
-
-
-
-/*
+Route::get('/quiz', function () { return view('pages.quiz'); })->name('pages.quiz');
+Route::get('/results', function () { return view('pages.results'); })->name('pages.results');
+Route::get('/study-plan', function () { return view('pages.study-plan'); })->name('pages.study-plan');
+Route::get('/about', function () { return view('pages.about'); })->name('pages.about');
+Route::get('/universities', [HomeController::class, 'universities'])->name('universities.index');
+Route::get('/universities/{university}', [HomeController::class, 'showUniversity'])->name('universities.show');
+Route::get('/majors/{major}', [HomeController::class, 'showMajor'])->name('majors.show');
+Route::get('/scholarships', [PublicScholarshipController::class, 'index'])->name('scholarships.index');
+Route::get('/scholarships/{scholarship}', [PublicScholarshipController::class, 'show'])->name('scholarships.show');
 |--------------------------------------------------------------------------
-| الصفحات العامة
+| Quiz / Survey - عامة لأي مستخدم مسجل دخول (بدون دور طالب محدد)
 |--------------------------------------------------------------------------
-| صفحات يستطيع الزائر الوصول إليها بدون تسجيل دخول
-|--------------------------------------------------------------------------
-*/
-
-// الجامعات
-Route::get('/universities', [HomeController::class, 'universities'])
-    ->name('universities.index');
-
-// تفاصيل جامعة
-Route::get('/universities/{university}', [HomeController::class, 'showUniversity'])
-    ->name('universities.show');
-/** */
-// Coming Soon
-Route::get('/coming-soon', function () {
-    return view('university.coming-soon');
-})->name('coming-soon');
-
-
-/*
-|--------------------------------------------------------------------------
-| المستخدم المسجل دخولط
-|--------------------------------------------------------------------------
-| Routes مشتركة بين أنواع الحسابات المختلفة
+| ملاحظة: هذي مو راوتات خاصة بالطالب (مافيها views من مجلد student)، فهي
+| باقية هون مستقلة. راوتات الطالب الفعلية (profile / settings / favorites /
+| study-plan...) موجودة حصراً جوا مجموعة 'student' تحت.
 |--------------------------------------------------------------------------
 */
 
 Route::middleware('auth')->group(function () {
-
-    Route::post('/logout', [WebAuthController::class, 'logout'])
-        ->name('logout');
-
-    Route::get('/change-password', [WebAuthController::class, 'showChangePassword'])
-        ->name('change-password.show');
-
-    Route::post('/change-password', [WebAuthController::class, 'changePassword'])
-        ->name('change-password.submit');
-
+    Route::get('/quiz/questions', [SurveyController::class, 'getQuestions']);
+    Route::post('/quiz/responses', [SurveyController::class, 'submitResponses']);
+    Route::post('/quiz/generate-recommendations', [RecommendationController::class, 'generate']);
+    Route::get('/results/data', [RecommendationController::class, 'show']);
+    Route::get('/profile', [StudentProfileController::class, 'show'])->name('student.profile');
+    Route::get('/pages/profile', [StudentProfileController::class, 'show'])->name('pages.profile');
+    Route::get('/settings', [StudentSettingsController::class, 'edit'])->name('pages.settings');
+    Route::put('/settings', [StudentSettingsController::class, 'update'])->name('student.settings.update');
+    Route::put('/settings/password', [StudentSettingsController::class, 'updatePassword'])->name('student.settings.password');
+    Route::get('/favorites', function () { return view('pages.favorites'); })->name('pages.favorites');
+    Route::get('/student/study-plan/enrolled', [StudentEnrolledCoursesController::class, 'index'])->name('student.study-plan.enrolled');
+    
+    // إدارة المهارات والاهتمامات
+    Route::get('/skills/search', [StudentProfileController::class, 'searchSkills'])->name('student.skills.search');
+    Route::post('/skills/attach', [StudentProfileController::class, 'attachSkill'])->name('student.skills.attach');
+    Route::post('/skills/detach', [StudentProfileController::class, 'detachSkill'])->name('student.skills.detach');
 });
-                Route::get('/verify-reset-code', function () {
-    return view('auth.verify-reset-code');
-})->name('verify-reset-code');
-
-Route::get('/reset-password', function () {
-    return view('auth.reset-password');
-})->name('reset-password');
 
 
 /*
+|--------------------------------------------------------------------------
+=======
+>>>>>>> main
 | Student Routes
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth', 'student'])
-    ->prefix('student')
-    ->group(function () {
+Route::middleware(['auth', 'student'])->prefix('student')->group(function () {
+    Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('student.dashboard');
+    Route::get('/recommendations', [StudentDashboardController::class, 'recommendations'])->name('student.recommendations');
+    Route::get('/study-plan', [StudentDashboardController::class, 'studyPlan'])->name('student.study-plan-view');
+    Route::get('/enrolled-courses', [StudentDashboardController::class, 'enrolledCourses'])->name('student.enrolled-courses');
+    Route::get('/study-plan/{studyPlan}/download-pdf', [StudentDashboardController::class, 'downloadPdf'])->name('student.study-plan.download-pdf');
+    
 
         Route::get('/dashboard', function () {
             return view('student.dashboard');
@@ -144,9 +106,19 @@ Route::middleware(['auth', 'student'])
             return view('pages.quiz');
         })->name('pages.quiz');
 
+// <<<<<< updates
+// >>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
+    // API لحفظ وإزالة المواد
+    Route::post('/courses/enroll', [StudentCourseController::class, 'enroll'])
+        ->name('student.courses.enroll');
+    Route::post('/courses/unenroll', [StudentCourseController::class, 'unenroll'])
+        ->name('student.courses.unenroll');
+});
+=======
         Route::get('/profile', function () {
             return view('pages.profile');
         })->name('pages.profile');
+>>>>>>> main
 
         Route::get('/settings', function () {
             return view('pages.student-settings');

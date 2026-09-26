@@ -259,3 +259,95 @@ body{background:var(--light);}
 @media (prefers-reduced-motion:reduce){
   .burst-dot, .confetti-piece, .quiz-option, .quiz-done .done-icon{animation:none !important;transition:none !important;}
 }
+/* ======================= تصميم الروبوت الإرشادي الجانبي ======================= */
+.quiz-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px; /* المسافة بين الكرت والروبوت */
+  position: relative;
+}
+
+.robot-assistant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  max-width: 220px;
+  flex-shrink: 0;
+  animation: floatRobot 4s ease-in-out infinite;
+}
+
+/* فقاعة الكلام */
+.robot-speech-bubble {
+  background: #ffffff;
+  color: var(--navy);
+  padding: 16px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(23, 59, 115, 0.1);
+  border: 1px solid var(--border);
+  position: relative;
+  margin-bottom: 12px;
+}
+
+/* ذيل فقاعة الكلام موجه نحو الروبوت */
+.robot-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 8px 8px 0;
+  border-style: solid;
+  border-color: #ffffff transparent;
+  display: block;
+  width: 0;
+}
+
+.robot-img-container img.robot-character {
+  width: 170px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(47, 107, 255, 0.15));
+}
+
+/* حركة طفو خفيفة للروبوت */
+@keyframes floatRobot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* التجاوب مع الشاشات المتوسطة والصغيرة */
+@media (max-width: 992px) {
+  .quiz-wrap {
+    flex-direction: column; /* جعل العناصر تحت بعضها في الشاشات الصغيرة أو إخفاء الروبوت لو فضلت */
+    gap: 20px;
+  }
+  .robot-assistant {
+    display: none; /* يتم إخفاؤه على الشاشات الصغيرة لتوفير المساحة للتركيز على الأسئلة */
+  }
+}
+.quiz-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  position: relative;
+  direction: rtl; /* لضمان توافق الاتجاهات العامة */
+}
+
+/* اجعل الروبوت يظهر دائماً على أقصى اليسار */
+.robot-assistant {
+  order: -1; /* يضمن وضعه كأول عنصر في جهة اليسار مع اتجاه RTL أو حسب الترتيب المرغوب */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  max-width: 220px;
+  flex-shrink: 0;
+  animation: floatRobot 4s ease-in-out infinite;
+}

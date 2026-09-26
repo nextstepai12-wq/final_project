@@ -67,7 +67,128 @@ body {
   text-decoration: none;
   color: var(--student-primary);
   font-weight: 800;
+<<<<<<< HEAD
+  color: var(--navy-dark);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.spec-card-desc {
+  font-size: 13px;
+  color: var(--text-body);
+  line-height: 1.65;
+  margin: 0;
+  min-height: 42px;
+}
+
+/* Metric Match Progress Bar */
+.spec-metric-wrap {
+  margin-top: auto;
+  background: #F8FAFC;
+  border: 1px solid #F1F5F9;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.spec-metric-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.metric-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.metric-val {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--blue-primary);
+}
+
+.spec-metric-track {
+  width: 100%;
+  height: 7px;
+  background: #E2E8F0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.spec-metric-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+}
+
+.fill-blue {
+  background: linear-gradient(90deg, #38BDF8, #2563EB);
+}
+
+.fill-cyan {
+  background: linear-gradient(90deg, #67E8F9, #0284C7);
+}
+
+.fill-teal {
+  background: linear-gradient(90deg, #5EEAD4, #0D9488);
+}
+
+.spec-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: linear-gradient(135deg, #123674 0%, #2261FE 100%);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 14px rgba(34, 97, 254, 0.25);
+  margin-top: 4px;
+}
+
+.spec-cta-btn:hover {
+  background: linear-gradient(135deg, #0E2A4A 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(34, 97, 254, 0.35);
+}
+
+.spec-card-footer {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+  padding-top: 4px;
+  border-top: 1px dashed #E2E8F0;
+}
+
+/* Why Recommended Guidance Box */
+.why-recommended-card {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 16px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.why-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #DCFCE7;
+  color: #16A34A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+=======
   font-size: 1.3rem;
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
   flex-shrink: 0;
 }
 
