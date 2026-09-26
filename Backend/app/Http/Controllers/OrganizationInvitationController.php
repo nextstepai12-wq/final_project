@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
-
+use App\Models\Notification;
 class OrganizationInvitationController extends Controller
 {
     public function show(string $token)
@@ -245,5 +245,15 @@ class OrganizationInvitationController extends Controller
             'accepted_at' => now(),
             'user_id' => $user->id,
         ]);
+
+        $roleName = $invitation->role === 'admin' ? 'مدير الجامعة' : 'محرر المحتوى';
+
+        Notification::create([
+            'university_id' => $invitation->organization_id, // معرّف الجامعة/المنظمة
+            'title'         => 'انضمام عضو جديد للفريق 👥',
+            'description'   => 'أتم ' . ($user->name ?? $invitation->name ?? 'عضو جديد') . ' انضمامه إلى المنظمة بصفة (' . $roleName . ').',
+            'category'      => 'team', // تصنيف الفريق
+        ]);
     }
+
 }

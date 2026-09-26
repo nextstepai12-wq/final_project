@@ -8,6 +8,7 @@ use App\Models\Faculty;
 use App\Models\Major;
 use App\Services\MajorService;
 use Illuminate\Http\Request;
+use App\Models\Notification;
 
 class MajorController extends Controller
 {
@@ -17,6 +18,14 @@ class MajorController extends Controller
     {
         try {
             $major = $this->majorService->create($request);
+
+
+            Notification::create([
+                'university_id' => auth()->user()->university_id,
+                'title'         => 'إضافة تخصص جديد 🎓',
+                'description'   => 'تمت إضافة تخصص جديد بنجاح: ' . ($major->name ?? ''),
+                'category'      => 'programs', // ← التصنيف لربطه بصفحة التخصصات
+            ]);
 
             if ($request->expectsJson() || $request->ajax()) {
                 return response()->json(['success' => true, 'message' => 'تم إضافة التخصص بنجاح.', 'data' => $major], 200);
@@ -61,6 +70,16 @@ class MajorController extends Controller
             $this->authorize('update', $major);
             $major = $this->majorService->update($request, $major);
 
+            // ========================================================
+            // 🔥 إضافة الإشعار الخاص بتحديث التخصص
+            // ========================================================
+            Notification::create([
+                'university_id' => auth()->user()->university_id,
+                'title'         => 'تحديث تخصص أكاديمي ✏️',
+                'description'   => 'تم تحديث بيانات التخصص: ' . ($major->name ?? ''),
+                'category'      => 'programs',
+            ]);
+
             return response()->json([
                 'success' => true,
                 'message' => 'تم تحديث التخصص بنجاح.',
@@ -72,6 +91,7 @@ class MajorController extends Controller
             return response()->json(['message' => 'حدث خطأ أثناء الحفظ.', 'error' => $e->getMessage()], 422);
         }
     }
+
 
     public function destroy(Major $major)
     {
