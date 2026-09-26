@@ -20,6 +20,18 @@ use Illuminate\Http\Request;
 class UniversityAdminLookupController extends Controller
 {
     // كل الكليات
+
+
+        /**
+     * @OA\Get(
+     *      path="/api/university-admin/lookup/faculties",
+     *      operationId="lookupFaculties",
+     *      tags={"University Admin - Lookups"},
+     *      summary="قائمة الكليات للاختيار السريع",
+     *      security={{"sanctum":{}}},
+     *      @OA\Response(response=200, description="تم الجلب بنجاح")
+     * )
+     */
     public function faculties()
     {
         return response()->json([
@@ -29,6 +41,17 @@ class UniversityAdminLookupController extends Controller
     }
 
     // عمادات كلية محددة (?faculty_id=)
+
+      /**
+     * @OA\Get(
+     *      path="/api/university-admin/lookup/deanships",
+     *      operationId="lookupDeanships",
+     *      tags={"University Admin - Lookups"},
+     *      summary="قائمة العمادات للاختيار السريع",
+     *      security={{"sanctum":{}}},
+     *      @OA\Response(response=200, description="تم الجلب بنجاح")
+     * )
+     */
     public function deanships(Request $request)
     {
         $request->validate(['faculty_id' => ['required', 'exists:faculties,id']]);
@@ -42,6 +65,16 @@ class UniversityAdminLookupController extends Controller
     }
 
     // تخصصات عمادة محددة (?deanship_id=)
+      /**
+     * @OA\Get(
+     *      path="/api/university-admin/lookup/majors",
+     *      operationId="lookupMajors",
+     *      tags={"University Admin - Lookups"},
+     *      summary="قائمة التخصصات للاختيار السريع",
+     *      security={{"sanctum":{}}},
+     *      @OA\Response(response=200, description="تم الجلب بنجاح")
+     * )
+     */
     public function majors(Request $request)
     {
         $request->validate(['deanship_id' => ['required', 'exists:deanships,id']]);

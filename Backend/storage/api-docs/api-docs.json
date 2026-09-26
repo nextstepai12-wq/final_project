@@ -6,6 +6,176 @@
         "version": "1.0.0"
     },
     "paths": {
+        "/api/university/faculties": {
+            "get": {
+                "tags": [
+                    "University - Faculties"
+                ],
+                "summary": "جلب قائمة كليات الجامعة",
+                "operationId": "getFaculties",
+                "responses": {
+                    "200": {
+                        "description": "تم الجلب بنجاح"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "University - Faculties"
+                ],
+                "summary": "Create a new faculty",
+                "description": "Store a new faculty record",
+                "operationId": "a32bb5e1f0172f0b35125fbb0d476834",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Faculty of Computer Science"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Faculty specializing in Computing & IT"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Faculty created successfully"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/university/faculties/{id}": {
+            "get": {
+                "tags": [
+                    "University - Faculties"
+                ],
+                "summary": "Get faculty details",
+                "operationId": "21d0abcad38923167a5a38f6852d0d1c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Faculty ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    },
+                    "404": {
+                        "description": "Faculty not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "University - Faculties"
+                ],
+                "summary": "Update faculty",
+                "operationId": "d64f83293166bdc621413793c98ec145",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Faculty of Artificial Intelligence"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Updated description"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Faculty updated successfully"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "University - Faculties"
+                ],
+                "summary": "Delete a faculty",
+                "operationId": "62845aac63921395322e2816239a82e8",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Faculty deleted successfully"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
         "/api/register": {
             "post": {
                 "tags": [
@@ -914,6 +1084,10 @@
         {
             "name": "University - Members",
             "description": "University member management APIs"
+        },
+        {
+            "name": "University - Faculties",
+            "description": "University - Faculties"
         },
         {
             "name": "University Admin - Students",

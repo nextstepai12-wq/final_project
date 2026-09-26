@@ -11,8 +11,15 @@ use Illuminate\Support\Facades\Storage;
 
 class DeanshipController extends Controller
 {
-    /**
-     * List all deanships belonging to the authenticated user's university.
+      /**
+     * @OA\Get(
+     *      path="/api/university/deanships",
+     *      operationId="getDeanships",
+     *      tags={"University - Deanships"},
+     *      summary="جلب قائمة عمادات الجامعة",
+     *      security={{"sanctum":{}}},
+     *      @OA\Response(response=200, description="تم الجلب بنجاح")
+     * )
      */
     public function index(): JsonResponse
     {
@@ -30,8 +37,16 @@ class DeanshipController extends Controller
         ]);
     }
 
-    /**
-     * Show one deanship.
+     /**
+     * @OA\Get(
+     *      path="/api/university/deanships/{id}",
+     *      operationId="getDeanshipById",
+     *      tags={"University - Deanships"},
+     *      summary="عرض تفاصيل عمادة محددة",
+     *      security={{"sanctum":{}}},
+     *      @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
+     *      @OA\Response(response=200, description="تم بنجاح")
+     * )
      */
     public function show($id): JsonResponse
     {
@@ -55,8 +70,22 @@ class DeanshipController extends Controller
         ]);
     }
 
-    /**
-     * Create a new deanship.
+     /**
+     * @OA\Post(
+     *      path="/api/university/deanships",
+     *      operationId="createDeanship",
+     *      tags={"University - Deanships"},
+     *      summary="إنشاء عمادة جديدة",
+     *      security={{"sanctum":{}}},
+     *      @OA\RequestBody(
+     *          required=true,
+     *          @OA\JsonContent(
+     *              required={"name"},
+     *              @OA\Property(property="name", type="string", example="عمادة القبول والتسجيل")
+     *          )
+     *      ),
+     *      @OA\Response(response=201, description="تمت إضافة العمادة بنجاح")
+     * )
      */
     public function store(Request $request): JsonResponse
     {
@@ -111,9 +140,22 @@ class DeanshipController extends Controller
             'data' => $deanship->load('faculty'),
         ], 201);
     }
-
-    /**
-     * Update a deanship.
+   /**
+     * @OA\Put(
+     *      path="/api/university/deanships/{id}",
+     *      operationId="updateDeanship",
+     *      tags={"University - Deanships"},
+     *      summary="تعديل بيانات عمادة",
+     *      security={{"sanctum":{}}},
+     *      @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
+     *      @OA\RequestBody(
+     *          required=true,
+     *          @OA\JsonContent(
+     *              @OA\Property(property="name", type="string", example="عمادة شؤون الطلبة")
+     *          )
+     *      ),
+     *      @OA\Response(response=200, description="تم التحديث بنجاح")
+     * )
      */
     public function update(Request $request, $id): JsonResponse
     {
@@ -180,8 +222,17 @@ class DeanshipController extends Controller
         ]);
     }
 
+
     /**
-     * Delete a deanship.
+     * @OA\Delete(
+     *      path="/api/university/deanships/{id}",
+     *      operationId="deleteDeanship",
+     *      tags={"University - Deanships"},
+     *      summary="حذف عمادة",
+     *      security={{"sanctum":{}}},
+     *      @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
+     *      @OA\Response(response=200, description="تم الحذف بنجاح")
+     * )
      */
     public function destroy($id): JsonResponse
     {
