@@ -189,9 +189,22 @@
                         </div>
                         <!-- حقل الميول مع وصف يظهر عند التمرير -->
                         <div class="form-group">
+<<<<<<< HEAD
+                            <label class="form-label" for="birth_date">تاريخ الميلاد</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                </span>
+                                <input type="date" class="form-input @error('birth_date') is-invalid @enderror" id="birth_date" name="birth_date" value="{{ old('birth_date') }}">
+                            </div>
+                            @error('birth_date') <div style="color:#c62828;font-size:12px;margin-top:5px;">{{ $message }}</div> @enderror
+                        </div>
+                    </div>
+=======
                             <label class="form-label" for="inclination_id">
                                 الميول
                             </label>
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
 
                             <select
                                 class="form-input"

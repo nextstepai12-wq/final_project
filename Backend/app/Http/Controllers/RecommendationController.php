@@ -9,22 +9,31 @@ use App\Models\StudentSurveyResponse;
 use App\Models\SurveyQuestion;
 use App\Models\SurveyQuestionOption;
 use App\Models\Major;
+use App\Services\PsychometricScoringService;
 use App\Models\RecommendationResult;
 
 class RecommendationController extends Controller
 {
-    /**
-     * خريطة الأبعاد السيكومترية الثمانية
-     */
-    private const DIMENSION_MAP = [
-        'A'   => 'analytical',
-        'T'   => 'technical',
-        'C'   => 'creative',
-        'P'   => 'practical',
-        'Com' => 'communicative',
-        'L'   => 'leadership',
-        'H'   => 'humanitarian',
-        'Pr'  => 'precision',
+    public const DIMENSIONS = [
+        'analytical',
+        'technical',
+        'creative',
+        'practical',
+        'communicative',
+        'leadership',
+        'humanitarian',
+        'precision',
+    ];
+
+    private const TRAIT_NAMES_AR = [
+        'analytical'    => 'التحليل',
+        'technical'     => 'التقنية',
+        'creative'      => 'الإبداع',
+        'practical'     => 'الجانب العملي',
+        'communicative' => 'التواصل',
+        'leadership'    => 'القيادة',
+        'humanitarian'  => 'الجانب الإنساني',
+        'precision'     => 'الدقة',
     ];
 
     /**
@@ -57,8 +66,10 @@ class RecommendationController extends Controller
         }
 
         // 1) احتساب نسب الطالب في الأبعاد السيكومترية الثمانية
-        $calcData = $this->calculateStudentDimensionPercentages($userId);
+        $scoringService = app(\App\Services\PsychometricScoringService::class);
+        $calcData = $scoringService->calculateStudentPercentages($userId);
         $studentPercentages = $calcData['percentages'];
+
         $surveyFamilyCodes = $calcData['family_codes'];
 
         // 2) استعلام التخصصات المؤهلة مع فلاتر المعدل والفرع
@@ -67,38 +78,18 @@ class RecommendationController extends Controller
             ->select([
                 'id', 'title', 'degree_type', 'description',
                 'min_high_school_score', 'total_credit_hours', 'credit_hour_fee',
-                'cover_image', 'deanship_id', 'faculty_id', 'career_opportunities'
+                'cover_image', 'deanship_id', 'faculty_id', 'career_opportunities',
+                'family_code'
             ]);
 
         // =========================================================================
-        // فلتر معدل الثانوية العامة (حماية صارمة: لا يظهر أي تخصص بمعدل قبول أعلى من معدل الطالب)
+        // تطبيق الفلاتر الشاملة (Eligibility Filters)
         // =========================================================================
-        if ($highSchoolScore !== null && $highSchoolScore > 0) {
-            $majorsQuery->where('min_high_school_score', '<=', $highSchoolScore);
-        }
+        $majorsQuery = $this->applyEligibilityFilters($majorsQuery, $profile);
 
-        // =========================================================================
-        // فلتر نوع الدرجة العلمية المفضلة (بكالوريوس أو دبلوم)
-        // إذا اختار الطالب "ليس لدي فكرة" (not_sure) يتم تجاوز هذا الفلتر
-        // =========================================================================
-        $preferredDegree = $profile?->preferred_degree_type;
-        if ($preferredDegree && $preferredDegree !== 'not_sure') {
-            $mappedDegree = $preferredDegree;
-            if ($preferredDegree === 'bachelor') $mappedDegree = 'بكالوريوس';
-            if ($preferredDegree === 'diploma') $mappedDegree = 'دبلوم';
-            
-            $majorsQuery->where('degree_type', $mappedDegree);
-        }
-
-        // =========================================================================
-        // فلتر الفرع بالثانوية العامة (علمي، أدبي، تجاري، صناعي)
-        // =========================================================================
-        if ($branchId) {
-            $majorsQuery->where(function ($q) use ($branchId) {
-                $q->whereHas('highSchoolBranches', function ($bq) use ($branchId) {
-                    $bq->where('high_school_branches.id', $branchId);
-                })->orWhereDoesntHave('highSchoolBranches');
-            });
+        // حصر التخصصات بعائلة الاستبيان الذي أجراه الطالب
+        if (!empty($surveyFamilyCodes)) {
+            $majorsQuery->whereIn('family_code', $surveyFamilyCodes);
         }
 
         $allEligibleMajors = $majorsQuery->get();
@@ -110,52 +101,104 @@ class RecommendationController extends Controller
             ], 422);
         }
 
-        // 3) خوارزمية التطابق السيكومتري (Weighted Multi-Dimensional Match)
-        $dimensions = ['analytical', 'technical', 'creative', 'practical', 'communicative', 'leadership', 'humanitarian', 'precision'];
+        // 3) خوارزمية التطابق السيكومتري الحتمية وفق النموذج الرياضي المعتمد (NextStep Recommendation Engine)
+        $scoredMajors = $allEligibleMajors->map(function ($major) use ($studentPercentages) {
+            $sumWeightedScores = 0.0;
+            $sumImportance = 0;
+            $topMatchedTraits = [];
 
-        $scoredMajors = $allEligibleMajors->map(function ($major) use ($studentPercentages, $surveyFamilyCodes, $dimensions) {
-            $weightedDiffSum = 0;
-            $totalWeight = 0;
+            foreach (self::DIMENSIONS as $dim) {
+                // 10. استبعاد الأبعاد ذات الأهمية 0 (لا تؤثر على النتيجة ولا تدخل في المقام)
+                $importance = (int) ($major->psychometricProfile?->{'trait_' . $dim} ?? 0);
+                if ($importance <= 0) {
+                    continue;
+                }
 
-            foreach ($dimensions as $dim) {
-                $studentVal = $studentPercentages[$dim] ?? 70;
-                $targetVal = (float) ($major->psychometricProfile->{'target_' . $dim} ?? 70);
-                $importance = (int) ($major->psychometricProfile->{'trait_' . $dim} ?? 1); // 0 to 3
+                // 5. Target Score لكل بُعد من 0-100
+                $dbTarget = $major->psychometricProfile?->{'target_' . $dim};
+                if ($dbTarget !== null) {
+                    $majorTarget = (float) $dbTarget;
+                } else {
+                    // في حال عدم تعيين قيمة صريحة في قاعدة البيانات، تُشتق من مستوى الأهمية
+                    $majorTarget = match($importance) {
+                        3 => 90.0,
+                        2 => 70.0,
+                        1 => 55.0,
+                        default => 40.0,
+                    };
+                }
 
-                $diff = abs($studentVal - $targetVal);
-                $similarity = max(0, 100 - $diff);
+                $studentScore = (float) ($studentPercentages[$dim] ?? 0.0);
 
-                $weight = $importance + 1; // 1 to 4
-                $weightedDiffSum += ($similarity * $weight);
-                $totalWeight += $weight;
+                // 6. حساب Difference
+                $difference = abs($studentScore - $majorTarget);
+                
+                // 7. حساب Closeness
+                $closeness = 1.0 - ($difference / 100.0);
+                $closeness = max(0.0, min(1.0, $closeness));
+
+                // 8. WeightedScore[d] = Closeness[d] * Importance[d]
+                $weightedScore = $closeness * $importance;
+
+                $sumWeightedScores += $weightedScore;
+                $sumImportance += $importance;
+
+                if ($importance >= 2 && $closeness >= 0.75) {
+                    $topMatchedTraits[] = self::TRAIT_NAMES_AR[$dim] ?? $dim;
+                }
             }
 
-            $rawMatch = $totalWeight > 0 ? ($weightedDiffSum / $totalWeight) : 75;
+            // 9. MatchScore = ( SUM(Closeness[d] * Importance[d]) / SUM(Importance[d]) ) * 100
+            $matchScore = $sumImportance > 0 ? ($sumWeightedScores / $sumImportance) * 100.0 : 0.0;
 
-            // إعطاء أولوية للتخصصات التي من نفس العائلة المختارة، وخصم للتخصصات البديلة
-            if (!empty($surveyFamilyCodes) && !in_array($major->psychometricProfile->family_code, $surveyFamilyCodes)) {
-                $rawMatch -= 25; // خصم 25% لتكون كبديل إذا لم تكفِ التخصصات
-            }
+            // 11. تم إزالة خصم العائلة بناءً على طلب العميل في التقرير الرسمي
 
-            // ضمان أن النسبة لا تقل عن 30 ولا تزيد عن 98 لتكون واقعية وليست 0
-            $finalMatch = round(min(98.0, max(30.0, $rawMatch)), 1);
+            // تقريب النسبة لمنزلة عشرية واحدة
+            $finalMatch = round($matchScore, 1);
             $major->match_pct = $finalMatch;
+            $major->highlighted_traits = !empty($topMatchedTraits)
+                ? implode(' و', array_slice($topMatchedTraits, 0, 3))
+                : 'المهارات الأساسية';
 
             return $major;
-        })->sortByDesc('match_pct')->unique('title')->values();
+        })->sortByDesc('match_pct')->values();
 
+        // فلترة التخصصات المتشابهة جداً (مثل الأمن السيبراني وهندسة أمن المعلومات السيبراني)
+        $uniqueMajors = collect();
+        foreach ($scoredMajors as $major) {
+            $cleanCurrent = preg_replace('/[^\p{Arabic}]/u', ' ', $major->title);
+            $cleanCurrent = str_replace(['بكالوريوس', 'دبلوم', 'هندسة', 'تكنولوجيا', 'ال'], '', $cleanCurrent);
+            
+            $isDuplicate = $uniqueMajors->contains(function ($accepted) use ($cleanCurrent) {
+                $cleanAccepted = preg_replace('/[^\p{Arabic}]/u', ' ', $accepted->title);
+                $cleanAccepted = str_replace(['بكالوريوس', 'دبلوم', 'هندسة', 'تكنولوجيا', 'ال'], '', $cleanAccepted);
+                
+                $words1 = array_filter(explode(' ', trim($cleanCurrent)));
+                $words2 = array_filter(explode(' ', trim($cleanAccepted)));
+                $intersect = array_intersect($words1, $words2);
+                
+                // إذا اشتركا في كلمتين رئيسيتين أو أكثر، يعتبر تخصصاً مكرراً
+                return count($intersect) >= min(2, max(count($words1), count($words2)));
+            });
+
+            if (!$isDuplicate) {
+                $uniqueMajors->push($major);
+            }
+        }
+        $scoredMajors = $uniqueMajors;
+
+        // 12. اختيار أعلى 3 تخصصات مؤهلة (Top 3)
         $top3Majors = $scoredMajors->take(3);
 
-        DB::transaction(function () use ($userId, $top3Majors, $highSchoolScore) {
+        DB::transaction(function () use ($userId, $top3Majors) {
             RecommendationResult::where('user_id', $userId)->delete();
 
             foreach ($top3Majors as $major) {
-                $scoreText = $highSchoolScore ? " ومعدلك ({$highSchoolScore}%)" : "";
                 RecommendationResult::create([
                     'user_id' => $userId,
                     'major_id' => $major->id,
                     'match_percentage' => $major->match_pct,
-                    'ai_feedback' => "بناءً على تحليلك السيكومتري{$scoreText}، أظهرت توافقاً بنسبة {$major->match_pct}% مع تخصص {$major->title} لامتلاكك المهارات والمتطلبات الأكاديمية اللازمة.",
+                    'ai_feedback' => "حصل تخصص {$major->title} على نسبة توافق {$major->match_pct}% لأن ملفك قوي في {$major->highlighted_traits}، وهي أبعاد ذات أهمية مرتفعة في هذا التخصص.",
                 ]);
             }
         });
@@ -207,7 +250,8 @@ class RecommendationController extends Controller
         }
 
         // احتساب بروفايل مهارات الطالب الفعلية من إجاباته
-        $calcData = $this->calculateStudentDimensionPercentages($user->id);
+        $scoringService = app(\App\Services\PsychometricScoringService::class);
+        $calcData = $scoringService->calculateStudentPercentages($user->id);
         $studentPercentages = $calcData['percentages'];
 
         $formatted = $results->map(function ($res) use ($studentPercentages) {
@@ -228,17 +272,17 @@ class RecommendationController extends Controller
                 'total_credit_hours' => $major->total_credit_hours,
                 'credit_hour_fee' => (float) $major->credit_hour_fee,
                 'career_opportunities' => $major->career_opportunities,
-                // يتم تحويل النسبة المئوية بحيث تعطي النتيجة الصحيحة في الفرونت إند (score = profile[trait] * 33.33)
+                // تمرير النسب المئوية الحقيقية الصافية للطالب
                 'profile' => [
-                    'analytical'    => round(($studentPercentages['analytical'] ?? 75) / 33.33, 2),
-                    'leadership'    => round(($studentPercentages['leadership'] ?? 70) / 33.33, 2),
-                    'technical'     => round(($studentPercentages['technical'] ?? 80) / 33.33, 2),
-                    'communicative' => round(($studentPercentages['communicative'] ?? 70) / 33.33, 2),
-                    'creative'      => round(($studentPercentages['creative'] ?? 65) / 33.33, 2),
-                    'precision'     => round(($studentPercentages['precision'] ?? 85) / 33.33, 2),
-                    'practical'     => round(($studentPercentages['practical'] ?? 75) / 33.33, 2),
-                    'humanitarian'  => round(($studentPercentages['humanitarian'] ?? 60) / 33.33, 2),
-                    'family_group'  => $major->psychometricProfile->family_group ?? 'عام',
+                    'analytical'    => (float) ($studentPercentages['analytical'] ?? 0),
+                    'leadership'    => (float) ($studentPercentages['leadership'] ?? 0),
+                    'technical'     => (float) ($studentPercentages['technical'] ?? 0),
+                    'communicative' => (float) ($studentPercentages['communicative'] ?? 0),
+                    'creative'      => (float) ($studentPercentages['creative'] ?? 0),
+                    'precision'     => (float) ($studentPercentages['precision'] ?? 0),
+                    'practical'     => (float) ($studentPercentages['practical'] ?? 0),
+                    'humanitarian'  => (float) ($studentPercentages['humanitarian'] ?? 0),
+                    'family_code'   => $major->psychometricProfile->family_code ?? $major->family_code ?? 'عام',
                 ],
             ];
         });
@@ -246,21 +290,47 @@ class RecommendationController extends Controller
         // جلب تخصصات أخرى مقترحة تناسب معدل وفرع الطالب
         $recommendedMajorIds = $results->pluck('major_id')->toArray();
         $profile = $user->profile;
-        $otherMajors = Major::whereNotIn('id', $recommendedMajorIds)
-            ->when($profile?->high_school_score, function ($q, $score) {
-                $q->where('min_high_school_score', '<=', $score);
-            })
-            ->when($profile?->high_school_branch_id === 2, function ($q) {
-                $q->whereNotIn('family_code', ['F7', 'F8', 'F9'])->where('title', 'not like', '%هندسة%');
-            })
-            ->pluck('title')
-            ->unique()
-            ->take(5)
-            ->toArray();
+        $otherMajorsQuery = Major::whereNotIn('id', $recommendedMajorIds);
+        $otherMajorsQuery = $this->applyEligibilityFilters($otherMajorsQuery, $profile);
+        
+        $surveyFamilyCodes = $calcData['family_codes'] ?? [];
+        if (!empty($surveyFamilyCodes)) {
+            $otherMajorsQuery->whereIn('family_code', $surveyFamilyCodes);
+        }
+
+        $rawOtherMajors = $otherMajorsQuery->pluck('title')->unique();
+        
+        $acceptedTitles = $formatted->pluck('title')->toArray();
+        $finalOther = [];
+
+        foreach ($rawOtherMajors as $title) {
+            $cleanCurrent = preg_replace('/[^\p{Arabic}]/u', ' ', $title);
+            $cleanCurrent = str_replace(['بكالوريوس', 'دبلوم', 'هندسة', 'تكنولوجيا', 'ال'], '', $cleanCurrent);
+            
+            $isDuplicate = false;
+            foreach (array_merge($acceptedTitles, $finalOther) as $accTitle) {
+                $cleanAccepted = preg_replace('/[^\p{Arabic}]/u', ' ', $accTitle);
+                $cleanAccepted = str_replace(['بكالوريوس', 'دبلوم', 'هندسة', 'تكنولوجيا', 'ال'], '', $cleanAccepted);
+                
+                $words1 = array_filter(explode(' ', trim($cleanCurrent)));
+                $words2 = array_filter(explode(' ', trim($cleanAccepted)));
+                $intersect = array_intersect($words1, $words2);
+                
+                if (count($intersect) >= min(2, max(count($words1), count($words2)))) {
+                    $isDuplicate = true;
+                    break;
+                }
+            }
+
+            if (!$isDuplicate) {
+                $finalOther[] = $title;
+                if (count($finalOther) >= 5) break;
+            }
+        }
 
         // إضافة التخصصات الأخرى إلى القائمة لتعرضها الواجهة
-        $otherRecommendations = collect($otherMajors)->map(function ($title) {
-            return ['title' => $title];
+        $otherRecommendations = collect($finalOther)->map(function ($t) {
+            return ['title' => $t];
         });
 
         return response()->json([
@@ -272,85 +342,55 @@ class RecommendationController extends Controller
             'summary' => [
                 'answered_questions' => $answeredQuestions,
                 'completed_at' => $latestResponse?->created_at?->toISOString(),
-                'duration_minutes' => 5,
+                'duration_minutes' => \Illuminate\Support\Facades\Cache::get('survey_duration_' . $user->id, 5),
             ],
         ]);
     }
 
-    /**
-     * احتساب نسب الطالب في الأبعاد السيكومترية الثمانية من إجاباته الفعلية
-     */
-    private function calculateStudentDimensionPercentages(int $userId): array
+    private function applyEligibilityFilters($query, $profile)
     {
-        $responses = StudentSurveyResponse::where('user_id', $userId)
-            ->select('id', 'question_id', 'selected_option_id')
-            ->with('selectedOption:id,option_value')
-            ->get();
+        $highSchoolScore = $profile?->high_school_score !== null ? (float) $profile->high_school_score : null;
+        $branchId = $profile?->high_school_branch_id ? (int) $profile->high_school_branch_id : null;
+        $preferredDegree = $profile?->preferred_degree_type;
 
-        $studentPoints = [];
-        $questionIds = $responses->pluck('question_id')->unique()->values()->all();
-
-        foreach ($responses as $resp) {
-            if (!$resp->selectedOption || empty($resp->selectedOption->option_value)) {
-                continue;
-            }
-
-            $weights = json_decode($resp->selectedOption->option_value, true);
-            if (!is_array($weights)) {
-                continue;
-            }
-
-            foreach ($weights as $dimCode => $score) {
-                $dimName = self::DIMENSION_MAP[$dimCode] ?? strtolower($dimCode);
-                $studentPoints[$dimName] = ($studentPoints[$dimName] ?? 0) + (float) $score;
-            }
+        if ($highSchoolScore !== null && $highSchoolScore > 0) {
+            $query->where('min_high_school_score', '<=', $highSchoolScore);
         }
 
-        // احتساب الحد الأقصى للنقاط لكل بعد في الأسئلة التي أجاب عليها الطالب
-        $maxPoints = [];
-        if (!empty($questionIds)) {
-            $options = SurveyQuestionOption::whereIn('question_id', $questionIds)
-                ->select('question_id', 'option_value')
-                ->get()
-                ->groupBy('question_id');
+        if ($branchId) {
+            $query->where(function ($q) use ($branchId) {
+                $q->whereHas('highSchoolBranches', function ($bq) use ($branchId) {
+                    $bq->where('high_school_branches.id', $branchId);
+                })->orWhereDoesntHave('highSchoolBranches');
+            });
+        }
 
-            foreach ($options as $qId => $qOptions) {
-                $qMax = [];
-                foreach ($qOptions as $opt) {
-                    $w = json_decode($opt->option_value, true);
-                    if (is_array($w)) {
-                        foreach ($w as $dimCode => $val) {
-                            $dimName = self::DIMENSION_MAP[$dimCode] ?? strtolower($dimCode);
-                            $qMax[$dimName] = max($qMax[$dimName] ?? 0, (float) $val);
-                        }
-                    }
+        if ($preferredDegree && $preferredDegree !== 'not_sure') {
+            $mappedDegree = $preferredDegree;
+            if ($preferredDegree === 'bachelor') $mappedDegree = 'بكالوريوس';
+            if ($preferredDegree === 'diploma') $mappedDegree = 'دبلوم';
+
+            $query->where(function ($subQ) use ($mappedDegree) {
+                $subQ->where('degree_type', $mappedDegree);
+                if ($mappedDegree === 'بكالوريوس') {
+                    $subQ->orWhere(function ($tq) {
+                        $tq->whereNull('degree_type')->where('title', 'not like', '%دبلوم%');
+                    });
+                } elseif ($mappedDegree === 'دبلوم') {
+                    $subQ->orWhere(function ($tq) {
+                        $tq->whereNull('degree_type')->where('title', 'like', '%دبلوم%');
+                    });
                 }
-                foreach ($qMax as $dimName => $val) {
-                    $maxPoints[$dimName] = ($maxPoints[$dimName] ?? 0) + $val;
-                }
+            });
+
+            if ($mappedDegree === 'بكالوريوس') {
+                $query->where('title', 'not like', '%دبلوم%');
+            } elseif ($mappedDegree === 'دبلوم') {
+                $query->where('title', 'not like', '%بكالوريوس%');
             }
         }
 
-        $percentages = [];
-        foreach (self::DIMENSION_MAP as $dimCode => $dimName) {
-            $earned = $studentPoints[$dimName] ?? 0;
-            $max = $maxPoints[$dimName] ?? 0;
-            $pct = $max > 0 ? ($earned / $max) * 100 : 70;
-            $percentages[$dimName] = round(min(100.0, max(30.0, $pct)), 1);
-        }
-
-        // جلب رموز العائلات التي شملتها أسئلة الاستبيان
-        $familyCodes = SurveyQuestion::whereIn('survey_questions.id', $questionIds)
-            ->join('academic_interests', 'survey_questions.interest_id', '=', 'academic_interests.id')
-            ->pluck('academic_interests.family_code')
-            ->filter()
-            ->unique()
-            ->values()
-            ->all();
-
-        return [
-            'percentages'  => $percentages,
-            'family_codes' => $familyCodes,
-        ];
+        return $query;
     }
+
 }
