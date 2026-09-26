@@ -17,6 +17,11 @@
     animation:pill-spin .7s linear infinite; display:inline-block;
   }
   @keyframes pill-spin { to { transform:rotate(360deg); } }
+
+  /* حركة انسيابية لخطوط النسبة المئوية لتظهر بشكل تفاعلي */
+  .stat-bar-fill {
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 </style>
 </head>
 <body data-page="dashboard">
@@ -54,107 +59,127 @@
     </div>
 
     <!-- ======================= STAT CARDS ======================= -->
-  <div class="stat-grid" id="statGrid">
+    @php
+        // دالة مساعدة لحساب النسبة المئوية ديناميكياً من بيانات البطاقة
+        $extractPercent = function($cardData, $fallback = 0) {
+            if (isset($cardData['percentage'])) return min(100, max(0, (float)$cardData['percentage']));
+            if (isset($cardData['percent'])) return min(100, max(0, (float)$cardData['percent']));
+            if (!empty($cardData['trend'])) {
+                $val = abs((float) filter_var($cardData['trend'], FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION));
+                if ($val > 0) return min(100, $val);
+            }
+            return $fallback;
+        };
+    @endphp
 
-    <div class="stat-card" data-stat-label="طلاب مرشّحون لجامعتكم" data-stat-value="{{ $stats['candidates']['value'] }}" data-stat-trend="{{ $stats['candidates']['trend'] }}">
-        <div class="stat-card-top">
-            <span class="stat-icon blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
-            </span>
-            <span class="trend-badge {{ str_starts_with($stats['candidates']['trend'], '-') ? 'down' : ($stats['candidates']['trend'] === '0%' ? 'flat' : 'up') }}">
-                {{ $stats['candidates']['trend'] }}
-            </span>
+    <div class="stat-grid" id="statGrid">
+
+        <!-- البطاقة الأولى: طلاب مرشحون -->
+        <div class="stat-card" data-stat-label="طلاب مرشّحون لجامعتكم" data-stat-value="{{ $stats['candidates']['value'] }}" data-stat-trend="{{ $stats['candidates']['trend'] }}">
+            <div class="stat-card-top">
+                <span class="stat-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+                </span>
+                <span class="trend-badge {{ str_starts_with($stats['candidates']['trend'], '-') ? 'down' : ($stats['candidates']['trend'] === '0%' ? 'flat' : 'up') }}">
+                    {{ $stats['candidates']['trend'] }}
+                </span>
+            </div>
+            <div class="stat-label">طلاب مرشّحون لجامعتكم</div>
+            <div class="stat-value">{{ number_format($stats['candidates']['value']) }}</div>
+            <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width: {{ $extractPercent($stats['candidates']) }}%"></div>
+            </div>
         </div>
-        <div class="stat-label">طلاب مرشّحون لجامعتكم</div>
-        <div class="stat-value">{{ number_format($stats['candidates']['value']) }}</div>
-        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:38%"></div></div>
+
+        <!-- البطاقة الثانية: متوسط نسبة التوافق -->
+        <div class="stat-card" data-stat-label="متوسط نسبة التوافق" data-stat-value="{{ $stats['avgMatch']['value'] }}%" data-stat-trend="{{ $stats['avgMatch']['trend'] }}">
+            <div class="stat-card-top">
+                <span class="stat-icon mint">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <span class="trend-badge {{ str_starts_with($stats['avgMatch']['trend'], '-') ? 'down' : ($stats['avgMatch']['trend'] === '0%' ? 'flat' : 'up') }}">
+                    {{ $stats['avgMatch']['trend'] }}
+                </span>
+            </div>
+            <div class="stat-label">متوسط نسبة التوافق</div>
+            <div class="stat-value">{{ $stats['avgMatch']['value'] }}%</div>
+            <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width: {{ min(max((float)$stats['avgMatch']['value'], 0), 100) }}%"></div>
+            </div>
+        </div>
+
+        <!-- البطاقة الثالثة: البرامج الأكاديمية النشطة -->
+        <div class="stat-card" data-stat-label="البرامج الأكاديمية النشطة" data-stat-value="{{ $stats['activePrograms']['value'] }}" data-stat-trend="{{ $stats['activePrograms']['trend'] }}">
+            <div class="stat-card-top">
+                <span class="stat-icon amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
+                </span>
+                <span class="trend-badge {{ str_starts_with($stats['activePrograms']['trend'], '-') ? 'down' : ($stats['activePrograms']['trend'] === '0%' ? 'flat' : 'up') }}">
+                    {{ $stats['activePrograms']['trend'] }}
+                </span>
+            </div>
+            <div class="stat-label">البرامج الأكاديمية النشطة</div>
+            <div class="stat-value">{{ $stats['activePrograms']['value'] }}</div>
+            <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width: {{ $extractPercent($stats['activePrograms']) }}%"></div>
+            </div>
+        </div>
+
+        <!-- البطاقة الرابعة: إجمالي الطلاب المسجلين -->
+        <div class="stat-card" data-stat-label="إجمالي الطلاب المسجّلين" data-stat-value="{{ $stats['enrolledStudents']['value'] }}" data-stat-trend="{{ $stats['enrolledStudents']['trend'] }}">
+            <div class="stat-card-top">
+                <span class="stat-icon navy">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span class="trend-badge {{ str_starts_with($stats['enrolledStudents']['trend'], '-') ? 'down' : ($stats['enrolledStudents']['trend'] === '0%' ? 'flat' : 'up') }}">
+                    {{ $stats['enrolledStudents']['trend'] }}
+                </span>
+            </div>
+            <div class="stat-label">إجمالي الطلاب المسجّلين</div>
+            <div class="stat-value">{{ number_format($stats['enrolledStudents']['value']) }}</div>
+            <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width: {{ $extractPercent($stats['enrolledStudents']) }}%"></div>
+            </div>
+        </div>
+
     </div>
 
-    <div class="stat-card" data-stat-label="متوسط نسبة التوافق" data-stat-value="{{ $stats['avgMatch']['value'] }}%" data-stat-trend="{{ $stats['avgMatch']['trend'] }}">
-        <div class="stat-card-top">
-            <span class="stat-icon mint">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-            </span>
-            <span class="trend-badge {{ str_starts_with($stats['avgMatch']['trend'], '-') ? 'down' : ($stats['avgMatch']['trend'] === '0%' ? 'flat' : 'up') }}">
-                {{ $stats['avgMatch']['trend'] }}
-            </span>
-        </div>
-        <div class="stat-label">متوسط نسبة التوافق</div>
-        <div class="stat-value">{{ $stats['avgMatch']['value'] }}%</div>
-        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:{{ min($stats['avgMatch']['value'], 100) }}%"></div></div>
-    </div>
-
-    <div class="stat-card" data-stat-label="البرامج الأكاديمية النشطة" data-stat-value="{{ $stats['activePrograms']['value'] }}" data-stat-trend="{{ $stats['activePrograms']['trend'] }}">
-        <div class="stat-card-top">
-            <span class="stat-icon amber">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
-            </span>
-            <span class="trend-badge {{ str_starts_with($stats['activePrograms']['trend'], '-') ? 'down' : ($stats['activePrograms']['trend'] === '0%' ? 'flat' : 'up') }}">
-                {{ $stats['activePrograms']['trend'] }}
-            </span>
-        </div>
-        <div class="stat-label">البرامج الأكاديمية النشطة</div>
-        <div class="stat-value">{{ $stats['activePrograms']['value'] }}</div>
-        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:60%"></div></div>
-    </div>
-
-    <div class="stat-card" data-stat-label="إجمالي الطلاب المسجّلين" data-stat-value="{{ $stats['enrolledStudents']['value'] }}" data-stat-trend="{{ $stats['enrolledStudents']['trend'] }}">
-        <div class="stat-card-top">
-            <span class="stat-icon navy">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            <span class="trend-badge {{ str_starts_with($stats['enrolledStudents']['trend'], '-') ? 'down' : ($stats['enrolledStudents']['trend'] === '0%' ? 'flat' : 'up') }}">
-                {{ $stats['enrolledStudents']['trend'] }}
-            </span>
-        </div>
-        <div class="stat-label">إجمالي الطلاب المسجّلين</div>
-        <div class="stat-value">{{ number_format($stats['enrolledStudents']['value']) }}</div>
-        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:74%"></div></div>
-    </div>
-
-</div>
-
-    <!-- ======================= أعلى 3 تخصصات إقبالاً (معاينة فقط) ======================= -->
-    <!-- بدل الرسومتين البيانيتين وجدول النشاط بالكامل: معاينة مختصرة (Top 3 بس،
-         عمودين بس) بدل نسخة كاملة، عشان نتجنب تكرار جدول "أفضل التخصصات إقبالاً"
-         الكامل الموجود بصفحة statistics.html. زر "التفاصيل الكاملة" بيوديك
-         للجدول الكامل هناك، مش نسخة ثانية منه هون. -->
+    <!-- ======================= أعلى 3 تخصصات إقبالاً ======================= -->
     <div class="admin-panel">
       <div class="activity-head">
         <div class="chart-card-title" style="margin-bottom:0;">أعلى 3 تخصصات إقبالاً</div>
         <a href="{{ Route::has('university.browse-deanships') ? route('university.browse-deanships') : '#' }}" class="link-view-all">التفاصيل الكاملة</a>
       </div>
 
-      <!-- المصدر: COUNT من recommendation_results GROUP BY major_id، مرتبة تنازلياً، LIMIT 3 -->
-    <table class="top-programs-table" id="topProgramsTable">
-    <thead>
-        <tr>
-            <th>#</th>
-            <th>التخصص</th>
-            <th>الاتجاه</th>
-        </tr>
-    </thead>
-    <tbody>
-        @forelse($topMajors as $item)
-        <tr data-rank="{{ $item['rank'] }}" data-name="{{ $item['name'] }}" data-trend="{{ $item['trend'] }}">
-            <td><span class="rank-badge {{ $item['rank'] == 1 ? 'top' : '' }}">{{ $item['rank'] }}</span></td>
-            <td><strong>{{ $item['name'] }}</strong></td>
-            <td>
-                <span class="mini-trend {{ str_starts_with($item['trend'], '-') ? 'down' : 'up' }}">
-                    @if(str_starts_with($item['trend'], '-'))
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 7l9 9M16 8v8H8"/></svg>
-                    @else
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17l9-9M8 8h8v8"/></svg>
-                    @endif
-                    {{ ltrim($item['trend'], '+-') }}
-                </span>
-            </td>
-        </tr>
-        @empty
-        <tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">ما في بيانات كافية بعد</td></tr>
-        @endforelse
-    </tbody>
-</table>
+      <table class="top-programs-table" id="topProgramsTable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>التخصص</th>
+                <th>الاتجاه</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse($topMajors as $item)
+            <tr data-rank="{{ $item['rank'] }}" data-name="{{ $item['name'] }}" data-trend="{{ $item['trend'] }}">
+                <td><span class="rank-badge {{ $item['rank'] == 1 ? 'top' : '' }}">{{ $item['rank'] }}</span></td>
+                <td><strong>{{ $item['name'] }}</strong></td>
+                <td>
+                    <span class="mini-trend {{ str_starts_with($item['trend'], '-') ? 'down' : 'up' }}">
+                        @if(str_starts_with($item['trend'], '-'))
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 7l9 9M16 8v8H8"/></svg>
+                        @else
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17l9-9M8 8h8v8"/></svg>
+                        @endif
+                        {{ ltrim($item['trend'], '+-') }}
+                    </span>
+                </td>
+            </tr>
+            @empty
+            <tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">ما في بيانات كافية بعد</td></tr>
+            @endforelse
+        </tbody>
+      </table>
     </div>
 
   </main>
@@ -165,12 +190,35 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
   // ==========================================================================
+  // مزامنة عرض الخطوط السفلية تلقائياً مع النسب المئوية الظاهرة في البطاقات
+  // ==========================================================================
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('#statGrid .stat-card').forEach(function (card) {
+      var bar = card.querySelector('.stat-bar-fill');
+      if (!bar) return;
+
+      var valText = card.querySelector('.stat-value') ? card.querySelector('.stat-value').textContent : '';
+      var trendText = card.querySelector('.trend-badge') ? card.querySelector('.trend-badge').textContent : '';
+
+      // البحث عن أي نسبة مئوية مكتوبة برمز %
+      var valMatch = valText.match(/(\d+(\.\d+)?)%/);
+      var trendMatch = trendText.match(/(\d+(\.\d+)?)%/);
+
+      var percent = null;
+      if (valMatch) {
+        percent = parseFloat(valMatch[1]);
+      } else if (trendMatch) {
+        percent = parseFloat(trendMatch[1]);
+      }
+
+      if (percent !== null && !isNaN(percent)) {
+        bar.style.width = Math.min(Math.max(percent, 0), 100) + '%';
+      }
+    });
+  });
+
+  // ==========================================================================
   // زر تصدير التقرير
-  // ملاحظة مهمة: jsPDF ما بيدعم رسم النص العربي بشكل صحيح (خط Helvetica
-  // الافتراضي ما إله حروف عربية، وحتى لو ضفنا خط عربي فـ jsPDF ما بيعمل
-  // "تشكيل" الحروف ببعضها). عشان هيك بنبني التقرير كـ HTML عادي (المتصفح
-  // بيرسم العربي صح تلقائياً)، وباستخدام html2canvas بناخد "صورة" منه،
-  // وبعدين نحط الصورة جوا ملف PDF عبر jsPDF. النتيجة نص عربي واضح ومظبوط.
   // ==========================================================================
   (function () {
     var exportBtn = document.getElementById('exportBtn');
@@ -266,7 +314,6 @@
       var topPrograms = collectTopPrograms();
       var generatedAt = new Date().toISOString().slice(0, 10);
 
-      // كونتينر مخفي خارج الشاشة نستخدمه فقط للتصوير، ما بيظهر للمستخدم
       var container = document.createElement('div');
       container.style.position = 'fixed';
       container.style.top = '0';
@@ -292,7 +339,6 @@
           doc.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight);
           heightLeft -= (pageHeight - margin * 2);
 
-          // لو التقرير أطول من صفحة وحدة، بنكمل بصفحات إضافية
           while (heightLeft > 0) {
             position = heightLeft - imgHeight + margin;
             doc.addPage();
@@ -315,16 +361,16 @@
   })();
 </script>
 <div id="admin-footer-slot"></div>
- <script>
+<script>
   window.NextStepRoutes = {
     home:          "{{ route('home') }}",
     overview:      "{{ route('university.overview') }}",
     students:      "{{ route('university.students') }}",
     programs:      "{{ route('university.academic-content') }}",
     statistics:    "{{ route('university.statistics') }}",
-    support:       "{{route('university.support')}}",
+    support:       "{{ route('university.support') }}",
     settings:      "{{ route('university.settings') }}",
-    notifications: "{{ route('university.notifications')}}",
+    notifications: "{{ route('university.notifications') }}",
     addProgram:    "{{ route('university.majors') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
     avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",

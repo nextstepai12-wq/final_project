@@ -17,10 +17,18 @@ use Illuminate\Support\Facades\Log;
 
 class OrganizationMemberController extends Controller
 {
+
     /**
-     * GET /api/university/members
-     * بيرجّع كل أعضاء الجامعة (الفعّالين + المدعوين المعلّقين) للجدول بصفحة الفريق.
+     * @OA\Get(
+     *      path="/api/university/members",
+     *      operationId="getUniversityMembers",
+     *      tags={"University - Members"},
+     *      summary="جلب قائمة أعضاء فريق الجامعة",
+     *      security={{"sanctum":{}}},
+     *      @OA\Response(response=200, description="تم جلب الأعضاء بنجاح")
+     * )
      */
+
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();

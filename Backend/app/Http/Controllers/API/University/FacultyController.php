@@ -7,12 +7,20 @@ use App\Models\Faculty;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use OpenApi\Attributes as OA;
 
 class FacultyController extends Controller
 {
-    /**
-     * List all faculties belonging to the authenticated user's university.
-     */
+    #[OA\Get(
+        path: '/api/university/faculties',
+        operationId: 'getFaculties',
+        summary: 'جلب قائمة كليات الجامعة',
+        security: [['sanctum' => []]],
+        tags: ['University - Faculties'],
+        responses: [
+            new OA\Response(response: 200, description: 'تم الجلب بنجاح'),
+        ]
+    )]
     public function index(): JsonResponse
     {
         $universityId = auth()->user()->university_id;
@@ -29,9 +37,25 @@ class FacultyController extends Controller
         ]);
     }
 
-    /**
-     * Show one faculty.
-     */
+    #[OA\Get(
+        path: '/api/university/faculties/{id}',
+        summary: 'Get faculty details',
+        security: [['sanctum' => []]],
+        tags: ['University - Faculties'],
+        parameters: [
+            new OA\Parameter(
+                name: 'id',
+                description: 'Faculty ID',
+                in: 'path',
+                required: true,
+                schema: new OA\Schema(type: 'integer')
+            ),
+        ],
+        responses: [
+            new OA\Response(response: 200, description: 'Successful operation'),
+            new OA\Response(response: 404, description: 'Faculty not found'),
+        ]
+    )]
     public function show($id): JsonResponse
     {
         $universityId = auth()->user()->university_id;
@@ -56,9 +80,27 @@ class FacultyController extends Controller
         ]);
     }
 
-    /**
-     * Create a new faculty.
-     */
+    #[OA\Post(
+        path: '/api/university/faculties',
+        summary: 'Create a new faculty',
+        description: 'Store a new faculty record',
+        security: [['sanctum' => []]],
+        tags: ['University - Faculties'],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['name'],
+                properties: [
+                    new OA\Property(property: 'name', type: 'string', example: 'Faculty of Computer Science'),
+                    new OA\Property(property: 'description', type: 'string', example: 'Faculty specializing in Computing & IT'),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: 'Faculty created successfully'),
+            new OA\Response(response: 422, description: 'Validation Error'),
+        ]
+    )]
     public function store(Request $request): JsonResponse
     {
         $universityId = auth()->user()->university_id;
@@ -94,9 +136,32 @@ class FacultyController extends Controller
         ], 201);
     }
 
-    /**
-     * Update a faculty.
-     */
+    #[OA\Put(
+        path: '/api/university/faculties/{id}',
+        summary: 'Update faculty',
+        security: [['sanctum' => []]],
+        tags: ['University - Faculties'],
+        parameters: [
+            new OA\Parameter(
+                name: 'id',
+                in: 'path',
+                required: true,
+                schema: new OA\Schema(type: 'integer')
+            ),
+        ],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: 'name', type: 'string', example: 'Faculty of Artificial Intelligence'),
+                    new OA\Property(property: 'description', type: 'string', example: 'Updated description'),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: 'Faculty updated successfully'),
+        ]
+    )]
     public function update(Request $request, $id): JsonResponse
     {
         $universityId = auth()->user()->university_id;
@@ -144,9 +209,23 @@ class FacultyController extends Controller
         ]);
     }
 
-    /**
-     * Delete a faculty.
-     */
+    #[OA\Delete(
+        path: '/api/university/faculties/{id}',
+        summary: 'Delete a faculty',
+        security: [['sanctum' => []]],
+        tags: ['University - Faculties'],
+        parameters: [
+            new OA\Parameter(
+                name: 'id',
+                in: 'path',
+                required: true,
+                schema: new OA\Schema(type: 'integer')
+            ),
+        ],
+        responses: [
+            new OA\Response(response: 200, description: 'Faculty deleted successfully'),
+        ]
+    )]
     public function destroy($id): JsonResponse
     {
         $universityId = auth()->user()->university_id;

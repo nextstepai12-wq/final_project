@@ -11,12 +11,17 @@ use Illuminate\Validation\Rule;
 
 class NotificationController extends Controller
 {
-    /**
-     * GET /api/notifications?category=all&day=today
-     *
-     * بيرجع الإشعارات مفلترة حسب التصنيف واليوم (نفس منطق الفرونت end)
-     * بالإضافة لعدّاد غير المقروءة وعدّاد الإجمالي، تماماً متل ما ظاهر
-     * بالـ stat-card والـ tab-count بالصفحة.
+ /**
+     * @OA\Get(
+     *      path="/api/notifications",
+     *      operationId="getNotifications",
+     *      tags={"University - Notifications"},
+     *      summary="جلب قائمة الإشعارات مع الفلاتر",
+     *      security={{"sanctum":{}}},
+     *      @OA\Parameter(name="category", in="query", required=false, @OA\Schema(type="string", example="programs")),
+     *      @OA\Parameter(name="day", in="query", required=false, @OA\Schema(type="string", example="today")),
+     *      @OA\Response(response=200, description="تم جلب الإشعارات بنجاح")
+     * )
      */
     public function index(Request $request)
     {
@@ -53,11 +58,22 @@ class NotificationController extends Controller
             ],
         ]);
     }
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
 
     /**
-     * POST /api/notifications/mark-all-read
-     * يقابل زر "تحديد الكل كمقروء" بالفرونت.
+     * @OA\Post(
+     *      path="/api/notifications/mark-all-read",
+     *      operationId="markAllNotificationsAsRead",
+     *      tags={"University - Notifications"},
+     *      summary="تحديد جميع الإشعارات كمقروءة",
+     *      security={{"sanctum":{}}},
+     *      @OA\Response(response=200, description="تم تحديد الكل كمقروء بنجاح")
+     * )
      */
+
     public function markAllRead(Request $request)
     {
         $universityId = $this->currentUniversityId($request);
@@ -71,10 +87,21 @@ class NotificationController extends Controller
             'unread_count' => 0,
         ]);
     }
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
 
     /**
-     * POST /api/notifications/{notification}/read
-     * تحديد إشعار واحد كمقروء (لو حبيتي تضيفيها لاحقاً عند الضغط على الصف نفسه).
+     * @OA\Post(
+     *      path="/api/notifications/{notification}/read",
+     *      operationId="markNotificationAsRead",
+     *      tags={"University - Notifications"},
+     *      summary="تحديد إشعار فردي كمقروء",
+     *      security={{"sanctum":{}}},
+     *      @OA\Parameter(name="notification", in="path", required=true, @OA\Schema(type="integer")),
+     *      @OA\Response(response=200, description="تم تحديد الإشعار كمقروء")
+     * )
      */
     public function markRead(Request $request, Notification $notification)
     {
@@ -86,10 +113,21 @@ class NotificationController extends Controller
             'data' => $this->formatNotification($notification->fresh()),
         ]);
     }
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
 
     /**
-     * GET /api/notification-preferences
-     * بيرجع تفضيلات الجامعة، وإذا ما في سطر بعد بينشئ واحد بالقيم الافتراضية.
+     * @OA\Get(
+     *      path="/api/notification-preferences",
+     *      operationId="getNotificationPreferences",
+     *      tags={"University - Notifications"},
+     *      summary="جلب تفضيلات الإشعارات للجامعة",
+     *      security={{"sanctum":{}}},
+     *      @OA\Response(response=200, description="تم جلب التفضيلات بنجاح")
+     * )
      */
     public function getPreferences(Request $request)
     {
@@ -102,9 +140,28 @@ class NotificationController extends Controller
         return response()->json(['data' => $prefs]);
     }
 
-    /**
-     * PUT /api/notification-preferences
-     * حفظ التوجلز الموجودة بمودال "تفضيلات الإشعارات".
+
+    ////////////////////////////////////////////////////////
+/**
+     * @OA\Put(
+     *      path="/api/notification-preferences",
+     *      operationId="updateNotificationPreferences",
+     *      tags={"University - Notifications"},
+     *      summary="تحديث وحفظ تفضيلات الإشعارات",
+     *      security={{"sanctum":{}}},
+     *      @OA\RequestBody(
+     *          required=true,
+     *          @OA\JsonContent(
+     *              @OA\Property(property="students_recommendations", type="boolean", example=true),
+     *              @OA\Property(property="tickets", type="boolean", example=true),
+     *              @OA\Property(property="programs", type="boolean", example=true),
+     *              @OA\Property(property="team", type="boolean", example=false),
+     *              @OA\Property(property="billing", type="boolean", example=true),
+     *              @OA\Property(property="weekly_summary", type="boolean", example=true)
+     *          )
+     *      ),
+     *      @OA\Response(response=200, description="تم تحديث التفضيلات بنجاح")
+     * )
      */
     public function updatePreferences(Request $request)
     {
