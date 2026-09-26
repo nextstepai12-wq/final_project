@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Models\AcademicInterest;
+
 use App\Models\HighSchoolBranch;
 use App\Models\University;
 use App\Models\Major;
-use App\Models\AcademicInterest;
-use Illuminate\Http\Request;
 
 class LookupController extends Controller
 {
@@ -45,11 +45,23 @@ class LookupController extends Controller
     public function universityMajors($id)
     {
         $university = University::find($id);
-        
+
         if (!$university) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'University not found'
+                'message' => 'University not
+
+
+
+
+
+
+
+
+
+
+
+                '
             ], 404);
         }
 
@@ -65,16 +77,23 @@ class LookupController extends Controller
         ]);
     }
 
-    /**
-     * جلب الميول الأكاديمية المؤهلة بناءً على فرع الطالب ومعدله ونوع الدرجة المفضلة
-     * يُستخدم في صفحة التسجيل لعرض فقط الميول التي يوجد بها تخصص واحد على الأقل يطابق معايير الطالب
-     */
-    public function eligibleInterests(Request $request)
-    {
-        $branchId = $request->input('branch_id') ? (int) $request->input('branch_id') : null;
-        $score = $request->input('score') ? (float) $request->input('score') : null;
-        $degreeType = $request->input('degree_type'); // bachelor, diploma, not_sure
 
+    /**
+ * جلب قائمة الميول/المجالات الأكاديمية الفعالة
+ */
+public function inclinations()
+{
+    $inclinations = AcademicInterest::select('id', 'name', 'description')
+        ->where('is_active', true)
+        ->get();
+
+    return response()->json([
+        'status' => 'success',
+        'data' => $inclinations
+    ]);
+}
+
+<<<<<<< HEAD
         // جلب جميع الميول النشطة
         $allInterests = AcademicInterest::where('is_active', 'true')->get();
 
@@ -154,5 +173,7 @@ class LookupController extends Controller
             'data' => $filteredInterests
         ]);
     }
+=======
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
 }
 

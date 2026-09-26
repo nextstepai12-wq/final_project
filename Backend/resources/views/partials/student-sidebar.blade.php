@@ -49,7 +49,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
             ملفي الشخصي
         </a>
-        <a href="{{ route('pages.settings') }}" class="nav-item {{ request()->routeIs('pages.settings') ? 'active' : '' }}">
+        <a href="{{ route('pages.settings') }}" class="nav-item {{ request()->routeIs('pages.settings', 'student.settings*') ? 'active' : '' }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
             الإعدادات
         </a>

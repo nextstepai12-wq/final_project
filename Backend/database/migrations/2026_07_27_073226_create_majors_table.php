@@ -36,6 +36,7 @@ return new class extends Migration
             $table->integer('total_credit_hours'); // عدد الساعات الكلي للتخرج
             $table->text('description')->nullable(); // شرح تفصيلي عن التخصص
             $table->text('career_opportunities')->nullable(); // مجالات العمل المتوفرة
+            
             $table->timestamps();
         });
 

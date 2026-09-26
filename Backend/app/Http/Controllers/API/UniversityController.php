@@ -4,78 +4,204 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\University;
-use App\Models\Major;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Schema;
 
 class UniversityController extends Controller
 {
     /**
-     * دالة ثابتة (static) بتتحقق إذا الأعمدة الاختيارية موجودة فعلياً
-     * بجدول universities، وبترجع بس اللي موجود منها.
-     *
+     * الأعمدة الاختيارية في جدول الجامعات
      */
     protected static function optionalUniversityColumns(): array
     {
-        $optionalColumns = ['sector', 'students_count', 'ranking'];
+        $optionalColumns = [
+            'sector',
+            'students_count',
+            'ranking',
+        ];
 
-        return array_values(array_filter($optionalColumns, function ($column) {
-            return Schema::hasColumn('universities', $column);
-        }));
+        return array_values(
+            array_filter(
+                $optionalColumns,
+                fn ($column) => Schema::hasColumn('universities', $column)
+            )
+        );
     }
 
-    public function index()
+    /**
+     * جميع الجامعات
+     */
+    public function index(): JsonResponse
     {
-        // الأعمدة الأساسية اللي موجودة أكيد 100%
-        $baseColumns = ['id', 'name', 'cover_image', 'logo', 'location', 'description'];
+        $baseColumns = [
+            'id',
+            'name',
+            'cover_image',
+            'logo',
+            'location',
+            'description',
+        ];
 
-        // ندمجهم مع أي أعمدة اختيارية موجودة فعلياً بالداتابيس
-        $columns = array_merge($baseColumns, self::optionalUniversityColumns());
+        $columns = array_merge(
+            $baseColumns,
+            self::optionalUniversityColumns()
+        );
 
-        $universities = University::select($columns)->get();
+        $universities = University::select($columns)
+            ->withCount([
+                'faculties',
+                'deanships',
+            ])
+            ->get();
 
-        $universities->each(function ($uni) {
-            $uni->majors_count = Major::whereHas('deanshipFaculty', function ($q) use ($uni) {
-                $q->where('university_id', $uni->id);
-            })->count();
+        foreach ($universities as $university) {
 
-            // لو العمود مش موجود بالداتابيس، منرجعه null صراحةً
-            // عشان الفرونت يستمر يشتغل بدون ما يعتمد على وجوده
-            if (!isset($uni->sector)) $uni->sector = null;
-            if (!isset($uni->students_count)) $uni->students_count = null;
-            if (!isset($uni->ranking)) $uni->ranking = null;
-        });
+            if (!isset($university->sector)) {
+                $university->sector = null;
+            }
+
+            if (!isset($university->students_count)) {
+                $university->students_count = null;
+            }
+
+            if (!isset($university->ranking)) {
+                $university->ranking = null;
+            }
+        }
 
         return response()->json([
             'status' => 'success',
-            'data' => $universities
+            'data' => $universities,
         ]);
     }
 
-    public function show($id)
+    /**
+     * تفاصيل جامعة واحدة
+     *
+     * الهيكل:
+     *
+     * الجامعة
+     *   ├── الكليات
+     *   │     └── العمادات
+     *   │           └── التخصصات
+     *   │
+     *   └── العمادات العامة
+     *         └── التخصصات
+     */
+    public function show($id): JsonResponse
     {
-        $university = University::with('deanshipsFaculties')->find($id);
+        $university = University::with([
+            /*
+             * كل كلية
+             */
+            'faculties',
+
+            /*
+             * العمادات التابعة لكل كلية
+             */
+            'deanships',
+
+            /*
+             * التخصصات التابعة لكل كلية
+             */
+            'faculties.majors',
+
+            /*
+             * التخصصات التابعة لكل عمادة
+             */
+            'deanships.majors',
+
+        ])->find($id);
 
         if (!$university) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'الجامعة غير موجودة'
+                'message' => 'الجامعة غير موجودة',
             ], 404);
         }
 
-        $university->majors_count = Major::whereHas('deanshipFaculty', function ($q) use ($id) {
-            $q->where('university_id', $id);
-        })->count();
+        /*
+         * الكليات
+         */
+        $university->faculties =
+            $university->faculties->map(function ($faculty) use ($university) {
 
-        $university->deanships_count = $university->deanshipsFaculties->count();
+                /*
+                 * العمادات التابعة لهذه الكلية
+                 */
+                $faculty->deanships =
+                    $university->deanships
+                        ->where('faculty_id', $faculty->id)
+                        ->values();
 
-        // نفس المنطق: لو الأعمدة مش موجودة، نرجعها null صراحةً
-        if (!isset($university->sector)) $university->sector = null;
-        if (!isset($university->students_count)) $university->students_count = null;
-        if (!isset($university->ranking)) $university->ranking = null;
+                return $faculty;
+            });
+
+        /*
+         * العمادات العامة:
+         * faculty_id = null
+         */
+        $university->general_deanships =
+            $university->deanships
+                ->whereNull('faculty_id')
+                ->values();
+
+        /*
+         * إحصائيات
+         */
+        $university->faculties_count =
+            $university->faculties->count();
+
+        $university->deanships_count =
+            $university->deanships->count();
+
+        /*
+         * عدد التخصصات بدون تكرار
+         */
+        $majorIds = collect();
+
+        foreach ($university->faculties as $faculty) {
+
+            $majorIds = $majorIds->merge(
+                $faculty->majors->pluck('id')
+            );
+
+            foreach ($faculty->deanships as $deanship) {
+
+                $majorIds = $majorIds->merge(
+                    $deanship->majors->pluck('id')
+                );
+            }
+        }
+
+        foreach ($university->general_deanships as $deanship) {
+
+            $majorIds = $majorIds->merge(
+                $deanship->majors->pluck('id')
+            );
+        }
+
+        $university->majors_count =
+            $majorIds->unique()->count();
+
+        /*
+         * الأعمدة الاختيارية
+         */
+        if (!isset($university->sector)) {
+            $university->sector = null;
+        }
+
+        if (!isset($university->students_count)) {
+            $university->students_count = null;
+        }
+
+        if (!isset($university->ranking)) {
+            $university->ranking = null;
+        }
 
         return response()->json([
             'status' => 'success',
-            'data' => $university
+            'data' => $university,
         ]);
     }
 }

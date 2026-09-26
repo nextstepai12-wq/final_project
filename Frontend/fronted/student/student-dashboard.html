@@ -1,608 +1,282 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>لوحة الطالب | NextStep AI</title>
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الطالب | NextStep AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- External CSS Stylesheets -->
-  <!-- الهيدر الأساسي -->
-  <link rel="stylesheet" href="../../css/header.css">
-  <!-- قائمة الحساب المنسدلة في الهيدر -->
-  <link rel="stylesheet" href="../../css/header-dashboard-account.css">
-  <!-- التنسيقات المشتركة ومخطط السايدبار -->
-  <link rel="stylesheet" href="../../css/app.css">
-  <link rel="stylesheet" href="../../css/studentdashboard.css">
-  <!-- التنسيقات الحديثة للوحة الطالب المطابقة لفيجما -->
-  <link rel="stylesheet" href="../../css/student-dashboard.css">
+<!-- CSS الخاص بالهيدر الأساسي (site-header, orbs, nav-inner...) -->
+<link rel="stylesheet" href="../../css/header.css">
+<!-- CSS الخاص بشعار الحساب + القائمة المنسدلة داخل الهيدر -->
+<link rel="stylesheet" href="../../css/header-dashboard-account.css">
+<!-- CSS الخاص بمحتوى لوحة الطالب -->
+ <link rel="stylesheet" href="../../css/student-profile.css">
+<link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../../css/home.css">
+<link rel="stylesheet" href="../../css/favorites.css">
+<link rel="stylesheet" href="../../css/studentdashboard.css">
+<link rel="stylesheet" href="../../css/studentdashboard.css">
+<link rel="stylesheet" href="../../css/app.css">
 
-  <style>
-    body {
-      background: radial-gradient(circle at top left, rgba(53,208,255,0.18), transparent 28%),
-                  radial-gradient(circle at bottom right, rgba(47,107,255,0.16), transparent 30%),
-                  linear-gradient(135deg, #f4f8ff 0%, #eef4ff 45%, #f8fbff 100%) !important;
-      min-height: 100vh;
-    }
-    .sidebar {
-      height: 791px !important;
-      border: 1px solid var(--border-gray) !important;
-    }
-  </style>
 </head>
 <body>
-
-  <!-- ================= 1. الهيدر القديم (مُحتفظ به بالكامل دون أي تعديل) ================= -->
   <script src="../../js/header-dashboard.js"></script>
 
-  <!-- ================= 2. MAIN PAGE LAYOUT (الشبكة مع السايدبار القديم) ================= -->
-  <div class="layout">
+<!-- الهيدر بيتكتب تلقائياً هون عن طريق header-dashboard.js -->
 
-    <!-- ===== المحتوى الرئيسي للوحة الطالب (Figma Pixel-Perfect) ===== -->
-    <main class="main">
+<div class="layout">
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main">
+  <div class="welcome">
+  <div class="welcome-badge">
+    <span class="pulse-dot"></span> منصة ذكية مخصصة لك
+  </div>
+ <h1>مرحباً،  أحمد</h1>  <p>اكتشف التخصص الأنسب لك، واستكشف الجامعات، واحصل على توصيات ذكية مبنية على شخصيتك ومهاراتك.</p>
+</div>
 
-      <!-- ----------------------------------------------------
-           أ. البانر الترحيبي الجليدي (Hero Welcome Banner)
-           ---------------------------------------------------- -->
-      <section class="dash-hero">
-        <div class="dash-hero-top">
-          <div class="dash-hero-info">
-            <div class="dash-badge">
-              <span class="dash-badge-dot"></span>
-              <span>منصة ذكية مخصصة لك • مبنية بنظام الهوية المستند</span>
+    <!-- Suggested specializations -->
+   <section class="card">
+  <div class="card-head">
+    <h2>التخصصات المقترحة لك</h2>
+    <a href="#" class="link-btn">عرض الكل</a>
+  </div>
+  <div class="spec-grid">
+    <!-- علوم الحاسوب -->
+    <div class="spec-card bg-cs">
+      <span class="rank">الأول</span>
+      <span class="icon-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      </span>
+      <h3>علوم الحاسوب</h3>
+      <p>البرمجة، الذكاء الاصطناعي، تحليل البيانات، وتطوير الأنظمة الذكية.</p>
+            <div class="cta"> 
+              <a href="../specialization-detail.html" >  اكتشف التخصص</a>
             </div>
-            <h1 class="dash-hero-title">
-              مرحباً، أحمد محمد <span class="wave-emoji">👋</span>
-            </h1>
-            <p class="dash-hero-desc">
-              اكتشف التخصص الأنسب لمستقبلك، واستكشف متطلبات القبول الجامعي، بناءً على نتائج اختبارك التحليلي، ومعدلك التراكمي (<strong class="highlight-grade">91%</strong>).
-            </p>
-          </div>
+    </div>
 
-          <div class="dash-hero-actions">
-            <a href="#recommendations" class="dash-btn dash-btn-primary">استعراض التوصيات</a>
-            <a href="#retake" class="dash-btn dash-btn-outline">إعادة التقييم</a>
-          </div>
+    <!-- هندسة البرمجيات -->
+    <div class="spec-card bg-se">
+      <span class="rank">الثاني</span>
+      <span class="icon-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l-5 8 5 8M16 4l5 8-5 8"/></svg>
+      </span>
+      <h3>هندسة البرمجيات</h3>
+      <p>تصميم وتطوير البرمجيات، إدارة المشاريع التقنية، وهندسة النظم.</p>
+    <div class="cta"> 
+              <a href="../specialization-detail.html" >  اكتشف التخصص</a>
+            </div>    </div>
+
+    <!-- الأمن السيبراني -->
+    <div class="spec-card bg-cyber">
+      <span class="rank">الثالث</span>
+      <span class="icon-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <h3>الأمن السيبراني</h3>
+      <p>حماية الأنظمة والشبكات، تحليل المخاطر، والتحقيق الرقمي.</p>
+    <div class="cta"> 
+              <a href="../specialization-detail.html" >  اكتشف التخصص</a>
+            </div>    </div>
+  </div>
+  <!-- ... بقية الـ why-box كما هي ... -->
+</section>
+
+    <!-- Assessment dimensions + basic info -->
+    <section class="row-2">
+      <div class="card">
+        <div class="card-head"><h2>أبعاد التقييم الستة</h2></div>
+        <div class="bar-item">
+          <div class="bar-top"><span>التحليلي</span><span class="pct">90%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
         </div>
-
-        <!-- بطاقات الإحصائيات السريعة الثلاثية داخل البانر -->
-        <div class="dash-hero-stats">
-          <div class="dash-stat-item">
-            <div class="dash-stat-icon icon-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
-              </svg>
-            </div>
-            <div class="dash-stat-content">
-              <div class="dash-stat-label">اختبار الذكاء المكتمل</div>
-              <div class="dash-stat-val">120 سؤال تحليلي</div>
-            </div>
-          </div>
-
-          <div class="dash-stat-item">
-            <div class="dash-stat-icon icon-mint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </div>
-            <div class="dash-stat-content">
-              <div class="dash-stat-label">تحليل نمط الشخصية</div>
-              <div class="dash-stat-val">تقييم هولاند الشامل (RIASEC)</div>
-            </div>
-          </div>
-
-          <div class="dash-stat-item">
-            <div class="dash-stat-icon icon-cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-              </svg>
-            </div>
-            <div class="dash-stat-content">
-              <div class="dash-stat-label">استكشاف الفرص الدراسية</div>
-              <div class="dash-stat-val">+180 تخصص معتمد</div>
-            </div>
-          </div>
+        <div class="bar-item">
+          <div class="bar-top"><span>التقني</span><span class="pct">85%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
         </div>
-      </section>
-
-      <!-- ----------------------------------------------------
-           ب. قسم التخصصات الأكثر توافقاً مع قدراتك
-           ---------------------------------------------------- -->
-      <section class="dash-section" id="recommendations">
-        <div class="dash-section-header">
-          <div class="dash-section-title-wrap">
-            <h2 class="dash-section-title">
-              <span class="title-bar"></span>
-              <span>التخصصات الأكثر توافقاً مع قدراتك</span>
-            </h2>
-            <p class="dash-section-subtitle">مصفوفة مع خوارزميات NextStep AI المتطورة بناءً على أدائك في الاختبار الذكي.</p>
-          </div>
-          <a href="../../fronted/student/course-modal.html" class="dash-section-link">
-            <span>عرض كل التوصيات</span>
-            <span class="link-arrow">&gt;</span>
-          </a>
+        <div class="bar-item">
+          <div class="bar-top"><span>الإبداعي</span><span class="pct">78%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
         </div>
-
-        <!-- شبكة بطاقات التخصصات الثلاثة -->
-        <div class="spec-cards-grid">
-
-          <!-- بطاقة 1: علوم الحاسوب (المركز الأول) -->
-          <article class="spec-card spec-card-first">
-            <div class="spec-card-top">
-              <span class="spec-rank-badge rank-mint">
-                المركز الأول • 95% توافق
-              </span>
-              <div class="spec-icon-box icon-box-blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                  <line x1="8" y1="21" x2="16" y2="21"/>
-                  <line x1="12" y1="17" x2="12" y2="21"/>
-                </svg>
-              </div>
-            </div>
-
-            <h3 class="spec-card-title">علوم الحاسوب</h3>
-            <p class="spec-card-desc">
-              تطوير البرمجيات، خوارزميات الذكاء الاصطناعي، وهندسة البيانات والأنظمة السحابية المعقدة.
-            </p>
-
-            <div class="spec-metric-wrap">
-              <div class="spec-metric-labels">
-                <span class="metric-title">مؤشر الملاءمة المهنية</span>
-                <span class="metric-val">95%</span>
-              </div>
-              <div class="spec-metric-track">
-                <div class="spec-metric-fill fill-blue" style="width: 95%;"></div>
-              </div>
-            </div>
-
-            <a href="../specialization-detail.html" class="spec-cta-btn">
-              اكتشف التخصص والجامعات
-            </a>
-
-            <div class="spec-card-footer">
-              <span>متوفر في: بيرزيت، النجاح، القدس</span>
-            </div>
-          </article>
-
-          <!-- بطاقة 2: هندسة البرمجيات (المركز الثاني) -->
-          <article class="spec-card spec-card-second">
-            <div class="spec-card-top">
-              <span class="spec-rank-badge rank-blue">
-                المركز الثاني • 92% توافق
-              </span>
-              <div class="spec-icon-box icon-box-cyan">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="16 18 22 12 16 6"/>
-                  <polyline points="8 6 2 12 8 18"/>
-                </svg>
-              </div>
-            </div>
-
-            <h3 class="spec-card-title">هندسة البرمجيات</h3>
-            <p class="spec-card-desc">
-              بناء الأنظمة الموزعة، إدارة دورة حياة التطبيقات الرقمية، وتصميم المعمارية التقنية للمؤسسات.
-            </p>
-
-            <div class="spec-metric-wrap">
-              <div class="spec-metric-labels">
-                <span class="metric-title">مؤشر الملاءمة المهنية</span>
-                <span class="metric-val">92%</span>
-              </div>
-              <div class="spec-metric-track">
-                <div class="spec-metric-fill fill-cyan" style="width: 92%;"></div>
-              </div>
-            </div>
-
-            <a href="../specialization-detail.html" class="spec-cta-btn">
-              اكتشف التخصص والجامعات
-            </a>
-
-            <div class="spec-card-footer">
-              <span>متوفر في: بوليتكنك، النجاح، الجامعة العربية الأمريكية</span>
-            </div>
-          </article>
-
-          <!-- بطاقة 3: الأمن السيبراني والشبكات (المركز الثالث) -->
-          <article class="spec-card spec-card-third">
-            <div class="spec-card-top">
-              <span class="spec-rank-badge rank-teal">
-                المركز الثالث • 88% توافق
-              </span>
-              <div class="spec-icon-box icon-box-teal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-              </div>
-            </div>
-
-            <h3 class="spec-card-title">الأمن السيبراني والشبكات</h3>
-            <p class="spec-card-desc">
-              حماية المنظمات الحرجة، اختبار الاختراق الأخلاقي، والتحقيق الجنائي الرقمي، ومكافحة التهديدات.
-            </p>
-
-            <div class="spec-metric-wrap">
-              <div class="spec-metric-labels">
-                <span class="metric-title">مؤشر الملاءمة المهنية</span>
-                <span class="metric-val">88%</span>
-              </div>
-              <div class="spec-metric-track">
-                <div class="spec-metric-fill fill-teal" style="width: 88%;"></div>
-              </div>
-            </div>
-
-            <a href="../specialization-detail.html" class="spec-cta-btn">
-              اكتشف التخصص والجامعات
-            </a>
-
-            <div class="spec-card-footer">
-              <span>متوفر في: النجاح، خضوري، بيرزيت</span>
-            </div>
-          </article>
-
+        <div class="bar-item">
+          <div class="bar-top"><span>العملي</span><span class="pct">70%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
         </div>
-
-        <!-- صندوق التوجيه (لماذا رُشحت لك هذه التخصصات؟) -->
-        <div class="why-recommended-card">
-          <div class="why-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="16" x2="12" y2="12"/>
-              <line x1="12" y1="8" x2="12.01" y2="8"/>
-            </svg>
-          </div>
-          <div class="why-content">
-            <h4 class="why-title">لماذا رُشحت لك هذه التخصصات البرمجية والتقنية؟</h4>
-            <p class="why-desc">
-              بينت النتائج امتلاكك درجة عالية جداً في التفكير المنطقي التجريدي (95%) وقدرة فائقة على حل المشكلات التقنية بدون تردد. هذه المهارات تؤهلك بشكل مباشر للنجاح العالي في كليات الهندسة وعلوم الحاسوب العالمية والمحلية.
-            </p>
-          </div>
+        <div class="bar-item">
+          <div class="bar-top"><span>التواصلي</span><span class="pct">60%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
         </div>
-      </section>
-
-      <!-- ----------------------------------------------------
-           ج. قسم أبعاد التقييم ومعلومات المسار الأكاديمي (عمودان)
-           ---------------------------------------------------- -->
-      <div class="dash-two-cols">
-
-        <!-- العمود الأيمن: أبعاد التقييم الستة للقدرات -->
-        <div class="dash-card dimensions-card">
-          <div class="dash-card-header">
-            <h3 class="dash-card-title">
-              <span class="title-bar"></span>
-              <span>أبعاد التقييم الستة للقدرات</span>
-            </h3>
-            <span class="badge-subtle">تحليل مخصص</span>
-          </div>
-
-          <div class="dimensions-list">
-            <!-- 1. البعد التحليلي والمنطقي -->
-            <div class="dimension-item">
-              <div class="dim-info">
-                <span class="dim-name">البعد التحليلي والمنطقي</span>
-                <span class="dim-pct">90%</span>
-              </div>
-              <div class="dim-bar-track">
-                <div class="dim-bar-fill fill-blue" style="width: 90%;"></div>
-              </div>
-            </div>
-
-            <!-- 2. البعد التقني والتكنولوجي -->
-            <div class="dimension-item">
-              <div class="dim-info">
-                <span class="dim-name">البعد التقني والتكنولوجي</span>
-                <span class="dim-pct">85%</span>
-              </div>
-              <div class="dim-bar-track">
-                <div class="dim-bar-fill fill-blue" style="width: 85%;"></div>
-              </div>
-            </div>
-
-            <!-- 3. البعد الإبداعي والتفكير الابتكاري -->
-            <div class="dimension-item">
-              <div class="dim-info">
-                <span class="dim-name">البعد الإبداعي والتفكير الابتكاري</span>
-                <span class="dim-pct">78%</span>
-              </div>
-              <div class="dim-bar-track">
-                <div class="dim-bar-fill fill-cyan" style="width: 78%;"></div>
-              </div>
-            </div>
-
-            <!-- 4. البعد العملي والتطبيق الميداني -->
-            <div class="dimension-item">
-              <div class="dim-info">
-                <span class="dim-name">البعد العملي والتطبيق الميداني</span>
-                <span class="dim-pct">70%</span>
-              </div>
-              <div class="dim-bar-track">
-                <div class="dim-bar-fill fill-mint" style="width: 70%;"></div>
-              </div>
-            </div>
-
-            <!-- 5. البعد التواصلي والاجتماعي -->
-            <div class="dimension-item">
-              <div class="dim-info">
-                <span class="dim-name">البعد التواصلي والاجتماعي</span>
-                <span class="dim-pct">60%</span>
-              </div>
-              <div class="dim-bar-track">
-                <div class="dim-bar-fill fill-slate" style="width: 60%;"></div>
-              </div>
-            </div>
-
-            <!-- 6. البعد القيادي واتخاذ القرارات -->
-            <div class="dimension-item">
-              <div class="dim-info">
-                <span class="dim-name">البعد القيادي واتخاذ القرارات</span>
-                <span class="dim-pct">55%</span>
-              </div>
-              <div class="dim-bar-track">
-                <div class="dim-bar-fill fill-gray" style="width: 55%;"></div>
-              </div>
-            </div>
-          </div>
+        <div class="bar-item">
+          <div class="bar-top"><span>القيادي</span><span class="pct">55%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:55%"></div></div>
         </div>
-
-        <!-- العمود الأيسر: معلوماتك الأكاديمية والتقييم -->
-        <div class="dash-card academic-card">
-          <div class="dash-card-header">
-            <h3 class="dash-card-title">
-              <span class="title-bar"></span>
-              <span>معلوماتك الأكاديمية والتقييم</span>
-            </h3>
-            <span class="badge-mint">مكتمل وموثق</span>
-          </div>
-
-          <div class="academic-info-list">
-            <div class="academic-row">
-              <div class="row-label-group">
-                <span class="row-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="8" r="3.5"/>
-                    <path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/>
-                  </svg>
-                </span>
-                <span class="row-label">اسم الطالب</span>
-              </div>
-              <span class="row-val">أحمد محمد</span>
-            </div>
-
-            <div class="academic-row">
-              <div class="row-label-group">
-                <span class="row-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                  </svg>
-                </span>
-                <span class="row-label">الفرع الدراسي</span>
-              </div>
-              <span class="row-val">ثانوية عامة (علمي)</span>
-            </div>
-
-            <div class="academic-row">
-              <div class="row-label-group">
-                <span class="row-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="9"/>
-                    <circle cx="12" cy="12" r="4"/>
-                  </svg>
-                </span>
-                <span class="row-label">المعدل التراكمي المتوقع</span>
-              </div>
-              <span class="row-val highlight">91.0%</span>
-            </div>
-
-            <div class="academic-row">
-              <div class="row-label-group">
-                <span class="row-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                    <line x1="16" y1="2" x2="16" y2="6"/>
-                    <line x1="8" y1="2" x2="8" y2="6"/>
-                    <line x1="3" y1="10" x2="21" y2="10"/>
-                  </svg>
-                </span>
-                <span class="row-label">سنة التخرج</span>
-              </div>
-              <span class="row-val">2026</span>
-            </div>
-
-            <div class="academic-row">
-              <div class="row-label-group">
-                <span class="row-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                    <polyline points="14 2 14 8 20 8"/>
-                    <line x1="16" y1="13" x2="8" y2="13"/>
-                    <line x1="16" y1="17" x2="8" y2="17"/>
-                  </svg>
-                </span>
-                <span class="row-label">تاريخ آخر اختبار مكتمل</span>
-              </div>
-              <span class="row-val">16 أغسطس 2026</span>
-            </div>
-          </div>
-
-          <div class="academic-footer-link">
-            <a href="../student/student-settings.html">
-              <span>تعديل بيانات المسار الأكاديمي</span>
-              <span>←</span>
-            </a>
-          </div>
-        </div>
-
       </div>
 
-      <!-- ----------------------------------------------------
-           د. بطاقة إعادة التقييم الذكي (Retake Quiz Card)
-           ---------------------------------------------------- -->
-      <section class="retake-quiz-card">
-        <div class="retake-content">
-          <div class="retake-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="23 4 23 10 17 10"/>
-              <polyline points="1 20 1 14 7 14"/>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-            </svg>
+      <div class="card">
+        <div class="card-head"><h2>معلوماتك الأساسية</h2></div>
+        <div class="info-list">
+          <div class="info-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg></span>
+            <span class="lbl">الاسم</span><span class="val">أحمد محمد</span>
           </div>
-          <div class="retake-text">
-            <h4 class="retake-title">هل ترغب في تحديث تقييمك أو إضافة مهارات جديدة؟</h4>
-            <p class="retake-desc">يمكنك إعادة الاختبار الذكي لتحديث التوصيات بناءً على طموحاتك واهتماماتك الحالية.</p>
+          <div class="info-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16"/></svg></span>
+            <span class="lbl">الفرع الدراسي</span><span class="val">علمي</span>
+          </div>
+          <div class="info-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>
+            <span class="lbl">المعدل التراكمي</span><span class="val">91%</span>
+          </div>
+          <div class="info-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
+            <span class="lbl">سنة التخرج</span><span class="val">2026</span>
           </div>
         </div>
-        <a href="../../fronted/quiz.html" class="retake-btn">
-          إعادة الاختبار الذكي
+        <a href="../student/student-settings.html" class="edit-link">تعديل المعلومات</a>
+      </div>
+       <section class="card">
+          <div class="card-head"><h2>بيانات التقييم والاختيار</h2></div>
+          <div class="settings-list" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="stat-box">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <div><span class="lbl">أخر تقييم مكتمل</span><span class="val">16 أغسطس 2026</span></div>
+            </div>
+            <div class="stat-box">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
+              <div><span class="lbl">تاريخ التسجيل</span><span class="val">10 يوليو 2026</span></div>
+            </div>
+            <div class="stat-box">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
+              <div><span class="lbl">تاريخ التسليم</span><span class="val">10 يوليو 2026</span></div>
+            </div>
+            <div class="stat-box">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></span>
+              <div><span class="lbl">مستوى التقدم</span><span class="val" >متقدم</span></div>
+            </div>
+          </div>
+        </section>
+    </section>
+
+    <!-- Retake assessment -->
+    <section class="card retake-card">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span class="icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+        </span>
+        <div class="txt">
+          <h4>هل ترغب في إعادة التقييم؟</h4>
+          <p>يمكنك إعادة الاختبار للحصول على توصيات جديدة، أو كرر إجاباتك على الحالة الحالية.</p>
+        </div>
+      </div>
+      <a href="../../fronted/quiz.html" class="btn-outline">
+        إعادة التقييم الذكي
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+      </a>
+    </section>
+
+    <!-- Next steps -->
+   <section class="card next-steps-card">
+  <div class="card-head"><h2>خطواتك القادمة</h2></div>
+  <div class="next-steps-grid">
+    <div class="next-step-item">
+      <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span>
+      <h5>استكشف الجامعات</h5>
+      <p>تصفح الجامعات التي تقدم تخصصك المفضل.</p>
+      <a href="../universities.html" class="go">استكشاف ←</a>
+    </div>
+    <div class="next-step-item">
+      <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg></span>
+      <h5>اقرأ عن التخصصات</h5>
+      <p>تعرف على تفاصيل كل تخصص ومستقبل العمل.</p>
+      <a href="#" class="go">قراءة المزيد ←</a>
+    </div>
+    <div class="next-step-item">
+      <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+      <h5>تحدث مع المساعد الذكي</h5>
+      <p>اسأل عن أي استفسار حول تخصصك ومستقبلك.</p>
+      <a href="../../fronted/chatbot.html" class="go">ابدأ المحادثة ←</a>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+    <div class="group-label">القائمة الرئيسية</div>
+    <nav>
+        <a href="../student/student-dashboard.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+            لوحة الطالب
         </a>
-      </section>
+        <a href="../../fronted/student/course-modal.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          التوصيات
+        </a>
+        <a href="../../fronted/quiz.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+            الاختيار الذكي
+        </a>
+        <a href="../universities.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+            الجامعات
+        </a>
+       
+        <a href="../chatbot.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            المساعد الذكي
+        </a>
+         <a href="../student/index.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+     المنح
+        </a>
+    </nav>
 
-      <!-- ----------------------------------------------------
-           هـ. خطواتك القادمة لبناء مسارك الأكاديمي (Next Steps)
-           ---------------------------------------------------- -->
-      <section class="next-steps-section">
-        <div class="next-steps-header">
-          <h3 class="next-steps-title">خطواتك القادمة لبناء مسارك الأكاديمي</h3>
-          <p class="next-steps-subtitle">إرشادات موجهة لمساعدتك في الانتقال من مرحلة التقييم إلى التسجيل الجامعي الفعلي.</p>
-        </div>
+    <div class="group-label">أدواتي</div>
+    <nav>
+        <a href="../../fronted/student/favorites.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+            المفضلة
+        </a>
+       
+    </nav>
 
-        <div class="next-steps-grid">
-          <!-- بطاقة 1: استكشف الجامعات المحلية -->
-          <div class="next-step-card">
-            <div class="step-icon-wrap icon-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 21h18"/>
-                <path d="M5 21V7l7-4 7 4v14"/>
-                <path d="M9 10a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v11H9V10z"/>
-              </svg>
-            </div>
-            <h4 class="step-card-title">استكشف الجامعات المحلية</h4>
-            <p class="step-card-desc">قارن بين الجامعات التي تقدم تعليم الحاسوب والهندسة حسب معايير الاعتماد والرسوم.</p>
-            <a href="../universities.html" class="step-card-link">
-              <span>تصفح الجامعات</span>
-              <span>←</span>
-            </a>
-          </div>
+    <div class="group-label">حسابي</div>
+    <nav>
+        <a href="../../fronted/student/student-profile.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
+            ملفي الشخصي
+        </a>
+       
+        <a href="../../fronted/student/student-settings.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
+            الإعدادات
+        </a>
+        <hr>
+        <a href="../../index.html" class="nav-item logout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            تسجيل الخروج
+        </a>
+    </nav>
+</aside>
+</div>
 
-          <!-- بطاقة 2: اقرأ عن التخصص وسوق العمل -->
-          <div class="next-step-card">
-            <div class="step-icon-wrap icon-cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-              </svg>
-            </div>
-            <h4 class="step-card-title">اقرأ عن التخصص وسوق العمل</h4>
-            <p class="step-card-desc">تعرف على المسميات والوظائف المستقبلية المتوقعة لخريجي علوم وهندسة الحاسوب.</p>
-            <a href="../specialization-detail.html" class="step-card-link">
-              <span>قراءة التقارير المهنية</span>
-              <span>←</span>
-            </a>
-          </div>
+<!-- سكربت الهيدر يكتب الهيدر تلقائياً ويفعّل القائمة المنسدلة --><div class="floating-widgets">
+  <!-- أيقونة المرشد الذكي -->
+  <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+    <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
+    <span class="tooltip">المرشد الذكي</span>
+</a>
+  </a>
 
-          <!-- بطاقة 3: استشر المرشد الأكاديمي -->
-          <div class="next-step-card">
-            <div class="step-icon-wrap icon-mint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-            </div>
-            <h4 class="step-card-title">استشر المرشد الأكاديمي</h4>
-            <p class="step-card-desc">تحدث فورياً مع روبوت الذكاء الاصطناعي للإجابة عن أسئلتك حول البرامج الدراسية.</p>
-            <a href="../chatbot.html" class="step-card-link">
-              <span>بدء المحادثة الذكية</span>
-              <span>←</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- ================= 3. القائمة الجانبية القديمة (SIDEBAR) ================= -->
-     <aside class="sidebar">
-            <div class="group-label">القائمة الرئيسية</div>
-            <nav>
-                <a href="../student/student-dashboard.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-                    لوحة الطالب
-                </a>
-                <a href="../../fronted/student/course-modal.html" class="nav-item active">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                    التوصيات
-                </a>
-                <a href="../../fronted/quiz.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
-                    الاختيار الذكي
-                </a>
-                <a href="../universities.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
-                    الجامعات
-                </a>
-                <a href="../chatbot.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-                    المساعد الذكي
-                </a>
-                <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-                    المنح
-                </a>
-            </nav>
-
-            <div class="group-label">أدواتي</div>
-            <nav>
-                <a href="../../fronted/student/favorites.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
-                    المفضلة
-                </a>
-            </nav>
-
-            <div class="group-label">حسابي</div>
-            <nav>
-                <a href="../../fronted/student/student-profile.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
-                    ملفي الشخصي
-                </a>
-                <a href="../../fronted/student/student-settings.html" class="nav-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
-                    الإعدادات
-                </a>
-                <hr>
-                <a href="../../index.html" class="nav-item logout">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-                    تسجيل الخروج
-                </a>
-            </nav>
-        </aside>
-
-
-  </div>
-
-  <!-- ================= 4. الأزرار العائمة (FLOATING WIDGETS) ================= -->
-  <div class="floating-widgets">
-    <!-- أيقونة المرشد الذكي -->
-    <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
-      <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
-      <span class="tooltip">المرشد الذكي</span>
-    </a>
-
-    <!-- أيقونة واتساب -->
-    <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-      </svg>
-      <span class="tooltip">تواصل عبر واتساب</span>
-    </a>
-  </div>
+  <!-- أيقونة واتساب -->
+  <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+    <span class="tooltip">تواصل عبر واتساب</span>
+  </a>
+</div>
 
 </body>
 </html>

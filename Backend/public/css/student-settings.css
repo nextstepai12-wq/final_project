@@ -1,38 +1,41 @@
 /* ==========================================================================
    NextStep AI — Account & Privacy Settings (إعدادات الحساب والخصوصية)
    File: student-settings.css
-   Brand Guidelines & Pixel-Perfect Responsive Stylesheet
+   Official Brand Identity & Pixel-Perfect Responsive Stylesheet
    ========================================================================== */
 
-/* ===== 1. المتغيرات والأساسيات (Design Tokens) ===== */
+/* ===== 1. متغيرات الهوية البصرية الرسمية (Official Brand Tokens) ===== */
 :root {
-  /* ألوان الهوية البصرية الرسمية لـ NextStep AI */
-  --primary-navy: #173873;
-  --primary-blue: #2F68FF;
-  --accent-cyan: #35D0FF;
-  --accent-mint: #48E6B0;
+  /* لوحة الألوان الرسمية من دليل الهوية */
+  --brand-navy: #173873;
+  --brand-blue: #2F68FF;
+  --brand-cyan: #35D0FF;
+  --brand-mint: #48EEB0;
   --brand-mint-dark: #059669;
   --brand-mint-bg: #ECFDF5;
   --brand-mint-border: #A7F3D0;
-  --bg-page: #F7FAFC;
-  --bg-card: #FFFFFF;
-  --text-primary: #1F2937;
-  --text-secondary: #6B7280;
-  --text-muted: #94A3B8;
-  --border-color: #E5E7EB;
-  --border-focus: #2F68FF;
   
-  /* تدرجات الهوية */
-  --gradient-primary: linear-gradient(135deg, #2F68FF 0%, #35D0FF 100%);
-  --gradient-navy: linear-gradient(135deg, #173873 0%, #2F68FF 100%);
-  --gradient-mint: linear-gradient(135deg, #48E6B0 0%, #35D0FF 100%);
-  --gradient-security: linear-gradient(90deg, #48E6B0 0%, #35D0FF 100%);
+  --brand-light: #F7FAFC;
+  --brand-card-bg: #FFFFFF;
+  --brand-text-dark: #1F2937;
+  --brand-text-gray: #6B7280;
+  --brand-text-muted: #94A3B8;
+  --brand-border: #E5E7EB;
+  --brand-border-input: #E2E8F0;
+  --brand-border-focus: #2F68FF;
 
-  /* الظلال */
-  --shadow-card: 0 4px 20px rgba(23, 56, 115, 0.06);
-  --shadow-card-hover: 0 8px 30px rgba(23, 56, 115, 0.10);
-  --shadow-input-focus: 0 0 0 4px rgba(47, 104, 255, 0.12);
-  --shadow-btn: 0 4px 14px rgba(47, 104, 255, 0.25);
+  /* تدرجات ألوان الهوية */
+  --grad-primary: linear-gradient(135deg, #173873 0%, #2F68FF 100%);
+  --grad-blue: linear-gradient(135deg, #2F68FF 0%, #35D0FF 100%);
+  --grad-mint: linear-gradient(135deg, #48EEB0 0%, #35D0FF 100%);
+  --grad-security: linear-gradient(90deg, #48EEB0 0%, #35D0FF 60%, #2F68FF 100%);
+
+  /* الظلال الناعمة المريحة للعين */
+  --shadow-card: 0 4px 20px rgba(23, 56, 115, 0.05);
+  --shadow-card-hover: 0 8px 30px rgba(23, 56, 115, 0.09);
+  --shadow-btn-primary: 0 4px 14px rgba(47, 104, 255, 0.28);
+  --shadow-btn-hover: 0 6px 20px rgba(47, 104, 255, 0.38);
+  --shadow-focus: 0 0 0 4px rgba(47, 104, 255, 0.14);
 
   /* الحواف والخطوط */
   --radius-xl: 20px;
@@ -41,40 +44,90 @@
   --radius-sm: 8px;
   --font-arabic: 'Cairo', system-ui, -apple-system, sans-serif;
   --font-english: 'Poppins', system-ui, -apple-system, sans-serif;
-  --transition-base: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* إعادة تعيين الخطوط وتطبيق الخلفية الرسمية */
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   font-family: var(--font-arabic);
 }
 
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
-  background: #F7FAFC !important;
-  background-color: #F7FAFC !important;
-  background-image: none !important;
-  color: var(--text-primary);
+  font-family: var(--font-arabic);
+  background: radial-gradient(circle at top left, rgba(53,208,255,0.18), transparent 28%),
+              radial-gradient(circle at bottom right, rgba(47,107,255,0.16), transparent 30%),
+              linear-gradient(135deg, #f4f8ff 0%, #eef4ff 45%, #f8fbff 100%) !important;
+  color: var(--brand-text-dark);
   min-height: 100vh;
   direction: rtl;
   text-align: right;
   line-height: 1.6;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
-/* ===== 2. المخطط الرئيسي (Layout Grid) ===== */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   2. إصلاحات وضمانات الهيدر الموحد (Header Guard & Prevention of Overflow)
+   ========================================================================== */
+header.site-header {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  width: 100% !important;
+  max-width: 100vw !important;
+  z-index: 1000;
+  overflow: visible !important;
+}
+
+/* قائمة الحساب المنسدلة في الهيدر: منع أي تجاوز أفقي في جميع الشاشات */
+.site-header .account-wrap {
+  position: relative;
+}
+
+.site-header .dropdown {
+  right: 0 !important;
+  left: auto !important;
+  direction: rtl !important;
+  text-align: right !important;
+  max-width: 260px !important;
+  box-shadow: 0 14px 35px rgba(23, 56, 115, 0.15) !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--brand-border) !important;
+}
+
+.site-header .dropdown:not(.open) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   3. المخطط العام للصفحة والشبكة الموحدة (Main Layout Grid)
+   (مطابق تماماً لصفحات لوحة الطالب student-dashboard و student-profile)
+   ========================================================================== */
 .layout {
   display: grid;
   grid-template-columns: 1fr 250px;
   max-width: 1400px;
   width: 100%;
-  margin: 75px auto !important;
+  margin: 75px auto 40px !important;
   gap: 24px !important;
   padding: 24px 28px 40px !important;
   align-items: start;
@@ -89,265 +142,446 @@ body {
   gap: 22px;
 }
 
-/* ===== 3. القائمة الجانبية (Sidebar) ===== */
+/* ==========================================================================
+   4. القائمة الجانبية لصفحات الطالب (Sidebar)
+   (تعتمد الهيكل الموحد المعتمد في جميع صفحات الطالب)
+   ========================================================================== */
 .sidebar {
+  background: #FFFFFF !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--brand-border, #E5E7EB) !important;
+  box-shadow: 0 4px 18px rgba(23, 55, 107, 0.06) !important;
+  padding: 20px 14px !important;
+  position: sticky;
+  top: 84px;
   height: 791px !important;
-  border: 1px solid var(--border-color) !important;
-  background: var(--bg-card) !important;
-  border-radius: var(--radius-lg) !important;
-  box-shadow: var(--shadow-card) !important;
-  padding: 20px 16px !important;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  width: 250px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  transition: box-shadow 0.3s ease !important;
+  z-index: 10;
+  margin: 0 !important;
+}
+
+.sidebar:hover {
+  box-shadow: 0 8px 25px rgba(23, 55, 107, 0.08) !important;
 }
 
 .sidebar .group-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin: 14px 12px 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: 16px !important;
+  color: var(--brand-text-gray) !important;
+  font-weight: 700 !important;
+  padding: 6px 12px 8px !important;
+  padding-bottom: 0px !important;
+  font-family: var(--font-arabic) !important;
+  letter-spacing: 0.3px !important;
+  text-align: right;
 }
 
 .sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin-bottom: 16px !important;
+  padding: 0 !important;
 }
 
 .sidebar .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  color: #4B5563;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  transition: var(--transition-base);
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--brand-text-dark) !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  font-family: var(--font-arabic) !important;
+  text-align: right;
 }
 
 .sidebar .nav-item svg {
-  width: 20px;
-  height: 20px;
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--brand-text-gray) !important;
   stroke: currentColor;
-  flex-shrink: 0;
+  flex-shrink: 0 !important;
+  transition: color 0.2s ease !important;
 }
 
 .sidebar .nav-item:hover {
-  background: #F3F4F6;
-  color: var(--primary-blue);
-  transform: translateX(-3px);
+  background: #EFF6FF !important;
+  color: var(--brand-navy) !important;
+  transform: translateX(-3px) !important;
 }
 
+.sidebar .nav-item:hover svg {
+  color: var(--brand-blue) !important;
+  stroke: var(--brand-blue) !important;
+}
+
+/* العنصر النشط: الإعدادات */
 .sidebar .nav-item.active {
-  background: var(--primary-blue) !important;
+  background: linear-gradient(135deg, #173873 0%, #2F68FF 100%) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 12px rgba(47, 104, 255, 0.28);
+  box-shadow: 0 6px 18px rgba(47, 107, 255, 0.22) !important;
+  font-weight: 700 !important;
 }
 
 .sidebar .nav-item.active svg {
-  stroke: #FFFFFF;
-}
-
-.sidebar .nav-item.logout {
-  color: #DC2626;
-  margin-top: 6px;
-}
-
-.sidebar .nav-item.logout:hover {
-  background: #FEF2F2;
-  color: #B91C1C;
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
 }
 
 .sidebar hr {
-  border: none;
-  border-top: 1px solid #F1F5F9;
-  margin: 10px 0;
+  border: none !important;
+  border-top: 1px solid var(--brand-border) !important;
+  margin: 12px 6px !important;
 }
 
-/* بطاقة ترويج المرشد الذكي داخل السايدبار */
-.sidebar-promo-card {
-  margin-top: auto;
-  background: #0F1E36;
-  border-radius: 14px;
-  padding: 16px;
-  color: #FFFFFF;
-  position: relative;
-  overflow: hidden;
+.sidebar .nav-item.logout {
+  color: #EF4444 !important;
+  margin-top: 2px !important;
 }
 
-.sidebar-promo-card::before {
-  content: '';
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  width: 80px;
-  height: 80px;
-  background: radial-gradient(circle, rgba(53, 208, 255, 0.3) 0%, transparent 70%);
-  pointer-events: none;
+.sidebar .nav-item.logout svg {
+  color: #EF4444 !important;
+  stroke: #EF4444 !important;
 }
 
-.sidebar-promo-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+.sidebar .nav-item.logout:hover {
+  background: #FEF2F2 !important;
+  color: #DC2626 !important;
 }
 
-.sidebar-promo-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: rgba(53, 208, 255, 0.15);
+/* ==========================================================================
+   4.1 شريط فتح القائمة الجانبية للشاشات الصغيرة والدرج المتنقل (Mobile Drawer)
+   ========================================================================== */
+.mobile-sidebar-toggle-bar {
+  display: none;
+  margin-bottom: 6px;
+}
+
+.btn-mobile-sidebar-trigger {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-cyan);
-}
-
-.sidebar-promo-title {
-  font-size: 13px;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: var(--brand-card-bg);
+  border: 1.5px solid var(--brand-border);
+  color: var(--brand-navy);
+  font-family: var(--font-arabic);
+  font-size: 13.5px;
   font-weight: 700;
-  color: #FFFFFF;
-}
-
-.sidebar-promo-desc {
-  font-size: 12px;
-  color: #94A3B8;
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
-.sidebar-promo-link {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent-cyan);
-  text-decoration: none;
-  transition: var(--transition-base);
-}
-
-.sidebar-promo-link:hover {
-  color: #FFFFFF;
-  text-decoration: underline;
-}
-
-/* ===== 4. بطاقة رأس الصفحة (Settings Hero Header Card) ===== */
-.settings-hero-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 24px 28px;
   box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-mobile-sidebar-trigger svg {
+  width: 19px;
+  height: 19px;
+  color: var(--brand-blue);
+}
+
+.btn-mobile-sidebar-trigger:hover {
+  background: #EFF6FF;
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+}
+
+/* درج القائمة الجانبية المتنقل (Mobile Drawer Overlay) */
+.mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 39, 82, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
+  justify-content: flex-start;
+}
+
+.mobile-drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer-container {
+  width: 285px;
+  max-width: 85vw;
+  height: 100%;
+  background: var(--brand-card-bg);
+  box-shadow: -4px 0 25px rgba(0, 0, 0, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+}
+
+.mobile-drawer-overlay.active .mobile-drawer-container {
+  transform: translateX(0);
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--brand-border);
+  background: #F8FAFC;
+}
+
+.mobile-drawer-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--brand-navy);
+}
+
+.btn-close-drawer {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--brand-text-gray);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-close-drawer:hover {
+  background: #E2E8F0;
+  color: var(--brand-text-dark);
+}
+
+.mobile-drawer-body.sidebar {
+  height: calc(100% - 60px) !important;
+  width: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  position: static !important;
+  box-shadow: none !important;
+  padding: 16px 14px !important;
+  overflow-y: auto !important;
+}
+
+/* ==========================================================================
+   5. بطاقة رأس صفحة الإعدادات ومؤشر اكتمال الملف (Hero Header Card)
+   (مطابقة تماماً للهوية البصرية لبطاقة الترحيب في لوحة الطالب dash-hero)
+   ========================================================================== */
+.settings-hero-card {
+  background: radial-gradient(circle at 20% 30%, rgba(53, 203, 253, 0.18), transparent 30rem),
+              linear-gradient(135deg, #0B1F3A 0%, #113567 52%, #1B4E8C 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 20px !important;
+  padding: 32px 36px !important;
+  box-shadow: 0 10px 32px rgba(11, 31, 58, 0.12) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 24px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  color: #FFFFFF !important;
+  transition: var(--transition-smooth) !important;
+  box-sizing: border-box !important;
+}
+
+.settings-hero-card:hover {
+  box-shadow: 0 12px 36px rgba(18, 54, 116, 0.22) !important;
 }
 
 .settings-hero-card::after {
   content: '';
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 4px;
-  height: 100%;
-  background: var(--gradient-primary);
+  top: -80px;
+  left: -80px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(53, 203, 253, 0.15) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .settings-hero-info {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 75%;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  max-width: 680px !important;
+  position: relative;
+  z-index: 2;
 }
 
 .settings-badge-title-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .settings-title {
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--primary-navy);
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
   letter-spacing: -0.3px;
+  line-height: 1.35;
+  margin: 0;
 }
 
 .verified-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--brand-mint-bg);
-  border: 1px solid var(--brand-mint-border);
-  color: var(--brand-mint-dark);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10) !important;
+}
+
+.verified-badge .badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #35CBFD;
+  box-shadow: 0 0 8px rgba(53, 203, 253, 0.8);
+  animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
 }
 
 .verified-badge svg {
   width: 14px;
   height: 14px;
-  stroke: var(--brand-mint-dark);
+  stroke: #35CBFD !important;
 }
 
 .settings-subtitle {
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.6;
+  font-size: 14.5px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  line-height: 1.75 !important;
+  margin: 0;
 }
 
-/* مؤشر اكتمال الملف */
+.settings-subtitle .highlight-cyan {
+  color: #35CBFD;
+  font-weight: 700;
+}
+
+/* مؤشر اكتمال الملف بتصميم زجاجي فاخر مع الهوية المعتمدة */
 .completion-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 16px 22px !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16) !important;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.completion-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22) !important;
+  border-color: rgba(53, 203, 253, 0.35) !important;
+}
+
+.completion-ring-wrap {
+  position: relative;
+  width: 60px;
+  height: 60px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 10px 20px;
-  border-radius: 12px;
-  background: #F8FAFC;
-  border: 1px solid #EEF2F6;
-  min-width: 130px;
   flex-shrink: 0;
 }
 
-.completion-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 4px;
+.completion-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
 }
 
-.completion-value {
+.completion-ring-bg {
+  stroke: rgba(255, 255, 255, 0.15) !important;
+  stroke-width: 3.5;
+  fill: none;
+}
+
+.completion-ring-bar {
+  stroke: #35CBFD !important;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 10;
+  filter: drop-shadow(0 0 4px rgba(53, 203, 253, 0.6));
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+.completion-value-center {
+  position: absolute;
   font-family: var(--font-english);
-  font-size: 30px;
+  font-size: 16px;
   font-weight: 800;
-  color: var(--primary-blue);
-  line-height: 1;
+  color: #FFFFFF !important;
+  text-shadow: 0 0 10px rgba(53, 203, 253, 0.5);
 }
 
-/* ===== 5. البطاقات العامة (Settings Content Cards) ===== */
+.completion-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.completion-label {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+}
+
+.completion-desc {
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* ==========================================================================
+   6. بطاقات المحتوى العامة (Settings Content Cards)
+   ========================================================================== */
 .settings-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  background: var(--brand-card-bg);
+  border: 1px solid var(--brand-border);
   border-radius: var(--radius-lg);
   padding: 26px 28px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   gap: 22px;
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
 }
 
 .settings-card:hover {
@@ -357,20 +591,20 @@ body {
 .card-title-group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   border-bottom: 1px solid #F1F5F9;
   padding-bottom: 14px;
 }
 
 .card-title-icon {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   background: #EFF6FF;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary-blue);
+  color: var(--brand-blue);
   flex-shrink: 0;
 }
 
@@ -382,10 +616,12 @@ body {
 .card-title-group h2 {
   font-size: 19px;
   font-weight: 800;
-  color: var(--primary-navy);
+  color: var(--brand-navy);
 }
 
-/* ===== 6. بطاقة المعلومات الشخصية (Avatar & Form) ===== */
+/* ==========================================================================
+   7. بطاقة المعلومات الشخصية (Avatar & Form Inputs)
+   ========================================================================== */
 .avatar-profile-wrap {
   display: flex;
   align-items: center;
@@ -400,13 +636,13 @@ body {
   position: relative;
   width: 86px;
   height: 86px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #2F68FF 0%, #173873 100%);
+  border-radius: 20px;
+  background: var(--grad-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 6px 18px rgba(47, 104, 255, 0.25);
+  box-shadow: 0 6px 18px rgba(47, 104, 255, 0.22);
   overflow: visible;
 }
 
@@ -422,8 +658,8 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 18px;
-  display: none;
+  border-radius: 20px;
+  display: block;
 }
 
 .avatar-cam-btn {
@@ -432,7 +668,7 @@ body {
   left: -4px;
   width: 30px;
   height: 30px;
-  background: var(--primary-blue);
+  background: var(--brand-blue);
   color: #FFFFFF;
   border: 2.5px solid #FFFFFF;
   border-radius: 50%;
@@ -441,12 +677,12 @@ body {
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
 }
 
 .avatar-cam-btn:hover {
-  background: var(--primary-navy);
-  transform: scale(1.1);
+  background: var(--brand-navy);
+  transform: scale(1.12);
 }
 
 .avatar-cam-btn svg {
@@ -464,14 +700,14 @@ body {
 .avatar-heading {
   font-size: 15px;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--brand-navy);
 }
 
 .avatar-desc {
-  font-size: 12px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  max-width: 580px;
+  font-size: 12.5px;
+  color: var(--brand-text-gray);
+  line-height: 1.55;
+  max-width: 600px;
 }
 
 .avatar-actions {
@@ -484,28 +720,28 @@ body {
 .btn-link-primary {
   background: none;
   border: none;
-  color: var(--primary-blue);
-  font-size: 13px;
+  color: var(--brand-blue);
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   padding: 0;
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
 }
 
 .btn-link-primary:hover {
   text-decoration: underline;
-  color: var(--primary-navy);
+  color: var(--brand-navy);
 }
 
 .btn-link-muted {
   background: none;
   border: none;
-  color: var(--text-muted);
-  font-size: 13px;
+  color: var(--brand-text-muted);
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   padding: 0;
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
 }
 
 .btn-link-muted:hover {
@@ -516,7 +752,7 @@ body {
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px 22px;
+  gap: 18px 24px;
 }
 
 .form-group {
@@ -552,6 +788,7 @@ body {
   height: 11px;
 }
 
+/* حقول الإدخال المصممة بموجب صورة الهوية */
 .input-with-icon {
   position: relative;
   display: flex;
@@ -561,21 +798,21 @@ body {
 
 .input-control {
   width: 100%;
-  height: 46px;
-  padding: 0 16px;
+  height: 48px;
+  padding: 0 42px 0 16px;
   background: #FFFFFF;
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border: 1.5px solid var(--brand-border-input);
+  border-radius: 12px;
   font-size: 14px;
-  color: var(--text-primary);
+  color: var(--brand-text-dark);
   outline: none;
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
   box-sizing: border-box;
 }
 
 .input-control:focus {
-  border-color: var(--primary-blue);
-  box-shadow: var(--shadow-input-focus);
+  border-color: var(--brand-border-focus);
+  box-shadow: var(--shadow-focus);
 }
 
 .input-control.input-readonly {
@@ -591,22 +828,234 @@ body {
   font-family: var(--font-english), var(--font-arabic);
 }
 
+/* موضع الأيقونة داخل الحقل (جهة اليمين في نمط RTL) */
 .input-affix {
   position: absolute;
-  left: 14px;
-  color: var(--text-muted);
+  right: 14px;
+  color: var(--brand-text-muted);
   pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.input-with-icon:focus-within .input-affix {
+  color: var(--brand-blue);
 }
 
 .input-affix svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
 }
 
-/* ===== 7. بطاقة أمان الحساب وكلمة المرور ===== */
+.input-affix.text-affix {
+  font-family: var(--font-english);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   7.5. عناصر بطاقة المسار الأكاديمي والبيانات الجامعية (Academic Elements)
+   ========================================================================== */
+select.input-control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  background-color: #FFFFFF;
+  padding-left: 40px !important;
+}
+
+.select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.select-chevron {
+  position: absolute;
+  left: 14px;
+  pointer-events: none;
+  color: var(--brand-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.select-wrap select:focus ~ .select-chevron {
+  color: var(--brand-blue);
+  transform: rotate(180deg);
+}
+
+.badge-verified-field {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand-mint-dark);
+  background: var(--brand-mint-bg);
+  border: 1px solid var(--brand-mint-border);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.badge-optional-field {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand-text-muted);
+  background: #F1F5F9;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.badge-gpa-tier {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brand-mint-dark);
+  background: var(--brand-mint-bg);
+  border: 1px solid var(--brand-mint-border);
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+
+/* سحابة الميول والاهتمامات التخصصية */
+.academic-interests-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-md);
+}
+
+.interests-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.interests-head-info h4 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 2px;
+}
+
+.interests-head-info p {
+  font-size: 12px;
+  color: var(--brand-text-gray);
+}
+
+.interests-badge-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand-blue);
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-input);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-text-dark);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  user-select: none;
+}
+
+.tag-chip:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: #EFF6FF;
+  transform: translateY(-1px);
+}
+
+.tag-chip.active {
+  background: var(--grad-primary);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(47, 104, 255, 0.22);
+}
+
+.tag-chip .tag-check {
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* النبذة الشخصية */
+.student-bio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bio-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bio-header-row label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.bio-char-counter {
+  font-size: 12px;
+  color: var(--brand-text-muted);
+  font-family: var(--font-english), var(--font-arabic);
+}
+
+.textarea-control {
+  width: 100%;
+  min-height: 86px;
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-input);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--brand-text-dark);
+  outline: none;
+  font-family: var(--font-arabic);
+  line-height: 1.6;
+  resize: vertical;
+  transition: var(--transition-smooth);
+  box-sizing: border-box;
+}
+
+.textarea-control:focus {
+  border-color: var(--brand-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.bio-hint {
+  font-size: 12px;
+  color: var(--brand-text-muted);
+}
+
+/* ==========================================================================
+   8. بطاقة أمان الحساب وكلمة المرور (Security Card)
+   ========================================================================== */
 .security-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -614,14 +1063,19 @@ body {
 }
 
 .security-subcard {
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--brand-border);
   border-radius: 14px;
-  padding: 20px;
+  padding: 22px;
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
+  transition: var(--transition-smooth);
+}
+
+.security-subcard:hover {
+  border-color: #CBD5E1;
 }
 
 /* الصندوق الأيمن: كلمة المرور */
@@ -635,7 +1089,7 @@ body {
 .password-box-title {
   font-size: 15px;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--brand-navy);
 }
 
 .badge-updated {
@@ -649,8 +1103,8 @@ body {
 }
 
 .security-box-desc {
-  font-size: 12px;
-  color: var(--text-secondary);
+  font-size: 12.5px;
+  color: var(--brand-text-gray);
   line-height: 1.5;
   margin-bottom: 14px;
 }
@@ -659,8 +1113,8 @@ body {
   font-family: var(--font-english);
   font-size: 22px;
   letter-spacing: 4px;
-  color: var(--primary-navy);
-  margin-bottom: 16px;
+  color: var(--brand-navy);
+  margin-bottom: 18px;
   user-select: none;
   direction: ltr;
   text-align: right;
@@ -671,20 +1125,20 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--primary-navy);
+  background: var(--brand-navy);
   color: #FFFFFF;
   border: none;
   border-radius: 10px;
-  padding: 10px 18px;
+  padding: 11px 20px;
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
   width: fit-content;
 }
 
 .btn-navy:hover {
-  background: var(--primary-blue);
+  background: var(--brand-blue);
   box-shadow: 0 4px 14px rgba(23, 56, 115, 0.25);
   transform: translateY(-2px);
 }
@@ -705,13 +1159,13 @@ body {
 .score-title {
   font-size: 14px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--brand-text-dark);
 }
 
 .score-value-tag {
   font-size: 13px;
   font-weight: 800;
-  color: #059669;
+  color: var(--brand-mint-dark);
   font-family: var(--font-arabic);
 }
 
@@ -727,7 +1181,7 @@ body {
 .progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: var(--gradient-security);
+  background: var(--grad-security);
   transition: width 0.8s ease-in-out;
 }
 
@@ -743,17 +1197,19 @@ body {
 .two-factor-info h5 {
   font-size: 14px;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--brand-navy);
   margin-bottom: 3px;
 }
 
 .two-factor-info p {
   font-size: 12px;
-  color: var(--text-secondary);
+  color: var(--brand-text-gray);
   line-height: 1.4;
 }
 
-/* ===== 8. بطاقة تفضيلات الإشعارات والإرشاد الذكي ===== */
+/* ==========================================================================
+   9. بطاقة تفضيلات الإشعارات والإرشاد الذكي (Preferences Card)
+   ========================================================================== */
 .preferences-list {
   display: flex;
   flex-direction: column;
@@ -766,9 +1222,9 @@ body {
   align-items: center;
   padding: 16px 20px;
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--brand-border);
   border-radius: 12px;
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
 }
 
 .preference-item:hover {
@@ -794,7 +1250,7 @@ body {
 
 .pref-icon-box.icon-blue {
   background: #EFF6FF;
-  color: var(--primary-blue);
+  color: var(--brand-blue);
 }
 
 .pref-icon-box.icon-mint {
@@ -815,16 +1271,16 @@ body {
 .preference-text h4 {
   font-size: 14.5px;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--brand-navy);
   margin-bottom: 2px;
 }
 
 .preference-text p {
   font-size: 12.5px;
-  color: var(--text-secondary);
+  color: var(--brand-text-gray);
 }
 
-/* سويتش التبديل (iOS Style Toggle Switch) */
+/* سويتش التبديل العصري بنمط iOS */
 .switch {
   position: relative;
   display: inline-block;
@@ -865,18 +1321,20 @@ body {
 }
 
 input:checked + .slider {
-  background-color: var(--primary-blue);
+  background-color: var(--brand-blue);
 }
 
 input:checked + .slider:before {
   transform: translateX(22px);
 }
 
-/* ===== 9. شريط الإجراءات السفلي (Action Buttons) ===== */
+/* ==========================================================================
+   10. شريط الإجراءات السفلي (Action Buttons)
+   ========================================================================== */
 .settings-actions-bar {
   display: flex;
   align-items: center;
-  direction: ltr; /* يجعل زر حفظ التعديلات على اليسار وإلغاء التغييرات بجانبه مباشرة كما في التصميم */
+  direction: rtl;
   gap: 14px;
   margin-top: 8px;
 }
@@ -885,7 +1343,7 @@ input:checked + .slider:before {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--gradient-primary);
+  background: var(--brand-blue);
   color: #FFFFFF;
   border: none;
   border-radius: 10px;
@@ -893,14 +1351,14 @@ input:checked + .slider:before {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: var(--shadow-btn);
-  transition: var(--transition-base);
-  direction: rtl;
+  box-shadow: var(--shadow-btn-primary);
+  transition: var(--transition-smooth);
 }
 
 .btn-primary-save:hover {
+  background: #2358E8;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(47, 104, 255, 0.35);
+  box-shadow: var(--shadow-btn-hover);
 }
 
 .btn-primary-save svg {
@@ -912,27 +1370,28 @@ input:checked + .slider:before {
   display: inline-flex;
   align-items: center;
   background: #FFFFFF;
-  color: #4B5563;
-  border: 1px solid var(--border-color);
+  color: #374151;
+  border: 1px solid #D1D5DB;
   border-radius: 10px;
   padding: 12px 24px;
   font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--transition-base);
-  direction: rtl;
+  transition: var(--transition-smooth);
 }
 
 .btn-secondary-cancel:hover {
-  background: #F3F4F6;
-  border-color: #D1D5DB;
-  color: var(--text-primary);
+  background: #F8FAFC;
+  border-color: #9CA3AF;
+  color: var(--brand-text-dark);
 }
 
-/* ===== 10. تذييل الصفحة (Footer) ===== */
+/* ==========================================================================
+   11. تذييل الصفحة (Site Footer)
+   ========================================================================== */
 .site-footer {
   width: 100%;
-  border-top: 1px solid #E5E7EB;
+  border-top: 1px solid var(--brand-border);
   background: #FFFFFF;
   padding: 22px 28px;
   margin-top: 40px;
@@ -946,7 +1405,7 @@ input:checked + .slider:before {
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
-  color: #6B7280;
+  color: var(--brand-text-gray);
   flex-wrap: wrap;
   gap: 12px;
 }
@@ -959,14 +1418,14 @@ input:checked + .slider:before {
 }
 
 .footer-links a {
-  color: #6B7280;
+  color: var(--brand-text-gray);
   text-decoration: none;
   font-size: 13px;
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
 }
 
 .footer-links a:hover {
-  color: var(--primary-blue);
+  color: var(--brand-blue);
 }
 
 .footer-copy {
@@ -974,15 +1433,18 @@ input:checked + .slider:before {
   font-weight: 500;
 }
 
-/* ===== 11. الأزرار العائمة التفاعلية (Floating Widgets) ===== */
+/* ==========================================================================
+   12. الأزرار العائمة التفاعلية (Floating Widgets)
+   (مطابقة تماماً لصفحة لوحة تحكم الطالب student-dashboard)
+   ========================================================================== */
 .floating-widgets {
   position: fixed;
   bottom: 28px;
   left: 28px;
+  z-index: 1000;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  z-index: 9999;
   direction: ltr;
 }
 
@@ -993,44 +1455,46 @@ input:checked + .slider:before {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8px 24px rgba(14, 42, 74, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative !important;
+  margin: 0 !important;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   text-decoration: none;
   border: none;
   outline: none;
-  position: relative;
 }
 
 .float-btn:hover {
-  transform: translateY(-5px) scale(1.08);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 12px 28px rgba(14, 42, 74, 0.35);
 }
 
-.ai-guide-btn {
-  background: linear-gradient(135deg, #173873 0%, #2F68FF 100%);
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  overflow: hidden;
+.float-btn.ai-guide-btn {
+  background: linear-gradient(135deg, #2261FE, #35CBFD) !important;
+  padding: 2px !important;
+  border: none !important;
 }
 
-.ai-guide-avatar {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  display: block;
+.float-btn.ai-guide-btn .ai-guide-avatar {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  border: 2px solid #FFFFFF !important;
+  display: block !important;
+  object-fit: cover !important;
 }
 
-.whatsapp-btn {
-  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-  color: #FFFFFF;
-  border: 2px solid rgba(255, 255, 255, 0.85);
+.float-btn.whatsapp-btn {
+  background-color: #25D366 !important;
+  color: #FFFFFF !important;
+  border: none !important;
 }
 
-.whatsapp-btn svg {
-  width: 32px;
-  height: 32px;
-  fill: currentColor;
+.float-btn.whatsapp-btn svg {
+  width: 32px !important;
+  height: 32px !important;
+  fill: currentColor !important;
 }
 
 .float-btn .tooltip {
@@ -1041,35 +1505,25 @@ input:checked + .slider:before {
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 12px;
-  font-family: var(--font-arabic);
   font-weight: 700;
+  font-family: var(--font-arabic);
   white-space: nowrap;
+  pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  pointer-events: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transform: translateX(-8px);
-}
-
-.float-btn .tooltip::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  margin-top: -5px;
-  border-width: 5px;
-  border-style: solid;
-  border-color: transparent #0E2A4A transparent transparent;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 10;
 }
 
 .float-btn:hover .tooltip {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0);
 }
 
-/* ===== 12. نافذة تغيير كلمة المرور المنبثقة (Modal) ===== */
+/* ==========================================================================
+   13. نافذة تغيير كلمة المرور المنبثقة (Modal)
+   ========================================================================== */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -1083,6 +1537,7 @@ input:checked + .slider:before {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  box-sizing: border-box;
 }
 
 .modal-overlay.active {
@@ -1097,9 +1552,10 @@ input:checked + .slider:before {
   max-width: 440px;
   width: 100%;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--brand-border);
   position: relative;
   animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-sizing: border-box;
 }
 
 @keyframes fadeIn {
@@ -1130,13 +1586,13 @@ input:checked + .slider:before {
 .modal-title-group h3 {
   font-size: 18px;
   font-weight: 800;
-  color: var(--primary-navy);
+  color: var(--brand-navy);
 }
 
 .modal-close-btn {
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--brand-text-muted);
   cursor: pointer;
   width: 32px;
   height: 32px;
@@ -1144,12 +1600,12 @@ input:checked + .slider:before {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
 }
 
 .modal-close-btn:hover {
   background: #F1F5F9;
-  color: var(--text-primary);
+  color: var(--brand-text-dark);
 }
 
 .modal-form {
@@ -1160,7 +1616,7 @@ input:checked + .slider:before {
 
 .modal-submit-btn {
   width: 100%;
-  background: var(--primary-navy);
+  background: var(--brand-blue);
   color: #FFFFFF;
   border: none;
   border-radius: 10px;
@@ -1168,16 +1624,16 @@ input:checked + .slider:before {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-base);
+  transition: var(--transition-smooth);
   margin-top: 6px;
+  box-shadow: var(--shadow-btn-primary);
 }
 
 .modal-submit-btn:hover {
-  background: var(--primary-blue);
-  box-shadow: 0 4px 14px rgba(47, 104, 255, 0.3);
+  background: #2358E8;
+  box-shadow: var(--shadow-btn-hover);
 }
 
-/* رسالة النجاح داخل المودال */
 .modal-success-screen {
   display: none;
   flex-direction: column;
@@ -1207,17 +1663,17 @@ input:checked + .slider:before {
 .success-title {
   font-size: 18px;
   font-weight: 800;
-  color: var(--primary-navy);
+  color: var(--brand-navy);
 }
 
 .success-desc {
   font-size: 13.5px;
-  color: var(--text-secondary);
+  color: var(--brand-text-gray);
   line-height: 1.5;
 }
 
 .success-btn {
-  background: var(--primary-blue);
+  background: var(--brand-blue);
   color: #FFFFFF;
   border: none;
   border-radius: 10px;
@@ -1233,7 +1689,7 @@ input:checked + .slider:before {
   position: fixed;
   bottom: 30px;
   right: 30px;
-  background: #173873;
+  background: var(--brand-navy);
   color: #FFFFFF;
   padding: 14px 22px;
   border-radius: 12px;
@@ -1257,17 +1713,23 @@ input:checked + .slider:before {
 .toast-notification svg {
   width: 20px;
   height: 20px;
-  color: var(--accent-mint);
+  color: var(--brand-mint);
 }
 
-/* ===== 13. التجاوب الكامل مع جميع الشاشات (Responsive Media Queries) ===== */
+/* ==========================================================================
+   14. التجاوب الكامل مع جميع الشاشات (Full Responsive Rules)
+   ========================================================================== */
 
-/* إخفاء القائمة العلوية للهيدر على الشاشات المتوسطة والصغيرة لمنع التجاوز الأفقي */
+/* الأجهزة اللوحية (992px فما دون) */
 @media (max-width: 992px) {
-  header.site-header {
+  .layout {
+    grid-template-columns: 1fr !important;
+    padding: 16px 14px 40px !important;
+    margin: 80px auto 30px !important;
     width: 100% !important;
-    max-width: 100vw !important;
-    overflow: hidden !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 20px !important;
   }
 
   header.site-header nav.main-nav {
@@ -1276,42 +1738,43 @@ input:checked + .slider:before {
 
   .nav-inner {
     width: 100% !important;
-    padding: 10px 16px !important;
-    gap: 12px !important;
+    padding: 10px 18px !important;
     box-sizing: border-box !important;
   }
 
-  .layout {
-    grid-template-columns: 1fr !important;
-    padding: 18px 18px 40px !important;
-    margin: 75px auto !important;
-    gap: 20px !important;
+  aside.sidebar {
+    display: none !important;
   }
 
-  .sidebar {
-    height: auto !important;
-    order: 2;
-  }
-
-  .main {
-    order: 1;
+  .mobile-sidebar-toggle-bar {
+    display: block !important;
   }
 }
 
-/* شاشات الأجهزة اللوحية والمحمولة (768px فما دون) */
+/* الشاشات اللوحية والمحمولة (768px فما دون) */
 @media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+
   header.site-header {
     width: 100% !important;
     max-width: 100vw !important;
     overflow: hidden !important;
+    z-index: 2000 !important;
+  }
+
+  .site-header .header-orb {
+    display: none !important;
   }
 
   header.site-header .nav-inner {
     width: 100% !important;
     max-width: 100vw !important;
-    padding: 8px 12px !important;
-    gap: 8px !important;
+    padding: 8px 14px !important;
     box-sizing: border-box !important;
+    overflow: hidden !important;
   }
 
   header.site-header .brand-mark {
@@ -1325,23 +1788,20 @@ input:checked + .slider:before {
   }
 
   header.site-header .brand-mark .brand-text {
-    font-size: 16px !important;
+    font-size: 17px !important;
   }
 
-  header.site-header .icon-btn.notif-btn {
-    display: none !important;
-  }
-
-  header.site-header .account-meta {
-    display: none !important;
-  }
-
-  header.site-header .account-trigger .chevron {
+  header.site-header .icon-btn.notif-btn,
+  header.site-header .account-meta,
+  header.site-header .account-trigger .chevron,
+  header.site-header .nav-center,
+  header.site-header .nav-menu {
     display: none !important;
   }
 
   header.site-header .account-trigger {
     padding: 4px !important;
+    cursor: pointer !important;
   }
 
   .layout {
@@ -1349,7 +1809,7 @@ input:checked + .slider:before {
     flex-direction: column !important;
     width: 100% !important;
     max-width: 100vw !important;
-    padding: 12px 14px 40px !important;
+    padding: 14px 16px 40px !important;
     margin-top: 70px !important;
     box-sizing: border-box !important;
     overflow-x: hidden !important;
@@ -1362,24 +1822,18 @@ input:checked + .slider:before {
     box-sizing: border-box !important;
   }
 
-  .sidebar {
-    display: none !important; /* إخفاء السايدبار على الموبايل والاعتماد على قائمة الحساب بالهيدر */
-  }
-
   .settings-hero-card {
     flex-direction: column-reverse !important;
     align-items: stretch !important;
-    gap: 14px !important;
-    padding: 16px 14px !important;
+    gap: 16px !important;
+    padding: 18px 16px !important;
     width: 100% !important;
-    min-width: 0 !important;
     box-sizing: border-box !important;
   }
 
   .settings-hero-info {
     max-width: 100% !important;
     width: 100% !important;
-    min-width: 0 !important;
   }
 
   .settings-badge-title-row {
@@ -1389,40 +1843,30 @@ input:checked + .slider:before {
   }
 
   .settings-title {
-    font-size: 20px !important;
-    word-break: break-word !important;
+    font-size: 21px !important;
   }
 
   .completion-box {
     width: 100% !important;
-    flex-direction: row !important;
     justify-content: space-between !important;
-    align-items: center !important;
-    padding: 10px 14px !important;
+    padding: 10px 16px !important;
     box-sizing: border-box !important;
   }
 
   .settings-card {
-    padding: 16px 14px !important;
+    padding: 18px 16px !important;
     width: 100% !important;
-    min-width: 0 !important;
     box-sizing: border-box !important;
-    overflow: hidden !important;
   }
 
   .avatar-profile-wrap {
     flex-direction: column !important;
     text-align: center !important;
     align-items: center !important;
-    gap: 12px !important;
-    padding: 14px !important;
+    gap: 14px !important;
+    padding: 16px !important;
     width: 100% !important;
-    min-width: 0 !important;
     box-sizing: border-box !important;
-  }
-
-  .avatar-desc {
-    word-break: break-word !important;
   }
 
   .avatar-actions {
@@ -1431,48 +1875,25 @@ input:checked + .slider:before {
 
   .form-grid {
     grid-template-columns: 1fr !important;
-    gap: 14px !important;
+    gap: 16px !important;
     width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  .form-group {
-    width: 100% !important;
-    min-width: 0 !important;
   }
 
   .form-group label {
-    display: flex !important;
     flex-wrap: wrap !important;
-    justify-content: space-between !important;
     gap: 4px !important;
-  }
-
-  .input-control {
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
   }
 
   .security-grid {
     grid-template-columns: 1fr !important;
-    gap: 14px !important;
+    gap: 16px !important;
     width: 100% !important;
-    min-width: 0 !important;
   }
 
   .security-subcard {
-    padding: 16px 14px !important;
+    padding: 18px 16px !important;
     width: 100% !important;
-    min-width: 0 !important;
     box-sizing: border-box !important;
-  }
-
-  .password-box-head,
-  .score-header-row,
-  .two-factor-row {
-    flex-wrap: wrap !important;
-    gap: 6px !important;
   }
 
   .btn-navy {
@@ -1481,29 +1902,15 @@ input:checked + .slider:before {
   }
 
   .preference-item {
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 10px !important;
-    padding: 12px 14px !important;
+    gap: 12px !important;
+    padding: 14px 16px !important;
     width: 100% !important;
-    min-width: 0 !important;
     box-sizing: border-box !important;
-  }
-
-  .preference-info-group {
-    gap: 10px !important;
-    min-width: 0 !important;
-  }
-
-  .preference-text {
-    min-width: 0 !important;
   }
 
   .settings-actions-bar {
     flex-direction: column-reverse !important;
     width: 100% !important;
-    direction: rtl !important;
     gap: 10px !important;
   }
 
@@ -1525,7 +1932,7 @@ input:checked + .slider:before {
     justify-content: center !important;
   }
 
-  /* الأزرار العائمة على الموبايل */
+  /* الأزرار العائمة على الشاشات المحمولة */
   .floating-widgets {
     bottom: 16px !important;
     left: 16px !important;
@@ -1550,7 +1957,7 @@ input:checked + .slider:before {
 /* شاشات الهواتف الذكية (480px فما دون - iPhone & Android) */
 @media (max-width: 480px) {
   .layout {
-    padding: 8px 10px 36px !important;
+    padding: 10px 12px 36px !important;
     margin-top: 65px !important;
   }
 
@@ -1558,20 +1965,13 @@ input:checked + .slider:before {
     padding: 14px 12px !important;
   }
 
-  .settings-badge-title-row {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 6px !important;
-  }
-
   .settings-title {
-    font-size: 18px !important;
-    line-height: 1.35 !important;
+    font-size: 19px !important;
   }
 
   .verified-badge {
     font-size: 11px !important;
-    padding: 2px 8px !important;
+    padding: 3px 9px !important;
   }
 
   .settings-subtitle {
@@ -1579,17 +1979,17 @@ input:checked + .slider:before {
   }
 
   .settings-card {
-    padding: 14px 12px !important;
+    padding: 16px 12px !important;
     gap: 16px !important;
   }
 
   .card-title-group h2 {
-    font-size: 15px !important;
+    font-size: 16px !important;
   }
 
   .avatar-box {
-    width: 72px !important;
-    height: 72px !important;
+    width: 74px !important;
+    height: 74px !important;
   }
 
   .avatar-initials {
@@ -1597,12 +1997,10 @@ input:checked + .slider:before {
   }
 
   .avatar-desc {
-    font-size: 11px !important;
+    font-size: 11.5px !important;
   }
 
   .form-group label {
-    flex-wrap: wrap !important;
-    gap: 4px !important;
     font-size: 12px !important;
   }
 
@@ -1612,15 +2010,8 @@ input:checked + .slider:before {
   }
 
   .input-control {
-    height: 42px !important;
-    font-size: 13px !important;
-  }
-
-  .password-box-head,
-  .score-header-row,
-  .two-factor-row {
-    flex-wrap: wrap !important;
-    gap: 6px !important;
+    height: 44px !important;
+    font-size: 13.5px !important;
   }
 
   .preference-item {
@@ -1628,16 +2019,18 @@ input:checked + .slider:before {
   }
 
   .preference-text h4 {
-    font-size: 12.5px !important;
+    font-size: 13px !important;
   }
 
   .preference-text p {
-    font-size: 10.5px !important;
+    font-size: 11px !important;
   }
 
-  .btn-primary-save,
-  .btn-secondary-cancel {
-    font-size: 13.5px !important;
-    padding: 10px 18px !important;
+  .toast-notification {
+    bottom: 16px !important;
+    right: 16px !important;
+    left: 16px !important;
+    font-size: 13px !important;
+    padding: 12px 16px !important;
   }
 }

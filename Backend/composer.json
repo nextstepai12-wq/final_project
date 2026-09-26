@@ -7,6 +7,8 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "darkaonline/l5-swagger": "*",
+        "doctrine/dbal": "*",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1"
@@ -17,6 +19,7 @@
         "laravel/pint": "^1.24",
         "laravel/sail": "^1.67",
         "mockery/mockery": "^1.6",
+        "nikic/php-parser": "*",
         "nunomaduro/collision": "^8.6",
         "phpunit/phpunit": "^11.5.50"
     },

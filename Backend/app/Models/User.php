@@ -7,12 +7,9 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-/**
- * نموذج المستخدم (User Model)
- * يمثل الحساب الأساسي ونظام التوثيق (Sanctum Tokens).
- */
 class User extends Authenticatable
 {
     use HasApiTokens, Notifiable;
@@ -24,6 +21,8 @@ class User extends Authenticatable
         'role',
         'email_verified_at',
         'university_id',
+        'center_id',
+        'must_change_password',
     ];
 
     protected $hidden = [
@@ -34,45 +33,75 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'must_change_password' => 'boolean',
     ];
-
-    // علاقة (واحد لواحد) مع الملف الشخصي للطالب
     public function profile(): HasOne
     {
         return $this->hasOne(StudentProfile::class);
     }
 
-    // علاقة (متعدد لمتعدد) مع الميول الأكاديمية المختارة
     public function academicInterests(): BelongsToMany
     {
         return $this->belongsToMany(AcademicInterest::class, 'student_academic_interests', 'user_id', 'interest_id');
     }
 
-    // علاقة (واحد لمتعدد) مع إجابات الاستبيان الخاص بالمستجيب
     public function surveyResponses(): HasMany
     {
         return $this->hasMany(StudentSurveyResponse::class);
     }
 
-    // علاقة (واحد لمتعدد) مع نتائج التوصية المستلمة من AI
     public function recommendationResults(): HasMany
     {
         return $this->hasMany(RecommendationResult::class);
     }
 
-    public function university(): HasOne
+    public function university(): BelongsTo
     {
-        return $this->hasOne(University::class, 'id', 'university_id');
+        return $this->belongsTo(University::class);
     }
 
-    // علاقة (واحد لمتعدد) مع المواد التي سجلها الطالب
-    public function studentCourses(): HasMany
+    public function center(): BelongsTo
     {
-        return $this->hasMany(StudentCourse::class);
+        return $this->belongsTo(Center::class);
     }
 
+<<<<<<< HEAD
     public function skills()
     {
         return $this->belongsToMany(Skill::class, 'student_skills');
     }
 }
+=======
+
+public function organizationMemberships(): HasMany
+{
+    return $this->hasMany(OrganizationMember::class);
+}
+
+public function hasPermission(string $permission): bool
+{
+    if ($this->role !== 'university' || is_null($this->university_id)) {
+        return false;
+    }
+
+    $membership = $this->organizationMemberships()
+        ->where('organization_type', 'university')
+        ->where('organization_id', $this->university_id)
+        ->where('status', 'active')
+        ->first();
+
+    if (! $membership) {
+        return false;
+    }
+
+    return match ($membership->role) {
+        'admin'  => true,
+        'editor' => in_array($permission, [
+            'manage-academic-content', // بس هاي مسموحة للـ editor
+        ], true),
+        default  => false,
+    };
+}
+
+}
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0

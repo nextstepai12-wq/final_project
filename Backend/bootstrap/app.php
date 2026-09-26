@@ -1,26 +1,36 @@
 <?php
 
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\CenterMiddleware;
+use App\Http\Middleware\EnsurePermission;
+use App\Http\Middleware\StudentMiddleware;
+use App\Http\Middleware\UniversityMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use App\Http\Middleware\AdminMiddleware;
-use App\Http\Middleware\UniversityMiddleware;
-use App\Http\Middleware\StudentMiddleware;
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
-        api: __DIR__.'/../routes/api.php',   
+        api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+
         $middleware->alias([
             'admin' => AdminMiddleware::class,
             'university' => UniversityMiddleware::class,
+             'permission' =>EnsurePermission::class,
             'student' => StudentMiddleware::class,
+            'center' => CenterMiddleware::class,
         ]);
 
-        
+        // ← هاد السطر الناقص والأهم
+        $middleware->api(prepend: [
+            \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+        ]);
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

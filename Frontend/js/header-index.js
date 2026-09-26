@@ -5,31 +5,14 @@
 
 (function () {
 
-    var isFile = window.location.protocol === 'file:';
-    var path = window.location.pathname.replace(/\\/g, '/');
-    var base;
+    var path = window.location.pathname;
 
-    if (isFile) {
-        var lower = path.toLowerCase();
-        if (lower.includes('/fronted/auth/') || lower.includes('/fronted/student/') || lower.includes('/fronted/dashboard/')) {
-            base = '../../';
-        } else if (lower.includes('/fronted/')) {
-            base = '../';
-        } else {
-            base = '';
-        }
-    } else {
-        var baseMatch = path.match(/^(.*?\/Frontend\/)/i);
-        base = baseMatch ? baseMatch[1] : '/';
-        if (!base.endsWith('/')) base += '/';
-    }
+    var inSubfolder =
+        path.toLowerCase().includes('/fronted') ||
+        path.toLowerCase().includes('/frontend');
 
-    var homeUrl = base + 'index.html';
-    var logoUrl = base + 'assets/logo.png';
-    var aboutUrl = base + 'fronted/about.html';
-    var universitiesUrl = base + 'fronted/universities.html';
-    var quizUrl = base + 'fronted/quiz.html';
-    var loginUrl = base + 'fronted/auth/login.html';
+    var root = inSubfolder ? '../' : '';
+    var pg = inSubfolder ? '' : 'Frontend/fronted/';
 
 
     /* ========================================================
@@ -51,11 +34,11 @@
                    BRAND
                    ================================================= */
 
-                '<a href="' + homeUrl + '" class="brand-mark">' +
+                '<a href="' + root + 'index.html" class="brand-mark">' +
 
                     '<span class="brand-logo-box">' +
 
-                        '<img src="' + logoUrl + '" ' +
+                        '<img src="' + root + 'assets/logo.png" ' +
                              'alt="NextStep AI" ' +
                              'class="brand-logo">' +
 
@@ -77,7 +60,7 @@
                     '<ul>' +
 
                         '<li>' +
-                            '<a href="' + aboutUrl + '">' +
+                            '<a href="' + pg + 'about.html">' +
                                 '<span>عن المنصة</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -89,7 +72,7 @@
                         '</li>' +
 
                         '<li>' +
-                            '<a href="' + universitiesUrl + '">' +
+                            '<a href="' + pg + 'universities.html">' +
                                 '<span>الجامعات</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -101,7 +84,7 @@
                         '</li>' +
 
                         '<li>' +
-                            '<a href="' + quizUrl + '">' +
+                            '<a href="' + pg + 'quiz.html">' +
                                 '<span>الاختبار الذكي</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -115,7 +98,7 @@
                         '</li>' +
 
                         '<li>' +
-                            '<a href="' + homeUrl + '">' +
+                            '<a href="' + root + 'index.html">' +
                                 '<span>الرئيسية</span>' +
                                 '<span class="nav-icon">' +
                                     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -137,7 +120,7 @@
 
                 '<div class="nav-actions">' +
 
-                    '<a href="' + loginUrl + '" class="btn-signin">' +
+                    '<a href="' + pg + 'signup.html" class="btn-signin">' +
                         '<span>تسجيل دخول</span>' +
                     '</a>' +
 

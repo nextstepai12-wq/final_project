@@ -18,22 +18,8 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         $this->call([
-            HighSchoolBranchSeeder::class,
-            UniversitySeeder::class,
-            DeanshipSeeder::class,
-            UcasMajorsSeeder::class,
-            IugazaUnivStructureSeeder::class,
-            PalestineUniversitySeeder::class,
-            ComprehensiveSurveyQuestionsSeeder::class,
-            
-            // --- القديمة التي تم استبدالها (لا تفعلها مجددا) ---
-            // ComprehensiveMajorProfileSeeder::class,
-            // MajorHighSchoolBranchSeeder::class,
-
-            // --- السيدرز النهائية الجديدة المستخرجة من البيانات المثالية ---
-            FinalMajorsUpdateSeeder::class,
-            FinalPsychometricProfilesSeeder::class,
-            FinalMajorBranchesSeeder::class,
-        ]);
+        UniversitySeeder::class,
+        DeanshipSeeder::class,
+    ]);
     }
 }

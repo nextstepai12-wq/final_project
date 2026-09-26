@@ -7,6 +7,7 @@
 
 (function () {
 
+<<<<<<< HEAD
     var homeUrl = '/';
     var logoUrl = '/assets/logo.png';
     var aboutUrl = '/about';
@@ -16,6 +17,36 @@
     var profileUrl = '/profile';
     var settingsUrl = '/settings';
     var logoutUrl = '/logout';
+=======
+    var isFile = window.location.protocol === 'file:';
+    var path = window.location.pathname.replace(/\\/g, '/');
+    var base;
+
+    if (isFile) {
+        var lower = path.toLowerCase();
+        if (lower.includes('/fronted/auth/') || lower.includes('/fronted/student/') || lower.includes('/fronted/dashboard/')) {
+            base = '../../';
+        } else if (lower.includes('/fronted/')) {
+            base = '../';
+        } else {
+            base = '';
+        }
+    } else {
+        var baseMatch = path.match(/^(.*?\/Frontend\/)/i);
+        base = baseMatch ? baseMatch[1] : '/';
+        if (!base.endsWith('/')) base += '/';
+    }
+
+    var homeUrl = base + 'index.html';
+    var logoUrl = base + 'assets/logo.png';
+    var aboutUrl = base + 'fronted/about.html';
+    var universitiesUrl = base + 'fronted/universities.html';
+    var quizUrl = base + 'fronted/quiz.html';
+    var notificationsUrl = base + 'fronted/student/notifications.html';
+    var profileUrl = base + 'fronted/student/student-profile.html';
+    var settingsUrl = base + 'fronted/student/student-settings.html';
+    var logoutUrl = base + 'index.html';
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
 
 
     /* ========================================================
@@ -124,6 +155,10 @@
                 '<div class="nav-actions">' +
 
                     /* زر الإشعارات */
+<<<<<<< HEAD
+=======
+                    /* رابط زر الإشعارات */
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
                     '<a href="' + notificationsUrl + '" class="icon-btn notif-btn" aria-label="الإشعارات">' +
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
                             '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />' +
@@ -141,7 +176,7 @@
                                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
                                     '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />' +
                                     '<circle cx="12" cy="7" r="4" />' +
-                                '</svg>' +
+                                    '</svg>' +
                             '</span>' +
 
                             '<span class="account-meta">' +
@@ -184,7 +219,11 @@
 
                                 '<div class="dd-divider"></div>' +
 
+<<<<<<< HEAD
                                 '<a href="' + logoutUrl + '" class="dd-item logout" onclick="event.preventDefault(); var f=document.createElement(\'form\'); f.method=\'POST\'; f.action=\'' + logoutUrl + '\'; var c=document.querySelector(\'meta[name=csrf-token]\'); if(c){ var inp=document.createElement(\'input\'); inp.type=\'hidden\'; inp.name=\'_token\'; inp.value=c.content; f.appendChild(inp); } document.body.appendChild(f); f.submit();">' +
+=======
+                                '<a href="' + logoutUrl + '" class="dd-item logout">' +
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
                                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>' +
                                     'تسجيل الخروج' +
                                 '</a>' +

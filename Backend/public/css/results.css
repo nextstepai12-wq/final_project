@@ -1609,6 +1609,7 @@ body {
     .strength-row {
         grid-template-columns: 80px 1fr 32px;
     }
+<<<<<<< HEAD
 }
 .floating-widgets {
   position: fixed;
@@ -1741,4 +1742,6 @@ body {
   .float-btn.ai-guide-btn .tooltip {
     display: none; /* إخفاء التلميح على الموبايل لعدم إعاقة الشاشة */
   }
+=======
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
 }

@@ -1,0 +1,518 @@
+/* =========================================================
+   member-permissions.css
+   خاص بصفحة "إعدادات صلاحيات الأعضاء"
+   بيعتمد على متغيرات CSS المعرّفة أصلاً بـ app.css / admin-shell.css:
+   --blue, --navy, --gray, --gray-dark, --gray-light, --gray-bg,
+   --white, --gold, --red, --radius, --radius-sm, --shadow
+========================================================= */
+
+
+/* =========================================================
+   BADGE "بواسطة AI"
+========================================================= */
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: 6px 14px;
+  border-radius: 60px;
+  background: rgba(47, 107, 255, .08);
+  color: var(--blue);
+  font-size: .74rem;
+  font-weight: 700;
+}
+
+.ai-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* =========================================================
+   PAGE HEAD
+========================================================= */
+
+.admin-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-page-head h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 .35rem;
+}
+
+.admin-page-head p {
+  color: var(--gray);
+  font-size: .85rem;
+  margin: 0;
+}
+
+
+/* =========================================================
+   SUMMARY STATS
+========================================================= */
+
+.support-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.support-stat-card {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  background: var(--white);
+  border: 1px solid rgba(47, 107, 255, .06);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.25rem;
+  transition: .2s ease;
+}
+
+.support-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .06);
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.stat-icon.blue {
+  background: rgba(47, 107, 255, .1);
+  color: var(--blue);
+}
+
+.stat-icon.purple {
+  background: rgba(124, 77, 255, .1);
+  color: #7C4DFF;
+}
+
+.stat-icon.mint {
+  background: rgba(22, 192, 136, .12);
+  color: #0F9D6F;
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.stat-label {
+  display: block;
+  font-size: .74rem;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+
+/* =========================================================
+   ACTION BAR (فلاتر + بحث + إضافة)
+========================================================= */
+
+.support-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.support-filter-bar select,
+.support-filter-bar input[type="text"] {
+  padding: .7rem .9rem;
+  border: 1px solid var(--gray-bg);
+  border-radius: var(--radius-sm);
+  font-family: 'Cairo', sans-serif;
+  font-size: .85rem;
+  outline: none;
+  background: var(--white);
+  color: var(--gray-dark);
+}
+
+.support-filter-bar select {
+  min-width: 150px;
+}
+
+.support-filter-bar input[type="text"] {
+  flex: 1;
+  min-width: 220px;
+}
+
+.support-filter-bar select:focus,
+.support-filter-bar input[type="text"]:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, .1);
+}
+
+.support-filter-bar .btn-save-primary {
+  margin-right: auto;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn-save-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: .7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: .87rem;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.btn-save-primary svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-save-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(47, 107, 255, .22);
+}
+
+.btn-cancel-outline {
+  background: transparent;
+  color: var(--gray);
+  border: 1px solid var(--gray-bg);
+  padding: .65rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.btn-cancel-outline:hover {
+  background: var(--gray-bg);
+}
+
+
+/* =========================================================
+   PANEL + TABLE
+========================================================= */
+
+.admin-panel {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(47, 107, 255, .04);
+  overflow: hidden;
+}
+
+.tickets-table-wrap {
+  overflow-x: auto;
+}
+
+.tickets-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .86rem;
+}
+
+.tickets-table thead th {
+  text-align: right;
+  padding: 14px 16px;
+  font-weight: 700;
+  font-size: .72rem;
+  color: var(--gray);
+  border-bottom: 2px solid var(--gray-bg);
+  white-space: nowrap;
+  background: #fafbff;
+}
+
+.tickets-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--gray-bg);
+  color: var(--gray-dark);
+  white-space: nowrap;
+}
+
+.tickets-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tickets-table tbody tr:hover {
+  background: #fafbff;
+}
+
+
+/* =========================================================
+   STATUS / ROLE PILLS
+========================================================= */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 60px;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.status-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.status-pill.done {
+  background: rgba(22, 192, 136, .12);
+  color: #0F9D6F;
+}
+
+.status-pill.review {
+  background: rgba(47, 107, 255, .1);
+  color: var(--blue);
+}
+
+.status-pill.rejected {
+  background: #FDEDEE;
+  color: var(--red);
+}
+
+
+/* =========================================================
+   ROW ACTIONS
+========================================================= */
+
+.ticket-actions-cell {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.ticket-actions-cell .btn-cancel-outline {
+  padding: .45rem .9rem;
+  font-size: .78rem;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--gray);
+}
+
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(47, 107, 255, .08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto .9rem;
+  font-size: 1.5rem;
+}
+
+.empty-state h4 {
+  color: var(--navy);
+  margin: 0 0 .35rem;
+  font-size: .95rem;
+}
+
+.empty-state p {
+  font-size: .8rem;
+  margin: 0;
+}
+
+
+/* =========================================================
+   MODAL (إضافة / تعديل عضو)
+========================================================= */
+
+.app-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .45);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 9999;
+}
+
+.app-modal-overlay.is-open {
+  display: flex;
+}
+
+.app-modal {
+  width: 100%;
+  max-width: 460px;
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+  padding: 1.5rem;
+  animation: memberModalIn .2s ease;
+}
+
+@keyframes memberModalIn {
+  from {
+    opacity: 0;
+    transform: scale(.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.filter-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.filter-modal-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+
+.close-modal-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--gray-bg);
+  color: var(--gray);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-modal-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.close-modal-btn:hover {
+  background: #e7ebf5;
+}
+
+.filter-modal-body .field-group {
+  margin-bottom: 1.1rem;
+}
+
+.field-group label {
+  display: block;
+  font-weight: 700;
+  font-size: .85rem;
+  color: var(--navy);
+  margin-bottom: .4rem;
+}
+
+.field-group input,
+.field-group select {
+  width: 100%;
+  padding: .7rem 1rem;
+  border: 1px solid var(--gray-bg);
+  border-radius: var(--radius-sm);
+  font-family: 'Cairo', sans-serif;
+  font-size: .88rem;
+  outline: none;
+  background: var(--white);
+  box-sizing: border-box;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, .12);
+}
+
+.filter-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: .6rem;
+  margin-top: 1.3rem;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  .support-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .admin-page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+  }
+
+  .support-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .support-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .support-filter-bar select,
+  .support-filter-bar input[type="text"] {
+    width: 100%;
+  }
+
+  .support-filter-bar .btn-save-primary {
+    margin-right: 0;
+  }
+
+  .app-modal {
+    padding: 1.25rem;
+  }
+
+}

@@ -10,7 +10,7 @@ class Settings(BaseSettings):
 
     gemini_daily_quota: int = 1500
     fuzzy_match_threshold: int = 80
-    semantic_match_threshold: float = 0.60
+    semantic_match_threshold: float = 0.80
     rag_similarity_threshold: float = 0.6
     gemini_model: str = "gemini-3.5-flash"
     claude_model: str = "claude-haiku-4-5-20251001"

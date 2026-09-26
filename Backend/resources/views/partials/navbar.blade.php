@@ -18,6 +18,7 @@
     <!-- روابط التنقل -->
     <nav class="main-nav">
       <ul>
+<<<<<<< HEAD
         <li>
           <a href="{{ url('/about') }}" class="{{ request()->is('about*') ? 'active' : '' }}">
             <span>عن المنصة</span>
@@ -64,12 +65,19 @@
             </span>
           </a>
         </li>
+=======
+        <li><a href="{{ route('home') }}">الرئيسية</a></li>
+        <li><a href="{{ route('pages.quiz') }}">الاختبار الذكي</a></li>
+        <li><a href="#">الجامعات</a></li>
+        <li><a href="#">عن المنصة</a></li>
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
       </ul>
     </nav>
 
     <!-- الأزرار والعمليات -->
     <div class="nav-actions">
       @auth
+<<<<<<< HEAD
         @php
           $currentUser = auth()->user();
           $userProfile = $currentUser->profile ?? null;
@@ -93,6 +101,11 @@
             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
           </svg>
           <span class="notif-badge"></span>
+=======
+        <a href="{{ route('pages.profile') }}" class="btn-ghost" style="display:inline-flex; align-items:center; gap:6px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          {{ auth()->user()->name }}
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
         </a>
 
         <!-- حساب المستخدم + القائمة المنسدلة -->
@@ -174,8 +187,15 @@
           </div>
         </div>
       @else
+<<<<<<< HEAD
         <a href="{{ route('login') }}" class="btn-signin">
           <span>تسجيل دخول</span>
+=======
+        <a href="{{ route('login') }}" class="btn-ghost">تسجيل دخول</a>
+        <a href="{{ route('signup') }}" class="btn-nav-primary">
+          ابدأ الآن
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+>>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
         </a>
       @endauth
     </div>
