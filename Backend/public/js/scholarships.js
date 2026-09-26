@@ -6,7 +6,7 @@
 const STORAGE_KEY = 'nextstep-scholarship-saved';
 
 // قاعدة بيانات المنح الدراسية
-const scholarships = [
+const scholarships = window.scholarshipsData || [
   {
     id: 'turkiye-2025',
     title: 'منحة الحكومة التركية للطلبة الفلسطينيين (Türkiye Scholarships 2025)',
@@ -879,3 +879,4 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+

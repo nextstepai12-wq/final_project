@@ -70,4 +70,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(StudentCourse::class);
     }
+
+    public function skills()
+    {
+        return $this->belongsToMany(Skill::class, 'student_skills');
+    }
 }

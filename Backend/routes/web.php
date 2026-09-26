@@ -54,6 +54,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/settings/password', [StudentSettingsController::class, 'updatePassword'])->name('student.settings.password');
     Route::get('/favorites', function () { return view('pages.favorites'); })->name('pages.favorites');
     Route::get('/student/study-plan/enrolled', [StudentEnrolledCoursesController::class, 'index'])->name('student.study-plan.enrolled');
+    
+    // إدارة المهارات والاهتمامات
+    Route::get('/skills/search', [StudentProfileController::class, 'searchSkills'])->name('student.skills.search');
+    Route::post('/skills/attach', [StudentProfileController::class, 'attachSkill'])->name('student.skills.attach');
+    Route::post('/skills/detach', [StudentProfileController::class, 'detachSkill'])->name('student.skills.detach');
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
@@ -95,6 +100,7 @@ use App\Http\Controllers\StudentCourseController;
 
 Route::middleware(['auth', 'student'])->prefix('student')->group(function () {
     Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('student.dashboard');
+    Route::get('/recommendations', [StudentDashboardController::class, 'recommendations'])->name('student.recommendations');
     Route::get('/study-plan', [StudentDashboardController::class, 'studyPlan'])->name('student.study-plan-view');
     Route::get('/enrolled-courses', [StudentDashboardController::class, 'enrolledCourses'])->name('student.enrolled-courses');
     Route::get('/study-plan/{studyPlan}/download-pdf', [StudentDashboardController::class, 'downloadPdf'])->name('student.study-plan.download-pdf');

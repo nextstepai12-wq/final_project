@@ -3,219 +3,383 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>إعدادات الحساب | NextStep AI</title>
+  <title>إعدادات الحساب والخصوصية | NextStep AI</title>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="{{ asset('css/header.css') }}">
   <link rel="stylesheet" href="{{ asset('css/header-dashboard-account.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/student-profile.css') }}">
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/home.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/student-settings.css') }}">
   <link rel="stylesheet" href="{{ asset('css/sidebar-student.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/student-settings.css') }}">
+  <style>
+    body {
+      background-color: #F7FAFC !important;
+      background-image: none !important;
+      color: #1F2937 !important;
+      min-height: 100vh;
+    }
+  </style>
 </head>
 <body>
 
-@include('partials.navbar')
+  @include('partials.navbar')
 
-@php
-  $profile = $user->profile;
-  $studentType = $profile?->student_type === 'university_student' ? 'طالب جامعي' : 'طالب توجيهي';
-  $branchName = $profile?->highSchoolBranch?->name ?? $profile?->highSchoolBranch?->title;
-  $studentMajor = $profile?->currentMajor?->title ?? ($branchName ? 'طالب ' . $branchName : $studentType);
-  $avatarUrl = $profile?->avatar_path ? asset('storage/' . $profile->avatar_path) : 'https://i.pravatar.cc/150?img=13';
-@endphp
+  <div class="layout">
+    <main class="main">
 
-<div class="layout">
-  <main class="main">
-    <div class="settings-grid">
-      <section class="card personal-card">
-        <div class="card-head"><h2>المعلومات الشخصية</h2></div>
-
-        @if (session('success'))
-          <div class="photo-status">{{ session('success') }}</div>
-        @endif
-
-        <form action="{{ route('student.settings.update') }}" method="POST" enctype="multipart/form-data">
-          @csrf
-          @method('PUT')
-
-          <div class="profile-photo-section">
-            <div class="profile-photo-wrap">
-              <img id="profileImage" src="{{ $avatarUrl }}" alt="صورة {{ $user->name }}">
-              <button class="photo-edit-btn" id="photoEditBtn" type="button" title="تغيير الصورة">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
-    <path d="M4 8a2 2 0 0 1 2-2h1l1.5-2h7L17 6h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
-    <circle cx="12" cy="13" r="3.5"/>
-  </svg>
-              </button>
-              <input type="file" id="photoInput" name="avatar" accept="image/png, image/jpeg">
-            </div>
-            <div class="photo-info">
-              <div class="photo-title">{{ $user->name }}</div>
-              <div class="photo-hint">JPG, PNG · حد أقصى 2MB</div>
-              <span class="photo-status" id="photoStatus">✓ الصورة مفعلة</span>
-            </div>
+      <!-- Hero Card -->
+      <section class="settings-hero-card">
+        <div class="settings-hero-info">
+          <div class="settings-badge-title-row">
+            <h1 class="settings-title">إعدادات الحساب والخصوصية</h1>
+            <span class="verified-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              حساب الطالب
+            </span>
           </div>
+          <p class="settings-subtitle">قم بإدارة بياناتك الشخصية والأكاديمية، وإعدادات أمان حسابك الجامعي بسهولة.</p>
+        </div>
 
-          <div class="personal-grid">
-            <div class="field-group">
-              <label><span>اسم المستخدم</span><input name="name" value="{{ old('name', $user->name) }}" required></label>
-            </div>
-            <div class="field-group">
-              <label><span>البريد الإلكتروني</span><input type="email" name="email" value="{{ old('email', $user->email) }}" required></label>
-            </div>
-            <div class="field-group">
-              <label><span>رقم الهاتف</span><input name="phone" value="{{ old('phone', $profile?->phone) }}"></label>
-            </div>
-            <div class="field-group">
-              <label><span>الجنس</span>
-                <select name="gender">
-                  <option value="" @selected(old('gender', $profile?->gender) === null)>اختر الجنس</option>
-                  <option value="male" @selected(old('gender', $profile?->gender) === 'male')>ذكر</option>
-                  <option value="female" @selected(old('gender', $profile?->gender) === 'female')>أنثى</option>
-                </select>
-              </label>
-            </div>
-            <div class="field-group">
-              <label><span>تفضيل الدرجة العلمية</span>
-                <select name="preferred_degree_type">
-                  <option value="not_sure" @selected(old('preferred_degree_type', $profile?->preferred_degree_type ?? 'not_sure') === 'not_sure')>ليس لدي فكرة (الكل)</option>
-                  <option value="bachelor" @selected(old('preferred_degree_type', $profile?->preferred_degree_type) === 'bachelor')>بكالوريوس</option>
-                  <option value="diploma" @selected(old('preferred_degree_type', $profile?->preferred_degree_type) === 'diploma')>دبلوم</option>
-                </select>
-              </label>
-            </div>
-            <div class="field-group readonly">
-              <label><span>الاسم الكامل</span><input value="{{ $user->name }}" readonly></label>
-            </div>
-            <div class="field-group">
-              <label><span>تاريخ الميلاد</span><input type="date" name="birth_date" value="{{ old('birth_date', $profile?->birth_date?->format('Y-m-d')) }}"></label>
-            </div>
-            <div class="field-group password-field">
-              <label><span>الدولة</span><input value="فلسطين" readonly></label>
-              <button class="password-trigger-btn" id="openPasswordModal" type="button"><span class="icon">🔑</span>تغيير كلمة المرور</button>
-            </div>
-          </div>
-
-          <div class="personal-grid">
-            <div class="field-group"><label><span>الجامعة الحالية</span><select name="current_university_id" id="currentUniversitySelect"><option value="">اختر الجامعة</option>@foreach ($universities as $university)<option value="{{ $university->id }}" @selected((string) old('current_university_id', $profile?->current_university_id) === (string) $university->id)>{{ $university->name }}</option>@endforeach</select></label></div>
-            <div class="field-group"><label><span>التخصص الحالي</span><select name="current_major_id" id="currentMajorSelect"><option value="">اختر التخصص</option>@foreach ($majors as $major) @php $univId = $major->faculty?->university_id ?? $major->deanship?->university_id; @endphp <option value="{{ $major->id }}" data-university-id="{{ $univId }}" @selected((string) old('current_major_id', $profile?->current_major_id) === (string) $major->id)>{{ $major->title }}</option>@endforeach</select></label></div>
-            <div class="field-group"><label><span>المستوى الأكاديمي</span><input name="academic_level" value="{{ old('academic_level', $profile?->academic_level) }}"></label></div>
-            <div class="field-group"><label><span>المعدل الجامعي GPA</span><input type="number" name="gpa" min="0" max="100" step="0.01" value="{{ old('gpa', $profile?->gpa) }}"></label></div>
-          </div>
-
-          <div class="field-group">
-            <label><span>الاهتمامات والميول</span>
-              <select name="academic_interests[]" multiple>
-                @foreach ($interests as $interest)
-                  <option value="{{ $interest->id }}" @selected(in_array($interest->id, old('academic_interests', $user->academicInterests->pluck('id')->all())))>{{ $interest->name }}</option>
-                @endforeach
-              </select>
-            </label>
-          </div>
-
-          <button class="primary-btn" type="submit">حفظ التغييرات</button>
-        </form>
+        <div class="completion-box">
+          <span class="completion-label">مستوى اكتمال الملف</span>
+          <span class="completion-value">
+            {{ $user->profile && $user->profile->high_school_score ? '100%' : '75%' }}
+          </span>
+        </div>
       </section>
-    </div>
-  </main>
-  @include('partials.student-sidebar')
-</div>
 
-<form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">@csrf</form>
+      @if(session('success'))
+        <div style="background: #EAFBF5; color: #0b8058; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #48E6B0;">
+          {{ session('success') }}
+        </div>
+      @endif
 
-<div class="modal-overlay" id="passwordModal">
-  <div class="modal">
-    <div id="passwordForm">
-      <div class="modal-head"><h3><span class="icon">🔑</span> تغيير كلمة المرور</h3><button class="modal-close" id="closePasswordModal" type="button">✕</button></div>
-      <form action="{{ route('student.settings.password') }}" method="POST">
+      @if($errors->any())
+        <div style="background: #FEE2E2; color: #B91C1C; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #FCA5A5;">
+          <ul style="margin: 0; padding-right: 20px;">
+            @foreach($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
+
+      <form action="{{ route('student.settings.update') }}" method="POST" enctype="multipart/form-data" id="mainSettingsForm">
         @csrf
         @method('PUT')
-        <div class="field-group"><label><span>كلمة المرور الحالية</span><input type="password" name="current_password" id="currentPassword" placeholder="أدخل كلمة المرور الحالية" required></label></div>
-        <div class="field-group"><label><span>كلمة المرور الجديدة</span><input type="password" name="password" id="newPassword" placeholder="أدخل كلمة المرور الجديدة" required></label></div>
-        <div class="field-group"><label><span>تأكيد كلمة المرور الجديدة</span><input type="password" name="password_confirmation" id="confirmPassword" placeholder="أعد إدخال كلمة المرور الجديدة" required></label></div>
-        <button class="modal-btn" id="changePasswordBtn" type="submit">تغيير كلمة المرور</button>
+
+        <!-- بطاقة المعلومات الشخصية والأساسية -->
+        <section class="settings-card">
+          <div class="card-title-group">
+            <div class="card-title-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>
+              </svg>
+            </div>
+            <h2>المعلومات الشخصية والأساسية</h2>
+          </div>
+
+          <div class="avatar-profile-wrap">
+            <div class="avatar-box" id="avatarBox">
+              @if($user->profile && $user->profile->avatar_path)
+                <img id="avatarImage" src="{{ asset('storage/' . $user->profile->avatar_path) }}" alt="صورة المستخدم" class="avatar-img" style="display: block;">
+                <span class="avatar-initials" id="avatarInitials" style="display: none;">{{ mb_substr($user->name, 0, 1) }}</span>
+              @else
+                <img id="avatarImage" src="" alt="صورة المستخدم" class="avatar-img" style="display: none;">
+                <span class="avatar-initials" id="avatarInitials">{{ mb_substr($user->name, 0, 1) }}</span>
+              @endif
+              
+              <button type="button" class="avatar-cam-btn" id="camBtn" title="تغيير الصورة">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </button>
+              <input type="file" name="avatar" id="photoInput" accept="image/png, image/jpeg, image/webp" style="display: none;">
+            </div>
+            
+            <div class="avatar-details">
+              <h4 class="avatar-heading">الصورة الرمزية المعتمدة</h4>
+              <p class="avatar-desc">أفضل الامتدادات للمصادقة في نظامك الأكاديمي: JPG, PNG, WEBP. بحد أقصى 2MB.</p>
+              <div class="avatar-actions">
+                <button type="button" class="btn-link-primary" id="changePhotoLink">وضع صورة حديثة</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">الاسم الكامل</label>
+              <input type="text" name="name" id="fullName" class="input-control" value="{{ old('name', $user->name) }}" required>
+            </div>
+
+            <div class="form-group">
+              <label for="userEmail">
+                <span>البريد الإلكتروني الأساسي</span>
+              </label>
+              <input type="email" name="email" id="userEmail" class="input-control input-readonly" value="{{ old('email', $user->email) }}" readonly style="background: #f3f4f6;">
+            </div>
+
+            <div class="form-group">
+              <label for="userPhone">رقم الهاتف</label>
+              <input type="text" name="phone" id="userPhone" class="input-control ltr-input" value="{{ old('phone', $user->profile->phone ?? '') }}">
+            </div>
+
+            <div class="form-group">
+              <label for="birthDate">تاريخ الميلاد</label>
+              <input type="date" name="birth_date" id="birthDate" class="input-control" value="{{ old('birth_date', $user->profile->birth_date ?? '') }}">
+            </div>
+
+            <div class="form-group">
+              <label for="location">المدينة</label>
+              <input type="text" name="city" id="location" class="input-control" value="{{ old('city', $user->profile->city ?? '') }}">
+            </div>
+            
+            <div class="form-group">
+              <label for="gender">الجنس</label>
+              <select name="gender" id="gender" class="input-control">
+                <option value="">غير محدد</option>
+                <option value="male" {{ old('gender', $user->profile->gender ?? '') == 'male' ? 'selected' : '' }}>ذكر</option>
+                <option value="female" {{ old('gender', $user->profile->gender ?? '') == 'female' ? 'selected' : '' }}>أنثى</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- بطاقة المعلومات الأكاديمية -->
+        <section class="settings-card">
+          <div class="card-title-group">
+            <div class="card-title-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <h2>المعلومات الأكاديمية</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>معدل الثانوية العامة (%)</label>
+              <input type="number" step="0.1" name="high_school_score" class="input-control" value="{{ old('high_school_score', $user->profile->high_school_score ?? '') }}">
+            </div>
+
+            <div class="form-group">
+              <label>فرع الثانوية</label>
+              <select name="high_school_branch_id" class="input-control">
+                <option value="">اختر الفرع</option>
+                @foreach ($branches as $branch)
+                  <option value="{{ $branch->id }}" {{ old('high_school_branch_id', $user->profile->high_school_branch_id ?? '') == $branch->id ? 'selected' : '' }}>{{ $branch->name }}</option>
+                @endforeach
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>سنة التخرج</label>
+              <input type="number" name="graduation_year" class="input-control" value="{{ old('graduation_year', $user->profile->graduation_year ?? '') }}">
+            </div>
+
+            <div class="form-group">
+              <label>الجامعة الحالية (إن وجد)</label>
+              <select name="current_university_id" id="currentUniversitySelect" class="input-control">
+                <option value="">غير ملتحق بجامعة</option>
+                @foreach ($universities as $univ)
+                  <option value="{{ $univ->id }}" {{ old('current_university_id', $user->profile->current_university_id ?? '') == $univ->id ? 'selected' : '' }}>{{ $univ->name }}</option>
+                @endforeach
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>التخصص الحالي (إن وجد)</label>
+              <select name="current_major_id" id="currentMajorSelect" class="input-control">
+                <option value="">غير محدد</option>
+                @foreach ($majors as $major)
+                  <option value="{{ $major->id }}" data-university-id="{{ $major->faculty->university_id ?? '' }}" {{ old('current_major_id', $user->profile->current_major_id ?? '') == $major->id ? 'selected' : '' }}>{{ $major->title }}</option>
+                @endforeach
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- شريط الإجراءات السفلي -->
+        <div class="settings-actions-bar" style="margin-bottom: 25px;">
+          <button type="submit" class="btn-primary-save" id="saveChangesBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            حفظ التعديلات الأكاديمية والشخصية
+          </button>
+        </div>
+      </form>
+
+      <!-- بطاقة أمان الحساب وكلمة المرور -->
+      <section class="settings-card">
+        <div class="card-title-group">
+          <div class="card-title-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h2>أمان الحساب وكلمة المرور</h2>
+        </div>
+
+        @if(session('password_success'))
+          <div style="background: #EAFBF5; color: #0b8058; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #48E6B0;">
+            {{ session('password_success') }}
+          </div>
+        @endif
+
+        <div class="security-grid">
+          <div class="security-subcard">
+            <div>
+              <div class="password-box-head">
+                <h4 class="password-box-title">كلمة المرور</h4>
+              </div>
+              <p class="security-box-desc">يُنصح بتحديث كلمة المرور دورياً لحماية بياناتك.</p>
+              <div class="password-dots-display">••••••••••••••</div>
+            </div>
+            <button type="button" class="btn-navy" id="openPasswordModal">
+              تغيير كلمة المرور الآن
+            </button>
+          </div>
+
+          <div class="security-subcard">
+            <div>
+              <div class="score-header-row">
+                <span class="score-title">مؤشر أمان الحساب</span>
+                <span class="score-value-tag">محمي</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    @include('partials.student-sidebar')
+
+  </div> <!-- /.layout -->
+
+  <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">@csrf</form>
+
+  <!-- نافذة تغيير كلمة المرور (MODAL) -->
+  <div class="modal-overlay" id="passwordModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#173873" stroke-width="2" width="22" height="22">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <h3>تغيير كلمة المرور</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="closePasswordModal">✕</button>
+      </div>
+
+      <form action="{{ route('student.settings.password') }}" method="POST" class="modal-form">
+        @csrf
+        @method('PUT')
+        
+        <div class="form-group">
+          <label>كلمة المرور الحالية</label>
+          <input type="password" name="current_password" class="input-control" placeholder="••••••••••••" required>
+        </div>
+
+        <div class="form-group">
+          <label>كلمة المرور الجديدة</label>
+          <input type="password" name="password" class="input-control" placeholder="أدخل كلمة مرور قوية" required>
+        </div>
+
+        <div class="form-group">
+          <label>تأكيد كلمة المرور الجديدة</label>
+          <input type="password" name="password_confirmation" class="input-control" placeholder="أعد إدخال كلمة المرور" required>
+        </div>
+
+        <button type="submit" class="modal-submit-btn">تحديث كلمة المرور</button>
       </form>
     </div>
-    <div class="success-message" id="successMessage"><span class="success-icon">✅</span><span class="success-title">تم تغيير كلمة المرور بنجاح!</span><span class="success-desc">تم تحديث كلمة المرور الخاصة بك. يمكنك الآن استخدام كلمة المرور الجديدة لتسجيل الدخول.</span><button class="success-close-btn" id="successCloseBtn" type="button">حسناً</button></div>
   </div>
-</div>
 
-<div class="floating-widgets">
-  <!-- أيقونة المرشد الذكي -->
-  <a href="#" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
-    <img src="{{ asset('assets/chatbot.jpeg') }}" alt="المرشد الذكي" class="ai-guide-avatar">
-    <span class="tooltip">المرشد الذكي</span>
-  </a>
+  <script src="{{ asset('js/header-dashboard.js') }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Photo Upload Logic
+      const photoInput = document.getElementById('photoInput');
+      const camBtn = document.getElementById('camBtn');
+      const changePhotoLink = document.getElementById('changePhotoLink');
+      const avatarImage = document.getElementById('avatarImage');
+      const avatarInitials = document.getElementById('avatarInitials');
 
-  <!-- أيقونة واتساب -->
-  <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-    </svg>
-    <span class="tooltip">تواصل عبر واتساب</span>
-  </a>
-</div>
+      function triggerPhotoUpload() { photoInput.click(); }
+      if (camBtn) camBtn.addEventListener('click', triggerPhotoUpload);
+      if (changePhotoLink) changePhotoLink.addEventListener('click', triggerPhotoUpload);
 
-<script>
-const trigger = document.getElementById('accountTrigger');
-const dropdown = document.getElementById('accountDropdown');
-if (trigger && dropdown) {
-  trigger.addEventListener('click', (e) => { e.stopPropagation(); const isOpen = dropdown.classList.toggle('open'); trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); });
-  document.addEventListener('click', (e) => { if (!dropdown.contains(e.target) && !trigger.contains(e.target)) { dropdown.classList.remove('open'); trigger.setAttribute('aria-expanded', 'false'); } });
-}
-const photoEditBtn = document.getElementById('photoEditBtn');
-const photoInput = document.getElementById('photoInput');
-const profileImage = document.getElementById('profileImage');
-const photoStatus = document.getElementById('photoStatus');
-photoEditBtn.addEventListener('click', () => photoInput.click());
-photoInput.addEventListener('change', (e) => { const file = e.target.files[0]; if (!file) return; if (file.size > 2 * 1024 * 1024) { alert('حجم الصورة يتجاوز 2MB. الرجاء اختيار صورة أصغر.'); photoInput.value = ''; return; } if (!file.type.match(/image\/(png|jpeg)/)) { alert('الصيغ المدعومة: JPG, PNG فقط.'); photoInput.value = ''; return; } const reader = new FileReader(); reader.onload = (event) => { profileImage.src = event.target.result; photoStatus.textContent = '✓ تم تغيير الصورة'; photoStatus.style.color = '#27ae60'; photoStatus.style.background = 'rgba(39, 174, 96, 0.12)'; }; reader.readAsDataURL(file); });
-const modal = document.getElementById('passwordModal');
-const openModalBtn = document.getElementById('openPasswordModal');
-const closeModalBtn = document.getElementById('closePasswordModal');
-const successCloseBtn = document.getElementById('successCloseBtn');
-function openModal() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
-openModalBtn.addEventListener('click', openModal);
-closeModalBtn.addEventListener('click', closeModal);
-successCloseBtn.addEventListener('click', closeModal);
-modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
-
-document.addEventListener('DOMContentLoaded', function() {
-    const univSelect = document.getElementById('currentUniversitySelect');
-    const majorSelect = document.getElementById('currentMajorSelect');
-    
-    if (univSelect && majorSelect) {
-        const allOptions = Array.from(majorSelect.querySelectorAll('option:not([value=""])'));
-        
-        function filterMajors() {
-            const selectedUnivId = univSelect.value;
-            const currentMajor = majorSelect.value;
-            
-            majorSelect.innerHTML = '<option value="">اختر التخصص</option>';
-            let hasValidMajor = false;
-            
-            if (selectedUnivId) {
-                majorSelect.disabled = false;
-                allOptions.forEach(opt => {
-                    if (opt.getAttribute('data-university-id') == selectedUnivId) {
-                        majorSelect.appendChild(opt.cloneNode(true));
-                        if (opt.value == currentMajor) hasValidMajor = true;
-                    }
-                });
-            } else {
-                majorSelect.disabled = true;
+      if (photoInput) {
+        photoInput.addEventListener('change', function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            if (file.size > 2 * 1024 * 1024) {
+              alert('حجم الصورة كبير جداً، يرجى اختيار ملف بحجم أقل من 2 ميجابايت.');
+              photoInput.value = '';
+              return;
             }
-            
-            majorSelect.value = hasValidMajor ? currentMajor : '';
-        }
-        
-        univSelect.addEventListener('change', filterMajors);
-        filterMajors();
-    }
-});
-</script>
+            const reader = new FileReader();
+            reader.onload = function (event) {
+              avatarImage.src = event.target.result;
+              avatarImage.style.display = 'block';
+              avatarInitials.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      // Password Modal Logic
+      const passwordModal = document.getElementById('passwordModal');
+      const openPasswordModal = document.getElementById('openPasswordModal');
+      const closePasswordModal = document.getElementById('closePasswordModal');
+
+      if (openPasswordModal) openPasswordModal.addEventListener('click', () => passwordModal.classList.add('active'));
+      if (closePasswordModal) closePasswordModal.addEventListener('click', () => passwordModal.classList.remove('active'));
+      window.addEventListener('click', (e) => { if (e.target === passwordModal) passwordModal.classList.remove('active'); });
+
+      // Majors filter by university
+      const univSelect = document.getElementById('currentUniversitySelect');
+      const majorSelect = document.getElementById('currentMajorSelect');
+      
+      if (univSelect && majorSelect) {
+          const allOptions = Array.from(majorSelect.querySelectorAll('option:not([value=""])'));
+          function filterMajors() {
+              const selectedUnivId = univSelect.value;
+              const currentMajor = majorSelect.value;
+              majorSelect.innerHTML = '<option value="">غير محدد</option>';
+              let hasValidMajor = false;
+              
+              if (selectedUnivId) {
+                  majorSelect.disabled = false;
+                  allOptions.forEach(opt => {
+                      if (opt.getAttribute('data-university-id') == selectedUnivId) {
+                          majorSelect.appendChild(opt.cloneNode(true));
+                          if (opt.value == currentMajor) hasValidMajor = true;
+                      }
+                  });
+              } else {
+                  majorSelect.disabled = true;
+              }
+              majorSelect.value = hasValidMajor ? currentMajor : '';
+          }
+          univSelect.addEventListener('change', filterMajors);
+          filterMajors();
+      }
+    });
+  </script>
 </body>
 </html>

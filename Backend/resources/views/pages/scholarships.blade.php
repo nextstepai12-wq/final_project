@@ -1,25 +1,12 @@
-﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>NextStep AI — بوابة المنح الدراسية ومستقبلك الجامعي</title>
-    <meta name="description" content="NextStep AI — بوابة ذكية تساعد الطلاب على اكتشاف المنح الدراسية المحلية والدولية الأنسب لهم ومتابعة طلبات التقديم خطوة بخطوة." />
-    <meta name="robots" content="index, follow" />
-    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/favicon.svg') }}" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
-    
-    <link rel="stylesheet" href="{{ asset('css/scholarships.css') }}" />
-    <link rel="stylesheet" href="{{ asset('css/header.css') }}" />
-    <link rel="stylesheet" href="{{ asset('css/header-dashboard-account.css') }}" />
-  </head>
-  <body style="padding-top: 80px;">
-    <script src="{{ asset('js/header-dashboard.js') }}"></script>
+@extends('layouts.app')
+@section('title', '????? ???????? � NextStep AI')
 
-    <div class="shell">
+@section('css')
+    <link rel="stylesheet" href="{{ asset('css/scholarships.css') }}" />
+@endsection
+
+@section('content')
+<div class="shell" style="margin-top: 80px;">
       <div class="portal-subnav-wrap">
         <div class="portal-subnav-title">
           <h2>بوابة المنح الدراسية</h2>
@@ -47,8 +34,11 @@
         </nav>
       </div>
 
+      <!-- ================= MAIN CONTENT ================= -->
       <main>
+        <!-- ================= VIEW 1: HOME ================= -->
         <div id="view-home" class="page page-view active">
+          <!-- Hero Section -->
           <section class="hero dot-pattern-bg">
             <div class="hero-copy">
               <span class="eyebrow">
@@ -69,8 +59,11 @@
                 </a>
               </div>
             </div>
+            
+           
           </section>
 
+          <!-- 4 Brand Pillars (ركائز الهوية البصرية الأربعة من دليل الهوية) -->
           <section class="brand-pillars">
             <div class="pillar-card">
               <div class="pillar-icon smart">
@@ -113,6 +106,7 @@
             </div>
           </section>
 
+          <!-- Gateways Section -->
           <section class="gateway-grid">
             <a class="gateway" href="#domestic" data-route="domestic">
               <div class="gateway-content">
@@ -149,6 +143,7 @@
             </a>
           </section>
 
+          <!-- AI Guide Spotlight (البطاقة الرسمية من الهوية البصرية) -->
           <section class="ai-guide-banner surface">
             <div class="ai-guide-content">
               <div class="ai-guide-icon-box">
@@ -176,6 +171,7 @@
             </button>
           </section>
 
+          <!-- Recommended Opportunities Section -->
           <section>
             <div class="section-heading">
               <div>
@@ -191,9 +187,11 @@
               </a>
             </div>
             <div class="cards-grid" id="home-recommended-grid">
+              <!-- Rendered dynamically by JS with official Circular Match Gauges -->
             </div>
           </section>
 
+          <!-- Saved Preview Section -->
           <section class="surface" style="margin-top:40px;padding:30px">
             <div class="section-heading" style="margin:0 0 20px">
               <div>
@@ -209,6 +207,7 @@
               </a>
             </div>
             <div class="cards-grid three" id="home-saved-preview-grid">
+              <!-- Rendered dynamically by JS -->
             </div>
             <div class="empty-state is-hidden" id="home-saved-empty">
               <p>لم تحفظ أي منحة بعد. ابدأ باستكشاف الفرص المقترحة.</p>
@@ -216,7 +215,9 @@
           </section>
         </div>
 
+        <!-- ================= VIEW 2: SCHOLARSHIPS LIST ================= -->
         <div id="view-list" class="page page-view">
+          <!-- Banner -->
           <section class="list-banner" id="list-banner">
             <div class="list-banner-content">
               <div>
@@ -236,6 +237,7 @@
             </div>
           </section>
 
+          <!-- Filter Box (حقول الإدخال طبقاً لدليل الهوية) -->
           <section class="filter-box">
             <div class="filter-row">
               <label class="search-wrap">
@@ -274,6 +276,7 @@
             </div>
           </section>
 
+          <!-- Section Heading -->
           <div class="section-heading">
             <div>
               <h2>الفرص المتاحة للتقديم</h2>
@@ -281,8 +284,10 @@
             </div>
           </div>
 
+          <!-- List Cards Grid (Rendered dynamically by JS) -->
           <div class="cards-grid three" id="scholarships-list-grid"></div>
 
+          <!-- Empty Search State -->
           <div class="empty-state is-hidden" id="list-empty-state">
             <span class="empty-icon">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
@@ -293,6 +298,7 @@
           </div>
         </div>
 
+        <!-- ================= VIEW 3: SCHOLARSHIP DETAIL ================= -->
         <div id="view-detail" class="page page-view">
           <a class="breadcrumb" href="#domestic" id="detail-back-link">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -301,6 +307,7 @@
 
           <div class="detail-layout">
             <div>
+              <!-- Detail Card -->
               <section class="surface detail-card">
                 <div class="detail-head">
                   <div class="detail-title-wrap">
@@ -356,42 +363,14 @@
                 </div>
 
                 <div class="tag-row" id="detail-tags">
+                  <!-- Tags populated by JS -->
                 </div>
               </section>
 
-              <section class="surface detail-section">
-                <div class="tracker-head">
-                  <div>
-                    <h2>مسار التقديم</h2>
-                    <p>تابع كل خطوة، وارجع متى احتجت</p>
-                  </div>
-                  <span class="progress-percent mono" id="detail-tracker-percent">0%</span>
-                </div>
-                <div class="steps">
-                  <span class="steps-progress" id="detail-steps-progress" style="width: 0%;"></span>
-                  <div class="step" id="step-0">
-                    <span class="step-circle" id="step-circle-0">1</span>
-                    <span id="step-label-0">إنشاء الحساب وتجهيز الملف</span>
-                  </div>
-                  <div class="step" id="step-1">
-                    <span class="step-circle" id="step-circle-1">2</span>
-                    <span id="step-label-1">رفع المستندات والبيانات</span>
-                  </div>
-                  <div class="step" id="step-2">
-                    <span class="step-circle" id="step-circle-2">3</span>
-                    <span id="step-label-2">المقابلة الشخصية</span>
-                  </div>
-                  <div class="step" id="step-3">
-                    <span class="step-circle" id="step-circle-3">4</span>
-                    <span id="step-label-3">إعلان النتائج</span>
-                  </div>
-                </div>
-                <button class="tracker-button" type="button" id="detail-advance-btn" data-advance="">
-                  تحديد الخطوة الحالية كمكتملة
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
-                </button>
-              </section>
+              <!-- Tracker Section -->
+             
 
+              <!-- Info Grid: Benefits & Eligibility -->
               <div class="info-grid">
                 <section class="surface info-box">
                   <div class="info-heading">
@@ -414,6 +393,7 @@
                 </section>
               </div>
 
+              <!-- Documents Checklist Section -->
               <section class="surface detail-section docs">
                 <div class="docs-head">
                   <div>
@@ -426,6 +406,7 @@
               </section>
             </div>
 
+            <!-- Detail Sidebar -->
             <aside class="sidebar">
               <section class="apply-card">
                 <div class="apply-top">
@@ -458,6 +439,7 @@
           </div>
         </div>
 
+        <!-- ================= VIEW 4: SAVED SCHOLARSHIPS ================= -->
         <div id="view-saved" class="page page-view">
           <div class="page-intro">
             <div>
@@ -471,6 +453,7 @@
             </span>
           </div>
 
+          <!-- Stats Row -->
           <div class="stats-row">
             <div class="stat">
               <span class="stat-icon blue">
@@ -501,8 +484,10 @@
             </div>
           </div>
 
+          <!-- Saved Grid (Rendered dynamically by JS) -->
           <div class="saved-grid" id="saved-cards-grid"></div>
 
+          <!-- Saved Empty State -->
           <div class="empty-state is-hidden" id="saved-empty-state">
             <span class="empty-icon">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3-6 3z"/></svg>
@@ -514,6 +499,10 @@
         </div>
       </main>
 
+      <!-- ================= FLOATING AI ADVISOR (المرشد الذكي) ================= -->
+      
+
+      <!-- AI Advisor Drawer Modal -->
       <div class="ai-advisor-drawer" id="ai-advisor-drawer">
         <div class="drawer-head">
           <div class="drawer-title-wrap">
@@ -555,16 +544,19 @@
         </div>
 
         <div class="drawer-footer">
-          <a class="button button-primary" href="{{ route('pages.quiz') ?? '#' }}">
+          <a class="button button-primary" href="../chatbot.html">
             محادثة كاملة مع المرشد الذكي
             <svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
           </a>
         </div>
       </div>
+
     </div>
+@endsection
 
-    <script src="{{ asset('js/scholarships.js') }}"></script>
-  </body>
-</html>
-
-
+@section('scripts')
+<script>
+    window.scholarshipsData = @json($scholarshipsJson ?? []);
+</script>
+<script src="{{ asset('js/scholarships.js') }}"></script>
+@endsection

@@ -492,6 +492,7 @@ html, body {
 
 /* Metric Match Progress Bar */
 .spec-metric-wrap {
+  margin-top: auto;
   background: #F8FAFC;
   border: 1px solid #F1F5F9;
   border-radius: 12px;

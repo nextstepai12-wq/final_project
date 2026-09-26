@@ -5,9 +5,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
             لوحة الطالب
         </a>
-        <a href="{{ url('/results') }}" class="nav-item {{ request()->is('results*') ? 'active' : '' }}">
+        <a href="{{ route('student.recommendations') }}" class="nav-item {{ request()->routeIs('student.recommendations') ? 'active' : '' }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            النتائج والتوصيات
+            التوصيات
+        </a>
+        <a href="{{ url('/results') }}" class="nav-item {{ request()->is('results*') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            نتائج الاستبيان
         </a>
         <a href="{{ route('pages.quiz') }}" class="nav-item {{ request()->routeIs('pages.quiz') ? 'active' : '' }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
