@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>نظرة عامة على لوحة المشرف — NextStep AI</title>
+
+  <!-- Google Fonts: Cairo & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+
+  <!-- Dashboard CSS -->
+  <link rel="stylesheet" href="../../css/dashboardcss/admin-dashboard.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. الشريط العلوي العام (Global Topbar)
+       ====================================================================== -->
+  <!-- ======================================================================
+       1. الشريط العلوي العام (Global Topbar) — اتجاه من اليسار لليمين (LTR)
+       ====================================================================== -->
+  <header class="global-topbar" dir="ltr">
+    <div class="global-topbar-inner">
+      <!-- اليسار: الشعار الرسمي للمنصة (Logo + Brand Identity) -->
+      <div class="topbar-left-brand">
+        <a href="admin-dashboard.html" class="topbar-brand">
+          <img src="../../assets/logo.png" alt="NextStep AI" class="topbar-brand-logo">
+          <div class="topbar-brand-info">
+            <span class="brand-name-en">NextStep <span class="ai-tag">AI</span></span>
+            <span class="brand-tagline-ar">خطوتك الذكية لمستقبلك الجامعي</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- الوسط: أدوات البحث وحالة الخوادم -->
+      <div class="topbar-center-tools">
+        <div class="topbar-search-box">
+          <input type="text" class="topbar-search-input" placeholder="البحث عن طالب، جامعات، مسارات، تقارير...">
+          <span class="topbar-search-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+        </div>
+
+        <div class="server-status-pill">
+          <span class="server-pulse-dot"></span>
+          <span>النظام متصل | خوادم الذكاء الاصطناعي مستقرة 99.8%</span>
+        </div>
+      </div>
+
+      <!-- اليمين: أدوات الإجراءات السريعة وحساب المشرف -->
+      <div class="topbar-right-actions">
+        <!-- زر التحديث السريع -->
+        <button class="topbar-icon-btn" id="topbarRefreshBtn" title="تحديث البيانات">
+          <svg id="topbarRefreshIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M23 4v6h-6"></path>
+            <path d="M1 20v-6h6"></path>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+
+        <!-- زر التنبيهات -->
+        <a href="../dashboard/notifications.html" class="topbar-icon-btn" title="التنبيهات">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="topbar-notif-dot">4</span>
+        </a>
+
+        <!-- بطاقة المستخدم السريعة -->
+        <div class="topbar-user-profile">
+          <div class="topbar-user-avatar">أن</div>
+          <div class="topbar-user-text">
+            <span class="topbar-user-name">أحمد التميمي</span>
+            <span class="topbar-user-role">مدير النظام (Admin)</span>
+          </div>
+        </div>
+
+        <!-- زر فتح القائمة للشاشات الصغيرة -->
+        <button class="topbar-hamburger-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- خلفية التعتيم للشاشات الصغيرة -->
+  <div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop"></div>
+
+  <!-- ======================================================================
+       2. هيكل الصفحة الرئيسي (Dashboard Layout)
+       ====================================================================== -->
+  <div class="dashboard-layout-wrap">
+
+    <!-- ======================================================================
+         الشريط الجانبي الأيمن (Floating Right Sidebar) — أولاً ليكون في اليمين في RTL
+         ====================================================================== -->
+    <aside class="dashboard-sidebar-panel" id="sidebarPanel">
+      <button class="sidebar-panel-close" id="sidebarPanelClose" aria-label="إغلاق القائمة">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <!-- 1. نظرة عامة (Active) -->
+      <a href="admin-dashboard.html" class="sidebar-nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>نظرة عامة</span>
+      </a>
+
+      <!-- 2. الطلاب -->
+      <a href="../dashboard/students.html" class="sidebar-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>الطلاب</span>
+      </a>
+
+      <!-- 3. الجامعات -->
+      <a href="../universities.html" class="sidebar-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"></path>
+        </svg>
+        <span>الجامعات</span>
+      </a>
+
+      <!-- 4. المنح الدراسية -->
+      <a href="../nextstep-scholarships-html-css-js/scholarships.html" class="sidebar-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"></path>
+          <path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"></path>
+        </svg>
+        <span>المنح الدراسية</span>
+      </a>
+
+      <!-- 5. الوظائف والفرص -->
+      <a href="#" class="sidebar-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span>الوظائف والفرص</span>
+      </a>
+
+      <!-- 6. المساعد الذكي -->
+      <a href="../chatbot.html" class="sidebar-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+          <circle cx="12" cy="5" r="2"></circle>
+          <path d="M12 7v4M8 15h.01M16 15h.01"></path>
+        </svg>
+        <span>المساعد الذكي</span>
+        <span class="sidebar-ai-pill">AI</span>
+      </a>
+
+      <!-- 7. الإعدادات -->
+      <a href="../dashboard/settings-general.html" class="sidebar-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>الإعدادات</span>
+      </a>
+    </aside>
+
+    <!-- مساحة المحتوى الرئيسية (على اليسار في RTL) -->
+    <main class="dashboard-content-panel">
+
+      <!-- رأس المحتوى وأدوات الإجراءات -->
+      <section class="content-header-row">
+        <div class="header-text-block">
+          <div class="header-title-flex">
+            <h1 class="main-page-title">نظرة عامة على لوحة المشرف</h1>
+            <span class="realtime-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              <span>Real-time Analytics</span>
+            </span>
+          </div>
+          <p class="main-page-subtitle">متابعة شاملة لمسارات الطلاب، تفاعل المساعد الذكي، ومؤشرات القبول للعام الأكاديمي الحالي.</p>
+        </div>
+
+        <div class="header-buttons-flex">
+          <!-- فلتر الفترة الزمنية -->
+          <button class="btn-pill-filter" id="dateFilterDropdownBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span id="dateFilterText">آخر 30 يومًا</span>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+
+          <!-- زر توليد تقرير شامل -->
+          <button class="btn-pill-generate" id="btnGenerateReport">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L14.4 7.2L20 8L16 12L17.2 17.6L12 15L6.8 17.6L8 12L4 8L9.6 7.2L12 2Z"/>
+            </svg>
+            <span>توليد تقرير شامل</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================= 1. صف بطاقات الـ KPI الستة ======================= -->
+      <section class="kpi-cards-grid">
+        <!-- 1. إجمالي المستخدمين -->
+        <div class="kpi-box">
+          <div class="kpi-box-top">
+            <span class="kpi-box-title">إجمالي المستخدمين</span>
+            <div class="kpi-box-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="kpi-box-val">12,450</span>
+          <div class="kpi-box-trend">
+            <span>+12.5%</span>
+            <span class="trend-note">مقارنة بالفترة السابقة</span>
+          </div>
+          <div class="kpi-box-chart">
+            <svg viewBox="0 0 100 25" preserveAspectRatio="none">
+              <path d="M0,20 Q20,15 40,18 T75,9 T100,3" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. المستخدمون النشطون -->
+        <div class="kpi-box">
+          <div class="kpi-box-top">
+            <span class="kpi-box-title">المستخدمون النشطون</span>
+            <div class="kpi-box-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <polyline points="17 11 19 13 23 9"></polyline>
+              </svg>
+            </div>
+          </div>
+          <span class="kpi-box-val">4,820</span>
+          <div class="kpi-box-trend">
+            <span>+8.3%</span>
+            <span class="trend-note">مقارنة بالفترة السابقة</span>
+          </div>
+          <div class="kpi-box-chart">
+            <svg viewBox="0 0 100 25" preserveAspectRatio="none">
+              <path d="M0,19 Q25,22 50,13 T85,11 T100,5" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3. المستخدمون الجدد -->
+        <div class="kpi-box">
+          <div class="kpi-box-top">
+            <span class="kpi-box-title">المستخدمون الجدد</span>
+            <div class="kpi-box-icon mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <line x1="20" y1="8" x2="20" y2="14"></line>
+                <line x1="23" y1="11" x2="17" y2="11"></line>
+              </svg>
+            </div>
+          </div>
+          <span class="kpi-box-val">840</span>
+          <div class="kpi-box-trend">
+            <span>+15.7%</span>
+            <span class="trend-note">مقارنة بالفترة السابقة</span>
+          </div>
+          <div class="kpi-box-chart">
+            <svg viewBox="0 0 100 25" preserveAspectRatio="none">
+              <path d="M0,22 Q30,16 60,14 T90,6 T100,2" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4. التقييمات المكتملة -->
+        <div class="kpi-box">
+          <div class="kpi-box-top">
+            <span class="kpi-box-title">التقييمات المكتملة</span>
+            <div class="kpi-box-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="kpi-box-val">5,740</span>
+          <div class="kpi-box-trend">
+            <span>+14.2%</span>
+            <span class="trend-note">مقارنة بالفترة السابقة</span>
+          </div>
+          <div class="kpi-box-chart">
+            <svg viewBox="0 0 100 25" preserveAspectRatio="none">
+              <path d="M0,21 Q35,13 65,18 T90,8 T100,3" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 5. الفرص النشطة -->
+        <div class="kpi-box">
+          <div class="kpi-box-top">
+            <span class="kpi-box-title">الفرص النشطة</span>
+            <div class="kpi-box-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="kpi-box-val">528</span>
+          <div class="kpi-box-trend">
+            <span>+6.8%</span>
+            <span class="trend-note">مقارنة بالفترة السابقة</span>
+          </div>
+          <div class="kpi-box-chart">
+            <svg viewBox="0 0 100 25" preserveAspectRatio="none">
+              <path d="M0,18 Q30,21 60,15 T90,10 T100,5" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 6. معدل التفاعل -->
+        <div class="kpi-box">
+          <div class="kpi-box-top">
+            <span class="kpi-box-title">معدل التفاعل</span>
+            <div class="kpi-box-icon purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-val-gauge-row">
+            <span class="kpi-box-val">68.4%</span>
+            <div class="kpi-gauge-wrap">
+              <svg class="kpi-gauge-svg" viewBox="0 0 36 36">
+                <path stroke="#E2E8F0" stroke-width="3.5" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path stroke="#35D0FF" stroke-width="3.5" stroke-linecap="round" fill="none" stroke-dasharray="68.4, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-box-trend" style="margin-top: auto;">
+            <span>+5.2%</span>
+            <span class="trend-note">مقارنة بالفترة السابقة</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 2. شبكة الرسوم 1: نمو المستخدمين ورحلة الطالب ======================= -->
+      <section class="dashboard-grid-halves">
+        <!-- كارت نمو المستخدمين (على اليمين في RTL) -->
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div class="panel-card-titles">
+              <h2 class="panel-main-title">نمو المستخدمين</h2>
+              <span class="panel-subtitle">تطور عدد المستخدمين وتفاعلهم خلال آخر 30 يوماً.</span>
+            </div>
+            <div class="chart-legends">
+              <div class="legend-tag">
+                <span class="legend-dot blue"></span>
+                <span>المستخدمون النشطون</span>
+              </div>
+              <div class="legend-tag">
+                <span class="legend-dot cyan"></span>
+                <span>المستخدمون الجدد</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="growth-svg-wrap">
+            <!-- بالون الذروة لليوم 25 -->
+            <div class="growth-peak-badge">
+              <span>اليوم 25 (الذروة: 4,490)</span>
+            </div>
+
+            <svg class="growth-svg" viewBox="0 0 540 180" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="activeAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2F68FF" stop-opacity="0.3"/>
+                  <stop offset="60%" stop-color="#2F68FF" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#2F68FF" stop-opacity="0.0"/>
+                </linearGradient>
+                <linearGradient id="newAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#35D0FF" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#35D0FF" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- خطوط خفيفة -->
+              <line x1="0" y1="35" x2="540" y2="35" stroke="#F1F5F9" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="0" y1="80" x2="540" y2="80" stroke="#F1F5F9" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="0" y1="125" x2="540" y2="125" stroke="#F1F5F9" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+              <!-- مساحة وتدرج المستخدمين النشطين مع قمة واضحة عند اليوم 25 (x=135) -->
+              <path d="M0,100 C45,75 90,35 135,35 C180,35 220,65 270,100 C320,135 370,158 420,158 C470,158 510,140 540,130 L540,180 L0,180 Z" fill="url(#activeAreaGrad)"/>
+              <path d="M0,100 C45,75 90,35 135,35 C180,35 220,65 270,100 C320,135 370,158 420,158 C470,158 510,140 540,130" fill="none" stroke="#2F68FF" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- مساحة وتدرج المستخدمين الجدد -->
+              <path d="M0,130 C120,115 240,115 360,125 C440,132 500,140 540,145 L540,180 L0,180 Z" fill="url(#newAreaGrad)"/>
+              <path d="M0,130 C120,115 240,115 360,125 C440,132 500,140 540,145" fill="none" stroke="#35D0FF" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- دائرة نقطة الذروة عند X=135 (اليوم 25), Y=35 -->
+              <circle cx="135" cy="35" r="5" fill="#2F68FF" stroke="#ffffff" stroke-width="2.5"/>
+            </svg>
+
+            <!-- تسميات المحور الأفقي من اليوم 1 (اليمين) إلى اليوم 30 (اليسار) -->
+            <div class="chart-x-axis">
+              <span>اليوم 1</span>
+              <span>اليوم 5</span>
+              <span>اليوم 10</span>
+              <span>اليوم 15</span>
+              <span>اليوم 20</span>
+              <span class="x-axis-peak-label">اليوم 25 (الذروة: 4,490)</span>
+              <span>اليوم 30</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت رحلة الطالب (على اليسار في RTL) -->
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div class="panel-card-titles">
+              <h2 class="panel-main-title">رحلة الطالب</h2>
+              <span class="panel-subtitle">نسبة انتقال الطلاب بين مراحل المنصة.</span>
+            </div>
+            <button class="topbar-icon-btn" style="width: 28px; height: 28px;" title="فلترة المراحل">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            </button>
+          </div>
+
+          <div class="funnel-steps-container">
+            <!-- 1. التسجيل 100% -->
+            <div class="funnel-row">
+              <div class="funnel-header-line">
+                <span class="funnel-stage-name">التسجيل</span>
+                <span class="funnel-val-num">100%</span>
+              </div>
+              <div class="funnel-bar-rail">
+                <div class="funnel-bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- 2. إكمال الملف الشخصي 86% -->
+            <div class="funnel-row">
+              <div class="funnel-header-line">
+                <span class="funnel-stage-name">إكمال الملف الشخصي</span>
+                <span class="funnel-val-num">86%</span>
+              </div>
+              <div class="funnel-bar-rail">
+                <div class="funnel-bar-fill" style="width: 86%;"></div>
+              </div>
+            </div>
+
+            <!-- 3. بدء التقييم 71% -->
+            <div class="funnel-row">
+              <div class="funnel-header-line">
+                <span class="funnel-stage-name">بدء التقييم</span>
+                <span class="funnel-val-num">71%</span>
+              </div>
+              <div class="funnel-bar-rail">
+                <div class="funnel-bar-fill" style="width: 71%;"></div>
+              </div>
+            </div>
+
+            <!-- 4. إكمال التقييم 58% -->
+            <div class="funnel-row">
+              <div class="funnel-header-line">
+                <div class="funnel-percentage-side">
+                  <span class="funnel-stage-name">إكمال التقييم</span>
+                  <span class="funnel-drop-tag">نقطة انخفاض 13%-</span>
+                </div>
+                <span class="funnel-val-num">58%</span>
+              </div>
+              <div class="funnel-bar-rail">
+                <div class="funnel-bar-fill amber" style="width: 58%;"></div>
+              </div>
+            </div>
+
+            <!-- 5. مشاهدة النتائج 55% -->
+            <div class="funnel-row">
+              <div class="funnel-header-line">
+                <span class="funnel-stage-name">مشاهدة النتائج</span>
+                <span class="funnel-val-num">55%</span>
+              </div>
+              <div class="funnel-bar-rail">
+                <div class="funnel-bar-fill" style="width: 55%;"></div>
+              </div>
+            </div>
+
+            <!-- 6. التفاعل مع المنصة 43% -->
+            <div class="funnel-row">
+              <div class="funnel-header-line">
+                <span class="funnel-stage-name">التفاعل مع المنصة (تقديم/استشارة)</span>
+                <span class="funnel-val-num">43%</span>
+              </div>
+              <div class="funnel-bar-rail">
+                <div class="funnel-bar-fill" style="width: 43%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-footer-row">
+            <span>معدل التحويل الكلي: <strong>43%</strong></span>
+            <a href="#" class="panel-footer-link">
+              <span>تحليل المراحل</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 3. شبكة الرسوم 2: الأكثر اهتماماً ونشاط الطلاب ======================= -->
+      <section class="dashboard-grid-halves">
+        <!-- كارت الأكثر اهتماماً (على اليمين في RTL) -->
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div class="panel-card-titles">
+              <h2 class="panel-main-title">الأكثر اهتماماً</h2>
+              <span class="panel-subtitle">المسارات الأكثر بحثاً وزيارة من الطلاب.</span>
+            </div>
+            <!-- تبويبات التخصصات والجامعات والفرص -->
+            <div class="tab-pills-row" id="popularTabPills">
+              <button class="tab-pill-btn active" data-tab="majors">التخصصات</button>
+              <button class="tab-pill-btn" data-tab="universities">الجامعات</button>
+              <button class="tab-pill-btn" data-tab="opportunities">الفرص</button>
+            </div>
+          </div>
+
+          <div class="popular-ranks-wrap" id="popularRanksContainer">
+            <!-- 1# علوم الحاسوب -->
+            <div class="rank-row-card">
+              <div class="rank-right-flex">
+                <span class="rank-badge-box b1">1#</span>
+                <div class="rank-names-col">
+                  <span class="rank-major-title">علوم الحاسوب (Computer Science)</span>
+                  <span class="rank-faculty-tag">تقنية المعلومات والبرمجة</span>
+                </div>
+              </div>
+              <div class="rank-left-stats">
+                <span class="rank-view-num">2,340 مشاهدة</span>
+                <span class="rank-trend-indicator up">+18%</span>
+              </div>
+            </div>
+
+            <!-- 2# الذكاء الاصطناعي -->
+            <div class="rank-row-card">
+              <div class="rank-right-flex">
+                <span class="rank-badge-box b2">2#</span>
+                <div class="rank-names-col">
+                  <span class="rank-major-title">الذكاء الاصطناعي وتعلم الآلة</span>
+                  <span class="rank-faculty-tag">علوم وهندسة البيانات والذكاء</span>
+                </div>
+              </div>
+              <div class="rank-left-stats">
+                <span class="rank-view-num">1,890 مشاهدة</span>
+                <span class="rank-trend-indicator up">+24%</span>
+              </div>
+            </div>
+
+            <!-- 3# إدارة الأعمال -->
+            <div class="rank-row-card">
+              <div class="rank-right-flex">
+                <span class="rank-badge-box b3">3#</span>
+                <div class="rank-names-col">
+                  <span class="rank-major-title">إدارة الأعمال والتسويق الرقمي</span>
+                  <span class="rank-faculty-tag">العلوم الإدارية والمالية</span>
+                </div>
+              </div>
+              <div class="rank-left-stats">
+                <span class="rank-view-num">1,420 مشاهدة</span>
+                <span class="rank-trend-indicator up">+7%</span>
+              </div>
+            </div>
+
+            <!-- 4# الهندسة المعمارية -->
+            <div class="rank-row-card">
+              <div class="rank-right-flex">
+                <span class="rank-badge-box b4">4#</span>
+                <div class="rank-names-col">
+                  <span class="rank-major-title">الهندسة المعمارية والتصميم</span>
+                  <span class="rank-faculty-tag">البيئة والعمارة والتخطيط الحضري</span>
+                </div>
+              </div>
+              <div class="rank-left-stats">
+                <span class="rank-view-num">980 مشاهدة</span>
+                <span class="rank-trend-indicator down">-3%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- كارت نشاط الطلاب (على اليسار في RTL) -->
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div class="panel-card-titles">
+              <h2 class="panel-main-title">نشاط الطلاب</h2>
+              <span class="panel-subtitle">توزيع استخدام الميزات الرئيسية في المنصة.</span>
+            </div>
+            <button class="topbar-icon-btn" style="width: 28px; height: 28px;" title="تحديث التوزيع">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            </button>
+          </div>
+
+          <div class="funnel-steps-container">
+            <!-- تقييم واكتشاف التخصص 32% -->
+            <div class="activity-item-col">
+              <div class="activity-text-row">
+                <div class="activity-color-label">
+                  <span class="activity-bullet" style="background: #2F68FF;"></span>
+                  <span>تقييم واكتشاف التخصص</span>
+                </div>
+                <span class="activity-percentage">32%</span>
+              </div>
+              <div class="activity-track-rail">
+                <div class="activity-fill-bar" style="width: 32%; background: #2F68FF;"></div>
+              </div>
+            </div>
+
+            <!-- الجامعات والتخصصات 25% -->
+            <div class="activity-item-col">
+              <div class="activity-text-row">
+                <div class="activity-color-label">
+                  <span class="activity-bullet" style="background: #35D0FF;"></span>
+                  <span>الجامعات والتخصصات</span>
+                </div>
+                <span class="activity-percentage">25%</span>
+              </div>
+              <div class="activity-track-rail">
+                <div class="activity-fill-bar" style="width: 25%; background: #35D0FF;"></div>
+              </div>
+            </div>
+
+            <!-- المساعد الذكي (NextStep AI) 21% -->
+            <div class="activity-item-col">
+              <div class="activity-text-row">
+                <div class="activity-color-label">
+                  <span class="activity-bullet" style="background: #10B981;"></span>
+                  <span>المساعد الذكي (NextStep AI)</span>
+                </div>
+                <span class="activity-percentage">21%</span>
+              </div>
+              <div class="activity-track-rail">
+                <div class="activity-fill-bar" style="width: 21%; background: #10B981;"></div>
+              </div>
+            </div>
+
+            <!-- المنح والفرص الوظيفية 14% -->
+            <div class="activity-item-col">
+              <div class="activity-text-row">
+                <div class="activity-color-label">
+                  <span class="activity-bullet" style="background: #F59E0B;"></span>
+                  <span>المنح والفرص الوظيفية</span>
+                </div>
+                <span class="activity-percentage">14%</span>
+              </div>
+              <div class="activity-track-rail">
+                <div class="activity-fill-bar" style="width: 14%; background: #F59E0B;"></div>
+              </div>
+            </div>
+
+            <!-- الجولات الافتراضية 8% -->
+            <div class="activity-item-col">
+              <div class="activity-text-row">
+                <div class="activity-color-label">
+                  <span class="activity-bullet" style="background: #8B5CF6;"></span>
+                  <span>الجولات الافتراضية</span>
+                </div>
+                <span class="activity-percentage">8%</span>
+              </div>
+              <div class="activity-track-rail">
+                <div class="activity-fill-bar" style="width: 8%; background: #8B5CF6;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-footer-row">
+            <span>إجمالي الجلسات التفاعلية: <strong>28,490</strong></span>
+            <span style="color: #059669; font-weight: 700;">متوسط المدة: 12.4 دقيقة</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 4. شبكة الرسوم 3: أداء الفرص وأداء المساعد الذكي ======================= -->
+      <section class="dashboard-grid-halves">
+        <!-- كارت أداء الفرص والمنح (على اليمين في RTL) -->
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div class="panel-card-titles">
+              <h2 class="panel-main-title">أداء الفرص والمنح</h2>
+              <span class="panel-subtitle">التفاعل مع المنح الدراسية وعروض التدريب.</span>
+            </div>
+            <a href="#" class="panel-footer-link">عرض الكل</a>
+          </div>
+
+          <div class="opp-dual-grid">
+            <!-- قسم المنح الدراسية -->
+            <div class="opp-inner-box">
+              <div class="opp-box-header">
+                <span class="opp-box-title">المنح الدراسية</span>
+                <span class="opp-box-badge blue">342 منحة</span>
+              </div>
+              <span class="opp-big-count">3,240</span>
+              <span class="opp-small-desc">طلب تقديم مكتمل هذا الأسبوع</span>
+              <div class="opp-rate-line">
+                <span>نسبة القبول التقديرية:</span>
+                <strong style="color: var(--ns-blue);">18.4%</strong>
+              </div>
+              <div class="opp-progress-rail">
+                <div class="opp-progress-fill blue" style="width: 18.4%;"></div>
+              </div>
+            </div>
+
+            <!-- قسم الوظائف والتدريب -->
+            <div class="opp-inner-box">
+              <div class="opp-box-header">
+                <span class="opp-box-title">الوظائف والتدريب</span>
+                <span class="opp-box-badge mint">186 فرصة</span>
+              </div>
+              <span class="opp-big-count">1,820</span>
+              <span class="opp-small-desc">طلب تواصل مع رواد التوظيف</span>
+              <div class="opp-rate-line">
+                <span>معدل القبول لكل طالب:</span>
+                <strong style="color: #059669;">24.3%</strong>
+              </div>
+              <div class="opp-progress-rail">
+                <div class="opp-progress-fill mint" style="width: 24.3%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="opp-bottom-note">
+            <span>أعلى وجهة حصدت اهتمام الطلاب: <strong>برنامج تعليم البرمجة للمبتدئين</strong></span>
+            <span style="color: var(--ns-blue); font-weight: 700;">890 طلب</span>
+          </div>
+        </div>
+
+        <!-- كارت أداء المساعد الذكي AI (على اليسار في RTL) -->
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <div class="panel-card-titles">
+              <h2 class="panel-main-title">
+                <span>أداء المساعد الذكي (AI)</span>
+                <span class="ai-accuracy-pill">84% دقة</span>
+              </h2>
+              <span class="panel-subtitle">دقة الإجابات ورضا الطلاب عن الإرشاد.</span>
+            </div>
+            <div class="kpi-box-icon cyan" style="width: 28px; height: 28px;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path></svg>
+            </div>
+          </div>
+
+          <!-- شريط الإحصائيات الأربعة -->
+          <div class="ai-metrics-4strip">
+            <div class="ai-strip-cell">
+              <span class="ai-strip-label">إجمالي الأسئلة</span>
+              <span class="ai-strip-num">18,340</span>
+            </div>
+            <div class="ai-strip-cell">
+              <span class="ai-strip-label">زمن الاستجابة</span>
+              <span class="ai-strip-num">1.2 ث</span>
+            </div>
+            <div class="ai-strip-cell">
+              <span class="ai-strip-label">معدل الرضا</span>
+              <span class="ai-strip-num green">94.8%</span>
+            </div>
+            <div class="ai-strip-cell">
+              <span class="ai-strip-label">حالات حرجة</span>
+              <span class="ai-strip-num amber">38</span>
+            </div>
+          </div>
+
+          <!-- صندوق توصية الموديل الذكي -->
+          <div class="ai-recom-box">
+            <span class="ai-recom-pin">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </span>
+            <div>
+              <div class="ai-recom-title">توصية الموديل الذكي اليوم:</div>
+              <div class="ai-recom-desc">لوحظ استفسار مكثف حول شروط التحول لهندسة المعمارية لجامعة الملك فهد، يوصى بتحديث أسئلة المسار في قاعدة المعرفة.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 5. كارت كامل العرض: رؤى وتنبيهات اتخاذ القرار ======================= -->
+      <section class="insights-master-card">
+        <div class="insights-card-head">
+          <div class="insights-headline">
+            <span class="server-pulse-dot" style="background-color: var(--ns-blue);"></span>
+            <span>رؤى وتنبيهات اتخاذ القرار</span>
+          </div>
+          <span class="insights-status-caption">محدثة بناءً على حركة البيانات الحية الآن.</span>
+        </div>
+
+        <div class="alerts-quad-grid">
+          <!-- 1. مؤشر إيجابي: إقبال التقييمات -->
+          <div class="alert-subcard green">
+            <div>
+              <div class="alert-subcard-head">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#16A34A" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>مؤشر إيجابي: إقبال التقييمات</span>
+              </div>
+              <p class="alert-subcard-msg">ارتفع معدل إنهاء اختبار اكتشاف التخصص بنسبة 16.2% إثر تقليص عدد الأسئلة إلى 15 سؤالاً تفاعلياً.</p>
+            </div>
+            <div class="alert-subcard-action">
+              <span>توصيات من الفريق</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
+          </div>
+
+          <!-- 2. إقبال مرتفع: مسار الذكاء الاصطناعي -->
+          <div class="alert-subcard blue">
+            <div>
+              <div class="alert-subcard-head">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                <span>إقبال مرتفع: مسار الذكاء الاصطناعي</span>
+              </div>
+              <p class="alert-subcard-msg">سجل تخصص الذكاء الاصطناعي أعلى معدل زيارات واستفسارات في المساعد الذكي للأسبوع الثاني توالياً.</p>
+            </div>
+            <div class="alert-subcard-action">
+              <span>فرصة إضافة مقعد موجهة</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
+          </div>
+
+          <!-- 3. يحتاج انتباه: خطوة رفع الملفات -->
+          <div class="alert-subcard amber">
+            <div>
+              <div class="alert-subcard-head">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#D97706" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span>يحتاج انتباه: خطوة رفع الملفات</span>
+              </div>
+              <p class="alert-subcard-msg">31% من الطلاب يتوقفون عند مرحلة رفع شهادة الثانوية، يرجى تمكين التحقق المؤقت للتقديم.</p>
+            </div>
+            <div class="alert-subcard-action">
+              <span>إجراء مقترح لفرق التطوير</span>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
+          </div>
+
+          <!-- 4. تنبيه AI: استفسار حاجة لمراجعة -->
+          <div class="alert-subcard red">
+            <div>
+              <div class="alert-subcard-head">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <span>تنبيه AI: استفسار حاجة لمراجعة</span>
+              </div>
+              <p class="alert-subcard-msg">استفسارات الطلاب الشائعة بالجامعات الخارجية لم تجد تطابقاً دقيقاً في مسودة الاعتماد الآن.</p>
+            </div>
+            <div class="alert-subcard-action">
+              <span style="color: #991B1B;">تحديث مستودع المعرفة</span>
+              <button class="btn-mini-red">مراجعة</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 6. التذييل (Footer) ======================= -->
+      <footer class="main-dashboard-footer">
+        <div>© 2026 منصة NextStep AI — جميع الحقوق محفوظة لوزارة التعليم والجامعات الشريكة.</div>
+        <div class="footer-nav-links">
+          <a href="../privacy-policy.html">سياسة الخصوصية</a>
+          <span>•</span>
+          <a href="../Terms and Conditions.html">شروط الخدمة</a>
+          <span>•</span>
+          <a href="#">التوثيق الإداري (API Docs)</a>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- ======================================================================
+       4. السكريبتات التفاعلية (Interactive JavaScript)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. فتح وإغلاق القائمة الجانبية للشاشات الصغيرة
+      var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      var sidebarPanelClose = document.getElementById('sidebarPanelClose');
+      var mobileSidebarBackdrop = document.getElementById('mobileSidebarBackdrop');
+      var sidebarPanel = document.getElementById('sidebarPanel');
+
+      function openSidebar() {
+        if (sidebarPanel) sidebarPanel.classList.add('open');
+        if (mobileSidebarBackdrop) mobileSidebarBackdrop.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSidebar() {
+        if (sidebarPanel) sidebarPanel.classList.remove('open');
+        if (mobileSidebarBackdrop) mobileSidebarBackdrop.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openSidebar);
+      if (sidebarPanelClose) sidebarPanelClose.addEventListener('click', closeSidebar);
+      if (mobileSidebarBackdrop) mobileSidebarBackdrop.addEventListener('click', closeSidebar);
+
+      // 2. تحديث البيانات السريع
+      var topbarRefreshBtn = document.getElementById('topbarRefreshBtn');
+      var topbarRefreshIcon = document.getElementById('topbarRefreshIcon');
+      if (topbarRefreshBtn && topbarRefreshIcon) {
+        topbarRefreshBtn.addEventListener('click', function () {
+          topbarRefreshIcon.style.transition = 'transform 0.8s ease';
+          topbarRefreshIcon.style.transform = 'rotate(360deg)';
+          topbarRefreshBtn.disabled = true;
+          setTimeout(function () {
+            topbarRefreshIcon.style.transition = 'none';
+            topbarRefreshIcon.style.transform = 'rotate(0deg)';
+            topbarRefreshBtn.disabled = false;
+          }, 800);
+        });
+      }
+
+      // 3. التبديل التفاعلي لتبويبات "الأكثر اهتماماً"
+      var popularTabPills = document.getElementById('popularTabPills');
+      var popularRanksContainer = document.getElementById('popularRanksContainer');
+
+      var tabContentData = {
+        majors: [
+          { rank: '1#', cls: 'b1', title: 'علوم الحاسوب (Computer Science)', tag: 'تقنية المعلومات والبرمجة', views: '2,340 مشاهدة', trend: '+18%', up: true },
+          { rank: '2#', cls: 'b2', title: 'الذكاء الاصطناعي وتعلم الآلة', tag: 'علوم وهندسة البيانات والذكاء', views: '1,890 مشاهدة', trend: '+24%', up: true },
+          { rank: '3#', cls: 'b3', title: 'إدارة الأعمال والتسويق الرقمي', tag: 'العلوم الإدارية والمالية', views: '1,420 مشاهدة', trend: '+7%', up: true },
+          { rank: '4#', cls: 'b4', title: 'الهندسة المعمارية والتصميم', tag: 'البيئة والعمارة والتخطيط الحضري', views: '980 مشاهدة', trend: '-3%', up: false }
+        ],
+        universities: [
+          { rank: '1#', cls: 'b1', title: 'جامعة النجاح الوطنية', tag: 'نابلس • معتمدة محلياً ودولياً', views: '3,890 زيارة', trend: '+22%', up: true },
+          { rank: '2#', cls: 'b2', title: 'جامعة بيرزيت', tag: 'رام الله • تصنيف أكاديمي متقدم', views: '3,450 زيارة', trend: '+19%', up: true },
+          { rank: '3#', cls: 'b3', title: 'الجامعة العربية الأمريكية', tag: 'جنين / رام الله • برامج متميزة', views: '2,810 زيارة', trend: '+14%', up: true },
+          { rank: '4#', cls: 'b4', title: 'جامعة بوليتكنك فلسطين', tag: 'الخليل • ريادة التكنولوجيا', views: '2,150 زيارة', trend: '+8%', up: true }
+        ],
+        opportunities: [
+          { rank: '1#', cls: 'b1', title: 'منحة التميز لطلبة الهندسة وتكنولوجيا المعلومات', tag: 'تغطية 100% • فصل الخريف', views: '4,120 تقديم', trend: '+35%', up: true },
+          { rank: '2#', cls: 'b2', title: 'برنامج تدريب الذكاء الاصطناعي العملي', tag: 'شركة عالمية • معسكر تدريبي', views: '3,210 تقديم', trend: '+28%', up: true },
+          { rank: '3#', cls: 'b3', title: 'منحة صندوق التعليم العالي الفلسطيني', tag: 'دعم سنوي للطلبة المتفوقين', views: '2,900 تقديم', trend: '+16%', up: true },
+          { rank: '4#', cls: 'b4', title: 'تدريب الأمن السيبراني للجامعيين', tag: 'عن بُعد • مكافأة شهرية', views: '2,420 تقديم', trend: '+20%', up: true }
+        ]
+      };
+
+      if (popularTabPills && popularRanksContainer) {
+        var pillBtns = popularTabPills.querySelectorAll('.tab-pill-btn');
+        pillBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            pillBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var key = btn.getAttribute('data-tab');
+            var items = tabContentData[key] || tabContentData.majors;
+            var html = '';
+            items.forEach(function (it) {
+              var trendCls = it.up ? 'up' : 'down';
+              html += '<div class="rank-row-card">' +
+                '<div class="rank-right-flex">' +
+                  '<span class="rank-badge-box ' + it.cls + '">' + it.rank + '</span>' +
+                  '<div class="rank-names-col">' +
+                    '<span class="rank-major-title">' + it.title + '</span>' +
+                    '<span class="rank-faculty-tag">' + it.tag + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="rank-left-stats">' +
+                  '<span class="rank-view-num">' + it.views + '</span>' +
+                  '<span class="rank-trend-indicator ' + trendCls + '">' + it.trend + '</span>' +
+                '</div>' +
+              '</div>';
+            });
+            popularRanksContainer.innerHTML = html;
+          });
+        });
+      }
+
+      // 4. زر توليد تقرير شامل
+      var btnGenerateReport = document.getElementById('btnGenerateReport');
+      if (btnGenerateReport) {
+        btnGenerateReport.addEventListener('click', function () {
+          var originalContent = btnGenerateReport.innerHTML;
+          btnGenerateReport.innerHTML = '<span>جاري التوليد...</span>';
+          setTimeout(function () {
+            btnGenerateReport.innerHTML = originalContent;
+            alert('تم توليد التقرير الشامل بنجاح بصيغة PDF!');
+          }, 900);
+        });
+      }
+
+      // 5. فلترة الفترة الزمنية
+      var dateFilterDropdownBtn = document.getElementById('dateFilterDropdownBtn');
+      var dateFilterText = document.getElementById('dateFilterText');
+      if (dateFilterDropdownBtn && dateFilterText) {
+        dateFilterDropdownBtn.addEventListener('click', function () {
+          var periods = ['آخر 7 أيام', 'آخر 30 يومًا', 'آخر 90 يومًا', 'هذا العام الأكاديمي'];
+          var curr = dateFilterText.textContent;
+          var nextIdx = (periods.indexOf(curr) + 1) % periods.length;
+          dateFilterText.textContent = periods[nextIdx];
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>
