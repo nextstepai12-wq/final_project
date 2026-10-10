@@ -61,6 +61,8 @@ class StudyPlanImportService
         int $academicYear,
         bool $strict = false
     ): StudyPlan {
+        $this->ensureAcademicYearAvailable($major, $academicYear);
+
         if (!$major->faculty_id && !$major->deanship_id) {
             throw new RuntimeException(
                 'التخصص غير مربوط بأي كلية أو عمادة، لا يمكن تحديد الجامعة.'
@@ -79,10 +81,6 @@ class StudyPlanImportService
             file_get_contents($file->getRealPath())
         );
 
-        $studyPlan = StudyPlan::where('major_id', $major->id)
-            ->where('academic_year', $academicYear)
-            ->first();
-
         $planData = [
             'major_id'                 => $major->id,
             'university_id'            => $universityId,
@@ -94,16 +92,7 @@ class StudyPlanImportService
             'uploaded_by'              => $uploadedBy->id,
         ];
 
-        if ($studyPlan) {
-            $oldPath = $studyPlan->source_pdf_path;
-            $studyPlan->update($planData);
-
-            if ($oldPath && $oldPath !== $storedPath) {
-                Storage::disk('local')->delete($oldPath);
-            }
-        } else {
-            $studyPlan = StudyPlan::create($planData);
-        }
+        $studyPlan = StudyPlan::create($planData);
 
         Log::info('StudyPlan: upload received', [
             'study_plan_id' => $studyPlan->id,
@@ -116,7 +105,7 @@ class StudyPlanImportService
     }
 
     /**
-     * إنشاء أو تحديث خطة يدوية ثم تمريرها إلى نفس مسار التحقق والتأكيد
+    * إنشاء خطة يدوية جديدة ثم تمريرها إلى نفس مسار التحقق والتأكيد
      * المستخدم للخطة المستخرجة من AI.
      */
     public function saveManual(
@@ -125,6 +114,8 @@ class StudyPlanImportService
         int $academicYear,
         array $years
     ): StudyPlan {
+        $this->ensureAcademicYearAvailable($major, $academicYear);
+
         if (!$major->faculty_id && !$major->deanship_id) {
             throw new RuntimeException(
                 'التخصص غير مربوط بأي كلية أو عمادة، لا يمكن تحديد الجامعة.'
@@ -151,16 +142,9 @@ class StudyPlanImportService
             ->flatMap(fn ($semester) => $semester['courses'] ?? [])
             ->sum(fn ($course) => (int) $course['credit_hours']);
 
-        $studyPlan = StudyPlan::firstOrNew([
+        $studyPlan = StudyPlan::create([
             'major_id' => $major->id,
             'academic_year' => $academicYear,
-        ]);
-
-        if ($studyPlan->exists && $studyPlan->source_pdf_path) {
-            Storage::disk('local')->delete($studyPlan->source_pdf_path);
-        }
-
-        $studyPlan->fill([
             'university_id' => $universityId,
             'title' => 'خطة ' . $academicYear,
             'source_pdf_path' => null,
@@ -178,7 +162,6 @@ class StudyPlanImportService
             'total_credit_hours' => $totalHours,
             'uploaded_by' => $uploadedBy->id,
         ]);
-        $studyPlan->save();
 
         $result = $this->confirm($studyPlan, $uploadedBy, $normalizedYears);
 
@@ -432,11 +415,6 @@ class StudyPlanImportService
             $normalizedYears,
             $totalCalculatedHours
         ) {
-            // جعل الخطة الجديدة هي الحالية
-            StudyPlan::where('major_id', $studyPlan->major_id)
-                ->where('id', '!=', $studyPlan->id)
-                ->update(['is_current' => 'false']);
-
             // في حالة إعادة التأكيد نحذف المقررات السابقة
             $studyPlan->studyPlanCourses()->delete();
 
@@ -480,27 +458,13 @@ class StudyPlanImportService
 
             $raw['data']['years'] = $normalizedYears;
 
-<<<<<<< HEAD
-            $updateData = [
-                'status'              => 'confirmed',
-                'is_current'          => 'true',
-                'total_credit_hours'  => $totalCalculatedHours,
-                'confirmed_by'        => $confirmedBy->id,
-                'confirmed_at'        => now(),
-                'raw_extracted_data'  => $raw,
-            ];
-
-            $studyPlan->update($updateData);
-=======
             $studyPlan->update([
                 'status' => 'confirmed',
-                'is_current' => true,
                 'total_credit_hours' => $totalCalculatedHours,
                 'confirmed_by' => $confirmedBy->id,
                 'confirmed_at' => now(),
                 'raw_extracted_data' => $raw,
             ]);
->>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
         });
 
         Log::info('StudyPlan: saving completed', [
@@ -511,6 +475,19 @@ class StudyPlanImportService
             'study_plan' => $studyPlan->fresh(),
             'validation' => $validation,
         ];
+    }
+
+    private function ensureAcademicYearAvailable(Major $major, int $academicYear): void
+    {
+        $exists = StudyPlan::where('major_id', $major->id)
+            ->where('academic_year', $academicYear)
+            ->exists();
+
+        if ($exists) {
+            throw ValidationException::withMessages([
+                'academic_year' => ['توجد خطة دراسية محفوظة لهذا التخصص في السنة المحددة. اختاري سنة أخرى.'],
+            ]);
+        }
     }
 
     /**

@@ -30,4 +30,6 @@ class RecommendationResult extends Model
     {
         return $this->belongsTo(Major::class);
     }
+
+    
 }

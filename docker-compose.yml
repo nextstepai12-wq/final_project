@@ -13,12 +13,11 @@
     build: ./chat_service
     env_file: ./chat_service/.env
     ports:
-      - "8000:8000"
-    volumes:
-      - "${USERPROFILE}/.cache/huggingface:/home/appuser/.cache/huggingface:ro"
+      - "18000:8000"
+  
     environment:
       - HF_HOME=/home/appuser/.cache/huggingface
-      - HF_HUB_OFFLINE=1
+      - GUNICORN_CMD_ARGS=--timeout 600
     restart: unless-stopped
     depends_on:
       - ai_services

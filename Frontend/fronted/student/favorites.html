@@ -5,653 +5,825 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المفضلة — NextStep AI</title>
 
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-<!-- CSS الخاص بالهيدر الأساسي -->
+<!-- External CSS Stylesheets -->
 <link rel="stylesheet" href="../../css/header.css">
-<!-- CSS الخاص بشعار الحساب + القائمة المنسدلة داخل الهيدر -->
 <link rel="stylesheet" href="../../css/header-dashboard-account.css">
-<!-- CSS الخاص بصفحة المفضلة -->
- <link rel="stylesheet" href="../../css/student-profile.css">
-<link href="../../css/home.css" rel="stylesheet">
-<link href="../../css/favorites.css" rel="stylesheet">
-<link href="../css/footer.css" rel="stylesheet">
 <link rel="stylesheet" href="../../css/app.css">
+<link rel="stylesheet" href="../../css/studentdashboard.css">
+<link rel="stylesheet" href="../../css/favorites.css">
 
 </head>
 <body>
 
- <!-- ===== الهيدر العلوي (متناسق مع الهوية البصرية) ===== -->
-
+  <!-- ===== الهيدر العلوي القديم (مُحتفظ به كما هو تماماً دون أي تغيير) ===== -->
   <script src="../../js/header-dashboard.js"></script>
 
-<!-- ======================= PAGE BODY (sidebar + content) ======================= -->
-<div class="fav-page">
-  <div class="fav-page-inner">
+  <!-- Main Page Layout (Responsive Grid with Sidebar) -->
+  <div class="layout">
 
-    <!-- ======================= MAIN COLUMN ======================= -->
-    <div class="fav-main">
-
-<div class="fav-head">
-    <div class="fav-head-text">
-        <h1>المفضلة الأكاديمية</h1>
-        <p>التخصصات، المقالات والدلائل، والجامعات التي حفظتها للرجوع إليها في أي وقت</p>
-    </div>
-    <span class="fav-head-icon">
-        <svg style="color: #EF4444;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2.1 4 6 4c2 0 3.6 1 4 2.5C10.4 5 12 4 14 4c3.9 0 5.6 4 4 7.7C19.5 16.1 12 21 12 21z"/></svg>
-    </span>
-</div>
-
-      <!-- Tabs -->
-      <div class="fav-tabs">
-        <button class="fav-tab active" data-tab="all">
-          الكل <span class="count" id="allCount">12</span>
-        </button>
-        <button class="fav-tab" data-tab="unis">
-          الجامعات <span class="count" id="unisCount">4</span>
-        </button>
-        <button class="fav-tab" data-tab="majors">
-          التخصصات <span class="count" id="majorsCount">4</span>
-        </button>
-        <button class="fav-tab" data-tab="articles">
-          المقالات والدلائل <span class="count" id="articlesCount">4</span>
-        </button>
-      </div>
-
-      <!-- ======================= UNIVERSITIES SECTION ======================= -->
-      <section class="fav-section" data-section="unis">
-        <div class="fav-section-head">
-          <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
-            الجامعات
-          </h2>
-          <a href="universities.html" class="fav-view-all">عرض الكل</a>
-        </div>
-        <div class="fav-grid fav-grid-unis" id="unisGrid">
-
-          <div class="fav-uni-card2" data-detail-url="university-details.html?id=1">
-            <div class="fav-uni-thumb">
-              <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="جامعة النجاح الوطنية">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge gov">حكومية</span>
-            </div>
-            <div class="fav-uni-body">
-              <div class="fav-uni-title-row">
-                <h3>جامعة النجاح الوطنية</h3>
-                <span class="fav-rating">★ 4.5</span>
-              </div>
-              <span class="fav-uni-location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                نابلس، فلسطين
-              </span>
-              <a href="../university-details.html" class="fav-detail-link">عرض التفاصيل</a>
-            </div>
-          </div>
-
-          <div class="fav-uni-card2" data-detail-url="university-details.html?id=2">
-            <div class="fav-uni-thumb">
-              <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=500&q=80" alt="جامعة القدس">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-             
-              <span class="fav-badge priv">خاصة</span>
-            </div>
-            <div class="fav-uni-body">
-              <div class="fav-uni-title-row">
-                <h3>جامعة القدس</h3>
-                <span class="fav-rating">★ 4.6</span>
-              </div>
-              <span class="fav-uni-location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                أبو ديس، فلسطين
-              </span>
-              <a href="university-details.html?id=2" class="fav-detail-link">عرض التفاصيل</a>
-            </div>
-          </div>
-
-          <div class="fav-uni-card2" data-detail-url="university-details.html?id=3">
-            <div class="fav-uni-thumb">
-              <img src="https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?w=500&q=80" alt="الجامعة الإسلامية بغزة">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge gov">حكومية</span>
-            </div>
-            <div class="fav-uni-body">
-              <div class="fav-uni-title-row">
-                <h3>الجامعة الإسلامية بغزة</h3>
-                <span class="fav-rating">★ 4.3</span>
-              </div>
-              <span class="fav-uni-location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                غزة، فلسطين
-              </span>
-              <a href="university-details.html?id=3" class="fav-detail-link">عرض التفاصيل</a>
-            </div>
-          </div>
-
-          <div class="fav-uni-card2" data-detail-url="university-details.html?id=4">
-            <div class="fav-uni-thumb">
-              <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=500&q=80" alt="جامعة بيرزيت">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge priv">خاصة</span>
-            </div>
-            <div class="fav-uni-body">
-              <div class="fav-uni-title-row">
-                <h3>جامعة بيرزيت</h3>
-                <span class="fav-rating">★ 4.7</span>
-              </div>
-              <span class="fav-uni-location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                بيرزيت، فلسطين
-              </span>
-              <a href="university-details.html?id=4" class="fav-detail-link">عرض التفاصيل</a>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ======================= MAJORS SECTION ======================= -->
-      <section class="fav-section" data-section="majors">
-        <div class="fav-section-head">
-          <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M4 9h5"/></svg>
-            التخصصات
-          </h2>
-          <a href="specializations.html" class="fav-view-all">عرض الكل</a>
-        </div>
-        <div class="fav-grid fav-grid-majors" id="majorsGrid">
-
-          <div class="fav-major-card2" data-detail-url="specialization-detail.html?name=علوم الحاسوب">
-            <div class="fav-major-top">
-              <span class="fav-major-icon purple">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-              </span>
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-            </div>
-            <h3>علوم الحاسوب</h3>
-            <span class="fav-major-cat">تقنية المعلومات</span>
-            <span class="fav-match">92% توافق</span>
-            <a href="../specialization-detail.html" class="fav-detail-link">عرض التخصص</a>
-          </div>
-
-          <div class="fav-major-card2" data-detail-url="specialization-detail.html?name=هندسة البرمجيات">
-            <div class="fav-major-top">
-              <span class="fav-major-icon teal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4l-5 8 5 8M16 4l5 8-5 8"/></svg>
-              </span>
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-            </div>
-            <h3>هندسة البرمجيات</h3>
-            <span class="fav-major-cat">الهندسة</span>
-            <span class="fav-match">85% توافق</span>
-            <a href="specialization-detail.html?name=هندسة البرمجيات" class="fav-detail-link">عرض التخصص</a>
-          </div>
-
-          <div class="fav-major-card2" data-detail-url="specialization-detail.html?name=الأمن السيبراني">
-            <div class="fav-major-top">
-              <span class="fav-major-icon sky">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-              </span>
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-            </div>
-            <h3>الأمن السيبراني</h3>
-            <span class="fav-major-cat">تقنية المعلومات</span>
-            <span class="fav-match">88% توافق</span>
-            <a href="specialization-detail.html?name=الأمن السيبراني" class="fav-detail-link">عرض التخصص</a>
-          </div>
-
-          <div class="fav-major-card2" data-detail-url="specialization-detail.html?name=نظم المعلومات">
-            <div class="fav-major-top">
-              <span class="fav-major-icon amber">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
-              </span>
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-            </div>
-            <h3>نظم المعلومات</h3>
-            <span class="fav-major-cat">تقنية المعلومات</span>
-            <span class="fav-match">72% توافق</span>
-            <a href="specialization-detail.html?name=نظم المعلومات" class="fav-detail-link">عرض التخصص</a>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ======================= ARTICLES SECTION ======================= -->
-      <section class="fav-section" data-section="articles">
-        <div class="fav-section-head">
-          <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            المقالات والدلائل
-          </h2>
-          <a href="articles.html" class="fav-view-all">عرض الكل</a>
-        </div>
-        <div class="fav-grid fav-grid-articles" id="articlesGrid">
-
-          <article class="fav-article-card2" data-url="#">
-            <div class="fav-article-thumb">
-              <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=500&q=80" alt="كيف تختار التخصص الجامعي المناسب؟">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge tag-purple">دليل شامل</span>
-            </div>
-            <div class="fav-article-body">
-              <h3>كيف تختار التخصص الجامعي المناسب؟</h3>
-              <p>دليل تفصيلي يساعدك على فهم العوامل المهمة في اختيار تخصصك الجامعي...</p>
-              <div class="fav-article-foot">
-                <span>⏱ دقائق قراءة</span>
-                <span>12 مايو 2024</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="fav-article-card2" data-url="#">
-            <div class="fav-article-thumb dark">
-              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&q=80" alt="مستقبل الذكاء الاصطناعي في سوق العمل">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge tag-blue">مقالة</span>
-            </div>
-            <div class="fav-article-body">
-              <h3>مستقبل الذكاء الاصطناعي في سوق العمل</h3>
-              <p>تطورات الذكاء الاصطناعي والمرشح الوظيفية المتاحة في هذا المجال المتنامي...</p>
-              <div class="fav-article-foot">
-                <span>⏱ دقائق قراءة</span>
-                <span>10 مايو 2024</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="fav-article-card2" data-url="#">
-            <div class="fav-article-thumb">
-              <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=500&q=80" alt="دليل القبول الجامعي 2024">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-             
-              <span class="fav-badge tag-teal">دليل الجامعات</span>
-            </div>
-            <div class="fav-article-body">
-              <h3>دليل القبول الجامعي 2024</h3>
-              <p>كل ما تحتاج معرفته عن شروط القبول والتسجيل في الجامعات الفلسطينية...</p>
-              <div class="fav-article-foot">
-                <span>⏱ دقائق قراءة</span>
-                <span>8 مايو 2024</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="fav-article-card2" data-url="#">
-            <div class="fav-article-thumb">
-              <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="مهارات المستقبل التي تحتاجها">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge tag-amber">نصائح</span>
-            </div>
-            <div class="fav-article-body">
-              <h3>مهارات المستقبل التي تحتاجها</h3>
-              <p>اكتشف أهم المهارات التي يستهدفها سوق العمل المستقبلي وكيف تطورها...</p>
-              <div class="fav-article-foot">
-                <span>⏱ دقائق قراءة</span>
-                <span>5 مايو 2024</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- Empty states -->
-      <div class="fav-empty" id="allEmpty">
-        <div class="empty-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2.1 4 6 4c2 0 3.6 1 4 2.5C10.4 5 12 4 14 4c3.9 0 5.6 4 4 7.7C19.5 16.1 12 21 12 21z"/></svg>
-        </div>
-        <h3>ما في عناصر مفضلة بعد</h3>
-        <p>لما تلاقي جامعة أو تخصص أو مقال يعجبك، اضغط على أيقونة القلب لتضيفه هون.</p>
-      </div>
-
- <section class="fav-section" data-section="unis">
-        <div class="fav-section-head">
-          <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
-            المنح 
-          </h2>
-          <a href="universities.html" class="fav-view-all">عرض الكل</a>
-        </div>
-        <div class="fav-grid fav-grid-unis" id="unisGrid">
-
-          <div class="fav-uni-card2" data-detail-url="university-details.html?id=1">
-            <div class="fav-uni-thumb">
-              <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="جامعة النجاح الوطنية">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge gov">بكالوريس</span>
-            </div>
-            <div class="fav-uni-body">
-              <div class="fav-uni-title-row">
-                <h3>منحة التفوق الأكاديمي</h3>
-                <span class="fav-rating">★ 4.5</span>
-              </div>
-              <span class="fav-uni-location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    جامعة الملك سعود
-              </span>
-              <a href="../university-details.html" class="fav-detail-link">عرض التفاصيل</a>
-            </div>
-          </div>
-
-         <div class="fav-uni-card2" data-detail-url="university-details.html?id=1">
-            <div class="fav-uni-thumb">
-              <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="جامعة النجاح الوطنية">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge gov">بكالوريس</span>
-            </div>
-            <div class="fav-uni-body">
-              <div class="fav-uni-title-row">
-                <h3>منحة التفوق الأكاديمي</h3>
-                <span class="fav-rating">★ 4.5</span>
-              </div>
-              <span class="fav-uni-location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    جامعة الملك سعود
-              </span>
-              <a href="../university-details.html" class="fav-detail-link">عرض التفاصيل</a>
-            </div>
-          </div>
-
-          <div class="fav-uni-card2" data-detail-url="university-details.html?id=1">
-            <div class="fav-uni-thumb">
-              <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="جامعة النجاح الوطنية">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge gov">بكالوريس</span>
-            </div>
-            <div class="fav-uni-body">
-              <div class="fav-uni-title-row">
-                <h3>منحة التفوق الأكاديمي</h3>
-                <span class="fav-rating">★ 4.5</span>
-              </div>
-              <span class="fav-uni-location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    جامعة الملك سعود
-              </span>
-              <a href="../university-details.html" class="fav-detail-link">عرض التفاصيل</a>
-            </div>
-          </div>
-
-        <div class="fav-uni-card2" data-detail-url="university-details.html?id=1">
-            <div class="fav-uni-thumb">
-              <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="جامعة النجاح الوطنية">
-              <button class="fav-trash-btn" aria-label="حذف من المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></button>
-              
-              <span class="fav-badge gov">بكالوريس</span>
-            </div>
-            <div class="fav-uni-body">
-              <div class="fav-uni-title-row">
-                <h3>منحة التفوق الأكاديمي</h3>
-                <span class="fav-rating">★ 4.5</span>
-              </div>
-              <span class="fav-uni-location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    جامعة الملك سعود
-              </span>
-              <a href="../university-details.html" class="fav-detail-link">عرض التفاصيل</a>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-    </div>
-
-
-
-
-    
-    <!-- ======================= SITE NAV SIDEBAR ======================= -->
-  <aside class="sidebar">
-    <div class="group-label">القائمة الرئيسية</div>
-    <nav>
+    <!-- ================= 2. القائمة الجانبية (SIDEBAR - جهة اليمين) ================= -->
+    <aside class="sidebar">
+      <div class="group-label">القائمة الرئيسية</div>
+      <nav>
         <a href="../student/student-dashboard.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-            لوحة الطالب
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          لوحة الطالب
         </a>
         <a href="../../fronted/student/course-modal.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           التوصيات
         </a>
         <a href="../../fronted/quiz.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
-            الاختيار الذكي
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+          الاختيار الذكي
         </a>
         <a href="../universities.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
-            الجامعات
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+          الجامعات
         </a>
-       
         <a href="../chatbot.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-            المساعد الذكي
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          المساعد الذكي
         </a>
-         <a href="../student/index.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-     المنح
+        <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          المنح
         </a>
-    </nav>
+        <a href="../student/study-plan.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          الخطة الدراسية
+        </a>
+      </nav>
 
-    <div class="group-label">أدواتي</div>
-    <nav>
-        <a href="../../fronted/student/favorites.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
-            المفضلة
+      <div class="group-label">أدواتي</div>
+      <nav>
+        <a href="../../fronted/student/favorites.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+          المفضلة
         </a>
-       
-    </nav>
+      </nav>
 
-    <div class="group-label">حسابي</div>
-    <nav>
+      <div class="group-label">حسابي</div>
+      <nav>
         <a href="../../fronted/student/student-profile.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
-            ملفي الشخصي
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
+          ملفي الشخصي
         </a>
-       
         <a href="../../fronted/student/student-settings.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
-            الإعدادات
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          الإعدادات
         </a>
         <hr>
         <a href="../../index.html" class="nav-item logout">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-            تسجيل الخروج
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          تسجيل الخروج
         </a>
-    </nav>
-</aside>
+      </nav>
+    </aside>
 
-  </div>
-</div>
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
 
-<!-- ======================= UNIVERSITY QUICK VIEW MODAL ======================= -->
-<div class="fav-quick-overlay" id="favUniModalOverlay">
-  <div class="fav-quick-box">
-    <button class="fav-quick-close" id="favUniModalClose" type="button" aria-label="إغلاق">&times;</button>
-    <div class="fav-quick-uni-logo">
-      <img id="favUniModalLogoImg" src="" alt="" style="display:none;">
-      <svg id="favUniModalLogoFallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
+      <!-- شريط فتح القائمة الجانبية للشاشات الصغيرة (Mobile Drawer Trigger) -->
+      <div class="mobile-sidebar-toggle-bar">
+        <button type="button" class="btn-mobile-sidebar-trigger" id="btnOpenMobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>تصفح القائمة والخدمات الرئيسية</span>
+        </button>
+      </div>
+
+        <!-- البانر الإرشادي العلوي (تصميم فيجما) -->
+        <section class="fav-hero-banner">
+          <div class="fav-hero-content">
+            <div class="fav-hero-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+              </svg>
+              <span>قسم التخصيص الذكي NextStep</span>
+            </div>
+            <h1>مكتبتك ومفضلتك الأكاديمية</h1>
+            <p>جميع اهتماماتك الأكاديمية، التخصصات المتوافقة مع ميولك، المقالات الإرشادية، والمنح الدراسية التي قمت بحفظها لدراستها ومتابعتها في أي وقت.</p>
+          </div>
+          
+          <!-- الصندوق الإحصائي الزجاجي -->
+          <div class="fav-hero-stats">
+            
+            <div class="fav-stat-item">
+              <div class="fav-stat-num" id="heroSavedCount">16</div>
+              <div class="fav-stat-label">عنصر محفوظ</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- شريط التبويبات والبحث (تصميم فيجما) -->
+        <div class="fav-toolbar">
+          <div class="fav-tabs-group" id="favTabsGroup">
+            <button class="fav-tab-pill active" data-tab="all" type="button">
+              الكل <span class="pill-badge" id="allCount">16</span>
+            </button>
+            <button class="fav-tab-pill" data-tab="unis" type="button">
+              الجامعات <span class="pill-badge" id="unisCount">4</span>
+            </button>
+            <button class="fav-tab-pill" data-tab="majors" type="button">
+              التخصصات <span class="pill-badge" id="majorsCount">4</span>
+            </button>
+            <button class="fav-tab-pill" data-tab="articles" type="button">
+              المقالات والدلائل <span class="pill-badge" id="articlesCount">4</span>
+            </button>
+            <button class="fav-tab-pill" data-tab="scholarships" type="button">
+              المنح الدراسية <span class="pill-badge" id="scholarshipsCount">4</span>
+            </button>
+          </div>
+          
+          <div class="fav-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" id="favSearchInput" placeholder="ابحث في مفضلتك..." aria-label="بحث في المفضلة">
+          </div>
+        </div>
+
+        <!-- ======================= 1. UNIVERSITIES SECTION ======================= -->
+        <section class="fav-section" data-section="unis">
+          <div class="fav-section-head">
+            <div class="fav-section-title-wrap">
+              <span class="fav-section-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
+              </span>
+              <h2>الجامعات والكليات المحفوظة</h2>
+            </div>
+            <a href="../universities.html" class="fav-view-all">استكشاف كافة الجامعات ›</a>
+          </div>
+          <div class="fav-grid" id="unisGrid">
+
+            <!-- Card 1 -->
+            <div class="fav-uni-card" data-detail-url="../university-details.html?id=1">
+              <div class="fav-uni-thumb">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80" alt="جامعة النجاح الوطنية">
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-badge-pill gov">حكومية معتمدة</span>
+              </div>
+              <div class="fav-uni-body">
+                <div class="fav-uni-title-row">
+                  <h3>جامعة النجاح الوطنية</h3>
+                  <span class="fav-rating-pill">★ 4.8</span>
+                </div>
+                <span class="fav-uni-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  نابلس، فلسطين
+                </span>
+              </div>
+              <div class="fav-card-foot">
+                <button class="fav-quick-btn" type="button">معاينة سريعة</button>
+                <a href="../university-details.html?id=1" class="fav-detail-link">التفاصيل الكاملة ›</a>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="fav-uni-card" data-detail-url="../university-details.html?id=2">
+              <div class="fav-uni-thumb">
+                <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=600&q=80" alt="جامعة القدس">
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-badge-pill priv">خاصة معتمدة</span>
+              </div>
+              <div class="fav-uni-body">
+                <div class="fav-uni-title-row">
+                  <h3>جامعة القدس</h3>
+                  <span class="fav-rating-pill">★ 4.6</span>
+                </div>
+                <span class="fav-uni-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  أبو ديس، القدس
+                </span>
+              </div>
+              <div class="fav-card-foot">
+                <button class="fav-quick-btn" type="button">معاينة سريعة</button>
+                <a href="../university-details.html?id=2" class="fav-detail-link">التفاصيل الكاملة ›</a>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="fav-uni-card" data-detail-url="../university-details.html?id=3">
+              <div class="fav-uni-thumb">
+                <img src="https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?w=600&q=80" alt="الجامعة الإسلامية بغزة">
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-badge-pill gov">حكومية معتمدة</span>
+              </div>
+              <div class="fav-uni-body">
+                <div class="fav-uni-title-row">
+                  <h3>الجامعة الإسلامية بغزة</h3>
+                  <span class="fav-rating-pill">★ 4.7</span>
+                </div>
+                <span class="fav-uni-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  غزة، فلسطين
+                </span>
+              </div>
+              <div class="fav-card-foot">
+                <button class="fav-quick-btn" type="button">معاينة سريعة</button>
+                <a href="../university-details.html?id=3" class="fav-detail-link">التفاصيل الكاملة ›</a>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="fav-uni-card" data-detail-url="../university-details.html?id=4">
+              <div class="fav-uni-thumb">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80" alt="جامعة بيرزيت">
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-badge-pill priv">خاصة معتمدة</span>
+              </div>
+              <div class="fav-uni-body">
+                <div class="fav-uni-title-row">
+                  <h3>جامعة بيرزيت</h3>
+                  <span class="fav-rating-pill">★ 4.9</span>
+                </div>
+                <span class="fav-uni-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  بيرزيت، رام الله
+                </span>
+              </div>
+              <div class="fav-card-foot">
+                <button class="fav-quick-btn" type="button">معاينة سريعة</button>
+                <a href="../university-details.html?id=4" class="fav-detail-link">التفاصيل الكاملة ›</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ======================= 2. MAJORS SECTION ======================= -->
+        <section class="fav-section" data-section="majors">
+          <div class="fav-section-head">
+            <div class="fav-section-title-wrap">
+              <span class="fav-section-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M4 9h5"/></svg>
+              </span>
+              <h2>التخصصات الأكاديمية المقترحة</h2>
+            </div>
+            <a href="../../fronted/quiz.html" class="fav-view-all">اختبار الميول والتوافق ›</a>
+          </div>
+          <div class="fav-grid" id="majorsGrid">
+
+            <!-- Major 1 -->
+            <div class="fav-major-card">
+              <div class="fav-major-head">
+                <span class="fav-major-icon-box purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                </span>
+                
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3>علوم الحاسوب (CS)</h3>
+              <p class="fav-major-dept">تكنولوجيا المعلومات والحاسوب</p>
+              <div>
+                <span class="fav-match-tag">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                  توافق عالي 94%
+                </span>
+              </div>
+              <div class="fav-major-foot">
+                <span class="fav-duration-badge">⏱ 4 سنوات دراسية</span>
+                <a href="../specialization-detail.html?name=علوم الحاسوب" class="fav-plan-btn">الخطة الدراسية +</a>
+              </div>
+            </div>
+
+            <!-- Major 2 -->
+            <div class="fav-major-card">
+              <div class="fav-major-head">
+                <span class="fav-major-icon-box teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l-5 8 5 8M16 4l5 8-5 8"/></svg>
+                </span>
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3>هندسة البرمجيات (SE)</h3>
+              <p class="fav-major-dept">كلية الهندسة والتكنولوجيا</p>
+              <div>
+                <span class="fav-match-tag">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                  توافق عالي 91%
+                </span>
+              </div>
+              <div class="fav-major-foot">
+                <span class="fav-duration-badge">⏱ 4 سنوات دراسية</span>
+                <a href="../specialization-detail.html?name=هندسة البرمجيات" class="fav-plan-btn">الخطة الدراسية +</a>
+              </div>
+            </div>
+
+            <!-- Major 3 -->
+            <div class="fav-major-card">
+              <div class="fav-major-head">
+                <span class="fav-major-icon-box sky">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                </span>
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3>الأمن السيبراني والشبكات</h3>
+              <p class="fav-major-dept">تكنولوجيا المعلومات والحاسوب</p>
+              <div>
+                <span class="fav-match-tag">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                  توافق عالي 88%
+                </span>
+              </div>
+              <div class="fav-major-foot">
+                <span class="fav-duration-badge">⏱ 4 سنوات دراسية</span>
+                <a href="../specialization-detail.html?name=الأمن السيبراني" class="fav-plan-btn">الخطة الدراسية +</a>
+              </div>
+            </div>
+
+            <!-- Major 4 -->
+            <div class="fav-major-card">
+              <div class="fav-major-head">
+                <span class="fav-major-icon-box amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+                </span>
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3>علم البيانات والذكاء الاصطناعي</h3>
+              <p class="fav-major-dept">تكنولوجيا المعلومات والعلوم</p>
+              <div>
+                <span class="fav-match-tag">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                  توافق عالي 95%
+                </span>
+              </div>
+              <div class="fav-major-foot">
+                <span class="fav-duration-badge">⏱ 4 سنوات دراسية</span>
+                <a href="../specialization-detail.html?name=علم البيانات" class="fav-plan-btn">الخطة الدراسية +</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ======================= 3. ARTICLES SECTION ======================= -->
+        <section class="fav-section" data-section="articles">
+          <div class="fav-section-head">
+            <div class="fav-section-title-wrap">
+              <span class="fav-section-icon teal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <h2>المقالات والدلائل الإرشادية</h2>
+            </div>
+            <a href="articles.html" class="fav-view-all">تصفح مدونة الطالب ›</a>
+          </div>
+          <div class="fav-grid" id="articlesGrid">
+
+            <!-- Article 1 -->
+            <div class="fav-article-card" data-url="#">
+              <div class="fav-article-thumb">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80" alt="كيف تختار التخصص الجامعي المناسب؟">
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-tag-badge purple">دليل شامل</span>
+              </div>
+              <div class="fav-article-body">
+                <h3>كيف تختار التخصص الجامعي المناسب لميولك؟</h3>
+                <p>دليل شامل خطوة بخطوة لمساعدتك على فهم قدراتك ومتطلبات سوق العمل المستقبلي وتفادي الوقوع في حيرة الاختيار...</p>
+              </div>
+              <div class="fav-article-foot">
+                <span class="fav-read-time">⏱ 5 دقائق قراءة</span>
+                <a href="#" class="fav-detail-link">قراءة مقال ›</a>
+              </div>
+            </div>
+
+            <!-- Article 2 -->
+            <div class="fav-article-card" data-url="#">
+              <div class="fav-article-thumb">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80" alt="مستقبل الذكاء الاصطناعي في سوق العمل">
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-tag-badge blue">دراسة سوق</span>
+              </div>
+              <div class="fav-article-body">
+                <h3>مستقبل الذكاء الاصطناعي في سوق العمل</h3>
+                <p>تحليل لأهم القطاعات والمهن التقنية الصاعدة، وتأثير خوارزميات التعلّم الآلي على الوظائف وطرق الاستعداد لها...</p>
+              </div>
+              <div class="fav-article-foot">
+                <span class="fav-read-time">⏱ 8 دقائق قراءة</span>
+                <a href="#" class="fav-detail-link">قراءة مقال ›</a>
+              </div>
+            </div>
+
+            <!-- Article 3 -->
+            <div class="fav-article-card" data-url="#">
+              <div class="fav-article-thumb">
+                <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=600&q=80" alt="دليل القبول الجامعي ومعادلة الشهادات">
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-tag-badge teal">إرشاد قبول</span>
+              </div>
+              <div class="fav-article-body">
+                <h3>دليل القبول الجامعي ومعادلة الشهادات</h3>
+                <p>كل ما تحتاج معرفته عن معايير القبول الجامعي، احتساب المعدلات التنافسية، وإجراءات معادلة الشهادات بالتفصيل...</p>
+              </div>
+              <div class="fav-article-foot">
+                <span class="fav-read-time">⏱ 6 دقائق قراءة</span>
+                <a href="#" class="fav-detail-link">قراءة مقال ›</a>
+              </div>
+            </div>
+
+            <!-- Article 4 -->
+            <div class="fav-article-card" data-url="#">
+              <div class="fav-article-thumb">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80" alt="مهارات المستقبل التي تميزك عن زملائك">
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-tag-badge amber">نصائح مهنية</span>
+              </div>
+              <div class="fav-article-body">
+                <h3>مهارات المستقبل التي تميزك عن زملائك</h3>
+                <p>استكشف أهم المهارات الناعمة والتقنية التي تبحث عنها الشركات العالمية وكيف تبني ملفك الشخصي الأكاديمي بثقة...</p>
+              </div>
+              <div class="fav-article-foot">
+                <span class="fav-read-time">⏱ 5 دقائق قراءة</span>
+                <a href="#" class="fav-detail-link">قراءة مقال ›</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ======================= 4. SCHOLARSHIPS SECTION ======================= -->
+        <section class="fav-section" data-section="scholarships">
+          <div class="fav-section-head">
+            <div class="fav-section-title-wrap">
+              <span class="fav-section-icon navy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4.9V17L12 22l-9-5V6.9L12 2z"/><path d="M12 22V12"/></svg>
+              </span>
+              <h2>المنح الدراسية المتاحة والمحفوظة</h2>
+            </div>
+            <a href="../student/scholarships.html" class="fav-view-all">بيان كافة المنح المفتوحة ›</a>
+          </div>
+          <div class="fav-grid" id="scholarshipsGrid">
+
+            <!-- Scholarship 1 -->
+            <div class="fav-scholarship-card">
+              <div class="fav-scholarship-thumb">
+                <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-badge-pill gov">تمويل كلي 100%</span>
+              </div>
+              <div class="fav-scholarship-body">
+                <h3>منحة التفوق الأكاديمي الحكومي</h3>
+                <div class="fav-scholarship-meta">
+                  <span class="fav-rating-pill">★ 4.9</span>
+                  <span class="fav-deadline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                    ينتهي: 30 يونيو 2024
+                  </span>
+                </div>
+              </div>
+              <div class="fav-card-foot">
+                <button class="fav-quick-btn" type="button">معاينة</button>
+                <a href="../student/scholarships.html" class="fav-detail-link">شروط التقديم ›</a>
+              </div>
+            </div>
+
+            <!-- Scholarship 2 -->
+            <div class="fav-scholarship-card">
+              <div class="fav-scholarship-thumb">
+                <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-badge-pill priv">تمويل جزئي 75%</span>
+              </div>
+              <div class="fav-scholarship-body">
+                <h3>منحة التميز التقني للذكاء الاصطناعي</h3>
+                <div class="fav-scholarship-meta">
+                  <span class="fav-rating-pill">★ 4.8</span>
+                  <span class="fav-deadline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                    ينتهي: 15 يوليو 2024
+                  </span>
+                </div>
+              </div>
+              <div class="fav-card-foot">
+                <button class="fav-quick-btn" type="button">معاينة</button>
+                <a href="../student/scholarships.html" class="fav-detail-link">شروط التقديم ›</a>
+              </div>
+            </div>
+
+            <!-- Scholarship 3 -->
+            <div class="fav-scholarship-card">
+              <div class="fav-scholarship-thumb">
+                <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-badge-pill gov">إعفاء تنافسي</span>
+              </div>
+              <div class="fav-scholarship-body">
+                <h3>صندوق تطوير التعليم العالي والبحث</h3>
+                <div class="fav-scholarship-meta">
+                  <span class="fav-rating-pill">★ 4.6</span>
+                  <span class="fav-deadline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                    ينتهي: 20 أغسطس 2024
+                  </span>
+                </div>
+              </div>
+              <div class="fav-card-foot">
+                <button class="fav-quick-btn" type="button">معاينة</button>
+                <a href="../student/scholarships.html" class="fav-detail-link">شروط التقديم ›</a>
+              </div>
+            </div>
+
+            <!-- Scholarship 4 -->
+            <div class="fav-scholarship-card">
+              <div class="fav-scholarship-thumb">
+                <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+                <button class="fav-bookmark-btn" aria-label="إزالة من المفضلة" title="إزالة من المفضلة">
+                  <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <span class="fav-badge-pill priv">برنامج دولي</span>
+              </div>
+              <div class="fav-scholarship-body">
+                <h3>برنامج التبادل الدولي Erasmus+</h3>
+                <div class="fav-scholarship-meta">
+                  <span class="fav-rating-pill">★ 4.9</span>
+                  <span class="fav-deadline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                    ينتهي: 1 سبتمبر 2024
+                  </span>
+                </div>
+              </div>
+              <div class="fav-card-foot">
+                <button class="fav-quick-btn" type="button">معاينة</button>
+                <a href="../student/scholarships.html" class="fav-detail-link">شروط التقديم ›</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- حالة الفراغ في حال حذف كل العناصر -->
+        <div class="fav-empty" id="allEmpty">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3>قائمة المفضلة فارغة حالياً</h3>
+          <p>عندما تجد جامعة، تخصصاً، مقالاً أو منحة تناسب طموحاتك، اضغط على زر الحفظ لتظهر هنا وتتابعها بسهولة.</p>
+        </div>
+
+        <!-- الفوتر النظامي المعتمد لصفحات الطالب (Student Legal Footer) -->
+        <footer class="prof-legal-footer">
+          <div class="legal-content">
+            <div class="legal-right">
+              <svg class="legal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              <span>منصة استشارات جامعية معتمدة من هيئة تقييم التعليم والتدريب © 2026 NextStep AI • جميع الحقوق محفوظة</span>
+            </div>
+            <div class="legal-links">
+              <a href="../help.html">مركز المساعدة</a>
+              <span class="sep">•</span>
+              <a href="../privacy-policy.html">سياسة الخصوصية</a>
+              <span class="sep">•</span>
+              <a href="../Terms and Conditions.html">شروط الاستخدام</a>
+            </div>
+          </div>
+        </footer>
+
+      </main>
+
     </div>
-    <h3 id="favUniModalName">—</h3>
-    <span class="fav-quick-location">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <span id="favUniModalLocation">—</span>
-    </span>
-    <p id="favUniModalDesc" class="fav-quick-desc">—</p>
-    <a href="#" id="favUniModalMoreBtn" class="fav-quick-more-btn">شاهد المزيد ←</a>
+
+  <!-- درج القائمة الجانبية للشاشات الصغيرة (Mobile Drawer) -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+    <div class="mobile-drawer-container">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">القائمة والخدمات</span>
+        <button type="button" class="btn-close-drawer" id="btnCloseMobileDrawer" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="mobile-drawer-body sidebar" id="mobileDrawerBody"></div>
+    </div>
   </div>
-</div>
 
-<!-- ======================= ARTICLE QUICK VIEW MODAL ======================= -->
-<div class="fav-quick-overlay" id="favArticleModalOverlay">
-  <div class="fav-quick-box">
-    <button class="fav-quick-close" id="favArticleModalClose" type="button" aria-label="إغلاق">&times;</button>
-    <h3 id="favArticleModalTitle">—</h3>
-    <p id="favArticleModalDesc" class="fav-quick-desc">—</p>
-    <a href="#" id="favArticleModalMoreBtn" class="fav-quick-more-btn">شاهد المزيد ←</a>
+  <!-- ======================= UNIVERSITY QUICK VIEW MODAL ======================= -->
+  <div class="fav-quick-overlay" id="favUniModalOverlay">
+    <div class="fav-quick-box">
+      <button class="fav-quick-close" id="favUniModalClose" type="button" aria-label="إغلاق">&times;</button>
+      <h3 id="favUniModalName">—</h3>
+      <span class="fav-uni-location" id="favUniModalLocation">—</span>
+      <p id="favUniModalDesc" class="fav-quick-desc">جامعة رائدة ومعتمدة تقدم مساقات وتخصصات أكاديمية متقدمة تواكب التطور التكنولوجي وسوق العمل، وتوفر بيئة تعليمية وبحثية حديثة للطلاب.</p>
+      <a href="#" id="favUniModalMoreBtn" class="fav-quick-more-btn">شاهد التفاصيل الكاملة ←</a>
+    </div>
   </div>
-</div>
 
-<!-- ======================= FOOTER ======================= -->
+  <!-- ======================= FLOATING WIDGETS ======================= -->
+  <div class="floating-widgets">
+    <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+      <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
+      <span class="tooltip">المرشد الذكي</span>
+    </a>
+    <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+      </svg>
+      <span class="tooltip">تواصل عبر واتساب</span>
+    </a>
+  </div>
 
-<div class="floating-widgets">
-  <!-- أيقونة المرشد الذكي -->
-  <a href="../Frontend/fronted/auth/login.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
-    <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
-    <span class="tooltip">المرشد الذكي</span>
-</a>
+  <!-- JavaScript للتفاعل والفلترة والربط -->
+  <script>
+    const tabs = document.querySelectorAll('.fav-tab-pill');
+    const sections = document.querySelectorAll('.fav-section');
 
-  <!-- أيقونة واتساب -->
-  <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-    </svg>
-    <span class="tooltip">تواصل عبر واتساب</span>
-  </a>
-</div>
+    function currentCounts() {
+      return {
+        unis: document.getElementById('unisGrid') ? document.getElementById('unisGrid').children.length : 0,
+        majors: document.getElementById('majorsGrid') ? document.getElementById('majorsGrid').children.length : 0,
+        articles: document.getElementById('articlesGrid') ? document.getElementById('articlesGrid').children.length : 0,
+        scholarships: document.getElementById('scholarshipsGrid') ? document.getElementById('scholarshipsGrid').children.length : 0,
+      };
+    }
 
+    function updateAllViews() {
+      const c = currentCounts();
+      if (document.getElementById('unisCount')) document.getElementById('unisCount').textContent = c.unis;
+      if (document.getElementById('majorsCount')) document.getElementById('majorsCount').textContent = c.majors;
+      if (document.getElementById('articlesCount')) document.getElementById('articlesCount').textContent = c.articles;
+      if (document.getElementById('scholarshipsCount')) document.getElementById('scholarshipsCount').textContent = c.scholarships;
+      
+      const total = c.unis + c.majors + c.articles + c.scholarships;
+      if (document.getElementById('allCount')) document.getElementById('allCount').textContent = total;
+      if (document.getElementById('heroSavedCount')) document.getElementById('heroSavedCount').textContent = total;
 
+      const activeTabEl = document.querySelector('.fav-tab-pill.active');
+      const activeTab = activeTabEl ? activeTabEl.dataset.tab : 'all';
 
+      sections.forEach(sec => {
+        const key = sec.dataset.section;
+        const show = activeTab === 'all' || activeTab === key;
+        const hasItems = c[key] > 0;
+        sec.style.display = (show && hasItems) ? 'block' : 'none';
+      });
 
+      const allEmpty = document.getElementById('allEmpty');
+      if (allEmpty) allEmpty.classList.toggle('show', total === 0);
+    }
 
-<script>
-  const tabs = document.querySelectorAll('.fav-tab');
-  const sections = document.querySelectorAll('.fav-section');
-
-  function currentCounts(){
-    return {
-      unis: document.getElementById('unisGrid').children.length,
-      majors: document.getElementById('majorsGrid').children.length,
-      articles: document.getElementById('articlesGrid').children.length,
-    };
-  }
-
-  function updateAllViews(){
-    const c = currentCounts();
-    document.getElementById('unisCount').textContent = c.unis;
-    document.getElementById('majorsCount').textContent = c.majors;
-    document.getElementById('articlesCount').textContent = c.articles;
-    document.getElementById('allCount').textContent = c.unis + c.majors + c.articles;
-
-    const activeTab = document.querySelector('.fav-tab.active').dataset.tab;
-
-    sections.forEach(sec => {
-      const key = sec.dataset.section;
-      const show = activeTab === 'all' || activeTab === key;
-      const hasItems = c[key] > 0;
-      sec.style.display = (show && hasItems) ? 'block' : 'none';
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (tab.classList.contains('active')) return;
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        updateAllViews();
+      });
     });
 
-    const total = c.unis + c.majors + c.articles;
-    document.getElementById('allEmpty').classList.toggle('show', total === 0);
-  }
+    // Remove Card Action (Bookmark button click)
+    function removeCard(card) {
+      card.classList.add('removing');
+      setTimeout(() => {
+        card.remove();
+        updateAllViews();
+      }, 280);
+    }
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      if (tab.classList.contains('active')) return;
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      updateAllViews();
+    document.querySelectorAll('.fav-bookmark-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const card = btn.closest('.fav-grid > *');
+        if (card) removeCard(card);
+      });
     });
-  });
 
-  function removeCard(card){
-    card.classList.add('removing');
-    setTimeout(() => { card.remove(); updateAllViews(); }, 280);
-  }
-
-  document.querySelectorAll('.fav-heart-overlay, .fav-bookmark-overlay, .fav-trash-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      removeCard(btn.closest('.fav-grid > *'));
-    });
-  });
-
-  updateAllViews();
-
-  /* Quick view: universities */
-  const favUniOverlay = document.getElementById('favUniModalOverlay');
-  document.querySelectorAll('.fav-uni-card2').forEach(card => {
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('.fav-trash-btn, .fav-heart-overlay, .fav-detail-link')) return;
-      document.getElementById('favUniModalName').textContent = card.querySelector('h3').textContent;
-      document.getElementById('favUniModalLocation').textContent = card.querySelector('.fav-uni-location').textContent.trim();
-      document.getElementById('favUniModalMoreBtn').href = card.dataset.detailUrl || '#';
-      favUniOverlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-  document.getElementById('favUniModalClose').addEventListener('click', () => {
-    favUniOverlay.classList.remove('open'); document.body.style.overflow = '';
-  });
-  favUniOverlay.addEventListener('click', (e) => { if (e.target === favUniOverlay){ favUniOverlay.classList.remove('open'); document.body.style.overflow=''; } });
-
-  /* Quick view: articles */
-  const favArticleOverlay = document.getElementById('favArticleModalOverlay');
-  document.querySelectorAll('.fav-article-card2').forEach(card => {
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('.fav-trash-btn, .fav-bookmark-overlay')) return;
-      document.getElementById('favArticleModalTitle').textContent = card.querySelector('h3').textContent;
-      document.getElementById('favArticleModalDesc').textContent = card.querySelector('p').textContent;
-      document.getElementById('favArticleModalMoreBtn').href = card.dataset.url || '#';
-      favArticleOverlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-  document.getElementById('favArticleModalClose').addEventListener('click', () => {
-    favArticleOverlay.classList.remove('open'); document.body.style.overflow = '';
-  });
-  favArticleOverlay.addEventListener('click', (e) => { if (e.target === favArticleOverlay){ favArticleOverlay.classList.remove('open'); document.body.style.overflow=''; } });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    favUniOverlay.classList.remove('open');
-    favArticleOverlay.classList.remove('open');
-    document.body.style.overflow = '';
-  });
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const trigger = document.getElementById('accountDropdownBtn');
-      const dropdown = document.getElementById('accountDropdown');
-
-      if(trigger && dropdown) {
-        trigger.addEventListener('click', function(e) {
-          e.stopPropagation();
-          const expanded = trigger.getAttribute('aria-expanded') === 'true';
-          trigger.setAttribute('aria-expanded', !expanded);
-          dropdown.classList.toggle('open');
+    // Real-time Search in Favorites
+    const favSearchInput = document.getElementById('favSearchInput');
+    if (favSearchInput) {
+      favSearchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('.fav-grid > *').forEach(card => {
+          const text = card.textContent.toLowerCase();
+          if (!query || text.includes(query)) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
         });
+      });
+    }
 
-        document.addEventListener('click', function() {
-          trigger.setAttribute('aria-expanded', 'false');
-          dropdown.classList.remove('open');
-        });
+    // Initial update
+    updateAllViews();
+
+    // University Quick View Modal Logic
+    const favUniOverlay = document.getElementById('favUniModalOverlay');
+    document.querySelectorAll('.fav-quick-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const card = btn.closest('.fav-uni-card, .fav-scholarship-card');
+        if (!card) return;
+
+        const titleEl = card.querySelector('h3');
+        const locEl = card.querySelector('.fav-uni-location, .fav-deadline');
+        const linkEl = card.querySelector('.fav-detail-link');
+
+        document.getElementById('favUniModalName').textContent = titleEl ? titleEl.textContent : '—';
+        document.getElementById('favUniModalLocation').textContent = locEl ? locEl.textContent.trim() : '—';
+        document.getElementById('favUniModalMoreBtn').href = linkEl ? linkEl.href : '#';
+        
+        favUniOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    document.getElementById('favUniModalClose').addEventListener('click', () => {
+      favUniOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    favUniOverlay.addEventListener('click', (e) => {
+      if (e.target === favUniOverlay) {
+        favUniOverlay.classList.remove('open');
+        document.body.style.overflow = '';
       }
     });
-    document.getElementById('avatarInput').addEventListener('change', function(event) {
-  const file = event.target.files[0];
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      // استبدلي '.avatar-wrap img' بالـ selector الخاص بصورة الملف الشخصي لديكِ
-      const profileImg = document.querySelector('.avatar-wrap img');
-      if (profileImg) {
-        profileImg.src = e.target.result;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && favUniOverlay.classList.contains('open')) {
+        favUniOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // ================= منطق القائمة الجانبية للشاشات الصغيرة (Mobile Drawer) =================
+    const btnOpenMobileDrawer = document.getElementById('btnOpenMobileDrawer');
+    const btnCloseMobileDrawer = document.getElementById('btnCloseMobileDrawer');
+    const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+    const mobileDrawerBody = document.getElementById('mobileDrawerBody');
+    const desktopSidebar = document.querySelector('.sidebar');
+
+    if (desktopSidebar && mobileDrawerBody) {
+      mobileDrawerBody.innerHTML = desktopSidebar.innerHTML;
+    }
+
+    function openMobileDrawer() {
+      if (mobileDrawerOverlay) {
+        mobileDrawerOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
       }
     }
-    reader.readAsDataURL(file);
-  }
-});
+
+    function closeMobileDrawer() {
+      if (mobileDrawerOverlay) {
+        mobileDrawerOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (btnOpenMobileDrawer) {
+      btnOpenMobileDrawer.addEventListener('click', openMobileDrawer);
+    }
+    if (btnCloseMobileDrawer) {
+      btnCloseMobileDrawer.addEventListener('click', closeMobileDrawer);
+    }
+    if (mobileDrawerOverlay) {
+      mobileDrawerOverlay.addEventListener('click', (e) => {
+        if (e.target === mobileDrawerOverlay) closeMobileDrawer();
+      });
+    }
+
+    if (window.location.search.includes('drawer=open')) {
+      openMobileDrawer();
+    }
   </script>
 </body>
 </html>

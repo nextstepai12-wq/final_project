@@ -65,8 +65,8 @@ class StudentDashboardController extends Controller
         ];
 
         // 2. بيانات البروفايل الأكاديمي
-        $branchName = $profile?->highSchoolBranch?->name 
-            ?? $profile?->highSchoolBranch?->title 
+        $branchName = $profile?->highSchoolBranch?->name
+            ?? $profile?->highSchoolBranch?->title
             ?? 'علمي';
 
         $displayScore = null;
@@ -96,7 +96,7 @@ class StudentDashboardController extends Controller
             ->take(3)
             ->get();
 
-        $hasCompletedQuiz = $recommendationResults->isNotEmpty() 
+        $hasCompletedQuiz = $recommendationResults->isNotEmpty()
             || StudentSurveyResponse::where('user_id', $user->id)->exists();
 
         // 4. التخصصات المقترحة الحقيقية
@@ -114,7 +114,7 @@ class StudentDashboardController extends Controller
                 'rank'             => $rankLabels[$index] ?? ('رقم ' . ($index + 1)),
                 'bg_class'         => $bgClasses[$index % 3],
                 'title'            => $major->title,
-                'description'      => $major->description ?: 'البرمجة، الذكاء الاصطناعي، تحليل البيانات، وتطوير الأنظمة الذكية.',
+                'description'      => $major->description ,
                 'match_percentage' => (float) $res->match_percentage,
                 'min_score'        => (float) $major->min_high_school_score,
                 'credit_hour_fee'  => (float) $major->credit_hour_fee,
@@ -122,41 +122,7 @@ class StudentDashboardController extends Controller
             ];
         }
 
-        // إذا لم تكن هناك توصيات مسجلة بعد، نضع التخصصات الافتراضية
-        if (empty($suggestedSpecializations)) {
-            $suggestedSpecializations = [
-                [
-                    'id'               => null,
-                    'major_id'         => null,
-                    'rank'             => 'الأول',
-                    'bg_class'         => 'bg-cs',
-                    'title'            => 'علوم الحاسوب',
-                    'description'      => 'البرمجة، الذكاء الاصطناعي، تحليل البيانات، وتطوير الأنظمة الذكية.',
-                    'match_percentage' => 95,
-                    'detail_url'       => url('/universities'),
-                ],
-                [
-                    'id'               => null,
-                    'major_id'         => null,
-                    'rank'             => 'الثاني',
-                    'bg_class'         => 'bg-se',
-                    'title'            => 'هندسة البرمجيات',
-                    'description'      => 'تصميم وتطوير البرمجيات، إدارة المشاريع التقنية، وهندسة النظم.',
-                    'match_percentage' => 90,
-                    'detail_url'       => url('/universities'),
-                ],
-                [
-                    'id'               => null,
-                    'major_id'         => null,
-                    'rank'             => 'الثالث',
-                    'bg_class'         => 'bg-cyber',
-                    'title'            => 'الأمن السيبراني',
-                    'description'      => 'حماية الأنظمة والشبكات، تحليل المخاطر، والتحقيق الرقمي.',
-                    'match_percentage' => 88,
-                    'detail_url'       => url('/universities'),
-                ],
-            ];
-        }
+
 
         // 5. احتساب أبعاد التقييم السيكومترية الستة
         $evaluationDimensions = $this->calculateSixDimensions($user->id, $hasCompletedQuiz);
@@ -203,14 +169,14 @@ class StudentDashboardController extends Controller
      */
     private function calculateSixDimensions(int $userId, bool $hasCompletedQuiz): array
     {
-        $dimensions = [
-            'analytical'    => ['name' => 'التحليلي', 'percentage' => 90],
-            'technical'     => ['name' => 'التقني',   'percentage' => 85],
-            'creative'      => ['name' => 'الإبداعي', 'percentage' => 78],
-            'practical'     => ['name' => 'العملي',   'percentage' => 70],
-            'communicative' => ['name' => 'التواصلي', 'percentage' => 60],
-            'leadership'    => ['name' => 'القيادي',  'percentage' => 55],
-        ];
+    $dimensions = [
+    'analytical'    => ['name' => 'التحليلي', 'percentage' => null],
+    'technical'     => ['name' => 'التقني', 'percentage' => null],
+    'creative'      => ['name' => 'الإبداعي', 'percentage' => null],
+    'practical'     => ['name' => 'العملي', 'percentage' => null],
+    'communicative' => ['name' => 'التواصلي', 'percentage' => null],
+    'leadership'    => ['name' => 'القيادي', 'percentage' => null],
+];
 
         if (!$hasCompletedQuiz) {
             return $dimensions;
@@ -286,90 +252,91 @@ class StudentDashboardController extends Controller
         $trainingCourses = \App\Models\TrainingCourse::all();
         return view('student.recommendations', compact('trainingCourses'));
     }
+public function studyPlan()
+{
+    $user = Auth::user()->load('profile.currentMajor', 'profile.currentUniversity');
+    $major = $user->profile?->currentMajor;
+    $university = $user->profile?->currentUniversity;
 
-    public function studyPlan()
-    {
-        $user = Auth::user()->load('profile.currentMajor', 'profile.currentUniversity');
-        $major = $user->profile?->currentMajor;
-        $university = $user->profile?->currentUniversity;
+    $studyPlan = null;
+    if ($major) {
+        $query = \App\Models\StudyPlan::with('studyPlanCourses.course')
+            ->where('major_id', $major->id)
+            ->where('status', 'confirmed')
+            ->where('is_current', true);
+        if ($university) {
+            $query->where('university_id', $university->id);
+        }
+        $studyPlan = $query->first();
+    }
 
-        $studyPlan = null;
-        if ($major) {
-            $query = \App\Models\StudyPlan::with('studyPlanCourses.course')
-                            ->where('major_id', $major->id);
-            if ($university) {
-                $query->where('university_id', $university->id);
+    $studentCourses = \App\Models\StudentCourse::where('user_id', $user->id)
+        ->with('studyPlanCourse.course')
+        ->get();
+
+    // أكواد المساقات المسجلة والمنجزة
+    $enrolledCourseCodes = $studentCourses->where('status', 'enrolled')
+        ->pluck('studyPlanCourse.course.code')->filter()->values()->toArray();
+
+    $completedCourseCodes = $studentCourses->where('status', 'completed')
+        ->pluck('studyPlanCourse.course.code')->filter()->values()->toArray();
+
+    $planCourses = $studyPlan?->studyPlanCourses ?? collect();
+    $hoursOfPc   = fn($pc) => (float) ($pc->effective_credit_hours ?? 0);
+
+    // الساعات
+    $completedIds   = $studentCourses->where('status', 'completed')
+        ->pluck('study_plan_course_id')->all();
+
+    $totalHours     = $planCourses->sum($hoursOfPc);
+    $completedHours = $planCourses->whereIn('id', $completedIds)->sum($hoursOfPc);
+    $remainingHours = max(0, $totalHours - $completedHours);
+
+    // السنة والفصل الحاليين (من الساعات المنجزة)
+    $curYear = null;
+    $curSem  = null;
+    $acc     = 0;
+
+    foreach ($planCourses->groupBy('year_number')->sortKeys() as $y => $yearCourses) {
+        foreach ($yearCourses->groupBy('semester_number')->sortKeys() as $s => $semCourses) {
+            $acc += $semCourses->sum($hoursOfPc);
+            if ($completedHours < $acc) {
+                $curYear = (int) $y;
+                $curSem  = (int) $s;
+                break 2;
             }
-            $studyPlan = $query->first();
         }
-
-        $enrolledCourseCodes = [];
-        if ($user) {
-            $enrolledCourseCodes = \App\Models\StudentCourse::where('user_id', $user->id)
-                ->where('status', 'enrolled')
-                ->with('studyPlanCourse.course')
-                ->get()
-                ->pluck('studyPlanCourse.course.code')
-                ->toArray();
-        }
-
-        return view('student.study-plan', compact('user', 'major', 'studyPlan', 'enrolledCourseCodes'));
     }
 
-    public function enrolledCourses()
-    {
-        $user = Auth::user()->load('profile.currentMajor', 'profile.currentUniversity');
-        $major = $user->profile?->currentMajor;
-        $university = $user->profile?->currentUniversity;
+    // عبء الفصل الحالي (المساقات المسجلة حالياً)
+    $currentCourses   = $studentCourses->where('status', 'enrolled')
+        ->filter(fn ($sc) => $sc->studyPlanCourse);
+    $currentLoadHours = $currentCourses->sum(fn ($sc) => $hoursOfPc($sc->studyPlanCourse));
+    $currentLoadCount = $currentCourses->count();
+    $maxLoadHours     = 19;
 
-        $studyPlan = null;
-        if ($major) {
-            $query = \App\Models\StudyPlan::with('studyPlanCourses.course')
-                            ->where('major_id', $major->id);
-            if ($university) {
-                $query->where('university_id', $university->id);
-            }
-            $studyPlan = $query->first();
-        }
-
-        $enrolledCourses = [];
-        if ($user) {
-            $enrolledCourses = $user->studentCourses()
-                ->with('studyPlanCourse.course')
-                ->where('status', 'enrolled')
-                ->get()
-                ->groupBy(function ($studentCourse) {
-                    $yearNames = [1 => 'السنة الأولى', 2 => 'السنة الثانية', 3 => 'السنة الثالثة', 4 => 'السنة الرابعة', 5 => 'السنة الخامسة', 6 => 'السنة السادسة'];
-                    $semNames = [1 => 'الفصل الأول', 2 => 'الفصل الثاني', 3 => 'الفصل الصيفي'];
-                    
-                    $yearNum = $studentCourse->studyPlanCourse->year_number;
-                    $semNum = $studentCourse->studyPlanCourse->semester_number;
-                    
-                    $yearName = $yearNames[$yearNum] ?? "السنة {$yearNum}";
-                    $semName = $semNames[$semNum] ?? "الفصل {$semNum}";
-                    
-                    return $yearName . ' - ' . $semName;
-                });
-        }
-                            
-        return view('student.enrolled-courses', compact('user', 'major', 'studyPlan', 'enrolledCourses'));
+    // المعدل والمرتبة
+    $currentGpa = $user->profile?->gpa;
+    $gradeLabel = null;
+    if ($currentGpa !== null) {
+        $g = (float) $currentGpa;
+        $gradeLabel = $g <= 4.0
+            ? match (true) { $g >= 3.65 => 'امتياز', $g >= 3.0 => 'جيد جداً', $g >= 2.5 => 'جيد', $g >= 2.0 => 'مقبول', default => 'ضعيف' }
+            : match (true) { $g >= 90 => 'امتياز', $g >= 80 => 'جيد جداً', $g >= 70 => 'جيد', $g >= 60 => 'مقبول', default => 'ضعيف' };
     }
 
-    /**
-     * تحميل ملف PDF الخطة الدراسية من التخزين المحلي
-     */
-    public function downloadPdf(\App\Models\StudyPlan $studyPlan)
-    {
-        if (!$studyPlan->source_pdf_path || !\Illuminate\Support\Facades\Storage::disk('local')->exists($studyPlan->source_pdf_path)) {
-            abort(404, 'ملف الـ PDF غير متوفر.');
-        }
+    // الفصول المتبقية (تقدير: 18 ساعة بالفصل)
+    $remainingSemesters = $remainingHours > 0 ? (int) ceil($remainingHours / 18) : 0;
+    $gradSeason = $totalHours == 0
+        ? '—'
+        : ($remainingSemesters ? 'بعد ' . $remainingSemesters . ' فصول تقريباً' : 'مكتمل');
 
-        $fileName = $studyPlan->source_pdf_original_name ?: 'study-plan.pdf';
-
-        return \Illuminate\Support\Facades\Storage::disk('local')->download(
-            $studyPlan->source_pdf_path,
-            $fileName,
-            ['Content-Type' => 'application/pdf']
-        );
-    }
+    return view('student.study-plan', compact(
+        'user', 'major', 'studyPlan', 'enrolledCourseCodes', 'completedCourseCodes',
+        'totalHours', 'completedHours', 'remainingHours',
+        'currentLoadHours', 'currentLoadCount', 'maxLoadHours',
+        'currentGpa', 'gradeLabel', 'remainingSemesters', 'gradSeason',
+        'curYear', 'curSem'
+    ));
+}
 }

@@ -1,31 +1,8 @@
 @php
-  /*
-   * متغيرات اختيارية من الـ Controller:
-   *   $hasColleges  (bool)  -> هل الجامعة تستخدم مستوى الكليات؟ إذا ما انبعتت، ما بيظهر فلتر الكلية ولا الملاحظة.
-   *   $deanship->college    -> إما علاقة (college.name) أو نص. إذا مش موجودة، بيتجاهلها.
-   */
-  $hasColleges = $hasColleges ?? null;
-
-  $collegeName = function ($d) {
-      $related = data_get($d, 'college.name');
-      if ($related) {
-          return $related;
-      }
-      $plain = data_get($d, 'college');
-      return is_string($plain) ? $plain : null;
-  };
-
-  $collegeNames = [];
-  foreach ($deanships as $d) {
-      $n = $collegeName($d);
-      if ($n) {
-          $collegeNames[$n] = true;
-      }
-  }
-  $collegeNames = array_keys($collegeNames);
-  sort($collegeNames);
-
-  $showCollegeFilter = $hasColleges === true && count($collegeNames) > 0;
+    $faculties = $faculties ?? collect();
+    $hasColleges = $isUniversity ?? ($hasColleges ?? false);
+    $collegeName = fn ($deanship) => data_get($deanship, 'faculty.name');
+    $showCollegeFilter = $hasColleges && $faculties->isNotEmpty();
 @endphp
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -427,6 +404,31 @@
       border-radius: 4px;
     }
 
+    .browse-plan-year-select {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 190px;
+    }
+
+    .browse-plan-year-select[hidden] { display: none; }
+
+    .browse-plan-year-select label {
+      color: #7b8295;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .browse-plan-year-select select {
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid #e4e7ef;
+      border-radius: 10px;
+      background: #fff;
+      color: #252a3a;
+      font: 600 13px 'Cairo', sans-serif;
+    }
+
     @media (max-width: 700px) {
       .deanship-filters {
         grid-template-columns: 1fr;
@@ -775,8 +777,8 @@
 
               <select id="collegeFilter" aria-label="فلترة حسب الكلية">
                 <option value="">كل الكليات</option>
-                @foreach ($collegeNames as $college)
-                  <option value="{{ $college }}">{{ $college }}</option>
+                @foreach ($faculties as $faculty)
+                  <option value="{{ $faculty['id'] }}">{{ $faculty['name'] }}</option>
                 @endforeach
               </select>
 
@@ -796,7 +798,7 @@
                  data-id="{{ $deanship->id }}"
                  data-name="{{ $deanship->name }}"
                  data-dean="{{ $deanship->dean_name ?? '' }}"
-                 data-college="{{ $collegeName($deanship) }}"
+                 data-college="{{ $deanship->faculty?->id ?? '' }}"
                  data-majors-count="{{ $deanship->majors_count ?? 0 }}">
               <div class="deanship-card-top">
                 <div class="deanship-logo c{{ ($index % 5) + 1 }}">
@@ -861,6 +863,11 @@
           <div>
             <h2 id="planMajorName">—</h2>
             <div class="plan-sub" id="planMajorSub">—</div>
+          </div>
+
+          <div class="browse-plan-year-select" id="browsePlanYearWrap" hidden>
+            <label for="browsePlanYearSelect">السنة الأكاديمية للخطة</label>
+            <select id="browsePlanYearSelect"></select>
           </div>
 
           <div class="plan-actions" id="planActions">
@@ -1013,13 +1020,14 @@
   </div>
 </div>
 
-<!-- ======================= COURSE MODAL (عرض فقط) ======================= -->
+<!-- ======================= COURSE MODAL ======================= -->
 <div class="app-modal-overlay" id="courseModalOverlay">
   <div class="course-modal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
     <div class="course-modal-head">
       <h3 id="courseModalTitle">بيانات المادة</h3>
-      <span class="course-modal-badge mode-view">عرض</span>
+      <span class="course-modal-badge mode-view" id="courseModalBadge">عرض</span>
     </div>
+    <div class="course-modal-error" id="courseModalError" role="alert"></div>
     <div class="course-modal-field">
       <label for="courseFieldCode">رمز المادة</label>
       <input type="text" id="courseFieldCode" disabled>
@@ -1034,13 +1042,19 @@
     </div>
     <div class="course-modal-field">
       <label for="courseFieldType">نوع المادة</label>
-      <input type="text" id="courseFieldType" disabled>
+      <select id="courseFieldType" disabled>
+        <option value="specialization">متطلب تخصص</option>
+        <option value="college">متطلب كلية</option>
+        <option value="university">متطلب جامعة</option>
+      </select>
     </div>
     <div class="course-modal-field">
       <label for="courseFieldPrerequisites">المتطلبات السابقة</label>
       <input type="text" id="courseFieldPrerequisites" disabled>
     </div>
     <div class="course-modal-actions">
+      <button type="button" class="course-modal-btn" id="saveCourseChangesBtn" hidden>حفظ التعديلات</button>
+      <button type="button" class="course-modal-btn cm-secondary" id="cancelCourseEditBtn" hidden>إلغاء</button>
       <button type="button" class="course-modal-btn cm-secondary" id="closeCourseModalBtn">إغلاق</button>
     </div>
   </div>
@@ -1050,7 +1064,9 @@
 <script>
 window.NEXTSTEP_ROUTES = {
   browseMajors:      @json(route('university.browse.majors', ['deanship' => '__ID__'])),
-  studyPlanShowJson: @json(route('university.study-plans.show-json', ['studyPlan' => '__ID__'])),
+  browseStudyPlan:   @json(route('university.browse.study-plans.show', ['studyPlan' => '__ID__'])),
+  updatePlanCourse:  @json(route('university.browse.study-plans.courses.update', ['studyPlan' => '__PLAN_ID__', 'studyPlanCourse' => '__COURSE_ID__'])),
+  deletePlanCourse:  @json(route('university.browse.study-plans.courses.destroy', ['studyPlan' => '__PLAN_ID__', 'studyPlanCourse' => '__COURSE_ID__'])),
   majorsPage:        @json(route('university.majors'))
 };
 
@@ -1120,6 +1136,12 @@ document.addEventListener('DOMContentLoaded', function () {
     );
   }
 
+  function planCourseRouteUrl(template, planId, courseId) {
+    return template
+      .replace('__PLAN_ID__', encodeURIComponent(planId))
+      .replace('__COURSE_ID__', encodeURIComponent(courseId));
+  }
+
   async function fetchJson(url) {
     const response = await fetch(url, {
       credentials: 'same-origin',
@@ -1134,6 +1156,27 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     return response.json();
+  }
+
+  async function sendJson(url, method, payload) {
+    const response = await fetch(url, {
+      method,
+      credentials: 'same-origin',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: payload ? JSON.stringify(payload) : undefined
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || 'تعذر تنفيذ العملية.');
+    }
+
+    return result;
   }
 
   function yearLabel(year) {
@@ -1217,6 +1260,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let currentDeanship = null;
   let currentMajor = null;
   let currentPlan = null;
+  let activeCourseId = null;
 
   let selectedAcademicYear = 'all';
   let selectedVersionYear = 'all';
@@ -1249,6 +1293,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const planMajorSubEl =
     document.getElementById('planMajorSub');
+
+  const browsePlanYearWrap =
+    document.getElementById('browsePlanYearWrap');
+
+  const browsePlanYearSelect =
+    document.getElementById('browsePlanYearSelect');
 
   const planStatsEl =
     document.getElementById('planStats');
@@ -1347,6 +1397,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const courseFieldPrerequisites =
     document.getElementById('courseFieldPrerequisites');
+
+  const courseModalBadge =
+    document.getElementById('courseModalBadge');
+
+  const courseModalError =
+    document.getElementById('courseModalError');
+
+  const saveCourseChangesBtn =
+    document.getElementById('saveCourseChangesBtn');
+
+  const cancelCourseEditBtn =
+    document.getElementById('cancelCourseEditBtn');
 
 
   /* ============================================================
@@ -1903,6 +1965,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const reqId =
       ++planRequestId;
 
+    const studyPlans = Array.isArray(m.study_plans)
+      ? m.study_plans.slice().sort((a, b) => Number(b.academic_year) - Number(a.academic_year))
+      : [];
+    const defaultStudyPlan = studyPlans[0] || null;
+
     currentMajor = {
       id: m.id,
       title: m.title,
@@ -1910,8 +1977,13 @@ document.addEventListener('DOMContentLoaded', function () {
       durationYears:
         Number(m.duration_years) || 0,
 
+      studyPlans,
+
       studyPlanId:
-        m.study_plan_id || null,
+        defaultStudyPlan?.id || null,
+
+      studyPlanAcademicYear:
+        defaultStudyPlan?.academic_year || null,
 
       studyPlanFile:
         m.study_plan_file_url || '',
@@ -1921,6 +1993,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
       details: m
     };
+
+    browsePlanYearSelect.innerHTML = '';
+    studyPlans.forEach(plan => {
+      const option = document.createElement('option');
+      option.value = String(plan.id);
+      option.textContent = `السنة الأكاديمية ${plan.academic_year}`;
+      browsePlanYearSelect.appendChild(option);
+    });
+    browsePlanYearWrap.hidden = studyPlans.length < 2;
+    browsePlanYearSelect.value = defaultStudyPlan ? String(defaultStudyPlan.id) : '';
 
     goToStep(3);
 
@@ -1941,6 +2023,20 @@ document.addEventListener('DOMContentLoaded', function () {
       reqId
     );
   }
+
+  browsePlanYearSelect.addEventListener('change', function () {
+    const selectedPlan = currentMajor?.studyPlans?.find(
+      plan => String(plan.id) === this.value
+    );
+    if (!selectedPlan) return;
+
+    currentMajor.studyPlanId = selectedPlan.id;
+    currentMajor.studyPlanAcademicYear = selectedPlan.academic_year;
+
+    const reqId = ++planRequestId;
+    resetPlanView();
+    loadStudyPlan(currentMajor, reqId);
+  });
 
 
   /* ============================================================
@@ -2301,7 +2397,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const result =
         await fetchJson(
           routeUrl(
-            ROUTES.studyPlanShowJson,
+            ROUTES.browseStudyPlan,
             major.studyPlanId
           )
         );
@@ -2383,7 +2479,7 @@ document.addEventListener('DOMContentLoaded', function () {
           semester: semesterNumber,
 
           courses:
-            courses.map((course, index) => {
+            courses.map(course => {
 
               const ch =
                 (
@@ -2397,8 +2493,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     };
 
               return {
+                id:
+                  Number(course.study_plan_course_id),
+
                 uid:
-                  `${yearNumber}-${semesterNumber}-${index}`,
+                  String(course.study_plan_course_id),
 
                 code:
                   course.course_code || '',
@@ -2542,52 +2641,113 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 
-  function openCourseModal(uid) {
+  const closeCourseModalBtn =
+    document.getElementById('closeCourseModalBtn');
 
-    const course =
-      findCourseByUid(uid);
+  function setCourseModalMode(editing) {
+    [
+      courseFieldCode,
+      courseFieldName,
+      courseFieldHours,
+      courseFieldType,
+      courseFieldPrerequisites
+    ].forEach(field => {
+      field.disabled = !editing;
+    });
 
-    if (!course) {
+    courseModalBadge.textContent = editing ? 'تعديل' : 'عرض';
+    courseModalBadge.classList.toggle('mode-view', !editing);
+    courseModalBadge.classList.toggle('mode-edit', editing);
+    saveCourseChangesBtn.hidden = !editing;
+    cancelCourseEditBtn.hidden = !editing;
+    closeCourseModalBtn.hidden = editing;
+    courseModalError.textContent = '';
+    courseModalError.classList.remove('is-visible');
+  }
+
+  function openCourseModal(uid, editing = false) {
+    const course = findCourseByUid(uid);
+    if (!course) return;
+
+    activeCourseId = course.id;
+    courseFieldCode.value = course.code || '';
+    courseFieldName.value = course.name || '';
+    courseFieldHours.value = String(course.hours ?? 0);
+    courseFieldType.value = course.type || 'specialization';
+    courseFieldPrerequisites.value = Array.isArray(course.prerequisites)
+      ? course.prerequisites.map(item => typeof item === 'object'
+        ? (item.prerequisite_code || item.code || '')
+        : item).filter(Boolean).join(', ')
+      : String(course.prerequisites || '');
+
+    setCourseModalMode(editing);
+    courseModalOverlay.classList.add('is-open');
+  }
+
+  function closeCourseModal() {
+    if (courseModalOverlay) {
+      courseModalOverlay.classList.remove('is-open');
+    }
+    activeCourseId = null;
+    setCourseModalMode(false);
+  }
+
+  async function reloadCurrentStudyPlan() {
+    if (!currentMajor) return;
+    const reqId = ++planRequestId;
+    resetPlanView();
+    await loadStudyPlan(currentMajor, reqId);
+  }
+
+  async function deleteCourse(uid) {
+    const course = findCourseByUid(uid);
+    if (!course || !currentPlan || !window.confirm(`حذف المادة ${course.name} من هذه الخطة؟`)) {
       return;
     }
 
-    courseFieldCode.value =
-      course.code || '—';
-
-    courseFieldName.value =
-      course.name || '—';
-
-    courseFieldHours.value =
-      String(course.hours ?? 0);
-
-    courseFieldType.value =
-      courseTypeLabel(course.type);
-
-    courseFieldPrerequisites.value =
-      prerequisiteText(
-        course.prerequisites
+    try {
+      await sendJson(
+        planCourseRouteUrl(ROUTES.deletePlanCourse, currentPlan.id, course.id),
+        'DELETE'
       );
-
-    courseModalOverlay.classList.add(
-      'is-open'
-    );
-  }
-
-
-  function closeCourseModal() {
-
-    if (courseModalOverlay) {
-      courseModalOverlay.classList.remove(
-        'is-open'
-      );
+      closeCourseModal();
+      await reloadCurrentStudyPlan();
+    } catch (error) {
+      openModal({ type: 'error', title: 'تعذر حذف المادة', message: error.message });
     }
   }
 
+  saveCourseChangesBtn.addEventListener('click', async function () {
+    if (!currentPlan || !activeCourseId) return;
 
-  const closeCourseModalBtn =
-    document.getElementById(
-      'closeCourseModalBtn'
-    );
+    saveCourseChangesBtn.disabled = true;
+    courseModalError.classList.remove('is-visible');
+
+    try {
+      await sendJson(
+        planCourseRouteUrl(ROUTES.updatePlanCourse, currentPlan.id, activeCourseId),
+        'PUT',
+        {
+          code: courseFieldCode.value,
+          name_ar: courseFieldName.value,
+          credit_hours: Number(courseFieldHours.value),
+          course_type: courseFieldType.value,
+          prerequisites: courseFieldPrerequisites.value
+        }
+      );
+      closeCourseModal();
+      await reloadCurrentStudyPlan();
+    } catch (error) {
+      courseModalError.textContent = error.message;
+      courseModalError.classList.add('is-visible');
+    } finally {
+      saveCourseChangesBtn.disabled = false;
+    }
+  });
+
+  cancelCourseEditBtn.addEventListener('click', function () {
+    if (activeCourseId) openCourseModal(String(activeCourseId));
+  });
 
   if (closeCourseModalBtn) {
     closeCourseModalBtn.addEventListener(
@@ -2810,6 +2970,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         ? courses.map(course => `
             <tr
+              data-study-plan-course-id="${esc(course.id)}"
               data-course-uid="${esc(course.uid)}"
               tabindex="0"
             >
@@ -2849,6 +3010,8 @@ document.addEventListener('DOMContentLoaded', function () {
                   <button
                     type="button"
                     class="course-action-btn view-btn"
+                    data-course-action="view"
+                    data-course-uid="${esc(course.uid)}"
                     title="عرض"
                     aria-label="عرض بيانات المادة"
                   >
@@ -2868,6 +3031,36 @@ document.addEventListener('DOMContentLoaded', function () {
                       />
                     </svg>
 
+                  </button>
+
+                  <button
+                    type="button"
+                    class="course-action-btn edit-btn"
+                    data-course-action="edit"
+                    data-course-uid="${esc(course.uid)}"
+                    title="تعديل"
+                    aria-label="تعديل بيانات المادة"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M12 20h9"/>
+                      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="course-action-btn delete-btn"
+                    data-course-action="delete"
+                    data-course-uid="${esc(course.uid)}"
+                    title="حذف"
+                    aria-label="حذف المادة من الخطة"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M3 6h18"/>
+                      <path d="M8 6V4h8v2"/>
+                      <path d="M19 6l-1 14H6L5 6"/>
+                      <path d="M10 11v5M14 11v5"/>
+                    </svg>
                   </button>
 
                 </div>
@@ -2932,6 +3125,21 @@ document.addEventListener('DOMContentLoaded', function () {
         'tr[data-course-uid]'
       )
       .forEach(row => {
+
+        row.querySelectorAll('[data-course-action]').forEach(button => {
+          button.addEventListener('click', event => {
+            event.stopPropagation();
+            const uid = button.dataset.courseUid;
+
+            if (button.dataset.courseAction === 'view') {
+              openCourseModal(uid);
+            } else if (button.dataset.courseAction === 'edit') {
+              openCourseModal(uid, true);
+            } else {
+              deleteCourse(uid);
+            }
+          });
+        });
 
         row.addEventListener(
           'click',
@@ -3962,7 +4170,7 @@ if (editMajorBtn) {
     notifications: "{{ route('university.notifications')}}",
     addProgram:    "{{ route('university.majors') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png')),
 
     userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
     userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",

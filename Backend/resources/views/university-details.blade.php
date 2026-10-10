@@ -1,21 +1,26 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $university->name }} — NextStep AI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+
+@extends('layouts.app')
+
+<title>{{ $university->name }} — NextStep AI</title>
+@section('hide_footer', true)
+
+@push('styles')
 <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 <link rel="stylesheet" href="{{ asset('css/header.css') }}">
 <link rel="stylesheet" href="{{ asset('css/university-details.css') }}">
 <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
-</head>
+@endpush
+
+@section('content')
+    {{-- محتوى الصفحة فقط --}}
+@endsection
+
+
 <body>
 
 {{-- ======================= HEADER ======================= --}}
-@include('partials.header')
+
 
 {{-- ======================= HERO / COVER & HERO CARD ======================= --}}
 <div class="uni-hero-wrapper">
@@ -76,7 +81,7 @@
           <div class="stat-icon-bg purple-bg">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           </div>
-          <div><b id="statDeanships">{{ $facultiesCount }}</b><span>كلية</span></div>
+          <div><b id="statDeanships">{{ $university->isCollege() ? $deanshipsCount : $facultiesCount }}</b><span>{{ $university->isCollege() ? 'عمادة' : 'كلية' }}</span></div>
         </div>
         <div class="stat-item">
           <div class="stat-icon-bg blue-bg">
@@ -125,15 +130,17 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       الجامعة
     </button>
-    <button class="uni-tab" data-tab="colleges" type="button">
+            @unless($university->isCollege())
+            <button class="uni-tab" data-tab="colleges" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       الكليات ({{ $facultiesCount }})
-    </button>
+            </button>
+            @endunless
     <button class="uni-tab" data-tab="deanships" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"/></svg>
       العمادات ({{ $deanshipsCount }})
     </button>
-    <button class="uni-tab" data-tab="majors" type="button">
+            <button class="uni-tab" data-tab="majors" type="button" style="display:none;" aria-hidden="true" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/></svg>
       التخصصات ({{ $totalMajorsCount }})
     </button>
@@ -231,9 +238,9 @@
           <div class="fact-item">
             <div class="fact-label-group">
               <span class="fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
-              <span>عدد الكليات</span>
+              <span>{{ $university->isCollege() ? 'عدد العمادات' : 'عدد الكليات' }}</span>
             </div>
-            <span class="fact-value" id="uniDeanshipsCount">{{ $facultiesCount }}</span>
+            <span class="fact-value" id="uniDeanshipsCount">{{ $university->isCollege() ? $deanshipsCount : $facultiesCount }}</span>
           </div>
 
           <div class="fact-item">
@@ -253,7 +260,7 @@
   <div class="uni-panel" data-panel="colleges" style="display:none;">
     <div class="deanships-grid" id="collegesGrid">
       @forelse($university->faculties as $faculty)
-        <div class="fact-item" style="border:1px solid #ddd; padding:15px; margin-bottom:10px; border-radius:8px;">
+        <div class="fact-item faculty-option" data-faculty-id="{{ $faculty->id }}" role="button" tabindex="0" style="border:1px solid #ddd; padding:15px; margin-bottom:10px; border-radius:8px;">
           <h4>{{ $faculty->name }}</h4>
           <small>عدد التخصصات: {{ $faculty->majors->count() }}</small>
         </div>
@@ -265,11 +272,11 @@
 
   {{-- ---- العمادات ---- --}}
   <div class="uni-panel" data-panel="deanships" style="display:none;">
-    <p class="deanships-intro">هنا كل عمادات الجامعة. ابحث بالاسم أو فلتر حسب الكلية للوصول أسرع، أو اختر "كل الكليات" لعرضهم جميعا.</p>
+    <p class="deanships-intro">{{ $university->isCollege() ? 'اختر العمادة لعرض التخصصات التابعة لها.' : 'اختر كلية للوصول إلى عماداتها، ثم اختر العمادة لعرض تخصصاتها.' }}</p>
 
     <div class="deanships-filter-bar" id="deanshipsFilterBar" style="{{ $deanshipsCount > 0 ? '' : 'display:none;' }}">
       <input type="text" id="deanshipSearch" placeholder="ابحث عن عمادة أو كلية...">
-      <select id="deanshipsFilterSelect" class="deanships-filter-select">
+      <select id="deanshipsFilterSelect" class="deanships-filter-select" {{ $university->isCollege() ? 'style=display:none;' : '' }}>
         <option value="all">كل الكليات</option>
         @foreach($university->faculties as $faculty)
           <option value="{{ $faculty->id }}">{{ $faculty->name }}</option>
@@ -280,7 +287,7 @@
 
     <div class="deanships-grid" id="deanshipsGrid">
       @forelse($university->deanships as $deanship)
-        <div class="fact-item" data-faculty-id="{{ $deanship->faculty_id ?? '' }}" style="border:1px solid #ddd; padding:15px; margin-bottom:10px; border-radius:8px;">
+        <div class="fact-item deanship-option" data-deanship-id="{{ $deanship->id }}" data-faculty-id="{{ $deanship->faculty_id ?? '' }}" role="button" tabindex="0" style="border:1px solid #ddd; padding:15px; margin-bottom:10px; border-radius:8px;">
           <h4>{{ $deanship->name }}</h4>
           <small>عدد التخصصات: {{ $deanship->majors->count() }}</small>
         </div>
@@ -303,35 +310,34 @@
       <span class="majors-count" id="majorsCount">{{ $totalMajorsCount }} تخصص</span>
     </div>
 
-    <div class="majors-grid" id="majorsGrid">
-      @php $hasMajors = false; @endphp
+ <div class="majors-grid" id="majorsGrid">
+  @php
+    $hasMajors = false;
+    $favoriteMajorIds = auth()->check()
+        ? auth()->user()->favorites()->where('favorite_type', 'major')->pluck('favorite_id')->all()
+        : [];
+  @endphp
 
-      {{-- تخصصات الكليات --}}
-      @foreach($university->faculties as $faculty)
-        @foreach($faculty->majors as $major)
-          @php $hasMajors = true; @endphp
-          <a href="{{ Route::has('specializations.show') ? route('specializations.show', $major->id) : '#' }}" class="major-card" data-name="{{ $major->name }}">
-            <h4>{{ $major->name }}</h4>
-            <div class="major-college">{{ $faculty->name }}</div>
-          </a>
-        @endforeach
-      @endforeach
+  {{-- تخصصات مرتبطة بالكلية مباشرة --}}
+  @foreach($university->faculties as $faculty)
+    @foreach($faculty->majors->whereNull('deanship_id') as $major)
+      @php $hasMajors = true; @endphp
+      @include('partials.major-card', ['major' => $major, 'groupName' => $faculty->name, 'attr' => 'data-faculty-id='.$faculty->id])
+    @endforeach
+  @endforeach
 
-      {{-- تخصصات العمادات --}}
-      @foreach($university->deanships as $deanship)
-        @foreach($deanship->majors as $major)
-          @php $hasMajors = true; @endphp
-          <a href="#" class="major-card" data-name="{{ $major->name }}">
-            <h4>{{ $major->name }}</h4>
-            <div class="major-college">{{ $deanship->name }}</div>
-          </a>
-        @endforeach
-      @endforeach
+  {{-- تخصصات العمادات --}}
+  @foreach($university->deanships as $deanship)
+    @foreach($deanship->majors as $major)
+      @php $hasMajors = true; @endphp
+      @include('partials.major-card', ['major' => $major, 'groupName' => $deanship->name, 'attr' => 'data-deanship-id='.$deanship->id])
+    @endforeach
+  @endforeach
 
-      @if(!$hasMajors)
-        <div class="no-results">لا توجد تخصصات مسجلة لهذه الجامعة.</div>
-      @endif
-    </div>
+  @if(!$hasMajors)
+    <div class="no-results">لا توجد تخصصات مسجلة لهذه الجامعة.</div>
+  @endif
+</div>
   </div>
 
   {{-- ---- الأخبار ---- --}}
@@ -406,14 +412,23 @@
 
 {{-- ======================= شريط إجراءات سفلي ثابت ======================= --}}
 <div class="bottom-action-bar">
-  <button class="bb-btn" id="saveBtn" type="button" data-university-id="{{ $university->id }}">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-    <span>حفظ الجامعة</span>
-  </button>
-  <button class="bb-btn" id="compareBtn" type="button" data-university-id="{{ $university->id }}">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3L4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>
-    <span>مقارنة</span>
-  </button>
+  @auth
+    @php($universitySaved = auth()->user()->favorites()->where('favorite_type', 'university')->where('favorite_id', $university->id)->exists())
+    <form method="POST" action="{{ route($universitySaved ? 'favorites.destroy' : 'favorites.store', ['type' => 'university', 'id' => $university->id]) }}">
+      @csrf
+      @if($universitySaved) @method('DELETE') @endif
+      <button class="bb-btn" id="saveBtn" type="submit" data-university-id="{{ $university->id }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        <span>{{ $universitySaved ? 'إزالة من المفضلة' : 'حفظ الجامعة' }}</span>
+      </button>
+    </form>
+  @else
+    <a class="bb-btn" href="{{ route('login') }}"><span>سجل الدخول لحفظ الجامعة</span></a>
+  @endauth
+
+
+
+
   <button class="bb-btn bb-primary" id="exploreBtn" type="button" data-jump="majors">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
     <span>استكشف التخصصات المتاحة</span>
@@ -481,24 +496,130 @@
 </div>
 
 {{-- ======================= FOOTER ======================= --}}
-    <script src="{{ asset('js/footer-index.js') }}"></script>
 
 {{-- ======================= PAGE SCRIPT ======================= --}}
 <script>
   document.addEventListener('DOMContentLoaded', function () {
+    const majorsTab = document.querySelector('.uni-tab[data-tab="majors"]');
+    const deanshipFilter = document.getElementById('deanshipsFilterSelect');
+    const exploreButton = document.getElementById('exploreBtn');
+    let selectedDeanshipId = null;
+    let selectedFacultyId = null;
+
+    function switchTab(target) {
+      if (target === 'majors' && !selectedDeanshipId && !selectedFacultyId) target = 'deanships';
+
+      document.querySelectorAll('.uni-tab').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.uni-panel').forEach(panel => panel.style.display = 'none');
+
+      const tabBtn = document.querySelector(`.uni-tab[data-tab="${target}"]`);
+      if (tabBtn) tabBtn.classList.add('active');
+
+      const panel = document.querySelector(`[data-panel="${target}"]`);
+      if (panel) panel.style.display = 'block';
+    }
+
+    function resetDeanshipSelection() {
+      selectedDeanshipId = null;
+      selectedFacultyId = null;
+      majorsTab.style.display = 'none';
+      majorsTab.setAttribute('aria-hidden', 'true');
+      majorsTab.tabIndex = -1;
+      exploreButton.dataset.jump = 'deanships';
+      exploreButton.querySelector('span').textContent = 'استكشف العمادات';
+    }
+
+    function selectDeanship(item) {
+      selectedDeanshipId = item.dataset.deanshipId;
+      selectedFacultyId = null;
+      const majorCards = [...document.querySelectorAll('#majorsGrid .major-card')];
+      let visibleCount = 0;
+
+      majorCards.forEach(card => {
+        const matchesDeanship = card.dataset.deanshipId === selectedDeanshipId;
+        card.style.display = matchesDeanship ? '' : 'none';
+        if (matchesDeanship) visibleCount++;
+      });
+
+      const grid = document.getElementById('majorsGrid');
+      let emptyMessage = grid.querySelector('.deanship-empty');
+      if (!visibleCount && !emptyMessage) {
+        emptyMessage = document.createElement('div');
+        emptyMessage.className = 'no-results deanship-empty';
+        emptyMessage.textContent = 'لا توجد تخصصات مسجلة لهذه العمادة.';
+        grid.appendChild(emptyMessage);
+      } else if (visibleCount && emptyMessage) {
+        emptyMessage.remove();
+      }
+
+      const count = document.getElementById('majorsCount');
+      if (count) count.textContent = `${visibleCount} تخصص`;
+      majorsTab.style.display = '';
+      majorsTab.removeAttribute('aria-hidden');
+      majorsTab.removeAttribute('tabindex');
+      exploreButton.dataset.jump = 'majors';
+      exploreButton.querySelector('span').textContent = 'استكشف التخصصات المتاحة';
+      switchTab('majors');
+    }
+
+    function selectFaculty(item) {
+      resetDeanshipSelection();
+      selectedFacultyId = item.dataset.facultyId;
+      deanshipFilter.value = selectedFacultyId;
+      filterDeanships();
+
+      const majorCards = [...document.querySelectorAll('#majorsGrid .major-card')];
+      let visibleCount = 0;
+      majorCards.forEach(card => {
+        const matchesFaculty = card.dataset.facultyId === selectedFacultyId;
+        card.style.display = matchesFaculty ? '' : 'none';
+        if (matchesFaculty) visibleCount++;
+      });
+
+      const count = document.getElementById('majorsCount');
+      if (count) count.textContent = `${visibleCount} تخصص`;
+      if (visibleCount) {
+        majorsTab.style.display = '';
+        majorsTab.removeAttribute('aria-hidden');
+        majorsTab.removeAttribute('tabindex');
+        exploreButton.dataset.jump = 'majors';
+        exploreButton.querySelector('span').textContent = 'استكشف تخصصات الكلية';
+        switchTab('majors');
+      } else {
+        switchTab('deanships');
+      }
+    }
+
+    resetDeanshipSelection();
+
     // Tab switching logic
     document.querySelectorAll('.uni-tab, .uni-tab-jump, [data-jump]').forEach(el => {
       el.addEventListener('click', () => {
         const target = el.getAttribute('data-tab') || el.getAttribute('data-jump');
         if (!target) return;
-        document.querySelectorAll('.uni-tab').forEach(btn => btn.classList.remove('active'));
-        document.querySelectorAll('.uni-panel').forEach(panel => panel.style.display = 'none');
+        switchTab(target);
+      });
+    });
 
-        const tabBtn = document.querySelector(`.uni-tab[data-tab="${target}"]`);
-        if (tabBtn) tabBtn.classList.add('active');
+    document.querySelectorAll('.faculty-option').forEach(item => {
+      const openFaculty = () => selectFaculty(item);
+      item.addEventListener('click', openFaculty);
+      item.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openFaculty();
+        }
+      });
+    });
 
-        const panel = document.querySelector(`[data-panel="${target}"]`);
-        if (panel) panel.style.display = 'block';
+    document.querySelectorAll('.deanship-option').forEach(item => {
+      const openDeanship = () => selectDeanship(item);
+      item.addEventListener('click', openDeanship);
+      item.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openDeanship();
+        }
       });
     });
 
@@ -515,7 +636,10 @@
       });
     }
     deanshipSearch?.addEventListener('input', filterDeanships);
-    deanshipsFilterSelect?.addEventListener('change', filterDeanships);
+    deanshipFilter?.addEventListener('change', () => {
+      resetDeanshipSelection();
+      filterDeanships();
+    });
 
     // Majors filtering logic
     const majorSearch = document.getElementById('majorSearch');

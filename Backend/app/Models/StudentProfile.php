@@ -25,6 +25,11 @@ class StudentProfile extends Model
         'gpa',
         'phone',
         'city',
+        'high_school_name',
+'bio',
+'national_id',
+'current_year',
+'current_semester',
     ];
 
     /**

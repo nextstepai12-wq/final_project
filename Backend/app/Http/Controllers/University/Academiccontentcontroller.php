@@ -15,19 +15,23 @@ class AcademicContentController extends Controller
      */
     public function index()
     {
-        $universityId = Auth::user()->university_id;
+        $university = Auth::user()->university;
+        abort_if(!$university, 403, 'لا توجد مؤسسة مرتبطة بهذا الحساب.');
+        $showFaculties = !$university->isCollege();
 
-        $faculties = Faculty::where('university_id', $universityId)
-            ->withCount('deanships')
-            ->orderBy('name')
-            ->get();
+        $faculties = $showFaculties
+            ? Faculty::where('university_id', $university->id)
+                ->withCount('deanships')
+                ->orderBy('name')
+                ->get()
+            : collect();
 
-        $deanships = Deanship::where('university_id', $universityId)
+        $deanships = Deanship::where('university_id', $university->id)
             ->with('faculty')
             ->withCount('majors')
             ->orderBy('name')
             ->get();
 
-        return view('university.academic-content', compact('faculties', 'deanships'));
+        return view('university.academic-content', compact('faculties', 'deanships', 'showFaculties'));
     }
 }

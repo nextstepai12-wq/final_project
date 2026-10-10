@@ -25,6 +25,13 @@ Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
 Route::post('/verify-reset-code', [AuthController::class, 'verifyResetCode']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 
+
+Route::get('/lookups/branches', [LookupController::class, 'branches']);
+Route::get('/lookups/universities', [LookupController::class, 'universities']);
+Route::get('/lookups/inclinations', [LookupController::class, 'inclinations']);
+Route::get('/lookups/universities/{id}/majors', [LookupController::class, 'universityMajors']);
+
+
 // -------------------- Authenticated Routes --------------------
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -65,19 +72,19 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 
-Route::get('/deanships', [DeanshipController::class, 'index']);
-Route::post('/deanships', [DeanshipController::class, 'store']);
-Route::get('/deanships/{id}', [DeanshipController::class, 'show']);
-Route::put('/deanships/{id}', [DeanshipController::class, 'update']);
-Route::delete('/deanships/{id}', [DeanshipController::class, 'destroy']);
-
-
+    Route::middleware('permission:manage-academic-content')->group(function () {
+        Route::get('/deanships', [DeanshipController::class, 'index']);
+        Route::post('/deanships', [DeanshipController::class, 'store']);
+        Route::get('/deanships/{id}', [DeanshipController::class, 'show']);
+        Route::put('/deanships/{id}', [DeanshipController::class, 'update']);
+        Route::delete('/deanships/{id}', [DeanshipController::class, 'destroy']);
 
         Route::get('/faculties', [FacultyController::class, 'index']);
         Route::post('/faculties', [FacultyController::class, 'store']);
         Route::get('/faculties/{id}', [FacultyController::class, 'show']);
         Route::put('/faculties/{id}', [FacultyController::class, 'update']);
         Route::delete('/faculties/{id}', [FacultyController::class, 'destroy']);
+    });
     });
 
     // ===== University Admin (الإدارة المركزية - كل الجامعات) =====

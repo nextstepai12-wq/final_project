@@ -1,7 +1,8 @@
 @php
-    $currentStudyPlan = null;
+  $studyPlans = $studyPlans ?? collect();
+  $currentStudyPlan = $studyPlans->first();
     if (isset($major)) {
-        $currentStudyPlan = $major->currentStudyPlan;
+    $currentStudyPlan = $currentStudyPlan ?? $major->currentStudyPlan;
         if (!$currentStudyPlan) {
             $currentStudyPlan = $major->studyPlans()->latest('id')->first();
         }
@@ -129,6 +130,14 @@
     .plan-method-card strong { display:block; font-size:.9rem; }
     .plan-method-card small { display:block; color:#687385; font-size:.74rem; margin-top:3px; line-height:1.5; }
     .plan-panel[hidden], .plan-review[hidden] { display:none; }
+    #planEntryTools[hidden], #savedStudyPlanBox[hidden], #newStudyPlanYearField[hidden] { display:none !important; }
+    .study-plan-year-selector { display:grid; grid-template-columns:minmax(0,1fr) minmax(150px,.55fr); gap:12px; align-items:end; margin:14px 0; }
+    .study-plan-year-selector label { display:block; color:#5B6B79; font-size:.78rem; font-weight:700; margin-bottom:5px; }
+    .study-plan-year-selector select, .study-plan-year-selector input { width:100%; min-height:42px; border:1px solid #DDE2E8; border-radius:9px; padding:8px 10px; background:#fff; color:#16233D; font:inherit; }
+    .saved-study-plan-box { border:1px solid #B7C7FF; background:#F7F9FF; border-radius:12px; padding:14px 16px; margin:12px 0 16px; color:#16233D; }
+    .saved-study-plan-box strong { display:block; font-size:.88rem; margin-bottom:5px; }
+    .saved-study-plan-box p { margin:4px 0 0; color:#5B6B79; font-size:.76rem; line-height:1.7; }
+    .saved-study-plan-meta { display:flex; flex-wrap:wrap; gap:8px 14px; color:#5B6B79; font-size:.75rem; }
     .plan-toolbar, .plan-year-head, .plan-semester-head {
       display:flex; align-items:center; justify-content:space-between; gap:10px;
     }
@@ -179,6 +188,9 @@
 <body>
 
 <header class="admin-topbar" id="adminTopbar"></header>
+
+
+
 
 <div class="admin-layout">
 
@@ -354,8 +366,6 @@
           </div>
         </section>
 
-        @if(!isset($major))
-
         <section class="admin-panel" id="sectionPlan">
           <div class="form-section-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -367,6 +377,40 @@
           <p class="field-hint" style="margin-bottom:16px;">
             اختاري طريقة إدخال الخطة. في الحالتين تُحفظ المقررات داخل نفس بنية الخطة الدراسية.
           </p>
+
+          @if(isset($major))
+            <div class="study-plan-year-selector">
+              <div>
+                <label for="studyPlanYearSelect">السنة الأكاديمية</label>
+                <select id="studyPlanYearSelect" class="form-control">
+                  @foreach($studyPlans as $plan)
+                    <option value="{{ $plan->academic_year }}" {{ $loop->first ? 'selected' : '' }}>
+                      {{ $plan->academic_year }} — خطة محفوظة
+                    </option>
+                  @endforeach
+                  <option value="new" {{ $studyPlans->isEmpty() ? 'selected' : '' }}>سنة أكاديمية جديدة</option>
+                </select>
+              </div>
+              <div id="newStudyPlanYearField" {{ $studyPlans->isEmpty() ? '' : 'hidden' }}>
+                <label for="newStudyPlanAcademicYear">السنة الجديدة</label>
+                <input id="newStudyPlanAcademicYear" type="number" min="2000" max="2100" value="{{ date('Y') }}">
+              </div>
+            </div>
+
+          @endif
+
+          <div class="saved-study-plan-box" id="savedStudyPlanBox" hidden>
+            <strong id="savedStudyPlanTitle">توجد خطة دراسية محفوظة لهذه السنة.</strong>
+            <div class="saved-study-plan-meta">
+              <span id="savedStudyPlanStatus"></span>
+              <span id="savedStudyPlanMethod"></span>
+              <span id="savedStudyPlanHours"></span>
+            </div>
+            <p>رفع أو إنشاء خطة أخرى لهذه السنة غير متاح. اختاري سنة جديدة لإضافة خطة مستقلة.</p>
+            <button type="button" class="plan-action-btn" id="resumePlanReviewBtn" hidden>متابعة مراجعة الخطة</button>
+          </div>
+
+          <div id="planEntryTools" {{ isset($major) && $studyPlans->isNotEmpty() ? 'hidden' : '' }}>
 
           <div class="plan-method-switch" role="tablist" aria-label="طريقة إدخال الخطة">
             <button type="button" class="plan-method-card" data-plan-method="manual">
@@ -388,7 +432,7 @@
             <div class="plan-toolbar">
               <div>
                 <label for="manualPlanAcademicYear">السنة الأكاديمية</label>
-                <input id="manualPlanAcademicYear" type="number" min="2000" max="2100" value="{{ $currentStudyPlan->academic_year ?? date('Y') }}" class="form-control">
+                <input id="manualPlanAcademicYear" type="number" min="2000" max="2100" value="{{ date('Y') }}" class="form-control" {{ isset($major) ? 'readonly' : '' }}>
               </div>
               <button type="button" class="plan-action-btn" id="addPlanYearBtn">+ إضافة سنة</button>
             </div>
@@ -429,14 +473,14 @@
             </div>
             <div class="plan-toolbar">
               <label for="aiPlanAcademicYear">السنة الأكاديمية</label>
-              <input id="aiPlanAcademicYear" type="number" min="2000" max="2100" value="{{ $currentStudyPlan->academic_year ?? date('Y') }}" class="form-control">
+              <input id="aiPlanAcademicYear" type="number" min="2000" max="2100" value="{{ date('Y') }}" class="form-control" {{ isset($major) ? 'readonly' : '' }}>
               <button type="button" class="plan-action-btn" id="extractPlanBtn">استخراج ومراجعة</button>
             </div>
 
           </div>
           <div class="plan-error" id="planError" hidden></div>
+          </div>
         </section>
-@endif
         <section class="admin-panel" id="sectionContent">
           <div class="form-section-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -587,6 +631,7 @@
     <div class="filter-modal-body">
       <div class="cascade-fields" id="cdCascadeFields">
 
+        @if($universityHasColleges)
         <div class="cascade-step" id="cdCollegeField">
           <span class="cascade-step-num">1</span>
           <div class="cascade-step-body">
@@ -596,6 +641,7 @@
             </select>
           </div>
         </div>
+        @endif
 
         <div class="cascade-step is-disabled" id="stepCdDeanship">
           <span class="cascade-step-num">2</span>
@@ -691,6 +737,14 @@
         'journey' => $major->journey ?? [],
         'career_paths' => $major->career_paths ?? [],
         'career_opportunities' => $major->career_opportunities ?? [],
+        'study_plans' => $studyPlans->map(fn ($plan) => [
+          'id' => $plan->id,
+          'academic_year' => $plan->academic_year,
+          'status' => $plan->status,
+          'input_method' => $plan->input_method,
+          'total_credit_hours' => $plan->total_credit_hours,
+          'source_pdf_original_name' => $plan->source_pdf_original_name,
+        ])->values(),
         'study_plan' => $currentStudyPlan ? [
             'id' => $currentStudyPlan->id,
             'academic_year' => $currentStudyPlan->academic_year,
@@ -706,26 +760,14 @@
 
 
 <script>
-    window.NextStepData = {
-        faculties: @json(
-            $faculties->map(fn($f) => [
-                'id' => $f->id,
-                'name' => $f->name
-            ])
-        ),
-
-        deanships: @json(
-            $deanships->map(fn($d) => [
-                'id' => $d->id,
-                'college_id' => $d->faculty_id ?? $d->college_id ?? null,
-                'name' => $d->name
-            ])
-        ),
-
-        universityHasColleges: @json($universityHasColleges ?? true),
-
-        editingMajor: @json($editingMajorData)
-    };
+   window.NextStepData = {
+faculties: @json($faculties),
+deanships: @json($deanships),
+universityHasColleges: @json($universityHasColleges),
+isCollege: @json($isCollege),
+isUniversity: @json($isUniversity),
+editingMajor: @json($editingMajorData)
+};
 </script>
 
 
@@ -770,8 +812,10 @@
 document.addEventListener('DOMContentLoaded', () => {
   try {
 
-  const UNIVERSITY_HAS_COLLEGES = window.NextStepData.universityHasColleges;
-  const editingMajor = window.NextStepData.editingMajor;
+const IS_COLLEGE = window.NextStepData.isCollege;
+const IS_UNIVERSITY = window.NextStepData.universityHasColleges;
+
+const editingMajor = window.NextStepData.editingMajor;
 const isEditing = !!editingMajor;
 
   const programForm = document.getElementById('programForm');
@@ -880,8 +924,8 @@ const isEditing = !!editingMajor;
 
   sections.forEach(section => { if (section) observer.observe(section); });
 
-  const collegesCache = window.NextStepData.faculties;
-  const deanshipsCache = window.NextStepData.deanships;
+const facultiesCache = window.NextStepData.faculties;
+const deanshipsCache = window.NextStepData.deanships;
 
   const cdModalOverlay = document.getElementById('cdModalOverlay');
   const cdModalTitle = document.getElementById('cdModalTitle');
@@ -905,42 +949,41 @@ const isEditing = !!editingMajor;
   }
 
   function syncCdStepClasses() {
-    if (UNIVERSITY_HAS_COLLEGES) {
+       if (IS_UNIVERSITY) {
       cdCollegeField.classList.toggle('is-complete', !!cdCollegeSelect.value);
     }
     stepCdDeanship.classList.toggle('is-complete', !!cdDeanshipSelect.value);
   }
 
   function getAvailableDeanships() {
-    return UNIVERSITY_HAS_COLLEGES
+    return IS_UNIVERSITY
       ? deanshipsCache.filter(d => d.college_id !== null)
       : deanshipsCache.filter(d => d.college_id === null);
   }
 
   function setupUniversityStructureUI() {
-    if (UNIVERSITY_HAS_COLLEGES) {
+   if (IS_UNIVERSITY){
       cdModalTitle.textContent = 'اختيار الكلية والعمادة';
       cdStructureHint.textContent = 'اختاري الكلية أولاً، ثم اختاري العمادة التابعة لها.';
-      cdCollegeField.hidden = false;
       setStepNumber(cdCollegeField, '1');
       setStepNumber(stepCdDeanship, '2');
       stepCdDeanship.classList.add('is-disabled');
-      collegesCache.forEach(college => {
-        const opt = document.createElement('option');
-        opt.value = college.id;
-        opt.textContent = college.name;
-        cdCollegeSelect.appendChild(opt);
-      });
+      facultiesCache.forEach(faculty => {
+    const opt = document.createElement('option');
+    opt.value = faculty.id;
+    opt.textContent = faculty.name;
+    cdCollegeSelect.appendChild(opt);
+});
       cdDeanshipSelect.innerHTML = '<option value="">-- اختاري الكلية أولاً --</option>';
       cdDeanshipSelect.disabled = true;
     } else {
       cdModalTitle.textContent = 'اختيار العمادة';
-      cdStructureHint.textContent = 'هذه الجامعة لا تستخدم مستوى الكليات، لذلك يتم ربط التخصص بالعمادة مباشرة.';
-      cdCollegeField.hidden = true;
-      setStepNumber(stepCdDeanship, '1');
-      stepCdDeanship.classList.remove('is-disabled');
-      cdDeanshipSelect.innerHTML = '<option value="">-- اختر العمادة --</option>';
-      getAvailableDeanships().forEach(deanship => {
+      cdStructureHint.textContent =
+      'هذه المؤسسة لا تستخدم مستوى الكليات، لذلك يتم ربط التخصص بالعمادة مباشرة.';
+       setStepNumber(stepCdDeanship, '1');
+       stepCdDeanship.classList.remove('is-disabled');
+       cdDeanshipSelect.innerHTML = '<option value="">-- اختر العمادة --</option>';
+       getAvailableDeanships().forEach(deanship => {
         const opt = document.createElement('option');
         opt.value = deanship.id;
         opt.textContent = deanship.name;
@@ -950,61 +993,73 @@ const isEditing = !!editingMajor;
     }
   }
 
-  function fillDeanshipOptions(collegeId) {
+function fillDeanshipOptions(collegeId) {
     cdDeanshipSelect.innerHTML = '';
     stepCdDeanship.classList.remove('is-complete');
 
-    if (!UNIVERSITY_HAS_COLLEGES) {
-      const placeholder = document.createElement('option');
-      placeholder.value = '';
-      placeholder.textContent = '-- اختر العمادة --';
-      cdDeanshipSelect.appendChild(placeholder);
-      getAvailableDeanships().forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d.id;
-        opt.textContent = d.name;
-        cdDeanshipSelect.appendChild(opt);
-      });
-      cdDeanshipSelect.disabled = false;
-      stepCdDeanship.classList.remove('is-disabled');
-      return;
+    if (!IS_UNIVERSITY) {
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = '-- اختر العمادة --';
+        cdDeanshipSelect.appendChild(placeholder);
+
+        getAvailableDeanships().forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d.id;
+            opt.textContent = d.name;
+            cdDeanshipSelect.appendChild(opt);
+        });
+
+        cdDeanshipSelect.disabled = false;
+        stepCdDeanship.classList.remove('is-disabled');
+        return;
     }
-    const related = deanshipsCache.filter(d => d.college_id === Number(collegeId));
+
+    const related = deanshipsCache.filter(
+        d => d.college_id === Number(collegeId)
+    );
+
     if (!collegeId || !related.length) {
-      const opt = document.createElement('option');
-      opt.value = '';
-      opt.textContent = collegeId ? 'لا توجد عمادات مرتبطة بهذه الكلية' : '-- اختاري الكلية أولاً --';
-      cdDeanshipSelect.appendChild(opt);
-      cdDeanshipSelect.disabled = true;
-      stepCdDeanship.classList.add('is-disabled');
-      return;
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = collegeId
+            ? 'لا توجد عمادات مرتبطة بهذه الكلية'
+            : '-- اختاري الكلية أولاً --';
+
+        cdDeanshipSelect.appendChild(opt);
+        cdDeanshipSelect.disabled = true;
+        stepCdDeanship.classList.add('is-disabled');
+        return;
     }
+
     const placeholder = document.createElement('option');
     placeholder.value = '';
     placeholder.textContent = '-- اختر العمادة --';
     cdDeanshipSelect.appendChild(placeholder);
+
     related.forEach(d => {
-      const opt = document.createElement('option');
-      opt.value = d.id;
-      opt.textContent = d.name;
-      cdDeanshipSelect.appendChild(opt);
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = d.name;
+        cdDeanshipSelect.appendChild(opt);
     });
+
     cdDeanshipSelect.disabled = false;
     stepCdDeanship.classList.remove('is-disabled');
-  }
+}
 
-  function updateCdConfirmState() {
-    cdConfirmBtn.disabled = UNIVERSITY_HAS_COLLEGES
-      ? !(cdCollegeSelect.value && cdDeanshipSelect.value)
-      : !cdDeanshipSelect.value;
+function updateCdConfirmState() {
+  cdConfirmBtn.disabled = IS_UNIVERSITY
+    ? !(cdCollegeSelect.value && cdDeanshipSelect.value)
+    : !cdDeanshipSelect.value;
+}
+  if (cdCollegeSelect) {
+    cdCollegeSelect.addEventListener('change', () => {
+      cdCollegeField.classList.toggle('is-complete', !!cdCollegeSelect.value);
+      fillDeanshipOptions(cdCollegeSelect.value);
+      updateCdConfirmState();
+    });
   }
-
-  cdCollegeSelect.addEventListener('change', () => {
-    if (!UNIVERSITY_HAS_COLLEGES) return;
-    cdCollegeField.classList.toggle('is-complete', !!cdCollegeSelect.value);
-    fillDeanshipOptions(cdCollegeSelect.value);
-    updateCdConfirmState();
-  });
 
   cdDeanshipSelect.addEventListener('change', () => {
     stepCdDeanship.classList.toggle('is-complete', !!cdDeanshipSelect.value);
@@ -1013,29 +1068,47 @@ const isEditing = !!editingMajor;
 
   function openCdModal() { cdModalOverlay.classList.add('is-open'); }
   function closeCdModal() { cdModalOverlay.classList.remove('is-open'); }
-
-  function renderCdDisplay() {
+function renderCdDisplay() {
     const deanshipId = progDeanshipInput.value;
+
     if (!deanshipId) {
-      cdDisplayEmpty.hidden = false;
-      cdDisplayFilled.hidden = true;
-      return;
+        cdDisplayEmpty.hidden = false;
+        cdDisplayFilled.hidden = true;
+        return;
     }
-    const deanship = deanshipsCache.find(d => d.id === Number(deanshipId));
-    if (UNIVERSITY_HAS_COLLEGES && deanship) {
-      const college = collegesCache.find(c => c.id === Number(deanship.college_id));
-      cdCollegeName.textContent = college ? college.name : '—';
-      cdDeanshipName.textContent = deanship ? deanship.name : '—';
+
+    const deanship = deanshipsCache.find(
+        d => d.id === Number(deanshipId)
+    );
+
+    if (!deanship) {
+        cdDisplayEmpty.hidden = false;
+        cdDisplayFilled.hidden = true;
+        return;
+    }
+
+    if (IS_UNIVERSITY) {
+        const faculty = facultiesCache.find(
+            f => f.id === Number(deanship.college_id)
+        );
+
+        cdCollegeName.textContent = faculty
+            ? faculty.name
+            : '—';
+
+        cdDeanshipName.textContent = deanship.name;
     } else {
-      cdCollegeName.textContent = '';
-      cdDeanshipName.textContent = deanship ? deanship.name : '—';
+        cdCollegeName.textContent = '—';
+        cdDeanshipName.textContent = deanship.name;
     }
+
     cdDisplayEmpty.hidden = true;
     cdDisplayFilled.hidden = false;
-  }
+}
+
 
   cdConfirmBtn.addEventListener('click', () => {
-    if (UNIVERSITY_HAS_COLLEGES) {
+   if (IS_UNIVERSITY) {
       if (!cdCollegeSelect.value || !cdDeanshipSelect.value) return;
       progCollegeInput.value = cdCollegeSelect.value;
     } else {
@@ -1048,7 +1121,7 @@ const isEditing = !!editingMajor;
   });
 
   cdChangeBtn.addEventListener('click', () => {
-    if (UNIVERSITY_HAS_COLLEGES) {
+if (IS_UNIVERSITY){
       const currentDeanship = deanshipsCache.find(d => d.id === Number(progDeanshipInput.value));
       cdCollegeSelect.value = progCollegeInput.value || (currentDeanship ? currentDeanship.college_id : '') || '';
       fillDeanshipOptions(cdCollegeSelect.value);
@@ -1063,7 +1136,7 @@ const isEditing = !!editingMajor;
 
   setupUniversityStructureUI();
 
-  if (editingMajor && UNIVERSITY_HAS_COLLEGES) {
+  if (editingMajor && IS_UNIVERSITY) {
     const currentDeanship = deanshipsCache.find(d => d.id === Number(editingMajor.deanship_id));
     if (currentDeanship && currentDeanship.college_id) {
       progCollegeInput.value = editingMajor.faculty_id || currentDeanship.college_id;
@@ -1445,10 +1518,24 @@ const isEditing = !!editingMajor;
   const planError = document.getElementById('planError');
   const manualPlanPanel = document.getElementById('manualPlanPanel');
   const aiPlanPanel = document.getElementById('aiPlanPanel');
+  const planEntryTools = document.getElementById('planEntryTools');
+  const studyPlanYearSelect = document.getElementById('studyPlanYearSelect');
+  const newStudyPlanYearField = document.getElementById('newStudyPlanYearField');
+  const newStudyPlanYearInput = document.getElementById('newStudyPlanAcademicYear');
+  const savedStudyPlanBox = document.getElementById('savedStudyPlanBox');
+  const savedStudyPlanTitle = document.getElementById('savedStudyPlanTitle');
+  const savedStudyPlanStatus = document.getElementById('savedStudyPlanStatus');
+  const savedStudyPlanMethod = document.getElementById('savedStudyPlanMethod');
+  const savedStudyPlanHours = document.getElementById('savedStudyPlanHours');
+  const resumePlanReviewBtn = document.getElementById('resumePlanReviewBtn');
   let savedMajorId = editingMajor?.id || null;
   let planMethod = editingMajor?.study_plan?.input_method || 'manual';
-  let pendingPlanId = editingMajor?.study_plan?.id || null;
+  let pendingPlanId = null;
   let manualPlanDirty = false;
+  let savedStudyPlans = Array.isArray(editingMajor?.study_plans)
+    ? editingMajor.study_plans.map(plan => ({ ...plan }))
+    : [];
+  let pendingPlanReviewAvailable = false;
 
   // ✅ إصلاح: نخزّن آخر نسخة من سنوات الخطة اللي تعاملنا معها بهالجلسة
   // (سواء جاية من استخراج AI أو من تأكيد سابق)، حتى لو ضغطتي
@@ -1620,6 +1707,120 @@ const isEditing = !!editingMajor;
     showPlanError('');
   }
 
+  function renderSavedStudyPlan(plan) {
+    if (!savedStudyPlanBox || !plan) return;
+
+    const statusLabels = {
+      pending: 'بانتظار الاستخراج',
+      processing: 'قيد المعالجة',
+      extracted: 'مستخرجة بانتظار التأكيد',
+      failed: 'فشلت المعالجة',
+      confirmed: 'مؤكدة'
+    };
+    const methodLabels = { ai: 'إدخال بالذكاء الاصطناعي', manual: 'إدخال يدوي' };
+
+    savedStudyPlanTitle.textContent = `توجد خطة دراسية محفوظة لسنة ${plan.academic_year}.`;
+    savedStudyPlanStatus.textContent = `الحالة: ${statusLabels[plan.status] || plan.status || 'غير محددة'}`;
+    savedStudyPlanMethod.textContent = `الطريقة: ${methodLabels[plan.input_method] || 'غير محددة'}`;
+    savedStudyPlanHours.textContent = plan.total_credit_hours
+      ? `${plan.total_credit_hours} ساعة معتمدة`
+      : '';
+    resumePlanReviewBtn.hidden = !pendingPlanReviewAvailable;
+    savedStudyPlanBox.hidden = false;
+    planEntryTools.hidden = true;
+    if (newStudyPlanYearField) newStudyPlanYearField.hidden = true;
+  }
+
+  function syncAcademicYearFields(year) {
+    document.getElementById('manualPlanAcademicYear').value = year;
+    document.getElementById('aiPlanAcademicYear').value = year;
+  }
+
+  function selectAcademicPlanYear() {
+    if (!studyPlanYearSelect) return;
+
+    const selectedYear = studyPlanYearSelect.value;
+    const savedPlan = savedStudyPlans.find(plan => String(plan.academic_year) === selectedYear);
+
+    if (savedPlan) {
+      pendingPlanId = null;
+      pendingPlanReviewAvailable = false;
+      renderSavedStudyPlan(savedPlan);
+      return;
+    }
+
+    if (savedStudyPlanBox) savedStudyPlanBox.hidden = true;
+    planEntryTools.hidden = false;
+    newStudyPlanYearField.hidden = selectedYear !== 'new';
+
+    if (selectedYear === 'new') {
+      const year = Number(newStudyPlanYearInput.value) || new Date().getFullYear();
+      syncAcademicYearFields(year);
+      pendingPlanId = null;
+      currentStudyPlanYears = [];
+      manualYears = [{ year_number: 1, semesters: [] }];
+      renderPlanEditor(manualPlanRepeater, manualYears);
+      setPlanMethod('manual');
+      manualPlanDirty = false;
+    }
+  }
+
+  function registerSavedStudyPlan(plan, canResumeReview = false) {
+    if (!plan) return;
+
+    const academicYear = Number(plan.academic_year);
+    if (!academicYear) return;
+
+    const existingIndex = savedStudyPlans.findIndex(item => Number(item.academic_year) === academicYear);
+    const savedPlan = {
+      id: plan.id,
+      academic_year: academicYear,
+      status: plan.status,
+      input_method: plan.input_method,
+      total_credit_hours: plan.total_credit_hours
+    };
+    pendingPlanReviewAvailable = canResumeReview;
+
+    if (existingIndex >= 0) {
+      savedStudyPlans[existingIndex] = savedPlan;
+    } else {
+      savedStudyPlans.push(savedPlan);
+    }
+
+    if (studyPlanYearSelect) {
+      let option = Array.from(studyPlanYearSelect.options)
+        .find(item => item.value === String(academicYear));
+      if (!option) {
+        option = new Option(`${academicYear} — خطة محفوظة`, String(academicYear));
+        studyPlanYearSelect.insertBefore(option, studyPlanYearSelect.querySelector('option[value="new"]'));
+      }
+      studyPlanYearSelect.value = String(academicYear);
+      renderSavedStudyPlan(savedPlan);
+    } else {
+      renderSavedStudyPlan(savedPlan);
+    }
+  }
+
+  resumePlanReviewBtn.addEventListener('click', function () {
+    if (pendingPlanId && currentStudyPlanYears.length) {
+      renderAiReview({ id: pendingPlanId, years: currentStudyPlanYears });
+    }
+  });
+
+  if (studyPlanYearSelect) {
+    studyPlanYearSelect.addEventListener('change', selectAcademicPlanYear);
+    newStudyPlanYearInput.addEventListener('change', function () {
+      const year = Number(this.value);
+      const matchingPlan = savedStudyPlans.find(plan => Number(plan.academic_year) === year);
+      if (matchingPlan) {
+        studyPlanYearSelect.value = String(year);
+        selectAcademicPlanYear();
+        return;
+      }
+      syncAcademicYearFields(year);
+    });
+  }
+
   document.querySelectorAll('[data-plan-method]').forEach(button => {
     button.addEventListener('click', () => setPlanMethod(button.dataset.planMethod));
   });
@@ -1634,7 +1835,9 @@ const isEditing = !!editingMajor;
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.success === false) {
         const firstError = result.errors ? Object.values(result.errors).flat()[0] : result.message;
-        throw new Error(firstError || 'تعذر حفظ الخطة الدراسية.');
+        const error = new Error(firstError || 'تعذر حفظ الخطة الدراسية.');
+        error.result = result;
+        throw error;
       }
       return result;
     });
@@ -1642,40 +1845,49 @@ const isEditing = !!editingMajor;
 
   // ✅ إصلاح: دالة تحقق مصغّرة للمعلومات الأساسية فقط (بدون الأهداف/المؤهلات)
   // هاي هي اللي لازم تنعبّى قبل رفع الخطة حسب الفلو المطلوب.
-  function validateBasicInfo() {
-    if (!progDeanshipInput.value || (UNIVERSITY_HAS_COLLEGES && !progCollegeInput.value)) {
-      openModal({
-        type: 'error',
-        title: UNIVERSITY_HAS_COLLEGES ? 'ما تم اختيار الكلية والعمادة' : 'ما تم اختيار العمادة',
-        message: UNIVERSITY_HAS_COLLEGES
-          ? 'لازم تختاري الكلية والعمادة قبل رفع الخطة.'
-          : 'لازم تختاري العمادة قبل رفع الخطة.',
-        confirmText: 'اختيار الآن',
-        onConfirm: () => { openCdModal(); }
-      });
-      return false;
+ function validateBasicInfo() {
+    if (!progDeanshipInput.value || (IS_UNIVERSITY && !progCollegeInput.value)) {
+        openModal({
+            type: 'error',
+            title: IS_UNIVERSITY
+                ? 'ما تم اختيار الكلية والعمادة'
+                : 'ما تم اختيار العمادة',
+
+            message: IS_UNIVERSITY
+                ? 'لازم تختاري الكلية والعمادة قبل رفع الخطة.'
+                : 'لازم تختاري العمادة قبل رفع الخطة.',
+
+            confirmText: 'اختيار الآن',
+
+            onConfirm: () => {
+                openCdModal();
+            }
+        });
+
+        return false;
     }
 
     const requiredFields = [
-      document.getElementById('progTitle'),
-      document.getElementById('progDegree'),
-      document.getElementById('progDuration')
+        document.getElementById('progTitle'),
+        document.getElementById('progDegree'),
+        document.getElementById('progDuration')
     ];
 
     for (const field of requiredFields) {
-      if (!field.value.trim()) {
-        openModal({
-          type: 'error',
-          title: 'بيانات أساسية غير مكتملة',
-          message: 'أكملي اسم التخصص والدرجة العلمية ومدة الدراسة قبل رفع الخطة.'
-        });
-        field.focus();
-        return false;
-      }
+        if (!field.value.trim()) {
+            openModal({
+                type: 'error',
+                title: 'بيانات أساسية غير مكتملة',
+                message: 'أكملي اسم التخصص والدرجة العلمية ومدة الدراسة قبل رفع الخطة.'
+            });
+
+            field.focus();
+            return false;
+        }
     }
 
     return true;
-  }
+}
 
   // ✅ إصلاح: validateForm الكامل (للنشر النهائي) بيستدعي validateBasicInfo
   // وبيزيد عليه التحقق من قسم "المحتوى الوصفي".
@@ -1780,6 +1992,7 @@ const isEditing = !!editingMajor;
     });
     manualPlanDirty = false;
     currentStudyPlanYears = years;
+    registerSavedStudyPlan(result.study_plan);
     if (!quiet) openModal({ type: 'success', title: 'تم حفظ الخطة', message: result.message });
     return true;
   } catch (error) {
@@ -1820,11 +2033,22 @@ const isEditing = !!editingMajor;
           method: 'POST',
           body: formData
         });
+        registerSavedStudyPlan(result.study_plan, true);
         renderAiReview(result.study_plan);
         showPlanError('');
         return true;
       } catch (error) {
-        showPlanError(error.message);
+        if (error.result?.study_plan_id) {
+          registerSavedStudyPlan({
+            id: error.result.study_plan_id,
+            academic_year: Number(document.getElementById('aiPlanAcademicYear').value),
+            status: 'failed',
+            input_method: 'ai'
+          });
+          openModal({ type: 'error', title: 'فشل استخراج الخطة', message: error.message });
+        } else {
+          showPlanError(error.message);
+        }
         return false;
       }
     }
@@ -1841,18 +2065,15 @@ const isEditing = !!editingMajor;
     showPlanError('اختاري ملف PDF أولًا.');
     return false;
   }
-if (!isEditing) {
-
-  document.getElementById('addPlanYearBtn').addEventListener('click', () => {
+document.getElementById('addPlanYearBtn').addEventListener('click', () => {
     const years = collectPlanYears(manualPlanRepeater);
     years.push({ year_number: years.length + 1, semesters: [] });
     renderPlanEditor(manualPlanRepeater, years);
     manualPlanDirty = true;
   });
-  document.getElementById('saveManualPlanBtn').addEventListener('click', () => saveManualPlan());
-  document.getElementById('extractPlanBtn').addEventListener('click', () => extractPlan());
-}
-if (!isEditing) {
+document.getElementById('saveManualPlanBtn').addEventListener('click', () => saveManualPlan());
+document.getElementById('extractPlanBtn').addEventListener('click', () => extractPlan());
+
 document.getElementById('confirmAiPlanBtn').addEventListener('click', async () => {
   const button = document.getElementById('confirmAiPlanBtn');
   const planReviewError = document.getElementById('planReviewError');
@@ -1889,6 +2110,8 @@ document.getElementById('confirmAiPlanBtn').addEventListener('click', async () =
       { method: 'POST', body: JSON.stringify({ years }) }
     );
     currentStudyPlanYears = years;
+    pendingPlanReviewAvailable = false;
+    registerSavedStudyPlan(result.study_plan);
     closePlanReviewModal();
     openModal({
       type: 'success',
@@ -1903,8 +2126,10 @@ document.getElementById('confirmAiPlanBtn').addEventListener('click', async () =
     button.textContent = originalText;
   }
 });
-}
-if (!isEditing) {
+
+if (studyPlanYearSelect) {
+    selectAcademicPlanYear();
+} else {
     renderPlanEditor(manualPlanRepeater, manualYears);
     setPlanMethod(planMethod);
 }
@@ -2063,7 +2288,7 @@ if (!isEditing) {
     notifications: "{{ Route::has('university.notifications')}}",
     addProgram:    "{{ route('university.majors') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png')),
 
     userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
     userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",

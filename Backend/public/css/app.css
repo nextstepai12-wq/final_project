@@ -14,8 +14,7 @@
   --cyan:#35D0FF;        /* لون مساعد للـ gradients (نفس المستخدم بلوحة الإدارة) */
   --mint:#16C088;        /* نجاح / إيجابي */
   --mint-soft:#48E6B0;
-  --red:#C62828;         /* خطأ / سلبي */
-  --amber:#B4790C;       /* تنبيه / قيد المراجعة */
+          /* خطأ / سلبي */
   --gray:#5B6B79;        /* نص ثانوي */
   --light:#F5F7FA;       /* خلفية الصفحة */
   --border:#E4E9F0;      /* حدود عامة */
@@ -76,6 +75,58 @@ input:focus-visible,
 select:focus-visible{
   outline:2px solid var(--blue);
   outline-offset:2px;
+}
+
+/* =========================================================
+   تثبيت مطلق للشعار ومنع أي اهتزاز أو حركة نهائياً في جميع صفحات الموقع
+   ========================================================= */
+.brand-mark,
+.brand-mark:hover,
+.brand-mark:focus,
+.brand-mark:active,
+.brand-mark *,
+.brand-mark *:hover,
+.brand-logo,
+.brand-logo:hover,
+.brand-logo-box,
+.brand-logo-box:hover,
+.brand-logo-box *,
+.brand,
+.brand:hover,
+.brand *,
+.brand *:hover,
+.logo-badge,
+.logo-badge:hover,
+.brand-logo-img,
+.brand-logo-img:hover {
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+
+.brand-mark,
+.brand-mark:hover,
+.brand-mark:focus,
+.brand-mark:active,
+.brand-mark *,
+.brand-mark *:hover,
+.brand-logo-box,
+.brand-logo-box:hover,
+.brand-logo-box * {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.brand-mark::before,
+.brand-mark::after,
+.brand-mark:hover::before,
+.brand-mark:hover::after {
+  display: none !important;
+  content: none !important;
 }
 
 @media (prefers-reduced-motion: reduce){

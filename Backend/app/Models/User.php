@@ -2,13 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\AcademicInterest;
+use App\Models\Center;
+use App\Models\OrganizationMember;
+use App\Models\RecommendationResult;
+use App\Models\StudentProfile;
+use App\Models\StudentSurveyResponse;
+use App\Models\University;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -23,6 +30,7 @@ class User extends Authenticatable
         'university_id',
         'center_id',
         'must_change_password',
+           'username',
     ];
 
     protected $hidden = [
@@ -65,13 +73,6 @@ class User extends Authenticatable
         return $this->belongsTo(Center::class);
     }
 
-<<<<<<< HEAD
-    public function skills()
-    {
-        return $this->belongsToMany(Skill::class, 'student_skills');
-    }
-}
-=======
 
 public function organizationMemberships(): HasMany
 {
@@ -103,5 +104,34 @@ public function hasPermission(string $permission): bool
     };
 }
 
+
+
+
+
+//////
+public function studentProfile()
+{
+    return $this->hasOne(StudentProfile::class);
 }
->>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
+
+
+
+public function topRecommendation()
+{
+    return $this->hasOne(RecommendationResult::class)->orderByDesc('match_percentage');
+}
+
+
+public function favorites(): HasMany
+{
+    return $this->hasMany(Favorite::class);
+}
+
+
+
+public function studentCourses(): HasMany
+{
+    return $this->hasMany(StudentCourse::class);
+}
+
+}

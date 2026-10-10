@@ -1,250 +1,2974 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ملفي الشخصي | NextStep AI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملفي الشخصي | NextStep AI - خطوتك الذكية لمستقبلك الجامعي</title>
 
-<!-- ملفات الـ CSS الخاصة بالتصميم والهيدر -->
-<link rel="stylesheet" href="../../css/header.css">
-<link rel="stylesheet" href="../../css/header-dashboard-account.css">
-<link rel="stylesheet" href="../../css/studentdashboard.css">
-<link rel="stylesheet" href="../../css/app.css">
-<link rel="stylesheet" href="../../css/home.css">
-<link rel="stylesheet" href="../../css/favorites.css">
-<link rel="stylesheet" href="../../css/app.css">
-<link rel="stylesheet" href="../../css/student-profile.css">
+  <!-- Google Fonts: Cairo للعناوين والنصوص العربية، Poppins للإنجليزية والأرقام -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.png">
 
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+  <!-- External CSS Stylesheets (نفس تسلسل هيدر وسايدبار المشروع المعتمد في student-settings) -->
+  <link rel="stylesheet" href="../../css/header.css">
+  <link rel="stylesheet" href="../../css/header-dashboard-account.css">
+  <link rel="stylesheet" href="../../css/app.css">
+  <link rel="stylesheet" href="../../css/studentdashboard.css">
+  <link rel="stylesheet" href="../../css/student-profile.css">
+
+  <style>
+    body {
+      background-color: #F7FAFC !important;
+      background-image: none !important;
+      color: #1F2937 !important;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Cairo', sans-serif !important;
+    }
+    button, input, select, textarea {
+      font-family: 'Cairo', sans-serif;
+    }
+    .en-val, [dir="ltr"], .font-poppins {
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .sidebar {
+      height: 791px !important;
+      border: 1px solid #E5E7EB !important;
+      background: #FFFFFF !important;
+      box-shadow: 0 4px 18px rgba(23, 56, 115, 0.05) !important;
+      border-radius: 16px !important;
+      height: 798px;
+    }
+  </style>
 </head>
 <body>
 
-   <script src="../../js/header-dashboard.js"></script>
+  <!-- ================= 1. الهيدر الموحد لمنظومة NextStep AI ================= -->
+  <script src="../../js/header-dashboard.js"></script>
 
-  <!-- حاوية المحتوى الرئيسي والـ Sidebar -->
   <div class="layout">
-    
-    <!-- ===== MAIN CONTENT ===== -->
-    <main class="main">
-  
-      <!-- Profile header -->
-      <section class="card">
-        <div class="profile-head">
-          <div class="left">
-            <div class="avatar-wrap">
-              <img src="https://i.pravatar.cc/150?img=13" alt="صورة أحمد محمد">
-              <label class="cam-btn" title="تغيير الصورة" style="cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">
-  <input type="file" id="avatarInput" accept="image/*" style="display: none;">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
-    <path d="M4 8a2 2 0 0 1 2-2h1l1.5-2h7L17 6h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
-    <circle cx="12" cy="13" r="3.5"/>
-  </svg>
-</label>
-            </div>
-            <div>
-              <h1>
-                أحمد محمد
-                <a href="../student/student-settings.html" class="edit-pen" title="تعديل الاسم" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
-    <path d="M12 20h9"/>
-    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>
-  </svg>
-</a>
-              </h1>
-              <span class="badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16"/></svg>
-                طالب توجيهي - الفرع العلمي
-              </span>
-            </div>
-          </div>
-        </div>
 
-        <div class="contact-list">
-          <div class="contact-row">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 5l8 7 8-7"/></svg></span>
-            <span><span class="lbl">البريد الإلكتروني</span><span class="val">ahmed.m@example.com</span></span>
-          </div>
-          <div class="contact-row">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6.3 6.3l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></span>
-            <span><span class="lbl">رقم الهاتف</span><span class="val">0599123456</span></span>
-          </div>
-          <div class="contact-row">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
-            <span><span class="lbl">تاريخ الميلاد</span><span class="val">2006-04-12</span></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Academic info -->
-      <section class="card">
-        <div class="card-head"><h2>المعلومات الأكاديمية</h2></div>
-        <div class="stat-grid">
-          <div class="stat-box">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></span>
-            <div><span class="lbl">سنة التخرج المتوقعة</span><span class="val">2026</span></div>
-          </div>
-          <div class="stat-box">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>
-            <div><span class="lbl">المعدل التراكمي</span><span class="val">91%</span></div>
-          </div>
-          <div class="stat-box">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16"/></svg></span>
-            <div><span class="lbl">الفرع الدراسي</span><span class="val">علمي</span></div>
-          </div>
-          <div class="stat-box">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.3"/></svg></span>
-            <div><span class="lbl">الدولة</span><span class="val">فلسطين</span></div>
-          </div>
-          <div class="stat-box">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.3"/></svg></span>
-            <div><span class="lbl">المدينة</span><span class="val">غزة</span></div>
-          </div>
-          <div class="stat-box">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg></span>
-            <div><span class="lbl">المدرسة</span><span class="val">مدرسة ابن رشد الثانوية</span></div>
-          </div>
-        </div>
-      </section>
-
-      <div class="two-col">
-        <!-- Assessment data -->
-       
-
-        <!-- Interests -->
-       
-      </div>
-
-
-    
-    <!-- Next steps -->
-   <!-- زر عرض الخطة الدراسية -->
-      <div class="study-plan-section card" style="text-align: center; padding: 25px;">
-        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px;">الخطة الدراسية الخاصة بك</h3>
-        <p style="font-size: 13.5px; color: var(--gray); margin-bottom: 18px;">يمكنك استعراض جدولك الزمني وخطة المواد الموصى بها لهذا الفصل الدراسي.</p>
-        <a href="../../fronted/student/study-plan.html" class="btn-study-plan">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-          عرض الخطة الدراسية
-        </a>
-      </div>
-    </main>
-
-    <!-- ===== SIDEBAR (shared) ===== -->
-      <aside class="sidebar">
-    <div class="group-label">القائمة الرئيسية</div>
-    <nav>
+    <!-- ================= 2. القائمة الجانبية الموحدة لصفحات الطالب (SIDEBAR - جهة اليمين) ================= -->
+    <aside class="sidebar">
+      <div class="group-label">القائمة الرئيسية</div>
+      <nav>
         <a href="../student/student-dashboard.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-            لوحة الطالب
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          لوحة الطالب
         </a>
         <a href="../../fronted/student/course-modal.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           التوصيات
         </a>
         <a href="../../fronted/quiz.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
-            الاختيار الذكي
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+          الاختيار الذكي
         </a>
         <a href="../universities.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
-            الجامعات
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 8H8l4-8z"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg>
+          الجامعات
         </a>
-       
         <a href="../chatbot.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-            المساعد الذكي
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          المساعد الذكي
         </a>
-         <a href="../student/index.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-     المنح
+        <a href="../nextstep-scholarships-html-css-js/" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          المنح
         </a>
-    </nav>
+        <a href="../student/study-plan.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          الخطة الدراسية
+        </a>
+      </nav>
 
-    <div class="group-label">أدواتي</div>
-    <nav>
+      <div class="group-label">أدواتي</div>
+      <nav>
         <a href="../../fronted/student/favorites.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
-            المفضلة
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+          المفضلة
         </a>
-       
-    </nav>
+      </nav>
 
-    <div class="group-label">حسابي</div>
-    <nav>
-        <a href="../../fronted/student/student-profile.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
-            ملفي الشخصي
+      <div class="group-label">حسابي</div>
+      <nav>
+        <a href="../../fronted/student/student-profile.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
+          ملفي الشخصي
         </a>
-       
         <a href="../../fronted/student/student-settings.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87"/><path d="M12 3v.09M12 20.9V21M3 12h.09M20.9 12H21"/></svg>
-            الإعدادات
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          الإعدادات
         </a>
         <hr>
         <a href="../../index.html" class="nav-item logout">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-            تسجيل الخروج
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          تسجيل الخروج
         </a>
-    </nav>
-</aside>
+      </nav>
+    </aside>
 
+    <!-- ================= 3. المحتوى الرئيسي الموسع للملف الشخصي ================= -->
+    <main class="main">
+
+      <!-- شريط فتح القائمة الجانبية للشاشات الصغيرة (Mobile Drawer Trigger) -->
+      <div class="mobile-sidebar-toggle-bar">
+        <button type="button" class="btn-mobile-sidebar-trigger" id="btnOpenMobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>تصفح القائمة والخدمات الرئيسية</span>
+        </button>
+      </div>
+
+      <!-- ----------------------------------------------------
+           أ. بطاقة الملف الشخصي العلوية (Hero Profile Card)
+           ---------------------------------------------------- -->
+      <section class="prof-hero-card">
+        <div class="prof-hero-top">
+          <!-- تفاصيل الطالب وصورته -->
+          <div class="prof-user-wrap">
+            <div class="prof-avatar-box" id="profAvatarBox">
+              <span class="prof-avatar-initials" id="profAvatarInitials" style="display:none;">أم</span>
+              <img src="../../assets/student.png" alt="أحمد محمد" class="prof-avatar-img" id="studentAvatarImg" onerror="this.style.display='none'; document.getElementById('profAvatarInitials').style.display='flex';">
+              <!-- شارة التوثيق الخضراء أعلى اليمين -->
+              
+              <!-- زر تغيير الصورة أسفل اليسار -->
+              
+              <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
+            </div>
+
+            <div class="prof-user-info">
+              <div class="prof-title-row">
+                <h1 class="prof-name" id="studentName">أحمد محمد</h1>
+                <span class="prof-track-pill" id="studentTrack">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  طالب توجيهي — الفرع العلمي
+                </span>
+              </div>
+
+              <p class="prof-user-bio" id="studentBio">
+                المسار الأكاديمي نحو <strong id="studentTargetMajor">هندسة البرمجيات والذكاء الاصطناعي</strong> • سنة القبول المقترحة <strong>2026/2027</strong>
+              </p>
+
+              <!-- الشارات الثلاث للحالة -->
+             
+            </div>
+          </div>
+
+          <!-- أزرار الإجراءات العلوية -->
+          <div class="prof-hero-actions">
+           
+           
+          </div>
+        </div>
+
+        <!-- شريط البيانات الخمسة السفلية داخل بطاقة الهيرو -->
+        
+      </section>
+
+      <!-- ----------------------------------------------------
+           ب. شبكة المؤشرات الأربعة الرئيسية (4 KPI Cards Row)
+           ---------------------------------------------------- -->
+      
+
+      <!-- ----------------------------------------------------
+           ج. الشبكة الرئيسية ثنائية الأعمدة (Two-Column Main Grid)
+           ---------------------------------------------------- -->
+      <div class="prof-main-grid">
+
+        <!-- ================= العمود الأيمن (المحتوى التقييمي التحليلي الأوسع) ================= -->
+        <div class="prof-col-main">
+
+          <!-- 1. بطاقة المعلومات الشخصية (إضافة جديدة) -->
+          <section class="prof-section-card">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <h2 class="prof-section-title">المعلومات الشخصية</h2>
+              </div>
+              <button type="button" class="prof-action-link" id="btnEditPersonalInfo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                <span>تعديل</span>
+              </button>
+            </div>
+
+            <div class="info-fields-grid-2">
+              <div class="info-field-box">
+                <span class="field-label">الاسم</span>
+                <span class="field-value" id="valStudentName">عيد أحمد</span>
+              </div>
+              <div class="info-field-box">
+                <span class="field-label">البريد الإلكتروني</span>
+                <span class="field-value" id="valStudentEmail">ahmad.eid@example.com</span>
+              </div>
+              <div class="info-field-box">
+                <span class="field-label">رقم الهاتف</span>
+                <span class="field-value" id="valStudentPhone" dir="ltr">+970 59 123 4567</span>
+              </div>
+              <div class="info-field-box">
+                <span class="field-label">تاريخ الميلاد</span>
+                <span class="field-value" id="valStudentDob">14 مارس 2003</span>
+              </div>
+              <div class="info-field-box full-width">
+                <span class="field-label">المدينة</span>
+                <span class="field-value" id="valStudentCity">
+                  <span>غزة، فلسطين</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" style="color:#EF4444;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. بطاقة المعلومات الأكاديمية (إضافة جديدة) -->
+          <section class="prof-section-card">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </span>
+                <h2 class="prof-section-title">المعلومات الأكاديمية</h2>
+              </div>
+              <button type="button" class="prof-action-link" id="btnEditAcademicInfo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                <span>تعديل المعلومات الأكاديمية</span>
+              </button>
+            </div>
+
+            <div class="info-fields-grid-2">
+              <div class="info-field-box full-width">
+                <span class="field-label">الجامعة</span>
+                <span class="field-value" id="valUniversity">الكلية الجامعية للعلوم التطبيقية (UCAS)</span>
+              </div>
+              <div class="info-field-box">
+                <span class="field-label">الكلية</span>
+                <span class="field-value" id="valFaculty">تكنولوجيا المعلومات</span>
+              </div>
+              <div class="info-field-box">
+                <span class="field-label">التخصص</span>
+                <span class="field-value" id="valMajor">علوم البيانات والذكاء الاصطناعي</span>
+              </div>
+
+              <div class="info-field-box">
+                <span class="field-label">الدرجة العلمية</span>
+                <span class="field-value" id="valDegree">بكالوريوس (Bachelor's)</span>
+              </div>
+              <div class="info-field-box">
+                <span class="field-label">المستوى الأكاديمي</span>
+                <span class="field-value field-value-level" id="valAcademicLevel">سنة رابعة - منتظم</span>
+              </div>
+              <div class="info-field-box">
+                <span class="field-label">المعدل التراكمي</span>
+                <div class="field-value-gpa-wrap">
+                  <span class="gpa-score-text" id="valGpa">89.4%</span>
+                  <span class="gpa-honor-badge">ممتاز مع مرتبة الشرف</span>
+                </div>
+              </div>
+
+              <div class="info-field-box">
+                <span class="field-label">سنة التخرج المتوقعة</span>
+                <span class="field-value en-val" id="valGradYear">2026</span>
+              </div>
+              <div class="info-field-box">
+                <span class="field-label">فرع الثانوية</span>
+                <span class="field-value" id="valHighSchoolBranch">العلمي</span>
+              </div>
+              <div class="info-field-box">
+                <span class="field-label">معدل الثانوية العامة (توجيهي)</span>
+                <span class="field-value en-val" id="valHighSchoolScore">94.8%</span>
+              </div>
+            </div>
+          </section>
+
+
+          <!-- 1. أبعاد التقييم الستة للطالب -->
+         
+
+          <!-- 2. تحليل المستشار الذكي NextStep AI Core -->
+         
+
+          <!-- 3. بطاقة الخبرات (إضافة جديدة) -->
+          <section class="prof-section-card">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </span>
+                <h2 class="prof-section-title">الخبرات</h2>
+              </div>
+              <button type="button" class="prof-action-btn-solid" id="btnAddExperience">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>إضافة خبرة</span>
+              </button>
+            </div>
+
+            <div class="experiences-list" id="experiencesListContainer">
+              <!-- خبرة 1 -->
+              <div class="experience-card-item" id="expItem1">
+                <div class="experience-header-row">
+                  <div class="experience-title-area">
+                    <div class="exp-title-row">
+                      <span class="exp-job-title">AI Engineer Intern</span>
+                      <span class="exp-type-tag tag-cyan-exp">تدريب هندسي</span>
+                    </div>
+                    <span class="exp-company-name">شركة حلول التقنية المتقدمة (Advanced Tech Solutions)</span>
+                  </div>
+                  <div class="experience-actions-side">
+                    <span class="exp-date-pill">2026 — حتى الآن</span>
+                    <button type="button" class="btn-icon-action" title="تعديل" onclick="editExperience('expItem1');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button type="button" class="btn-icon-action delete" title="حذف" onclick="confirmDeleteExp('expItem1');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
+                  </div>
+                </div>
+                <p class="experience-desc-text">
+                  تطوير وتدريب نماذج تعلم الآلة لتحليل البيانات الضخمة، وبناء خطوط معالجة وتدريب النماذج ومتابعة دقتها في بيئة إنتاج حقيقية.
+                </p>
+              </div>
+
+              <!-- خبرة 2 -->
+              <div class="experience-card-item" id="expItem2">
+                <div class="experience-header-row">
+                  <div class="experience-title-area">
+                    <div class="exp-title-row">
+                      <span class="exp-job-title">Data Analyst Trainee</span>
+                      <span class="exp-type-tag tag-purple-exp">برنامج مسرّع</span>
+                    </div>
+                    <span class="exp-company-name">حاضنة الأعمال والتكنولوجيا (BTI)</span>
+                  </div>
+                  <div class="experience-actions-side">
+                    <span class="exp-date-pill gray">يونيو 2025 — أكتوبر 2025</span>
+                    <button type="button" class="btn-icon-action" title="تعديل" onclick="editExperience('expItem2');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button type="button" class="btn-icon-action delete" title="حذف" onclick="confirmDeleteExp('expItem2');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
+                  </div>
+                </div>
+                <p class="experience-desc-text">
+                  تنظيف واستكشاف مجموعات البيانات المتعددة، وإعداد لوحات معلومات تفاعلية ومؤشرات قياس الأداء الداعمة لاتخاذ القرارات.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. بطاقة المشاريع (إضافة جديدة) -->
+          <section class="prof-section-card prof-projects-card">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </span>
+                <h2 class="prof-section-title">المشاريع</h2>
+              </div>
+              <button type="button" class="prof-action-btn-solid" id="btnAddProject">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>إضافة مشروع</span>
+              </button>
+            </div>
+
+            <div class="projects-two-grid" id="projectsGridContainer">
+              <!-- مشروع 1: SmartEdu Recommendation -->
+              <div class="project-box-card">
+                <div class="project-card-top">
+                  <span class="project-category-badge cat-mint">توجيه أكاديمي</span>
+                  <a href="#" class="project-external-btn" title="معاينة" onclick="previewProject('smartedu'); return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <h3 class="project-card-title">SmartEdu Recommendation</h3>
+                <p class="project-card-desc">محرك توجيه ومطابقة لمسارات التخصص الجامعي بناءً على ميول الطلاب ومهاراتهم وربطها بالطلب في سوق العمل.</p>
+                <div class="project-tech-tags-wrap">
+                  <span class="tech-tag-pill">Python</span>
+                  <span class="tech-tag-pill">NLP</span>
+                  <span class="tech-tag-pill">TF-IDF</span>
+                  <span class="tech-tag-pill">FastAPI</span>
+                </div>
+                <div class="project-card-footer">
+                  <span class="project-status-text">مشروع نشط</span>
+                  <a href="#" class="project-footer-link" onclick="previewProject('smartedu'); return false;">
+                    <span>&lt;&gt; عرض المستودع والمعاينة</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- مشروع 2: DiabPredict -->
+              <div class="project-box-card">
+                <div class="project-card-top">
+                  <span class="project-category-badge cat-cyan">الذكاء الاصطناعي الطبي</span>
+                  <a href="#" class="project-external-btn" title="معاينة" onclick="previewProject('diabpredict'); return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </div>
+                <h3 class="project-card-title">DiabPredict</h3>
+                <p class="project-card-desc">نظام وعي تعليمي وتنبؤ بمخاطر السكري باستخدام خوارزميات الذكاء الاصطناعي وشرح القرارات الطبية وتفسيرها بدقة.</p>
+                <div class="project-tech-tags-wrap">
+                  <span class="tech-tag-pill">Python</span>
+                  <span class="tech-tag-pill">Machine Learning</span>
+                  <span class="tech-tag-pill">SHAP</span>
+                  <span class="tech-tag-pill">OCR</span>
+                  <span class="tech-tag-pill">Streamlit</span>
+                </div>
+                <div class="project-card-footer">
+                  <span class="project-status-text">مكتمل 2026</span>
+                  <a href="#" class="project-footer-link" onclick="previewProject('diabpredict'); return false;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span>معاينة ورابط المشروع</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+
+        </div>
+
+        <!-- ================= العمود الأيسر (الخطة، التخصصات، والإعدادات السريعة) ================= -->
+        <div class="prof-col-side">
+
+          <!-- 1. بطاقة السيرة الذاتية والملفات (إضافة جديدة) -->
+          <section class="prof-section-card">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </span>
+                <h2 class="prof-section-title">السيرة الذاتية والملفات</h2>
+              </div>
+            </div>
+
+            <div class="cv-file-card">
+              <div class="cv-file-top">
+                <span class="cv-pdf-badge">PDF</span>
+                <div class="cv-file-info">
+                  <span class="cv-file-name" id="cvFileName">Eid_Ahmed_CV.pdf</span>
+                  <span class="cv-file-meta" id="cvFileMeta">1.8 ميجابايت • آخر تحديث: منذ أسبوع</span>
+                </div>
+              </div>
+              <div class="cv-actions-row">
+                <button type="button" class="cv-btn-preview" onclick="previewCvFile();">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>معاينة</span>
+                </button>
+                <button type="button" class="cv-btn-replace" onclick="document.getElementById('inputCvReplace').click();">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  <span>استبدال الملف</span>
+                </button>
+                <button type="button" class="cv-btn-delete" title="حذف" onclick="deleteCvFile();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
+                <input type="file" id="inputCvReplace" style="display:none;" accept=".pdf" onchange="handleCvReplace(this);">
+              </div>
+            </div>
+
+            <div class="cv-upload-dropzone" onclick="document.getElementById('inputExtraFile').click();">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17" style="color:#2563EB;"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span>+ رفع ملف إضافي (شهادات، بورتفوليو)</span>
+              <input type="file" id="inputExtraFile" style="display:none;" onchange="showToast('تم رفع الملف الإضافي بنجاح!');">
+            </div>
+          </section>
+
+
+          <!-- 1. خطتك الأكاديمية المصممة (بطاقة ملكية كحلية مميزة) -->
+        
+          <!-- 3. بطاقة المهارات (إضافة جديدة) -->
+          <section class="prof-section-card">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/></svg>
+                </span>
+                <h2 class="prof-section-title">المهارات</h2>
+              </div>
+              <button type="button" class="prof-action-link" id="btnAddSkillBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>إضافة مهارة</span>
+              </button>
+            </div>
+
+            <div class="skills-match-alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>تدعم توصيات ومطابقة الوظائف الذكية</span>
+            </div>
+
+            <div class="skills-pills-cloud" id="skillsPillsCloud">
+              <div class="skill-cloud-tag"><span>Python</span> <span class="skill-level-tag level-blue">متقدم</span></div>
+              <div class="skill-cloud-tag"><span>SQL</span> <span class="skill-level-tag level-blue">متقدم</span></div>
+              <div class="skill-cloud-tag"><span>Machine Learning</span> <span class="skill-level-tag level-cyan">متوسط</span></div>
+              <div class="skill-cloud-tag"><span>Deep Learning</span> <span class="skill-level-tag level-cyan">متوسط</span></div>
+              <div class="skill-cloud-tag"><span>Computer Vision</span> <span class="skill-level-tag level-gray">مبتدئ</span></div>
+              <div class="skill-cloud-tag"><span>Power BI</span> <span class="skill-level-tag level-blue">متقدم</span></div>
+              <div class="skill-cloud-tag"><span>Git & GitHub</span> <span class="skill-level-tag level-blue">متقدم</span></div>
+            </div>
+          </section>
+
+          <!-- 4. بطاقة تفضيلات العمل (إضافة جديدة) -->
+          <section class="prof-section-card">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                </span>
+                <h2 class="prof-section-title">تفضيلات العمل</h2>
+              </div>
+              <button type="button" class="prof-action-link" id="btnEditWorkPref">
+                <span>تعديل التفضيلات</span>
+              </button>
+            </div>
+
+            <div class="work-pref-block">
+              <div class="work-pref-label">نوع العمل</div>
+              <div class="work-pills-row" id="workTypePills">
+                <span class="work-pill-item active-blue" onclick="toggleWorkPill(this, 'blue')">عن بُعد - Remote ✓</span>
+                <span class="work-pill-item active-blue" onclick="toggleWorkPill(this, 'blue')">هجين - Hybrid ✓</span>
+                <span class="work-pill-item inactive" onclick="toggleWorkPill(this, 'blue')">حضوري - On-site</span>
+              </div>
+            </div>
+
+            <div class="work-pref-block">
+              <div class="work-pref-label">نوع التوظيف</div>
+              <div class="work-pills-row" id="employmentTypePills">
+                <span class="work-pill-item active-cyan" onclick="toggleWorkPill(this, 'cyan')">دوام كامل - Full-time ✓</span>
+                <span class="work-pill-item active-cyan" onclick="toggleWorkPill(this, 'cyan')">تدريب - Internship ✓</span>
+                <span class="work-pill-item inactive" onclick="toggleWorkPill(this, 'cyan')">دوام جزئي - Part-time</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. بطاقة المواقع المفضلة (إضافة جديدة) -->
+          <section class="prof-section-card">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <h2 class="prof-section-title">المواقع المفضلة</h2>
+              </div>
+              <button type="button" class="prof-action-link" id="btnAddLocation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>إضافة موقع</span>
+              </button>
+            </div>
+
+            <div class="locations-pills-cloud" id="locationsPillsCloud">
+              <span class="location-cloud-pill active-blue" onclick="toggleLocationPill(this)">• غزة (نشط)</span>
+              <span class="location-cloud-pill active-blue" onclick="toggleLocationPill(this)">• رام الله (نشط)</span>
+              <span class="location-cloud-pill default-pill" onclick="toggleLocationPill(this)">فلسطين</span>
+              <span class="location-cloud-pill active-cyan" onclick="toggleLocationPill(this)">عن بُعد (عالمياً) 🌐</span>
+              <span class="location-cloud-pill default-pill" onclick="toggleLocationPill(this)">دولي / إقليمي</span>
+            </div>
+          </section>
+
+          <!-- 6. بطاقة اللغات (إضافة جديدة) -->
+          <section class="prof-section-card">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+                <h2 class="prof-section-title">اللغات</h2>
+              </div>
+              <button type="button" class="prof-action-link" id="btnAddLanguage">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>إضافة لغة</span>
+              </button>
+            </div>
+
+            <div class="languages-items-list" id="languagesListContainer">
+              <div class="language-stat-box">
+                <div class="lang-stat-header">
+                  <span class="lang-stat-name">العربية</span>
+                  <span class="lang-stat-badge blue">اللغة الأم (100%)</span>
+                </div>
+                <div class="lang-progress-track">
+                  <div class="lang-progress-fill blue" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="language-stat-box">
+                <div class="lang-stat-header">
+                  <span class="lang-stat-name">الإنجليزية</span>
+                  <span class="lang-stat-badge cyan">متوسط (75%) B2</span>
+                </div>
+                <div class="lang-progress-track">
+                  <div class="lang-progress-fill cyan" style="width: 75%;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. بطاقة أكمل ملفك (نظام إكمال تفاعلي ذكي) -->
+          <section class="prof-section-card" id="completeProfileCard">
+            <div class="prof-section-header">
+              <div class="prof-section-title-wrap">
+                <span class="prof-section-icon" id="profileCompletionIcon" style="color: #4F46E5;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <h2 class="prof-section-title" id="profileCompletionTitle">أكمل ملفك (82%)</h2>
+              </div>
+              <span class="complete-header-badge" id="profileCompletionBadge">متبقي خطوتان</span>
+            </div>
+
+            <p class="complete-desc-text" id="profileCompletionDesc">أكمل بياناتك لتحسين توصيات الوظائف والمنح.</p>
+
+            <div class="complete-checklist-group" id="profileChecklistGroup">
+              <div class="complete-task-row done" id="taskRowAcademic" onclick="toggleTaskRowItem(this)">
+                <span class="task-icon-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>المعلومات الأكاديمية</span>
+              </div>
+              <div class="complete-task-row done" id="taskRowSkills" onclick="toggleTaskRowItem(this)">
+                <span class="task-icon-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>المهارات</span>
+              </div>
+              <div class="complete-task-row done" id="taskRowLanguages" onclick="toggleTaskRowItem(this)">
+                <span class="task-icon-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>اللغات</span>
+              </div>
+              <div class="complete-task-row pending" id="taskRowExperience" onclick="handleTaskItemClick('experience', this)" style="cursor: pointer;" title="انقر لتحديدها كمكتملة أو استكمال الخبرات">
+                <span class="task-icon-pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="12" cy="12" r="9"/></svg></span>
+                <span>استكمال كافة تفاصيل الخبرات السابقة</span>
+              </div>
+              <div class="complete-task-row pending" id="taskRowScholarships" onclick="handleTaskItemClick('scholarships', this)" style="cursor: pointer;" title="انقر لتحديدها كمكتملة أو تعديل تفضيلات المنح">
+                <span class="task-icon-pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="12" cy="12" r="9"/></svg></span>
+                <span>تحديد تفاصيل تفضيلات المنح الإقليمية</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-complete-profile-action" id="btnCompleteProfile" onclick="completeProfileNow()">
+              <span>إكمال الملف</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </section>
+
+        </div>
+
+      </div>
+
+      <!-- ----------------------------------------------------
+           أقسام العرض الكامل (الاهتمامات والأهداف وتفضيلات المنح)
+           ---------------------------------------------------- -->
+      <div class="prof-full-sections">
+        <!-- بطاقة الاهتمامات والأهداف (إضافة جديدة) -->
+        <section class="prof-section-card">
+          <div class="prof-section-header">
+            <div class="prof-section-title-wrap">
+              <span class="prof-section-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <h2 class="prof-section-title">الاهتمامات والأهداف</h2>
+            </div>
+            <button type="button" class="prof-action-link" id="btnAddInterest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>إضافة</span>
+            </button>
+          </div>
+
+          <div class="interests-group-block">
+            <h3 class="interests-group-title">الاهتمامات الأكاديمية والمهنية (Interests)</h3>
+            <div class="interests-pills-row" id="interestsPillsContainer">
+              <span class="interest-tag-pill">Artificial Intelligence <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, 'Artificial Intelligence', 'interest')">&times;</button></span>
+              <span class="interest-tag-pill">Data Science <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, 'Data Science', 'interest')">&times;</button></span>
+              <span class="interest-tag-pill">Machine Learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, 'Machine Learning', 'interest')">&times;</button></span>
+              <span class="interest-tag-pill">Computer Vision <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, 'Computer Vision', 'interest')">&times;</button></span>
+              <span class="interest-tag-pill">Research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, 'Research', 'interest')">&times;</button></span>
+            </div>
+          </div>
+
+          <div class="interests-group-block">
+            <h3 class="interests-group-title">الأهداف المهنية المستهدفة (Target Roles)</h3>
+            <div class="interests-pills-row" id="targetRolesContainer">
+              <span class="target-role-pill">AI Engineer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, 'AI Engineer', 'target_role')">&times;</button></span>
+              <span class="target-role-pill">Machine Learning Engineer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, 'Machine Learning Engineer', 'target_role')">&times;</button></span>
+              <span class="target-role-pill">Data Scientist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, 'Data Scientist', 'target_role')">&times;</button></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- بطاقة تفضيلات المنح (إضافة جديدة) -->
+        <section class="prof-section-card">
+          <div class="prof-section-header has-subtitle">
+            <div class="prof-section-title-wrap vertical">
+              <div class="title-row">
+                <span class="prof-section-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </span>
+                <h2 class="prof-section-title">تفضيلات المنح</h2>
+              </div>
+              <p class="prof-section-subtitle">معايير ملفك لمطابقة محرك المنح الدراسية دون عرض النتائج هنا</p>
+            </div>
+            <button type="button" class="prof-action-link" id="btnEditScholarship" onclick="openScholarshipModal();">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <span>تعديل التفضيلات</span>
+            </button>
+          </div>
+
+          <div class="scholarship-pref-group">
+            <div class="pref-group-label">مستوى الدراسة المستهدف</div>
+            <div class="pref-pills-wrap" id="degreeLevelsWrap">
+              <button type="button" class="pref-pill-btn" onclick="toggleDegreeLevel(this)">بكالوريوس - Bachelor</button>
+              <button type="button" class="pref-pill-btn active-blue" onclick="toggleDegreeLevel(this)">ماجستير - Master (محدد) ✓</button>
+              <button type="button" class="pref-pill-btn" onclick="toggleDegreeLevel(this)">دكتوراه - PhD</button>
+              <button type="button" class="pref-pill-btn" onclick="toggleDegreeLevel(this)">أبحاث وزمالات</button>
+            </div>
+          </div>
+
+          <div class="scholarship-pref-group">
+            <div class="pref-group-label">المجالات المفضلة للمنح</div>
+            <div class="pref-pills-wrap" id="scholarshipFieldsWrap">
+              <span class="pref-pill-cyan">● الذكاء الاصطناعي <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipField(this, 'الذكاء الاصطناعي')">&times;</button></span>
+              <span class="pref-pill-cyan">● علم البيانات <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipField(this, 'علم البيانات')">&times;</button></span>
+              <span class="pref-pill-cyan">● علوم الحاسوب <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipField(this, 'علوم الحاسوب')">&times;</button></span>
+              <span class="pref-pill-cyan">● هندسة البرمجيات <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipField(this, 'هندسة البرمجيات')">&times;</button></span>
+            </div>
+          </div>
+
+          <div class="scholarship-pref-group">
+            <div class="pref-group-label">الدول / المناطق المفضلة</div>
+            <div class="pref-pills-wrap" id="scholarshipLocationsWrap">
+              <span class="pref-pill-location">فلسطين 🌐 <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipLocation(this, 'فلسطين')">&times;</button></span>
+              <span class="pref-pill-location">تركيا 🌐 <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipLocation(this, 'تركيا')">&times;</button></span>
+              <span class="pref-pill-location">أوروبا / بريطانيا 🌐 <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipLocation(this, 'أوروبا / بريطانيا')">&times;</button></span>
+              <span class="pref-pill-location">عن بُعد / برامج دولية 📶 <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipLocation(this, 'عن بُعد / برامج دولية')">&times;</button></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ----------------------------------------------------
+           د. شريط اعتماد وتكامل البيانات الرسمي (Verification Bar)
+           ---------------------------------------------------- -->
+      <section class="prof-verify-bar">
+        <div class="verify-bar-right">
+          <div class="verify-badge-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div class="verify-text-group">
+            <h4 class="verify-title">اعتماد وتكامل البيانات الرسمية</h4>
+            <p class="verify-desc">تمت مراجعة معدلات التوجيهي العامة ومعايير القبول ومطابقتها مع بوابات الجامعات الفلسطينية الشريكة وهيئة الاعتماد والجودة.</p>
+          </div>
+        </div>
+
+        <div class="verify-bar-left">
+          <div class="student-id-badge">
+            <span>رقم هوية الطالب: <strong>402818239</strong></span>
+          </div>
+          <button class="prof-btn-sm-navy" onclick="showToast('سجل التدقيق محدث ومقفل رقمياً بتوقيع 256-bit')">
+            <span>سجل التحديثات الأكاديمية</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------
+           الفوتر النظامي المعتمد لصفحات الطالب (Student Legal Footer)
+           ---------------------------------------------------- -->
+      <footer class="prof-legal-footer">
+        <div class="legal-content">
+          <div class="legal-right">
+            <svg class="legal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <span>منصة استشارات جامعية معتمدة من هيئة تقييم التعليم والتدريب © 2026 NextStep AI • جميع الحقوق محفوظة</span>
+          </div>
+          <div class="legal-links">
+            <a href="../help.html">مركز المساعدة</a>
+            <span class="sep">•</span>
+            <a href="../privacy-policy.html">سياسة الخصوصية</a>
+            <span class="sep">•</span>
+            <a href="../Terms and Conditions.html">شروط الاستخدام</a>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+
+  </div> <!-- /.layout -->
+
+  <!-- درج القائمة الجانبية للشاشات الصغيرة (Mobile Drawer) -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+    <div class="mobile-drawer-container">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">القائمة والخدمات</span>
+        <button type="button" class="btn-close-drawer" id="btnCloseMobileDrawer" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="mobile-drawer-body sidebar" id="mobileDrawerBody"></div>
+    </div>
   </div>
-<div class="floating-widgets">
-  <!-- أيقونة المرشد الذكي -->
-  <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
-    <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
-    <span class="tooltip">المرشد الذكي</span>
-</a>
 
-  <!-- أيقونة واتساب -->
-  <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-    </svg>
-    <span class="tooltip">تواصل عبر واتساب</span>
-  </a>
-</div>
+  <!-- ================= 4. الأزرار العائمة (FLOATING WIDGETS) ================= -->
+  <!-- متطابقة تماماً 100% مع صفحات الطالب student-settings و student-dashboard -->
+  <div class="floating-widgets">
+    <!-- أيقونة المرشد الذكي -->
+    <a href="../chatbot.html" class="float-btn ai-guide-btn" aria-label="المرشد الذكي">
+      <img src="../../assets/chatbot.jpeg" alt="المرشد الذكي" class="ai-guide-avatar">
+      <span class="tooltip">المرشد الذكي</span>
+    </a>
 
+    <!-- أيقونة واتساب -->
+    <a href="https://wa.me/970597967157" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" aria-label="تواصل عبر واتساب">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+      </svg>
+      <span class="tooltip">تواصل عبر واتساب</span>
+    </a>
+  </div>
 
-  <!-- سكربت تفعيل القائمة المنسدلة (Dropdown) الخاصة بالحساب -->
+    <!-- ================= النوافذ المنبثقة التفاعلية للأقسام الجديدة ================= -->
+
+  <!-- نافذة تعديل المعلومات الشخصية -->
+  <div class="prof-modal-backdrop" id="modalPersonalInfo">
+    <div class="prof-modal">
+      <div class="prof-modal-head">
+        <h3 class="prof-modal-title">تعديل المعلومات الشخصية</h3>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalPersonalInfo')">&times;</button>
+      </div>
+      <form id="formPersonalInfo" onsubmit="savePersonalInfo(event)">
+        <div class="prof-modal-body prof-modal-grid">
+          <div class="prof-field-group prof-field-full">
+            <label class="prof-field-label">الاسم الكامل</label>
+            <input type="text" class="prof-field-input" id="inpModalName" value="عيد أحمد" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">البريد الإلكتروني</label>
+            <input type="email" class="prof-field-input" id="inpModalEmail" value="ahmad.eid@example.com" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">رقم الهاتف</label>
+            <input type="tel" class="prof-field-input" id="inpModalPhone" value="+970 59 123 4567" required dir="ltr">
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">تاريخ الميلاد</label>
+            <input type="text" class="prof-field-input" id="inpModalDob" value="14 مارس 2003" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">المدينة</label>
+            <input type="text" class="prof-field-input" id="inpModalCity" value="غزة، فلسطين" required>
+          </div>
+        </div>
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalPersonalInfo')">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary">حفظ التغييرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل المعلومات الأكاديمية -->
+  <div class="prof-modal-backdrop" id="modalAcademicInfo">
+    <div class="prof-modal">
+      <div class="prof-modal-head">
+        <h3 class="prof-modal-title">تعديل المعلومات الأكاديمية</h3>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalAcademicInfo')">&times;</button>
+      </div>
+      <form id="formAcademicInfo" onsubmit="saveAcademicInfo(event)">
+        <div class="prof-modal-body prof-modal-grid">
+          <div class="prof-field-group prof-field-full">
+            <label class="prof-field-label">الجامعة</label>
+            <input type="text" class="prof-field-input" id="inpModalUniv" value="الكلية الجامعية للعلوم التطبيقية (UCAS)" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">الكلية</label>
+            <input type="text" class="prof-field-input" id="inpModalFaculty" value="تكنولوجيا المعلومات" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">التخصص</label>
+            <input type="text" class="prof-field-input" id="inpModalMajor" value="علوم البيانات والذكاء الاصطناعي" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">المستوى الأكاديمي</label>
+            <input type="text" class="prof-field-input" id="inpModalAcademicLevel" value="سنة رابعة - منتظم" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">المعدل التراكمي (%)</label>
+            <input type="text" class="prof-field-input" id="inpModalGpa" value="89.4%" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">سنة التخرج المتوقعة</label>
+            <input type="number" class="prof-field-input" id="inpModalGradYear" value="2026" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">فرع الثانوية العامة</label>
+            <input type="text" class="prof-field-input" id="inpModalBranch" value="العلمي" required>
+          </div>
+          <div class="prof-field-group prof-field-full">
+            <label class="prof-field-label">معدل الثانوية العامة (%)</label>
+            <input type="text" class="prof-field-input" id="inpModalHighSchoolScore" value="94.8%" required>
+          </div>
+        </div>
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalAcademicInfo')">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary">حفظ التغييرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة خبرة -->
+  <div class="prof-modal-backdrop" id="modalAddExperience">
+    <div class="prof-modal">
+      <div class="prof-modal-head">
+        <h3 class="prof-modal-title" id="titleModalExperience">إضافة خبرة مهنية جديدة</h3>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalAddExperience')">&times;</button>
+      </div>
+      <form id="formAddExp" onsubmit="saveNewExperience(event)">
+        <input type="hidden" id="inpExpEditId" value="">
+        <div class="prof-modal-body">
+          <div class="prof-field-group">
+            <label class="prof-field-label">المسمى الوظيفي / التدريبي</label>
+            <input type="text" class="prof-field-input" id="inpExpTitle" placeholder="مثال: Machine Learning Intern" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">نوع الخبرة / البرنامج</label>
+            <input type="text" class="prof-field-input" id="inpExpType" placeholder="مثال: تدريب عملي، برنامج مسرّع">
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">اسم الشركة أو المؤسسة</label>
+            <input type="text" class="prof-field-input" id="inpExpCompany" placeholder="مثال: شركة البرمجيات الحديثة" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">فترة العمل</label>
+            <input type="text" class="prof-field-input" id="inpExpPeriod" placeholder="مثال: 2026 — حتى الآن" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">الوصف والمهام المنجزة</label>
+            <textarea class="prof-field-input" id="inpExpDesc" rows="3" placeholder="اكتب نبذة موجزة عن المسؤوليات والتقنيات المستخدمة..." required></textarea>
+          </div>
+        </div>
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalAddExperience')">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary" id="btnSubmitExp">إضافة الخبرة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة مشروع -->
+  <div class="prof-modal-backdrop" id="modalAddProject">
+    <div class="prof-modal">
+      <div class="prof-modal-head">
+        <h3 class="prof-modal-title">إضافة مشروع جديد</h3>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalAddProject')">&times;</button>
+      </div>
+      <form id="formAddProj" onsubmit="saveNewProject(event)">
+        <div class="prof-modal-body">
+          <div class="prof-field-group">
+            <label class="prof-field-label">عنوان المشروع</label>
+            <input type="text" class="prof-field-input" id="inpProjTitle" placeholder="مثال: AI Resume Parser" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">تصنيف المشروع</label>
+            <input type="text" class="prof-field-input" id="inpProjCategory" placeholder="مثال: معالجة اللغات الطبيعية">
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">نبذة عن المشروع</label>
+            <textarea class="prof-field-input" id="inpProjDesc" rows="3" placeholder="وصف مبسط للمشروع والحلول التي يقدمها..." required></textarea>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">التقنيات المستخدمة (مفصولة بفواصل)</label>
+            <input type="text" class="prof-field-input" id="inpProjTech" placeholder="Python, FastAPI, Docker">
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">رابط المستودع أو المعاينة</label>
+            <input type="url" class="prof-field-input" id="inpProjLink" placeholder="https://github.com/..." dir="ltr">
+          </div>
+        </div>
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalAddProject')">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary">إضافة المشروع</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة مهارة -->
+  <div class="prof-modal-backdrop" id="modalAddSkill">
+    <div class="prof-modal">
+      <div class="prof-modal-head">
+        <h3 class="prof-modal-title">إضافة مهارة جديدة</h3>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalAddSkill')">&times;</button>
+      </div>
+      <form id="formAddSkill" onsubmit="saveNewSkill(event)">
+        <div class="prof-modal-body">
+          <div class="prof-field-group">
+            <label class="prof-field-label">اسم المهارة</label>
+            <input type="text" class="prof-field-input" id="inpSkillName" placeholder="مثال: TensorFlow أو Docker" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">مستوى الإتقان</label>
+            <select class="prof-field-input" id="inpSkillLevel" required>
+              <option value="level-blue">متقدم</option>
+              <option value="level-cyan" selected>متوسط</option>
+              <option value="level-gray">مبتدئ</option>
+            </select>
+          </div>
+        </div>
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalAddSkill')">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary">إضافة المهارة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة لغة -->
+  <div class="prof-modal-backdrop" id="modalAddLanguage">
+    <div class="prof-modal">
+      <div class="prof-modal-head">
+        <h3 class="prof-modal-title">إضافة لغة جديدة</h3>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalAddLanguage')">&times;</button>
+      </div>
+      <form id="formAddLang" onsubmit="saveNewLanguage(event)">
+        <div class="prof-modal-body">
+          <div class="prof-field-group">
+            <label class="prof-field-label">اسم اللغة</label>
+            <input type="text" class="prof-field-input" id="inpLangName" placeholder="مثال: الألمانية" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">مستوى الإتقان والتصنيف</label>
+            <input type="text" class="prof-field-input" id="inpLangLevelText" placeholder="مثال: متوسط (60%) B1" required>
+          </div>
+          <div class="prof-field-group">
+            <label class="prof-field-label">النسبة المئوية التقريبية (1 - 100)</label>
+            <input type="number" class="prof-field-input" id="inpLangPct" min="10" max="100" value="60" required>
+          </div>
+        </div>
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalAddLanguage')">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary">إضافة اللغة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة موقع -->
+  <div class="prof-modal-backdrop" id="modalAddLocation">
+    <div class="prof-modal">
+      <div class="prof-modal-head">
+        <h3 class="prof-modal-title">إضافة موقع جغرافي مفضل</h3>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalAddLocation')">&times;</button>
+      </div>
+      <form id="formAddLoc" onsubmit="saveNewLocation(event)">
+        <div class="prof-modal-body">
+          <div class="prof-field-group">
+            <label class="prof-field-label">اسم المدينة أو المنطقة</label>
+            <input type="text" class="prof-field-input" id="inpLocName" placeholder="مثال: القدس أو دبي" required>
+          </div>
+        </div>
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalAddLocation')">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary">إضافة الموقع</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة اهتمام أو هدف أكاديمي/مهني -->
+  <div class="prof-modal-backdrop" id="modalAddInterest">
+    <div class="prof-modal">
+      <div class="prof-modal-head">
+        <div class="modal-title-with-icon">
+          <span class="modal-title-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <h3 class="prof-modal-title">إضافة اهتمام أو مسمى مهني مستهدف</h3>
+        </div>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalAddInterest')" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="formAddInterest" onsubmit="saveNewInterest(event)">
+        <div class="prof-modal-body">
+          <div class="prof-field-group">
+            <label class="prof-field-label">نوع الإضافة في ملفك الأكاديمي والمهني</label>
+            <div class="interest-type-selector" id="interestTypeSelector">
+              <button type="button" class="type-selector-btn active" id="btnTypeInterest" onclick="switchInterestType('interest')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/></svg>
+                <span>اهتمام أكاديمي وتقني (Interest)</span>
+              </button>
+              <button type="button" class="type-selector-btn" id="btnTypeTargetRole" onclick="switchInterestType('target_role')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>هدف ومسمى مهني مستهدف (Target Role)</span>
+              </button>
+            </div>
+            <input type="hidden" id="inpInterestType" value="interest">
+          </div>
+
+          <div class="prof-field-group">
+            <label class="prof-field-label" id="lblInterestName">اسم الاهتمام الأكاديمي أو التقني</label>
+            <input type="text" class="prof-field-input" id="inpInterestName" placeholder="مثال: الأمن السيبراني، الحوسبة السحابية، إنترنت الأشياء..." required autocomplete="off">
+          </div>
+
+          <!-- اقتراحات شائعة بنقرة واحدة -->
+          <div class="prof-field-group" style="margin-bottom: 0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+              <label class="prof-field-label" id="lblSuggestionsHeader" style="margin-bottom:0; font-size:12.5px; color:#64748B;">
+                ⚡ اقتراحات مقترحة لسوق العمل (انقر للاختيار المباشر):
+              </label>
+              <span style="font-size:11.5px; color:#94A3B8;">تعبئة سريعة</span>
+            </div>
+            <div class="pref-pills-wrap" id="interestSuggestionsWrap" style="gap: 8px;">
+              <!-- يتم تعبئة الاقتراحات برمجياً عبر جافاسكريبت حسب النوع المختار -->
+            </div>
+          </div>
+        </div>
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalAddInterest')">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary">
+            <span>إضافة إلى الملف</span>
+            <span class="btn-arrow">←</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= نافذة تأكيد الحذف المخصصة (Custom Confirm Delete Modal) ================= -->
+  <div class="prof-modal-backdrop" id="modalConfirmDelete">
+    <div class="prof-modal" style="max-width: 440px;">
+      <div class="prof-modal-head" style="border-bottom: 1px solid #FEE2E2;">
+        <div class="modal-title-with-icon">
+          <span class="modal-title-icon-box" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <h3 class="prof-modal-title" id="confirmDeleteTitle" style="color: #1F2937; margin: 0;">تأكيد حذف الملف</h3>
+        </div>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalConfirmDelete')" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="prof-modal-body" style="padding: 22px 24px;">
+        <p id="confirmDeleteMessage" style="font-size: 14.5px; color: #475569; line-height: 1.6; margin: 0;">
+          هل أنت متأكد من رغبتك في حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء بعد تنفيذه.
+        </p>
+      </div>
+      <div class="prof-modal-foot" style="background: #F8FAFC; border-top: 1px solid #E2E8F0;">
+        <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalConfirmDelete')">إلغاء</button>
+        <button type="button" class="prof-btn" id="btnConfirmDeleteAction" style="background: #EF4444; color: #FFFFFF; border: none; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <span>تأكيد الحذف</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= نافذة معاينة السيرة الذاتية والملفات (CV Preview Modal) ================= -->
+  <div class="prof-modal-backdrop" id="modalPreviewCv">
+    <div class="prof-modal prof-modal-preview" style="max-width: 820px; width: 92%;">
+      <div class="prof-modal-head" style="justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding: 14px 22px;">
+        <div class="modal-title-with-icon">
+          <span class="modal-title-icon-box" style="background: rgba(47, 107, 255, 0.1); color: #2F6BFF;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </span>
+          <div>
+            <h3 class="prof-modal-title" style="margin: 0; font-size: 16px;">معاينة ملف السيرة الذاتية</h3>
+            <span id="previewCvSubtext" style="font-size: 12px; color: #64748B; font-family: 'Poppins', sans-serif;">Eid_Ahmed_CV.pdf (1.8 MB)</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="cv-header-download-btn" onclick="downloadCvDoc()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>تحميل PDF</span>
+          </button>
+          <button type="button" class="prof-modal-close" onclick="closeModal('modalPreviewCv')" aria-label="إغلاق">&times;</button>
+        </div>
+      </div>
+      <div class="prof-modal-body" style="padding: 24px; max-height: 70vh; overflow-y: auto; background: #F1F5F9;">
+        <div id="cvPreviewPaper" class="cv-document-paper">
+          <!-- محتوى السيرة الذاتية يولد برمجياً -->
+        </div>
+      </div>
+      <div class="prof-modal-foot" style="background: #FFFFFF; border-top: 1px solid #E2E8F0;">
+        <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalPreviewCv')">إغلاق المعاينة</button>
+        <button type="button" class="prof-btn prof-btn-primary" onclick="printCvPreview()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>طباعة السيرة الذاتية</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= نافذة تعديل تفضيلات المنح الدراسية (Scholarship Preferences Modal) ================= -->
+  <div class="prof-modal-backdrop" id="modalEditScholarships">
+    <div class="prof-modal" style="max-width: 640px; width: 92%;">
+      <div class="prof-modal-head">
+        <div class="modal-title-with-icon">
+          <span class="modal-title-icon-box" style="background: rgba(47, 107, 255, 0.1); color: #2F6BFF;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </span>
+          <div>
+            <h3 class="prof-modal-title" style="margin: 0;">تعديل تفضيلات المنح الدراسية</h3>
+            <span style="font-size: 12px; color: #64748B;">تخصيص معايير المطابقة الذكية للمنح الأكاديمية</span>
+          </div>
+        </div>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalEditScholarships')" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="formEditScholarships" onsubmit="saveScholarshipPreferences(event)">
+        <div class="prof-modal-body" style="display: flex; flex-direction: column; gap: 20px;">
+          <!-- 1. مستوى الدراسة -->
+          <div class="prof-field-group">
+            <label class="prof-field-label">مستوى الدراسة المستهدف للمنح</label>
+            <div class="pref-pills-wrap" id="modalDegreeWrap" style="gap: 8px; margin-top: 4px;">
+              <button type="button" class="pref-pill-btn" onclick="selectModalDegree(this, 'بكالوريوس - Bachelor')">بكالوريوس - Bachelor</button>
+              <button type="button" class="pref-pill-btn active-blue" onclick="selectModalDegree(this, 'ماجستير - Master (محدد) ✓')">ماجستير - Master (محدد) ✓</button>
+              <button type="button" class="pref-pill-btn" onclick="selectModalDegree(this, 'دكتوراه - PhD')">دكتوراه - PhD</button>
+              <button type="button" class="pref-pill-btn" onclick="selectModalDegree(this, 'أبحاث وزمالات')">أبحاث وزمالات</button>
+            </div>
+            <input type="hidden" id="inpModalDegreeLevel" value="ماجستير - Master (محدد) ✓">
+          </div>
+
+          <!-- 2. المجالات المفضلة -->
+          <div class="prof-field-group">
+            <label class="prof-field-label">المجالات المفضلة للمنح (المحددة حالياً)</label>
+            <div class="pref-pills-wrap" id="modalScholarshipFieldsWrap" style="gap: 8px; margin-bottom: 8px;">
+              <!-- كبسولات المجالات المحددة -->
+            </div>
+            <div class="pref-add-inline-row">
+              <input type="text" class="prof-field-input" id="inpNewScholarshipField" placeholder="أدخل مجالاً جديداً (مثال: أمن المعلومات، الروبوتات...)" style="flex: 1;" autocomplete="off">
+              <button type="button" class="prof-btn prof-btn-primary" style="padding: 9px 18px; font-size: 13px;" onclick="addScholarshipFieldFromInput()">+ إضافة مجال</button>
+            </div>
+            <div style="margin-top: 8px;">
+              <span style="font-size: 11.5px; color: #64748B;">اقتراحات سريعة للمجالات (انقر للإضافة المباشرة):</span>
+              <div class="pref-pills-wrap" style="gap: 6px; margin-top: 4px;">
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipField('الذكاء الاصطناعي')">+ الذكاء الاصطناعي</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipField('علم البيانات')">+ علم البيانات</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipField('علوم الحاسوب')">+ علوم الحاسوب</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipField('هندسة البرمجيات')">+ هندسة البرمجيات</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipField('الأمن السيبراني')">+ الأمن السيبراني</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipField('الأنظمة المدمجة')">+ الأنظمة المدمجة</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. الدول والمناطق المفضلة -->
+          <div class="prof-field-group" style="margin-bottom: 0;">
+            <label class="prof-field-label">الدول والمناطق الجغرافية المفضلة (المحددة حالياً)</label>
+            <div class="pref-pills-wrap" id="modalScholarshipLocationsWrap" style="gap: 8px; margin-bottom: 8px;">
+              <!-- كبسولات الدول والمناطق المحددة -->
+            </div>
+            <div class="pref-add-inline-row">
+              <input type="text" class="prof-field-input" id="inpNewScholarshipLoc" placeholder="أدخل دولة أو منطقة (مثال: ألمانيا، كندا...)" style="flex: 1;" autocomplete="off">
+              <button type="button" class="prof-btn prof-btn-primary" style="padding: 9px 18px; font-size: 13px;" onclick="addScholarshipLocFromInput()">+ إضافة منطقة</button>
+            </div>
+            <div style="margin-top: 8px;">
+              <span style="font-size: 11.5px; color: #64748B;">اقتراحات شائعة للوجهات (انقر للإضافة المباشرة):</span>
+              <div class="pref-pills-wrap" style="gap: 6px; margin-top: 4px;">
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipLocation('فلسطين 🌐')">+ فلسطين</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipLocation('تركيا 🌐')">+ تركيا</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipLocation('أوروبا / بريطانيا 🌐')">+ أوروبا / بريطانيا</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipLocation('ألمانيا 🌐')">+ ألمانيا</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipLocation('كندا / أمريكا 🌐')">+ كندا / أمريكا</button>
+                <button type="button" class="suggestion-pill-btn" onclick="addScholarshipLocation('عن بُعد / برامج دولية 📶')">+ عن بُعد / برامج دولية</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalEditScholarships')">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary">
+            <span>حفظ تفضيلات المنح</span>
+            <span class="btn-arrow">←</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= نافذة معاينة تفاصيل المشروع (Project Preview Modal) ================= -->
+  <div class="prof-modal-backdrop" id="modalPreviewProject">
+    <div class="prof-modal" style="max-width: 680px; width: 92%;">
+      <div class="prof-modal-head">
+        <div class="modal-title-with-icon">
+          <span class="modal-title-icon-box" style="background: rgba(47, 107, 255, 0.1); color: #2F6BFF;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <div>
+            <h3 class="prof-modal-title" id="previewProjModalTitle" style="margin: 0;">معاينة تفاصيل المشروع</h3>
+            <span id="previewProjModalSubtitle" style="font-size: 12px; color: #64748B;">المواصفات والتقنيات والمخرجات التنفيذية</span>
+          </div>
+        </div>
+        <button type="button" class="prof-modal-close" onclick="closeModal('modalPreviewProject')" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="prof-modal-body" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; max-height: 75vh; overflow-y: auto;">
+        
+        <!-- شريط تصنيف وحالة المشروع -->
+        <div class="proj-preview-status-strip">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="project-category-badge cat-mint" id="previewProjModalCategory">توجيه أكاديمي</span>
+            <span class="proj-status-pill-active" id="previewProjModalStatus">
+              <span class="status-live-dot"></span>
+              <span id="previewProjModalStatusText">مشروع نشط</span>
+            </span>
+          </div>
+          <span class="proj-year-pill" id="previewProjModalYear">2026</span>
+        </div>
+
+        <!-- نظرة عامة والوصف -->
+        <div class="proj-preview-block">
+          <div class="proj-preview-block-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>نظرة عامة على المشروع</span>
+          </div>
+          <p class="proj-preview-text" id="previewProjModalDesc">
+            محرك توجيه ومطابقة لمسارات التخصص الجامعي بناءً على ميول الطلاب ومهاراتهم وربطها بالطلب في سوق العمل.
+          </p>
+        </div>
+
+        <!-- المزايا والحلول الذكية -->
+        <div class="proj-preview-block">
+          <div class="proj-preview-block-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>أبرز المزايا والحلول التقنية</span>
+          </div>
+          <div class="proj-preview-features-list" id="previewProjModalFeatures">
+            <!-- ميزات المشروع برمجياً -->
+          </div>
+        </div>
+
+        <!-- الحزمة البرمجية والتقنيات -->
+        <div class="proj-preview-block">
+          <div class="proj-preview-block-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>التقنيات والأدوات المستخدمة (Tech Stack)</span>
+          </div>
+          <div class="project-tech-tags-wrap" id="previewProjModalTechs" style="margin-top: 6px;">
+            <!-- وسوم التقنيات برمجياً -->
+          </div>
+        </div>
+
+      </div>
+      <div class="prof-modal-foot" style="background: #F8FAFC; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="#" class="prof-btn prof-btn-primary" id="previewProjBtnLive" target="_blank" onclick="showToast('جاري فتح الرابط المباشر للتجربة...'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>المشروع الحي / التجربة</span>
+          </a>
+          <a href="#" class="prof-btn prof-btn-outline" id="previewProjBtnRepo" target="_blank" onclick="showToast('جاري فتح مستودع المشروع على GitHub...'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>مستودع الكود (GitHub)</span>
+          </a>
+        </div>
+        <button type="button" class="prof-btn prof-btn-outline" onclick="closeModal('modalPreviewProject')">إغلاق المعاينة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 5. نافذة تعديل السيرة الذاتية (Edit Profile Modal) ================= -->
+  <div class="prof-modal-backdrop" id="editProfileModal">
+    <div class="prof-modal">
+      <div class="prof-modal-head">
+        <h3 class="prof-modal-title">تعديل بيانات الملف الشخصي</h3>
+        <button class="prof-modal-close" id="btnCloseEditModal">&times;</button>
+      </div>
+      <form id="editProfileForm">
+        <div class="prof-modal-body prof-modal-grid">
+          <div class="prof-field-group prof-field-full">
+            <label class="prof-field-label">اسم الطالب الكامل</label>
+            <input type="text" class="prof-field-input" id="inputStudentName" value="أحمد محمد" required>
+          </div>
+
+          <div class="prof-field-group">
+            <label class="prof-field-label">الفرع الدراسي</label>
+            <input type="text" class="prof-field-input" id="inputStudentTrack" value="طالب توجيهي — الفرع العلمي" required>
+          </div>
+
+          <div class="prof-field-group">
+            <label class="prof-field-label">المسار والهدف الأكاديمي</label>
+            <input type="text" class="prof-field-input" id="inputStudentTargetMajor" value="هندسة البرمجيات والذكاء الاصطناعي" required>
+          </div>
+
+          <div class="prof-field-group">
+            <label class="prof-field-label">المعدل التراكمي المتوقع (%)</label>
+            <input type="number" class="prof-field-input" id="inputStudentGpa" value="91" min="50" max="100" required>
+          </div>
+
+          <div class="prof-field-group">
+            <label class="prof-field-label">المدرسة الثانوية الحالية</label>
+            <input type="text" class="prof-field-input" id="inputStudentSchool" value="مدرسة ابن رشد الثانوية" required>
+          </div>
+
+          <div class="prof-field-group">
+            <label class="prof-field-label">البريد الإلكتروني الأكاديمي</label>
+            <input type="email" class="prof-field-input" id="inputStudentEmail" value="ahmed.m@example.com" required>
+          </div>
+
+          <div class="prof-field-group">
+            <label class="prof-field-label">رقم الهاتف للتواصل</label>
+            <input type="tel" class="prof-field-input" id="inputStudentPhone" value="+970 59-912-3456" required>
+          </div>
+
+          <div class="prof-field-group prof-field-full">
+            <label class="prof-field-label">المحافظة / مكان الإقامة</label>
+            <input type="text" class="prof-field-input" id="inputStudentLocation" value="غزة، فلسطين" required>
+          </div>
+        </div>
+
+        <div class="prof-modal-foot">
+          <button type="button" class="prof-btn prof-btn-outline" id="btnCancelEdit">إلغاء</button>
+          <button type="submit" class="prof-btn prof-btn-primary">
+            <span>حفظ التغييرات</span>
+            <span class="btn-arrow">←</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= 6. تنبيه الإشعار العائم (Toast Notification) ================= -->
+  <div class="prof-toast" id="profToast">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMessage">تم تنفيذ الإجراء بنجاح!</span>
+  </div>
+
+  <!-- ================= 7. جافاسكريبت التفاعلية (Interactions & Storage) ================= -->
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const trigger = document.getElementById('accountDropdownBtn');
-      const dropdown = document.getElementById('accountDropdown');
+    // نظام إظهار التنبيهات المنبثقة السلسة (Toast)
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('profToast');
+      const text = document.getElementById('toastMessage');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
 
-      if(trigger && dropdown) {
-        trigger.addEventListener('click', function(e) {
-          e.stopPropagation();
-          const expanded = trigger.getAttribute('aria-expanded') === 'true';
-          trigger.setAttribute('aria-expanded', !expanded);
-          dropdown.classList.toggle('open');
+    // زر مشاركة الملف الشخصي: نسخ الرابط وإشعار المستخدم
+    const btnShareProfile = document.getElementById('btnShareProfile');
+    if (btnShareProfile) {
+      btnShareProfile.addEventListener('click', () => {
+        const shareUrl = window.location.href;
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast('تم نسخ رابط ملفك الأكاديمي الموثق إلى الحافظة بنجاح!');
+        }).catch(() => {
+          showToast('تم إعداد رابط الملف الشخصي للمشاركة.');
         });
+      });
+    }
 
-        document.addEventListener('click', function() {
-          trigger.setAttribute('aria-expanded', 'false');
-          dropdown.classList.remove('open');
-        });
+    // زر تحميل التقرير التفصيلي
+    const btnDownloadReport = document.getElementById('btnDownloadReport');
+    if (btnDownloadReport) {
+      btnDownloadReport.addEventListener('click', () => {
+        showToast('جاري توليد تقرير RIASEC والمصفوفة التحليلية بصيغة PDF...');
+      });
+    }
+
+    // تغيير الصورة الشخصية فورياً
+    const btnChangeAvatar = document.getElementById('btnChangeAvatar');
+    const avatarFileInput = document.getElementById('avatarFileInput');
+    const studentAvatarImg = document.getElementById('studentAvatarImg');
+    const profAvatarInitials = document.getElementById('profAvatarInitials');
+
+    if (btnChangeAvatar && avatarFileInput) {
+      btnChangeAvatar.addEventListener('click', () => avatarFileInput.click());
+      avatarFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            if (studentAvatarImg) {
+              studentAvatarImg.src = event.target.result;
+              studentAvatarImg.style.display = 'block';
+            }
+            if (profAvatarInitials) profAvatarInitials.style.display = 'none';
+            try {
+              localStorage.setItem('nextstep_student_avatar', event.target.result);
+            } catch(err){}
+            showToast('تم تحديث صورتك الشخصية بنجاح!');
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    // استرجاع الصورة المخزنة إن وجدت
+    try {
+      const savedAvatar = localStorage.getItem('nextstep_student_avatar');
+      if (savedAvatar && studentAvatarImg) {
+        studentAvatarImg.src = savedAvatar;
+        studentAvatarImg.style.display = 'block';
+        if (profAvatarInitials) profAvatarInitials.style.display = 'none';
       }
-    });
-    document.getElementById('avatarInput').addEventListener('change', function(event) {
-  const file = event.target.files[0];
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      // استبدلي '.avatar-wrap img' بالـ selector الخاص بصورة الملف الشخصي لديكِ
-      const profileImg = document.querySelector('.avatar-wrap img');
-      if (profileImg) {
-        profileImg.src = e.target.result;
+    } catch(e){}
+
+    // نافذة تعديل السيرة الذاتية (Modal Controls)
+    const editModal = document.getElementById('editProfileModal');
+    const btnEditProfile = document.getElementById('btnEditProfile');
+    const btnCloseEditModal = document.getElementById('btnCloseEditModal');
+    const btnCancelEdit = document.getElementById('btnCancelEdit');
+    const editProfileForm = document.getElementById('editProfileForm');
+
+    function openEditModal() {
+      if (editModal) {
+        editModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
       }
     }
-    reader.readAsDataURL(file);
-  }
-});
-  </script>
+
+    function closeEditModal() {
+      if (editModal) {
+        editModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (btnEditProfile) btnEditProfile.addEventListener('click', openEditModal);
+    if (btnCloseEditModal) btnCloseEditModal.addEventListener('click', closeEditModal);
+    if (btnCancelEdit) btnCancelEdit.addEventListener('click', closeEditModal);
+
+    if (editModal) {
+      editModal.addEventListener('click', (e) => {
+        if (e.target === editModal) closeEditModal();
+      });
+    }
+
+    // حفظ التعديلات وتحديث الصفحة فورياً
+    if (editProfileForm) {
+      editProfileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('inputStudentName').value;
+        const trackVal = document.getElementById('inputStudentTrack').value;
+        const targetMajorVal = document.getElementById('inputStudentTargetMajor').value;
+        const gpaVal = document.getElementById('inputStudentGpa').value;
+        const emailVal = document.getElementById('inputStudentEmail').value;
+        const phoneVal = document.getElementById('inputStudentPhone').value;
+        const schoolVal = document.getElementById('inputStudentSchool').value;
+        const locVal = document.getElementById('inputStudentLocation').value;
+
+        // تحديث العناصر في الواجهة
+        const elName = document.getElementById('studentName');
+        const elTrack = document.getElementById('studentTrack');
+        const elBio = document.getElementById('studentBio');
+        const elGpa = document.getElementById('studentGpaVal');
+        const elEmail = document.getElementById('studentEmailVal');
+        const elPhone = document.getElementById('studentPhoneVal');
+        const elSchool = document.getElementById('studentSchoolVal');
+        const elLoc = document.getElementById('studentLocationVal');
+
+        if (elName) elName.textContent = nameVal;
+        if (elTrack) elTrack.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> ${trackVal}`;
+        if (elBio) elBio.innerHTML = `المسار الأكاديمي نحو <strong>${targetMajorVal}</strong> • سنة القبول المقترحة <strong>2026/2027</strong>`;
+        if (elGpa) elGpa.textContent = `${gpaVal}%`;
+        if (elEmail) elEmail.textContent = emailVal;
+        if (elPhone) elPhone.textContent = phoneVal;
+        if (elSchool) elSchool.textContent = schoolVal;
+        if (elLoc) elLoc.textContent = locVal;
+
+        // حفظ في التخزين المحلي
+        const studentData = {
+          name: nameVal,
+          track: trackVal,
+          targetMajor: targetMajorVal,
+          gpa: gpaVal,
+          email: emailVal,
+          phone: phoneVal,
+          school: schoolVal,
+          location: locVal
+        };
+        try {
+          localStorage.setItem('nextstep_student_profile', JSON.stringify(studentData));
+        } catch(err){}
+
+        closeEditModal();
+        showToast('تم حفظ وتحديث بيانات السيرة الذاتية بنجاح!');
+      });
+    }
+
+    // استعادة البيانات المخزنة مسبقاً
+    try {
+      const savedDataStr = localStorage.getItem('nextstep_student_profile');
+      if (savedDataStr) {
+        const d = JSON.parse(savedDataStr);
+        if (d.name && document.getElementById('studentName')) document.getElementById('studentName').textContent = d.name;
+        if (d.track && document.getElementById('studentTrack')) document.getElementById('studentTrack').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> ${d.track}`;
+        if (d.targetMajor && document.getElementById('studentBio')) document.getElementById('studentBio').innerHTML = `المسار الأكاديمي نحو <strong>${d.targetMajor}</strong> • سنة القبول المقترحة <strong>2026/2027</strong>`;
+        if (d.gpa && document.getElementById('studentGpaVal')) document.getElementById('studentGpaVal').textContent = `${d.gpa}%`;
+        if (d.email && document.getElementById('studentEmailVal')) document.getElementById('studentEmailVal').textContent = d.email;
+        if (d.phone && document.getElementById('studentPhoneVal')) document.getElementById('studentPhoneVal').textContent = d.phone;
+        if (d.school && document.getElementById('studentSchoolVal')) document.getElementById('studentSchoolVal').textContent = d.school;
+        if (d.location && document.getElementById('studentLocationVal')) document.getElementById('studentLocationVal').textContent = d.location;
+
+        // وملء حقول النموذج
+        if (d.name && document.getElementById('inputStudentName')) document.getElementById('inputStudentName').value = d.name;
+        if (d.track && document.getElementById('inputStudentTrack')) document.getElementById('inputStudentTrack').value = d.track;
+        if (d.targetMajor && document.getElementById('inputStudentTargetMajor')) document.getElementById('inputStudentTargetMajor').value = d.targetMajor;
+        if (d.gpa && document.getElementById('inputStudentGpa')) document.getElementById('inputStudentGpa').value = d.gpa;
+        if (d.email && document.getElementById('inputStudentEmail')) document.getElementById('inputStudentEmail').value = d.email;
+        if (d.phone && document.getElementById('inputStudentPhone')) document.getElementById('inputStudentPhone').value = d.phone;
+        if (d.school && document.getElementById('inputStudentSchool')) document.getElementById('inputStudentSchool').value = d.school;
+        if (d.location && document.getElementById('inputStudentLocation')) document.getElementById('inputStudentLocation').value = d.location;
+      }
+    } catch(err){}
+
+    // إدارة مهارات واهتمامات الطالب (إضافة وحذف)
+    const skillsContainer = document.getElementById('skillsContainer');
+    const btnAddSkill = document.getElementById('btnAddSkill');
+
+    // حذف مهارة عند الضغط على ×
+    if (skillsContainer) {
+      skillsContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('skill-remove-btn')) {
+          const pill = e.target.closest('.skill-pill');
+          if (pill) {
+            const skillName = pill.querySelector('span').textContent;
+            pill.remove();
+            showToast(`تمت إزالة "${skillName}" من اهتماماتك`);
+          }
+        }
+      });
+    }
+
+    // إضافة مهارة جديدة
+    if (btnAddSkill && skillsContainer) {
+      btnAddSkill.addEventListener('click', () => {
+        const newSkill = prompt('أدخل اسم المهارة أو الاهتمام الجديد:');
+        if (newSkill && newSkill.trim()) {
+          const pill = document.createElement('div');
+          pill.className = 'skill-pill';
+          pill.innerHTML = `<span>${newSkill.trim()}</span><button class="skill-remove-btn" title="حذف">&times;</button>`;
+          skillsContainer.appendChild(pill);
+          showToast(`تمت إضافة "${newSkill.trim()}" بنجاح!`);
+        }
+      });
+    }
+
+    // إدارة القائمة الجانبية للشاشات الصغيرة (Mobile Drawer)
+    const btnOpenMobileDrawer = document.getElementById('btnOpenMobileDrawer');
+    const btnCloseMobileDrawer = document.getElementById('btnCloseMobileDrawer');
+    const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+    const mobileDrawerBody = document.getElementById('mobileDrawerBody');
+    const desktopSidebar = document.querySelector('aside.sidebar');
+
+    if (desktopSidebar && mobileDrawerBody) {
+      mobileDrawerBody.innerHTML = desktopSidebar.innerHTML;
+    }
+
+    function openDrawer() {
+      if (mobileDrawerOverlay) mobileDrawerOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      if (mobileDrawerOverlay) mobileDrawerOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    if (btnOpenMobileDrawer) btnOpenMobileDrawer.addEventListener('click', openDrawer);
+    if (btnCloseMobileDrawer) btnCloseMobileDrawer.addEventListener('click', closeDrawer);
+    if (mobileDrawerOverlay) {
+      mobileDrawerOverlay.addEventListener('click', (e) => {
+        if (e.target === mobileDrawerOverlay) closeDrawer();
+      });
+    }
+  
+    // دالات التحكم بالنوافذ المنبثقة للأقسام الجديدة
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.querySelectorAll('.prof-modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    const btnEditPersonalInfo = document.getElementById('btnEditPersonalInfo');
+    if (btnEditPersonalInfo) btnEditPersonalInfo.addEventListener('click', () => openModal('modalPersonalInfo'));
+
+    const btnEditAcademicInfo = document.getElementById('btnEditAcademicInfo');
+    if (btnEditAcademicInfo) btnEditAcademicInfo.addEventListener('click', () => openModal('modalAcademicInfo'));
+
+    const btnAddExperience = document.getElementById('btnAddExperience');
+    if (btnAddExperience) {
+      btnAddExperience.addEventListener('click', () => {
+        const form = document.getElementById('formAddExp');
+        if (form) form.reset();
+        const editId = document.getElementById('inpExpEditId');
+        if (editId) editId.value = '';
+        const title = document.getElementById('titleModalExperience');
+        if (title) title.textContent = 'إضافة خبرة مهنية جديدة';
+        const submitBtn = document.getElementById('btnSubmitExp');
+        if (submitBtn) submitBtn.textContent = 'إضافة الخبرة';
+        openModal('modalAddExperience');
+      });
+    }
+
+    const btnAddProject = document.getElementById('btnAddProject');
+    if (btnAddProject) btnAddProject.addEventListener('click', () => openModal('modalAddProject'));
+
+    const btnAddSkillBtn = document.getElementById('btnAddSkillBtn');
+    if (btnAddSkillBtn) btnAddSkillBtn.addEventListener('click', () => openModal('modalAddSkill'));
+
+    const btnAddLanguage = document.getElementById('btnAddLanguage');
+    if (btnAddLanguage) btnAddLanguage.addEventListener('click', () => openModal('modalAddLanguage'));
+
+    const btnAddLocation = document.getElementById('btnAddLocation');
+    if (btnAddLocation) btnAddLocation.addEventListener('click', () => openModal('modalAddLocation'));
+
+    const btnAddInterest = document.getElementById('btnAddInterest');
+    if (btnAddInterest) {
+      btnAddInterest.addEventListener('click', () => {
+        openModal('modalAddInterest');
+        switchInterestType('interest');
+        const inp = document.getElementById('inpInterestName');
+        if (inp) {
+          inp.value = '';
+          setTimeout(() => inp.focus(), 150);
+        }
+      });
+    }
+
+    const btnEditScholarship = document.getElementById('btnEditScholarship');
+    if (btnEditScholarship) {
+      btnEditScholarship.addEventListener('click', () => {
+        openScholarshipModal();
+      });
+    }
+
+    const btnEditWorkPref = document.getElementById('btnEditWorkPref');
+    if (btnEditWorkPref) {
+      btnEditWorkPref.addEventListener('click', () => {
+        showToast('يمكنك النقر مباشرة على أي نمط عمل أو توظيف لتفعيله أو إلغائه.');
+      });
+    }
+
+    function savePersonalInfo(e) {
+      e.preventDefault();
+      const name = document.getElementById('inpModalName').value;
+      const email = document.getElementById('inpModalEmail').value;
+      const phone = document.getElementById('inpModalPhone').value;
+      const dob = document.getElementById('inpModalDob').value;
+      const city = document.getElementById('inpModalCity').value;
+
+      document.getElementById('valStudentName').textContent = name;
+      document.getElementById('valStudentEmail').textContent = email;
+      document.getElementById('valStudentPhone').textContent = phone;
+      document.getElementById('valStudentDob').textContent = dob;
+      document.getElementById('valStudentCity').innerHTML = `<span>${city}</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" style="color:#EF4444;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+
+      // مزامنة مع الهيدر
+      const headerName = document.getElementById('studentName');
+      if (headerName) headerName.textContent = name;
+
+      closeModal('modalPersonalInfo');
+      showToast('تم حفظ المعلومات الشخصية بنجاح!');
+    }
+
+    function saveAcademicInfo(e) {
+      e.preventDefault();
+      document.getElementById('valUniversity').textContent = document.getElementById('inpModalUniv').value;
+      document.getElementById('valFaculty').textContent = document.getElementById('inpModalFaculty').value;
+      document.getElementById('valMajor').textContent = document.getElementById('inpModalMajor').value;
+      document.getElementById('valAcademicLevel').textContent = document.getElementById('inpModalAcademicLevel').value;
+      document.getElementById('valGpa').textContent = document.getElementById('inpModalGpa').value;
+      document.getElementById('valGradYear').textContent = document.getElementById('inpModalGradYear').value;
+      document.getElementById('valHighSchoolBranch').textContent = document.getElementById('inpModalBranch').value;
+      document.getElementById('valHighSchoolScore').textContent = document.getElementById('inpModalHighSchoolScore').value;
+
+      closeModal('modalAcademicInfo');
+      showToast('تم حفظ المعلومات الأكاديمية بنجاح!');
+    }
+
+    function editExperience(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+
+      const title = card.querySelector('.exp-job-title')?.textContent?.trim() || '';
+      const type = card.querySelector('.exp-type-tag')?.textContent?.trim() || '';
+      const company = card.querySelector('.exp-company-name')?.textContent?.trim() || '';
+      const period = card.querySelector('.exp-date-pill')?.textContent?.trim() || '';
+      const desc = card.querySelector('.experience-desc-text')?.textContent?.trim() || '';
+
+      const inpEditId = document.getElementById('inpExpEditId');
+      const inpTitle = document.getElementById('inpExpTitle');
+      const inpType = document.getElementById('inpExpType');
+      const inpCompany = document.getElementById('inpExpCompany');
+      const inpPeriod = document.getElementById('inpExpPeriod');
+      const inpDesc = document.getElementById('inpExpDesc');
+      const titleModal = document.getElementById('titleModalExperience');
+      const btnSubmit = document.getElementById('btnSubmitExp');
+
+      if (inpEditId) inpEditId.value = cardId;
+      if (inpTitle) inpTitle.value = title;
+      if (inpType) inpType.value = type;
+      if (inpCompany) inpCompany.value = company;
+      if (inpPeriod) inpPeriod.value = period;
+      if (inpDesc) inpDesc.value = desc;
+
+      if (titleModal) titleModal.textContent = 'تعديل الخبرة المهنية';
+      if (btnSubmit) btnSubmit.textContent = 'حفظ التعديلات';
+
+      openModal('modalAddExperience');
+    }
+
+    function confirmDeleteExp(cardId) {
+      const card = document.getElementById(cardId);
+      const title = card ? (card.querySelector('.exp-job-title')?.textContent?.trim() || 'الخبرة') : 'الخبرة';
+      showConfirmDelete(
+        'تأكيد حذف الخبرة المهنية',
+        `هل أنت متأكد من رغبتك في حذف خبرة "${title}" من ملفك الشخصي؟ لا يمكن التراجع عن هذا الإجراء بعد تنفيذه.`,
+        function() {
+          deleteExp(cardId);
+        }
+      );
+    }
+
+    function deleteExp(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.remove();
+        saveExperiencesToStorage();
+        showToast('تم حذف الخبرة المهنية بنجاح.');
+      }
+    }
+
+    function saveNewExperience(e) {
+      e.preventDefault();
+      const editId = document.getElementById('inpExpEditId')?.value?.trim();
+      const title = document.getElementById('inpExpTitle').value.trim();
+      const type = document.getElementById('inpExpType').value.trim() || 'تدريب عملي';
+      const company = document.getElementById('inpExpCompany').value.trim();
+      const period = document.getElementById('inpExpPeriod').value.trim();
+      const desc = document.getElementById('inpExpDesc').value.trim();
+
+      const container = document.getElementById('experiencesListContainer');
+      if (!container) return;
+
+      if (editId) {
+        // تحديث الخبرة الحالية
+        const card = document.getElementById(editId);
+        if (card) {
+          const titleEl = card.querySelector('.exp-job-title');
+          const typeEl = card.querySelector('.exp-type-tag');
+          const companyEl = card.querySelector('.exp-company-name');
+          const periodEl = card.querySelector('.exp-date-pill');
+          const descEl = card.querySelector('.experience-desc-text');
+
+          if (titleEl) titleEl.textContent = title;
+          if (typeEl) typeEl.textContent = type;
+          if (companyEl) companyEl.textContent = company;
+          if (periodEl) periodEl.textContent = period;
+          if (descEl) descEl.textContent = desc;
+
+          showToast(`تم تحديث خبرة (${title}) بنجاح!`);
+        }
+      } else {
+        // إضافة خبرة جديدة
+        const newId = 'expItem_' + Date.now();
+        const newCard = document.createElement('div');
+        newCard.className = 'experience-card-item';
+        newCard.id = newId;
+        newCard.innerHTML = `
+          <div class="experience-header-row">
+            <div class="experience-title-area">
+              <div class="exp-title-row">
+                <span class="exp-job-title">${title}</span>
+                <span class="exp-type-tag tag-cyan-exp">${type}</span>
+              </div>
+              <span class="exp-company-name">${company}</span>
+            </div>
+            <div class="experience-actions-side">
+              <span class="exp-date-pill">${period}</span>
+              <button type="button" class="btn-icon-action" title="تعديل" onclick="editExperience('${newId}');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button type="button" class="btn-icon-action delete" title="حذف" onclick="confirmDeleteExp('${newId}');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
+            </div>
+          </div>
+          <p class="experience-desc-text">${desc}</p>
+        `;
+        container.prepend(newCard);
+        showToast(`تمت إضافة خبرة (${title}) بنجاح!`);
+      }
+
+      saveExperiencesToStorage();
+      closeModal('modalAddExperience');
+      e.target.reset();
+      const editIdEl = document.getElementById('inpExpEditId');
+      if (editIdEl) editIdEl.value = '';
+    }
+
+    function saveExperiencesToStorage() {
+      try {
+        const list = [];
+        document.querySelectorAll('#experiencesListContainer .experience-card-item').forEach(card => {
+          list.push({
+            id: card.id,
+            title: card.querySelector('.exp-job-title')?.textContent?.trim() || '',
+            type: card.querySelector('.exp-type-tag')?.textContent?.trim() || '',
+            company: card.querySelector('.exp-company-name')?.textContent?.trim() || '',
+            period: card.querySelector('.exp-date-pill')?.textContent?.trim() || '',
+            desc: card.querySelector('.experience-desc-text')?.textContent?.trim() || ''
+          });
+        });
+        localStorage.setItem('nextstep_student_experiences_list', JSON.stringify(list));
+      } catch(e) {}
+    }
+
+    function restoreExperiencesFromStorage() {
+      try {
+        const saved = localStorage.getItem('nextstep_student_experiences_list');
+        if (!saved) return;
+        const list = JSON.parse(saved);
+        if (!Array.isArray(list) || list.length === 0) return;
+
+        const container = document.getElementById('experiencesListContainer');
+        if (!container) return;
+
+        container.innerHTML = list.map(item => `
+          <div class="experience-card-item" id="${item.id}">
+            <div class="experience-header-row">
+              <div class="experience-title-area">
+                <div class="exp-title-row">
+                  <span class="exp-job-title">${item.title}</span>
+                  <span class="exp-type-tag tag-cyan-exp">${item.type}</span>
+                </div>
+                <span class="exp-company-name">${item.company}</span>
+              </div>
+              <div class="experience-actions-side">
+                <span class="exp-date-pill">${item.period}</span>
+                <button type="button" class="btn-icon-action" title="تعديل" onclick="editExperience('${item.id}');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                <button type="button" class="btn-icon-action delete" title="حذف" onclick="confirmDeleteExp('${item.id}');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
+              </div>
+            </div>
+            <p class="experience-desc-text">${item.desc}</p>
+          </div>
+        `).join('');
+      } catch(e) {}
+    }
+
+    function saveNewProject(e) {
+      e.preventDefault();
+      const title = document.getElementById('inpProjTitle').value;
+      const cat = document.getElementById('inpProjCategory').value || 'مشروع تخصصي';
+      const desc = document.getElementById('inpProjDesc').value;
+      const techStr = document.getElementById('inpProjTech').value || 'Python';
+      const link = document.getElementById('inpProjLink').value || '#';
+
+      const techTags = techStr.split(',').map(t => `<span class="tech-tag-pill">${t.trim()}</span>`).join(' ');
+
+      const container = document.getElementById('projectsGridContainer');
+      const newBox = document.createElement('div');
+      newBox.className = 'project-box-card';
+      newBox.innerHTML = `
+        <div class="project-card-top">
+          <span class="project-category-badge cat-mint">${cat}</span>
+          <a href="#" class="project-external-btn" title="معاينة" onclick="previewCustomProject('${title.replace(/'/g, "\\'")}', '${cat.replace(/'/g, "\\'")}', '${desc.replace(/'/g, "\\'")}', '${techStr.replace(/'/g, "\\'")}', '${link.replace(/'/g, "\\'")}'); return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+        </div>
+        <h3 class="project-card-title">${title}</h3>
+        <p class="project-card-desc">${desc}</p>
+        <div class="project-tech-tags-wrap">${techTags}</div>
+        <div class="project-card-footer">
+          <span class="project-status-text">مشروع نشط</span>
+          <a href="#" class="project-footer-link" onclick="previewCustomProject('${title.replace(/'/g, "\\'")}', '${cat.replace(/'/g, "\\'")}', '${desc.replace(/'/g, "\\'")}', '${techStr.replace(/'/g, "\\'")}', '${link.replace(/'/g, "\\'")}'); return false;">
+            <span>&lt;&gt; عرض المستودع والمعاينة</span>
+          </a>
+        </div>
+      `;
+      container.prepend(newBox);
+      closeModal('modalAddProject');
+      showToast('تمت إضافة المشروع الجديد بنجاح!');
+      e.target.reset();
+    }
+
+    function saveNewSkill(e) {
+      e.preventDefault();
+      const name = document.getElementById('inpSkillName').value;
+      const levelClass = document.getElementById('inpSkillLevel').value;
+      const levelText = document.getElementById('inpSkillLevel').options[document.getElementById('inpSkillLevel').selectedIndex].text;
+
+      const container = document.getElementById('skillsPillsCloud');
+      const tag = document.createElement('div');
+      tag.className = 'skill-cloud-tag';
+      tag.innerHTML = `<span>${name}</span> <span class="skill-level-tag ${levelClass}">${levelText}</span>`;
+      container.appendChild(tag);
+
+      closeModal('modalAddSkill');
+      showToast(`تمت إضافة مهارة (${name}) بنجاح!`);
+      e.target.reset();
+    }
+
+    function saveNewLanguage(e) {
+      e.preventDefault();
+      const name = document.getElementById('inpLangName').value;
+      const text = document.getElementById('inpLangLevelText').value;
+      const pct = document.getElementById('inpLangPct').value;
+
+      const container = document.getElementById('languagesListContainer');
+      const box = document.createElement('div');
+      box.className = 'language-stat-box';
+      box.innerHTML = `
+        <div class="lang-stat-header">
+          <span class="lang-stat-name">${name}</span>
+          <span class="lang-stat-badge cyan">${text}</span>
+        </div>
+        <div class="lang-progress-track">
+          <div class="lang-progress-fill cyan" style="width: ${pct}%;"></div>
+        </div>
+      `;
+      container.appendChild(box);
+
+      closeModal('modalAddLanguage');
+      showToast(`تمت إضافة لغة (${name}) بنجاح!`);
+      e.target.reset();
+    }
+
+    function saveNewLocation(e) {
+      e.preventDefault();
+      const name = document.getElementById('inpLocName').value;
+      const container = document.getElementById('locationsPillsCloud');
+      const pill = document.createElement('span');
+      pill.className = 'location-cloud-pill active-blue';
+      pill.textContent = `• ${name} (نشط)`;
+      pill.onclick = function() { toggleLocationPill(this); };
+      container.prepend(pill);
+
+      closeModal('modalAddLocation');
+      showToast(`تمت إضافة موقع (${name}) بنجاح!`);
+      e.target.reset();
+    }
+
+    // =========================================================================
+    // إدارة نافذة وإضافة الاهتمامات والأهداف المهنية (Interests & Target Roles)
+    // =========================================================================
+    const interestSuggestions = [
+      'الأمن السيبراني (Cybersecurity)',
+      'الحوسبة السحابية (Cloud Computing)',
+      'معالجة اللغات الطبيعية (NLP)',
+      'تطوير الويب المتكامل (Full-Stack)',
+      'الروبوتات والأنظمة المدمجة',
+      'إنترنت الأشياء (IoT)',
+      'تحليل البيانات الضخمة (Big Data)',
+      'أمن الشبكات والتشفير'
+    ];
+
+    const targetRoleSuggestions = [
+      'AI Solutions Architect',
+      'Cloud Solutions Engineer',
+      'Full Stack Developer',
+      'Cyber Security Analyst',
+      'Data Engineer',
+      'NLP Research Scientist',
+      'DevOps Engineer',
+      'Product Manager (Tech)'
+    ];
+
+    function switchInterestType(type) {
+      const inpType = document.getElementById('inpInterestType');
+      const btnInt = document.getElementById('btnTypeInterest');
+      const btnRole = document.getElementById('btnTypeTargetRole');
+      const lblName = document.getElementById('lblInterestName');
+      const inpName = document.getElementById('inpInterestName');
+
+      if (!inpType || !btnInt || !btnRole || !lblName || !inpName) return;
+
+      inpType.value = type;
+
+      if (type === 'interest') {
+        btnInt.classList.add('active');
+        btnRole.classList.remove('active');
+        lblName.textContent = 'اسم الاهتمام الأكاديمي أو التقني';
+        inpName.placeholder = 'مثال: الأمن السيبراني، الحوسبة السحابية، معالجة اللغات الطبيعية...';
+        renderSuggestions(interestSuggestions);
+      } else {
+        btnRole.classList.add('active');
+        btnInt.classList.remove('active');
+        lblName.textContent = 'المسمى الوظيفي والهدف المهني المستهدف';
+        inpName.placeholder = 'مثال: AI Solutions Architect, Data Engineer, Cloud Specialist...';
+        renderSuggestions(targetRoleSuggestions);
+      }
+    }
+
+    function renderSuggestions(list) {
+      const sugWrap = document.getElementById('interestSuggestionsWrap');
+      if (!sugWrap) return;
+      sugWrap.innerHTML = list.map(item => `
+        <button type="button" class="suggestion-pill-btn" onclick="pickSuggestion('${item.replace(/'/g, "\\'")}')">
+          <span>+ ${item}</span>
+        </button>
+      `).join('');
+    }
+
+    function pickSuggestion(text) {
+      const inp = document.getElementById('inpInterestName');
+      if (inp) {
+        inp.value = text;
+        inp.focus();
+      }
+    }
+
+    function saveNewInterest(e) {
+      e.preventDefault();
+      const type = document.getElementById('inpInterestType').value;
+      const inpName = document.getElementById('inpInterestName');
+      const name = inpName ? inpName.value.trim() : '';
+
+      if (!name) return;
+
+      if (type === 'interest') {
+        const container = document.getElementById('interestsPillsContainer');
+        if (container) {
+          const pill = document.createElement('span');
+          pill.className = 'interest-tag-pill';
+          pill.innerHTML = `${name} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, '${name.replace(/'/g, "\\'")}', 'interest')">&times;</button>`;
+          container.appendChild(pill);
+          showToast(`تمت إضافة اهتمام جديد: "${name}"`);
+        }
+      } else {
+        const container = document.getElementById('targetRolesContainer');
+        if (container) {
+          const pill = document.createElement('span');
+          pill.className = 'target-role-pill';
+          pill.innerHTML = `${name} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, '${name.replace(/'/g, "\\'")}', 'target_role')">&times;</button>`;
+          container.appendChild(pill);
+          showToast(`تمت إضافة مسمى مهني مستهدف: "${name}"`);
+        }
+      }
+
+      saveInterestsToStorage();
+      closeModal('modalAddInterest');
+      if (inpName) inpName.value = '';
+    }
+
+    function removeInterestPill(btn, name, type) {
+      const pill = btn.closest('.interest-tag-pill, .target-role-pill');
+      if (pill) {
+        pill.remove();
+        saveInterestsToStorage();
+        showToast(`تمت إزالة: "${name}"`);
+      }
+    }
+
+    function saveInterestsToStorage() {
+      try {
+        const interests = [];
+        document.querySelectorAll('#interestsPillsContainer .interest-tag-pill').forEach(el => {
+          const clone = el.cloneNode(true);
+          const btn = clone.querySelector('.pill-del-btn');
+          if (btn) btn.remove();
+          const svg = clone.querySelector('svg');
+          if (svg) svg.remove();
+          const t = clone.textContent.trim();
+          if (t) interests.push(t);
+        });
+
+        const targetRoles = [];
+        document.querySelectorAll('#targetRolesContainer .target-role-pill').forEach(el => {
+          const clone = el.cloneNode(true);
+          const btn = clone.querySelector('.pill-del-btn');
+          if (btn) btn.remove();
+          const svg = clone.querySelector('svg');
+          if (svg) svg.remove();
+          const t = clone.textContent.trim();
+          if (t) targetRoles.push(t);
+        });
+
+        localStorage.setItem('nextstep_student_interests_data', JSON.stringify({ interests, targetRoles }));
+      } catch(e){}
+    }
+
+    function restoreInterestsFromStorage() {
+      try {
+        const saved = localStorage.getItem('nextstep_student_interests_data');
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        if (data.interests && Array.isArray(data.interests) && data.interests.length > 0) {
+          const container = document.getElementById('interestsPillsContainer');
+          if (container) {
+            container.innerHTML = data.interests.map(name => `
+              <span class="interest-tag-pill">${name} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, '${name.replace(/'/g, "\\'")}', 'interest')">&times;</button></span>
+            `).join('');
+          }
+        }
+        if (data.targetRoles && Array.isArray(data.targetRoles) && data.targetRoles.length > 0) {
+          const container = document.getElementById('targetRolesContainer');
+          if (container) {
+            container.innerHTML = data.targetRoles.map(name => `
+              <span class="target-role-pill">${name} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <button type="button" class="pill-del-btn" title="حذف" onclick="removeInterestPill(this, '${name.replace(/'/g, "\\'")}', 'target_role')">&times;</button></span>
+            `).join('');
+          }
+        }
+      } catch(e){}
+    }
+
+    // =========================================================================
+    // نافذة تأكيد الحذف المخصصة (Custom Confirmation Modal)
+    // =========================================================================
+    let pendingConfirmAction = null;
+
+    function showConfirmDelete(title, message, onConfirm) {
+      const titleEl = document.getElementById('confirmDeleteTitle');
+      const msgEl = document.getElementById('confirmDeleteMessage');
+      if (titleEl) titleEl.textContent = title;
+      if (msgEl) msgEl.textContent = message;
+      pendingConfirmAction = onConfirm;
+      openModal('modalConfirmDelete');
+    }
+
+    const btnConfirmDeleteAction = document.getElementById('btnConfirmDeleteAction');
+    if (btnConfirmDeleteAction) {
+      btnConfirmDeleteAction.addEventListener('click', () => {
+        if (typeof pendingConfirmAction === 'function') {
+          pendingConfirmAction();
+          pendingConfirmAction = null;
+        }
+        closeModal('modalConfirmDelete');
+      });
+    }
+
+    // =========================================================================
+    // إدارة السيرة الذاتية والملفات والمعاينة والتحميل (CV Operations)
+    // =========================================================================
+    function handleCvReplace(input) {
+      const file = input.files[0];
+      if (file) {
+        const fileNameEl = document.getElementById('cvFileName');
+        const fileMetaEl = document.getElementById('cvFileMeta');
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+        const metaText = `${sizeMb} ميجابايت • آخر تحديث: الآن`;
+        if (fileMetaEl) fileMetaEl.textContent = metaText;
+
+        try {
+          localStorage.setItem('nextstep_student_cv_file', JSON.stringify({
+            name: file.name,
+            size: `${sizeMb} ميجابايت`,
+            updated: 'الآن'
+          }));
+        } catch(e) {}
+        showToast(`تم استبدال السيرة الذاتية بنجاح: ${file.name}`);
+      }
+    }
+
+    function deleteCvFile() {
+      showConfirmDelete(
+        'تأكيد حذف السيرة الذاتية',
+        'هل أنت متأكد من رغبتك في حذف ملف السيرة الذاتية؟ سيتوجب عليك رفع ملف جديد لإعادة تفعيل التقديم السريع للمنح والفرص.',
+        function() {
+          const fileNameEl = document.getElementById('cvFileName');
+          const fileMetaEl = document.getElementById('cvFileMeta');
+          if (fileNameEl) fileNameEl.textContent = 'لا يوجد ملف مرفوع';
+          if (fileMetaEl) fileMetaEl.textContent = 'يرجى رفع ملف سيرة ذاتية بصيغة PDF';
+          try {
+            localStorage.removeItem('nextstep_student_cv_file');
+          } catch(e) {}
+          showToast('تم حذف ملف السيرة الذاتية بنجاح.');
+        }
+      );
+    }
+
+    function previewCvFile() {
+      const fileNameEl = document.getElementById('cvFileName');
+      const cvFileName = fileNameEl ? fileNameEl.textContent.trim() : 'Eid_Ahmed_CV.pdf';
+      if (cvFileName === 'لا يوجد ملف مرفوع') {
+        showToast('يرجى رفع ملف سيرة ذاتية أولاً لتتمكن من معاينته.');
+        return;
+      }
+
+      // قراءة البيانات من الملف الشخصي لعرض ورقة السيرة الذاتية المنسقة
+      const studentName = document.getElementById('studentName')?.textContent?.trim() || 'أحمد محمد';
+      const studentTrack = document.getElementById('studentTrack')?.textContent?.replace(/\s+/g, ' ')?.trim() || 'الفرع العلمي — هندسة البرمجيات والذكاء الاصطناعي';
+      const studentEmail = document.getElementById('valStudentEmail')?.textContent?.trim() || 'ahmed.m@example.com';
+      const studentPhone = document.getElementById('valStudentPhone')?.textContent?.trim() || '+970 59-912-3456';
+      const studentCity = document.getElementById('valStudentCity')?.textContent?.trim() || 'غزة، فلسطين';
+      const univName = document.getElementById('valUniversity')?.textContent?.trim() || 'الجامعة الإسلامية في غزة';
+      const facultyName = document.getElementById('valFaculty')?.textContent?.trim() || 'كلية تكنولوجيا المعلومات';
+      const majorName = document.getElementById('valMajor')?.textContent?.trim() || 'هندسة البرمجيات والذكاء الاصطناعي';
+      const gpaVal = document.getElementById('valGpa')?.textContent?.trim() || '91.4% (امتياز)';
+      const hsScore = document.getElementById('valHighSchoolScore')?.textContent?.trim() || '94.8%';
+
+      // تجميع الخبرات من البطاقات النشطة
+      let experiencesHtml = '';
+      const expCards = document.querySelectorAll('#experiencesListContainer .experience-card-item');
+      if (expCards.length > 0) {
+        expCards.forEach(card => {
+          const title = card.querySelector('.exp-job-title')?.textContent?.trim() || '';
+          const type = card.querySelector('.exp-type-tag')?.textContent?.trim() || '';
+          const company = card.querySelector('.exp-company-name')?.textContent?.trim() || '';
+          const period = card.querySelector('.exp-date-pill')?.textContent?.trim() || '';
+          const desc = card.querySelector('.experience-desc-text')?.textContent?.trim() || '';
+          experiencesHtml += `
+            <div class="cv-paper-item">
+              <div class="cv-paper-item-head">
+                <span class="cv-paper-item-title">${title} <span class="cv-paper-badge">${type}</span></span>
+                <span class="cv-paper-date">${period}</span>
+              </div>
+              <div class="cv-paper-item-sub">${company}</div>
+              <p class="cv-paper-desc">${desc}</p>
+            </div>
+          `;
+        });
+      } else {
+        experiencesHtml = '<p class="cv-paper-empty">لا توجد خبرات مسجلة حالياً.</p>';
+      }
+
+      // تجميع المشاريع
+      let projectsHtml = '';
+      const projCards = document.querySelectorAll('#projectsGridContainer .project-box-card');
+      if (projCards.length > 0) {
+        projCards.forEach(card => {
+          const title = card.querySelector('.project-card-title')?.textContent?.trim() || '';
+          const cat = card.querySelector('.project-category-badge')?.textContent?.trim() || '';
+          const desc = card.querySelector('.project-card-desc')?.textContent?.trim() || '';
+          const techTags = Array.from(card.querySelectorAll('.tech-tag-pill')).map(p => p.textContent.trim()).join(' • ');
+          projectsHtml += `
+            <div class="cv-paper-item">
+              <div class="cv-paper-item-head">
+                <span class="cv-paper-item-title">${title} <span class="cv-paper-badge">${cat}</span></span>
+              </div>
+              <p class="cv-paper-desc">${desc}</p>
+              ${techTags ? `<div class="cv-paper-techs">التقنيات المستخدمة: ${techTags}</div>` : ''}
+            </div>
+          `;
+        });
+      }
+
+      // تجميع المهارات
+      const skillPills = Array.from(document.querySelectorAll('#skillsPillsCloud .skill-cloud-tag')).map(t => {
+        const clone = t.cloneNode(true);
+        const lvl = clone.querySelector('.skill-level-tag')?.textContent?.trim() || '';
+        const name = clone.querySelector('span:first-child')?.textContent?.trim() || '';
+        return `<span class="cv-paper-skill-chip">${name} (${lvl})</span>`;
+      }).join(' ');
+
+      // بناء ورقة المعاينة داخل المودال
+      const paper = document.getElementById('cvPreviewPaper');
+      if (paper) {
+        paper.innerHTML = `
+          <div class="cv-paper-header">
+            <div class="cv-paper-info">
+              <h2 class="cv-paper-name">${studentName}</h2>
+              <div class="cv-paper-headline">${studentTrack}</div>
+              <div class="cv-paper-contact">
+                <span>📧 ${studentEmail}</span>
+                <span>📱 ${studentPhone}</span>
+                <span>📍 ${studentCity}</span>
+              </div>
+            </div>
+            <div class="cv-paper-logo">
+              <span class="cv-paper-watermark">NextStep Verified</span>
+            </div>
+          </div>
+
+          <div class="cv-paper-section">
+            <h4 class="cv-paper-sect-title">المؤهل الأكاديمي والتعليم</h4>
+            <div class="cv-paper-item">
+              <div class="cv-paper-item-head">
+                <span class="cv-paper-item-title">${majorName} — ${univName}</span>
+                <span class="cv-paper-date">المعدل: ${gpaVal}</span>
+              </div>
+              <div class="cv-paper-item-sub">${facultyName} | شهادة الثانوية العامة: ${hsScore}</div>
+            </div>
+          </div>
+
+          <div class="cv-paper-section">
+            <h4 class="cv-paper-sect-title">الخبرات والتدريب العملي</h4>
+            ${experiencesHtml}
+          </div>
+
+          ${projectsHtml ? `
+          <div class="cv-paper-section">
+            <h4 class="cv-paper-sect-title">المشاريع الأكاديمية والتقنية</h4>
+            ${projectsHtml}
+          </div>
+          ` : ''}
+
+          ${skillPills ? `
+          <div class="cv-paper-section">
+            <h4 class="cv-paper-sect-title">المهارات التقنية</h4>
+            <div class="cv-paper-skills-wrap">
+              ${skillPills}
+            </div>
+          </div>
+          ` : ''}
+        `;
+      }
+
+      const previewSub = document.getElementById('previewCvSubtext');
+      const cvMeta = document.getElementById('cvFileMeta')?.textContent?.trim() || '1.8 ميجابايت';
+      if (previewSub) {
+        previewSub.textContent = `${cvFileName} (${cvMeta})`;
+      }
+
+      openModal('modalPreviewCv');
+    }
+
+    function downloadCvDoc() {
+      showToast('جاري تحضير وتنزيل ملف السيرة الذاتية (PDF)...');
+      setTimeout(() => {
+        showToast('تم إعداد وثيقة السيرة الذاتية وجاهزة للتحميل!');
+      }, 700);
+    }
+
+    function printCvPreview() {
+      window.print();
+    }
+
+    // =========================================================================
+    // إدارة تفضيلات المنح الدراسية (Scholarship Preferences Operations)
+    // =========================================================================
+    let scholarshipFieldsState = [];
+    let scholarshipLocationsState = [];
+
+    function openScholarshipModal() {
+      // 1. مزامنة مستوى الدراسة المختار
+      const activeDegreeBtn = document.querySelector('#degreeLevelsWrap .pref-pill-btn.active-blue');
+      const activeDegreeText = activeDegreeBtn ? activeDegreeBtn.textContent.trim() : 'ماجستير - Master (محدد) ✓';
+      const inpDegree = document.getElementById('inpModalDegreeLevel');
+      if (inpDegree) inpDegree.value = activeDegreeText;
+
+      document.querySelectorAll('#modalDegreeWrap .pref-pill-btn').forEach(btn => {
+        const baseName = btn.textContent.replace(' (محدد) ✓', '').trim();
+        const activeBase = activeDegreeText.replace(' (محدد) ✓', '').trim();
+        if (baseName === activeBase) {
+          btn.classList.add('active-blue');
+          if (!btn.textContent.includes('✓')) btn.textContent += ' (محدد) ✓';
+        } else {
+          btn.classList.remove('active-blue');
+          btn.textContent = btn.textContent.replace(' (محدد) ✓', '').trim();
+        }
+      });
+
+      // 2. قراءة المجالات الحالية
+      scholarshipFieldsState = [];
+      document.querySelectorAll('#scholarshipFieldsWrap .pref-pill-cyan').forEach(el => {
+        const clone = el.cloneNode(true);
+        const delBtn = clone.querySelector('.chip-del-btn');
+        if (delBtn) delBtn.remove();
+        let txt = clone.textContent.replace(/^●\s*/, '').trim();
+        if (txt && !scholarshipFieldsState.includes(txt)) scholarshipFieldsState.push(txt);
+      });
+      if (scholarshipFieldsState.length === 0) {
+        scholarshipFieldsState = ['الذكاء الاصطناعي', 'علم البيانات', 'علوم الحاسوب', 'هندسة البرمجيات'];
+      }
+      renderModalScholarshipFields();
+
+      // 3. قراءة الدول والمناطق الحالية
+      scholarshipLocationsState = [];
+      document.querySelectorAll('#scholarshipLocationsWrap .pref-pill-location').forEach(el => {
+        const clone = el.cloneNode(true);
+        const delBtn = clone.querySelector('.chip-del-btn');
+        if (delBtn) delBtn.remove();
+        let txt = clone.textContent.trim();
+        if (txt && !scholarshipLocationsState.includes(txt)) scholarshipLocationsState.push(txt);
+      });
+      if (scholarshipLocationsState.length === 0) {
+        scholarshipLocationsState = ['فلسطين 🌐', 'تركيا 🌐', 'أوروبا / بريطانيا 🌐', 'عن بُعد / برامج دولية 📶'];
+      }
+      renderModalScholarshipLocations();
+
+      openModal('modalEditScholarships');
+    }
+
+    function selectModalDegree(btn, val) {
+      document.querySelectorAll('#modalDegreeWrap .pref-pill-btn').forEach(b => {
+        b.classList.remove('active-blue');
+        b.textContent = b.textContent.replace(' (محدد) ✓', '').trim();
+      });
+      btn.classList.add('active-blue');
+      if (!btn.textContent.includes('✓')) btn.textContent += ' (محدد) ✓';
+      const inpDegree = document.getElementById('inpModalDegreeLevel');
+      if (inpDegree) inpDegree.value = btn.textContent;
+    }
+
+    function renderModalScholarshipFields() {
+      const wrap = document.getElementById('modalScholarshipFieldsWrap');
+      if (!wrap) return;
+      wrap.innerHTML = scholarshipFieldsState.map(f => `
+        <span class="pref-pill-cyan">
+          ● ${f}
+          <button type="button" class="chip-del-btn" title="حذف" onclick="removeModalScholarshipField('${f.replace(/'/g, "\\'")}')">&times;</button>
+        </span>
+      `).join('');
+    }
+
+    function addScholarshipField(field) {
+      const cleaned = field.trim();
+      if (!cleaned) return;
+      if (!scholarshipFieldsState.includes(cleaned)) {
+        scholarshipFieldsState.push(cleaned);
+        renderModalScholarshipFields();
+        showToast(`تمت إضافة مجال: "${cleaned}"`);
+      } else {
+        showToast('هذا المجال مضاف مسبقاً.');
+      }
+    }
+
+    function addScholarshipFieldFromInput() {
+      const inp = document.getElementById('inpNewScholarshipField');
+      if (!inp || !inp.value.trim()) return;
+      addScholarshipField(inp.value.trim());
+      inp.value = '';
+      inp.focus();
+    }
+
+    function removeModalScholarshipField(field) {
+      scholarshipFieldsState = scholarshipFieldsState.filter(f => f !== field);
+      renderModalScholarshipFields();
+    }
+
+    function renderModalScholarshipLocations() {
+      const wrap = document.getElementById('modalScholarshipLocationsWrap');
+      if (!wrap) return;
+      wrap.innerHTML = scholarshipLocationsState.map(loc => `
+        <span class="pref-pill-location">
+          ${loc}
+          <button type="button" class="chip-del-btn" title="حذف" onclick="removeModalScholarshipLocation('${loc.replace(/'/g, "\\'")}')">&times;</button>
+        </span>
+      `).join('');
+    }
+
+    function addScholarshipLocation(loc) {
+      const cleaned = loc.trim();
+      if (!cleaned) return;
+      if (!scholarshipLocationsState.includes(cleaned)) {
+        scholarshipLocationsState.push(cleaned);
+        renderModalScholarshipLocations();
+        showToast(`تمت إضافة وجهة: "${cleaned}"`);
+      } else {
+        showToast('هذه الوجهة مضافة مسبقاً.');
+      }
+    }
+
+    function addScholarshipLocFromInput() {
+      const inp = document.getElementById('inpNewScholarshipLoc');
+      if (!inp || !inp.value.trim()) return;
+      addScholarshipLocation(inp.value.trim());
+      inp.value = '';
+      inp.focus();
+    }
+
+    function removeModalScholarshipLocation(loc) {
+      scholarshipLocationsState = scholarshipLocationsState.filter(l => l !== loc);
+      renderModalScholarshipLocations();
+    }
+
+    function saveScholarshipPreferences(e) {
+      e.preventDefault();
+      const chosenDegree = document.getElementById('inpModalDegreeLevel')?.value || 'ماجستير - Master (محدد) ✓';
+
+      // 1. تحديث مستوى الدراسة في الصفحة الرئيسية
+      const mainDegreeWrap = document.getElementById('degreeLevelsWrap');
+      if (mainDegreeWrap) {
+        mainDegreeWrap.querySelectorAll('.pref-pill-btn').forEach(btn => {
+          const baseName = btn.textContent.replace(' (محدد) ✓', '').trim();
+          const activeBase = chosenDegree.replace(' (محدد) ✓', '').trim();
+          if (baseName === activeBase) {
+            btn.classList.add('active-blue');
+            if (!btn.textContent.includes('✓')) btn.textContent += ' (محدد) ✓';
+          } else {
+            btn.classList.remove('active-blue');
+            btn.textContent = btn.textContent.replace(' (محدد) ✓', '').trim();
+          }
+        });
+      }
+
+      // 2. تحديث مجالات المنح في الصفحة الرئيسية
+      const fieldsWrap = document.getElementById('scholarshipFieldsWrap');
+      if (fieldsWrap) {
+        fieldsWrap.innerHTML = scholarshipFieldsState.map(f => `
+          <span class="pref-pill-cyan">● ${f} <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipField(this, '${f.replace(/'/g, "\\'")}')">&times;</button></span>
+        `).join('');
+      }
+
+      // 3. تحديث الدول والمناطق في الصفحة الرئيسية
+      const locsWrap = document.getElementById('scholarshipLocationsWrap');
+      if (locsWrap) {
+        locsWrap.innerHTML = scholarshipLocationsState.map(l => `
+          <span class="pref-pill-location">${l} <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipLocation(this, '${l.replace(/'/g, "\\'")}')">&times;</button></span>
+        `).join('');
+      }
+
+      // 4. الحفظ في localStorage
+      saveScholarshipPrefsToStorage(chosenDegree, scholarshipFieldsState, scholarshipLocationsState);
+
+      closeModal('modalEditScholarships');
+      showToast('تم حفظ وتحديث تفضيلات المنح الدراسية بنجاح!');
+    }
+
+    function removeScholarshipField(btn, field) {
+      const chip = btn.closest('.pref-pill-cyan');
+      if (chip) {
+        chip.remove();
+        syncCurrentScholarshipPrefsToStorage();
+        showToast(`تمت إزالة مجال: "${field}"`);
+      }
+    }
+
+    function removeScholarshipLocation(btn, loc) {
+      const chip = btn.closest('.pref-pill-location');
+      if (chip) {
+        chip.remove();
+        syncCurrentScholarshipPrefsToStorage();
+        showToast(`تمت إزالة وجهة: "${loc}"`);
+      }
+    }
+
+    function syncCurrentScholarshipPrefsToStorage() {
+      const chosenDegree = document.querySelector('#degreeLevelsWrap .pref-pill-btn.active-blue')?.textContent?.trim() || 'ماجستير - Master (محدد) ✓';
+      const fields = [];
+      document.querySelectorAll('#scholarshipFieldsWrap .pref-pill-cyan').forEach(el => {
+        const clone = el.cloneNode(true);
+        const b = clone.querySelector('.chip-del-btn');
+        if (b) b.remove();
+        const t = clone.textContent.replace(/^●\s*/, '').trim();
+        if (t) fields.push(t);
+      });
+      const locations = [];
+      document.querySelectorAll('#scholarshipLocationsWrap .pref-pill-location').forEach(el => {
+        const clone = el.cloneNode(true);
+        const b = clone.querySelector('.chip-del-btn');
+        if (b) b.remove();
+        const t = clone.textContent.trim();
+        if (t) locations.push(t);
+      });
+      saveScholarshipPrefsToStorage(chosenDegree, fields, locations);
+    }
+
+    function saveScholarshipPrefsToStorage(degree, fields, locations) {
+      try {
+        localStorage.setItem('nextstep_student_scholarship_prefs', JSON.stringify({
+          degree,
+          fields,
+          locations
+        }));
+      } catch(e){}
+    }
+
+    function restoreScholarshipPrefsFromStorage() {
+      try {
+        const saved = localStorage.getItem('nextstep_student_scholarship_prefs');
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        if (data.degree) {
+          const mainDegreeWrap = document.getElementById('degreeLevelsWrap');
+          if (mainDegreeWrap) {
+            mainDegreeWrap.querySelectorAll('.pref-pill-btn').forEach(btn => {
+              const baseName = btn.textContent.replace(' (محدد) ✓', '').trim();
+              const activeBase = data.degree.replace(' (محدد) ✓', '').trim();
+              if (baseName === activeBase) {
+                btn.classList.add('active-blue');
+                if (!btn.textContent.includes('✓')) btn.textContent += ' (محدد) ✓';
+              } else {
+                btn.classList.remove('active-blue');
+                btn.textContent = btn.textContent.replace(' (محدد) ✓', '').trim();
+              }
+            });
+          }
+        }
+        if (data.fields && Array.isArray(data.fields) && data.fields.length > 0) {
+          const fieldsWrap = document.getElementById('scholarshipFieldsWrap');
+          if (fieldsWrap) {
+            fieldsWrap.innerHTML = data.fields.map(f => `
+              <span class="pref-pill-cyan">● ${f} <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipField(this, '${f.replace(/'/g, "\\'")}')">&times;</button></span>
+            `).join('');
+          }
+        }
+        if (data.locations && Array.isArray(data.locations) && data.locations.length > 0) {
+          const locsWrap = document.getElementById('scholarshipLocationsWrap');
+          if (locsWrap) {
+            locsWrap.innerHTML = data.locations.map(l => `
+              <span class="pref-pill-location">${l} <button type="button" class="chip-del-btn" title="إزالة" onclick="removeScholarshipLocation(this, '${l.replace(/'/g, "\\'")}')">&times;</button></span>
+            `).join('');
+          }
+        }
+      } catch(e){}
+    }
+
+    // =========================================================================
+    // التفاعلات الثانوية الأخرى
+    // =========================================================================
+    function toggleDegreeLevel(btn) {
+      document.querySelectorAll('#degreeLevelsWrap .pref-pill-btn').forEach(b => {
+        b.classList.remove('active-blue');
+        b.textContent = b.textContent.replace(' (محدد) ✓', '');
+      });
+      btn.classList.add('active-blue');
+      btn.textContent = btn.textContent + ' (محدد) ✓';
+      syncCurrentScholarshipPrefsToStorage();
+      showToast(`تم تحديد مستوى الدراسة: ${btn.textContent}`);
+    }
+
+    function toggleWorkPill(pill, color) {
+      if (pill.classList.contains('inactive')) {
+        pill.classList.remove('inactive');
+        pill.classList.add(`active-${color}`);
+        if (!pill.textContent.includes('✓')) pill.textContent += ' ✓';
+        showToast(`تم تفعيل: ${pill.textContent.replace(' ✓', '')}`);
+      } else {
+        pill.classList.remove(`active-${color}`);
+        pill.classList.add('inactive');
+        pill.textContent = pill.textContent.replace(' ✓', '');
+        showToast(`تم إلغاء: ${pill.textContent}`);
+      }
+    }
+
+    function toggleLocationPill(pill) {
+      if (pill.classList.contains('active-blue')) {
+        pill.classList.remove('active-blue');
+        pill.classList.add('default-pill');
+        showToast(`تم إلغاء تفعيل: ${pill.textContent}`);
+      } else {
+        pill.classList.remove('default-pill');
+        pill.classList.add('active-blue');
+        showToast(`تم تفعيل الموقع: ${pill.textContent}`);
+      }
+    }
+
+    // =========================================================================
+    // إدارة بطاقة إكمال الملف الشخصي التفاعلية (Profile Completion Flow)
+    // =========================================================================
+    function handleTaskItemClick(type, row) {
+      if (row.classList.contains('pending')) {
+        row.classList.remove('pending');
+        row.classList.add('done');
+        const taskName = type === 'experience' ? 'استكمال كافة تفاصيل الخبرات السابقة' : 'تحديد تفاصيل تفضيلات المنح الإقليمية';
+        row.innerHTML = `
+          <span class="task-icon-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span>${taskName}</span>
+        `;
+        recalculateProfileCompletion();
+        showToast(`تم تحديد "${taskName}" كمكتملة بنجاح!`);
+      } else {
+        // إذا كانت مكتملة بالفعل، النقر يفتح النافذة الخاصة بها لإتاحة التعديل
+        if (type === 'experience') {
+          openModal('modalAddExperience');
+        } else if (type === 'scholarships') {
+          openScholarshipModal();
+        }
+      }
+    }
+
+    function toggleTaskRowItem(row) {
+      showToast('هذا البند مكتمل وموثق في ملفك الأكاديمي.');
+    }
+
+    function toggleTaskRow(row) {
+      if (row.classList.contains('pending')) {
+        row.classList.remove('pending');
+        row.classList.add('done');
+        const text = row.querySelector('span:last-child')?.textContent || 'المهمة';
+        row.innerHTML = `<span class="task-icon-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg></span><span>${text}</span>`;
+        recalculateProfileCompletion();
+        showToast('تم تحديث حالة المهمة كـ مكتملة!');
+      }
+    }
+
+    function recalculateProfileCompletion() {
+      const allRows = document.querySelectorAll('#profileChecklistGroup .complete-task-row');
+      const doneRows = document.querySelectorAll('#profileChecklistGroup .complete-task-row.done');
+      const total = allRows.length || 5;
+      const done = doneRows.length;
+      const percent = Math.round((done / total) * 100);
+
+      const title = document.getElementById('profileCompletionTitle');
+      const badge = document.getElementById('profileCompletionBadge');
+      const btn = document.getElementById('btnCompleteProfile');
+      const desc = document.getElementById('profileCompletionDesc');
+
+      if (percent >= 100) {
+        if (title) title.textContent = 'أكمل ملفك (100%)';
+        if (badge) {
+          badge.textContent = 'الملف مكتمل ✓';
+          badge.className = 'complete-header-badge badge-completed-success';
+        }
+        if (desc) desc.textContent = 'تم استكمال كافة البيانات والتفضيلات بنجاح! ملفك الأكاديمي مفعل لتلقي أعلى توصيات للمنح والفرص.';
+        if (btn) {
+          btn.innerHTML = `<span>تم إكمال الملف بنجاح (100%) ✓</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>`;
+          btn.className = 'btn-complete-profile-action btn-completed-green';
+        }
+        try { localStorage.setItem('nextstep_student_profile_completed', 'true'); } catch(e){}
+      } else {
+        const remaining = total - done;
+        if (title) title.textContent = `أكمل ملفك (${percent}%)`;
+        if (badge) {
+          badge.textContent = remaining === 1 ? 'متبقية خطوة واحدة' : `متبقي ${remaining} خطوات`;
+          badge.className = 'complete-header-badge';
+        }
+        if (desc) desc.textContent = 'أكمل بياناتك لتحسين توصيات الوظائف والمنح.';
+        if (btn) {
+          btn.innerHTML = `<span>إكمال الملف</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+          btn.className = 'btn-complete-profile-action';
+        }
+        try { localStorage.removeItem('nextstep_student_profile_completed'); } catch(e){}
+      }
+    }
+
+    function completeProfileNow() {
+      const pendingRows = document.querySelectorAll('#profileChecklistGroup .complete-task-row.pending');
+      if (pendingRows.length === 0) {
+        showToast('ملفك الأكاديمي مكتمل بنسبة 100% بالفعل!');
+        return;
+      }
+
+      pendingRows.forEach(row => {
+        row.classList.remove('pending');
+        row.classList.add('done');
+        const text = row.querySelector('span:last-child')?.textContent || 'المهمة';
+        row.innerHTML = `
+          <span class="task-icon-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span>${text}</span>
+        `;
+      });
+
+      recalculateProfileCompletion();
+      showToast('تهانينا! تم إكمال ملفك بنجاح بنسبة 100%. تم تفعيل كافة توصيات المنح والوظائف.');
+    }
+
+    // =========================================================================
+    // إدارة نافذة معاينة المشاريع (Project Preview Modal Logic)
+    // =========================================================================
+    const projectsDatabase = {
+      smartedu: {
+        title: 'SmartEdu Recommendation',
+        category: 'توجيه أكاديمي',
+        catClass: 'cat-mint',
+        year: '2026',
+        status: 'مشروع نشط',
+        desc: 'محرك ذكي لتوجيه ومطابقة مسارات التخصصات الجامعية بناءً على ميول الطلاب ومهاراتهم وربطها بالطلب في سوق العمل المحلي والدولي، مع تقديم استشارات مخصصة وتوصيات دقيقة مدعومة بنماذج الذكاء الاصطناعي.',
+        features: [
+          'خوارزمية مطابقة ذكية تقارن مهارات الطالب ومتطلبات الكليات بدقة عالية',
+          'تحليل لغوي لنصوص الإجابات والاهتمامات عبر تقنيات معالجة اللغة الطبيعية (NLP)',
+          'واجهة برمجة تطبيقات خفيفة وسريعة مبنية على FastAPI تدعم الاستجابة في أجزاء من الثانية',
+          'لوحة تحكم تفاعلية توضح معايير الملاءمة وأسباب التوصية لكل تخصص مقترح'
+        ],
+        techs: ['Python', 'NLP', 'TF-IDF', 'FastAPI', 'Scikit-Learn'],
+        liveLink: '#',
+        repoLink: '#'
+      },
+      diabpredict: {
+        title: 'DiabPredict',
+        category: 'الذكاء الاصطناعي الطبي',
+        catClass: 'cat-cyan',
+        year: '2026',
+        status: 'مكتمل 2026',
+        desc: 'نظام رعاية صحية تنبؤي يساعد في الكشف المبكر عن احتمالات الإصابة بمرض السكري باستخدام خوارزميات تعلم الآلة المتقدمة، مع تقديم شرح بياني دقيق لكافة العوامل الطبية المؤثرة لتعزيز الوعي الصحي.',
+        features: [
+          'نماذج تعلم آلة مدربة على سجلات طبية موثقة بنسبة دقة وتصنيف تفوق 94%',
+          'استخدام تقنية تفسير القرارات الطبية (Explainable AI) عبر مكتبة SHAP',
+          'ميزة التعرف الضوئي على الحروف (OCR) لاستخراج نتائج الفحوصات المخبرية آلياً',
+          'واجهة ويب سلسة وتفاعلية للأطباء والمرضى مطورة باستخدام مكتبة Streamlit'
+        ],
+        techs: ['Python', 'Machine Learning', 'SHAP', 'OCR', 'Streamlit'],
+        liveLink: '#',
+        repoLink: '#'
+      }
+    };
+
+    function previewProject(key) {
+      const p = projectsDatabase[key] || projectsDatabase['smartedu'];
+      showProjectPreviewData(p);
+    }
+
+    function previewCustomProject(title, cat, desc, techStr, link) {
+      const techs = techStr ? techStr.split(',').map(t => t.trim()).filter(Boolean) : ['Python'];
+      showProjectPreviewData({
+        title: title,
+        category: cat || 'مشروع تخصصي',
+        catClass: 'cat-mint',
+        year: '2026',
+        status: 'مشروع نشط',
+        desc: desc || 'مشروع تطبيقي مخصص ضمن الملف الأكاديمي للطالب.',
+        features: [
+          'مشروع تطبيقي مخصص يبرز المهارات البرمجية والأكاديمية للطالب',
+          'تمت مراجعته وتوثيقه ضمن معرض الأعمال المعتمد في منصة NextStep AI',
+          'بنية برمجية معيارية قابلة للربط والتطوير المستمر'
+        ],
+        techs: techs,
+        liveLink: link || '#',
+        repoLink: '#'
+      });
+    }
+
+    function showProjectPreviewData(p) {
+      const titleEl = document.getElementById('previewProjModalTitle');
+      const catEl = document.getElementById('previewProjModalCategory');
+      const statusTextEl = document.getElementById('previewProjModalStatusText');
+      const yearEl = document.getElementById('previewProjModalYear');
+      const descEl = document.getElementById('previewProjModalDesc');
+      const featWrap = document.getElementById('previewProjModalFeatures');
+      const techWrap = document.getElementById('previewProjModalTechs');
+
+      if (titleEl) titleEl.textContent = p.title;
+      if (catEl) {
+        catEl.textContent = p.category;
+        catEl.className = `project-category-badge ${p.catClass || 'cat-mint'}`;
+      }
+      if (statusTextEl) statusTextEl.textContent = p.status;
+      if (yearEl) yearEl.textContent = p.year || '2026';
+      if (descEl) descEl.textContent = p.desc;
+
+      if (featWrap && p.features) {
+        featWrap.innerHTML = p.features.map(f => `
+          <div class="proj-feature-item">
+            <span class="feat-check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>${f}</span>
+          </div>
+        `).join('');
+      }
+
+      if (techWrap && p.techs) {
+        techWrap.innerHTML = p.techs.map(t => `<span class="tech-tag-pill">${t}</span>`).join(' ');
+      }
+
+      const btnLive = document.getElementById('previewProjBtnLive');
+      if (btnLive) {
+        btnLive.href = p.liveLink || '#';
+        btnLive.onclick = p.liveLink && p.liveLink !== '#' ? null : () => { showToast('جاري فتح الرابط المباشر للتجربة...'); return false; };
+      }
+
+      const btnRepo = document.getElementById('previewProjBtnRepo');
+      if (btnRepo) {
+        btnRepo.href = p.repoLink || '#';
+        btnRepo.onclick = p.repoLink && p.repoLink !== '#' ? null : () => { showToast('جاري فتح مستودع المشروع على GitHub...'); return false; };
+      }
+
+      openModal('modalPreviewProject');
+    }
+
+    // =========================================================================
+    // التهيئة الشاملة عند تحميل الصفحة (Page Initialization & Data Restoration)
+    // =========================================================================
+    try {
+      restoreInterestsFromStorage();
+      restoreScholarshipPrefsFromStorage();
+      restoreExperiencesFromStorage();
+      switchInterestType('interest');
+
+      // استعادة حالة إكمال الملف إن كانت 100% مسبقاً
+      if (localStorage.getItem('nextstep_student_profile_completed') === 'true') {
+        const pendingRows = document.querySelectorAll('#profileChecklistGroup .complete-task-row.pending');
+        pendingRows.forEach(row => {
+          row.classList.remove('pending');
+          row.classList.add('done');
+          const text = row.querySelector('span:last-child')?.textContent || 'المهمة';
+          row.innerHTML = `
+            <span class="task-icon-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>${text}</span>
+          `;
+        });
+        recalculateProfileCompletion();
+      }
+
+      const savedCv = localStorage.getItem('nextstep_student_cv_file');
+      if (savedCv) {
+        const cv = JSON.parse(savedCv);
+        if (cv.name && document.getElementById('cvFileName')) document.getElementById('cvFileName').textContent = cv.name;
+        if (cv.size && document.getElementById('cvFileMeta')) document.getElementById('cvFileMeta').textContent = `${cv.size} • آخر تحديث: ${cv.updated || 'مؤخراً'}`;
+      }
+    } catch(err) {
+      console.warn('Initialization notice:', err);
+    }
+</script>
 
 </body>
 </html>

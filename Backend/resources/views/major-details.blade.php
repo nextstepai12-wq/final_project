@@ -2,7 +2,7 @@
 
 @section('title', $major->title . ' — NextStep AI')
 
-@section('css')
+@push('styles')
 <link href="{{ asset('css/specialization-detail.css') }}" rel="stylesheet">
 <style>
 /* =====================================================================
@@ -13,6 +13,7 @@
 
 /* ---------- الهيرو: 4 مرباعات معلومات + بوصلة التوافق ---------- */
 .spec-hero-stats{ grid-template-columns: repeat(4, 1fr) auto; align-items:center; gap:14px; }
+.spec-hero-stats.no-match{ grid-template-columns: repeat(4, 1fr); }
 @media (max-width:900px){
   .spec-hero-stats{ grid-template-columns: repeat(2, 1fr); }
   .spec-hero-stats .gauge-box{ grid-column: 1 / -1; }
@@ -162,7 +163,7 @@
   position:relative;
 }
 </style>
-@endsection
+@endpush
 
 @section('content')
 
@@ -187,14 +188,25 @@
       <div class="spec-hero-title">
         <h1>{{ $major->title }}</h1>
         <p>بكالوريوس · {{ $major->faculty ? $major->faculty->name : 'الكلية غير محددة' }}</p>
+        @auth
+          @php($majorSaved = auth()->user()->favorites()->where('favorite_type', 'major')->where('favorite_id', $major->id)->exists())
+          <form method="POST" action="{{ route($majorSaved ? 'favorites.destroy' : 'favorites.store', ['type' => 'major', 'id' => $major->id]) }}">
+            @csrf
+            @if($majorSaved) @method('DELETE') @endif
+            <button class="view-plan-btn" type="submit">{{ $majorSaved ? 'إزالة من المفضلة' : 'حفظ التخصص' }}</button>
+          </form>
+        @else
+          <a class="view-plan-btn" href="{{ route('login') }}">سجل الدخول لحفظ التخصص</a>
+        @endauth
       </div>
     </div>
 
-    <div class="spec-hero-stats">
+    <div class="spec-hero-stats {{ $matchPercent !== null ? '' : 'no-match' }}">
       <div class="spec-stat-box"><b>{{ $major->total_credit_hours ? round($major->total_credit_hours / 30) . ' سنوات' : '4 سنوات' }}</b><span>مدة الدراسة</span></div>
       <div class="spec-stat-box"><b>{{ $major->min_high_school_score ? $major->min_high_school_score . '%' : '—' }}</b><span>معدل القبول</span></div>
       <div class="spec-stat-box"><b>{{ $major->highSchoolBranches->isNotEmpty() ? $major->highSchoolBranches->pluck('name')->join('، ') : 'علمي' }}</b><span>الفرع الدراسي المطلوب</span></div>
       <div class="spec-stat-box"><b>{{ $major->credit_hour_fee ? $major->credit_hour_fee . ' $' : '—' }}</b><span>سعر الساعة</span></div>
+      @if($matchPercent !== null)
       <div class="gauge-box">
         <div class="gauge-wrap">
           <svg viewBox="0 0 112 112">
@@ -205,6 +217,7 @@
         </div>
         <span class="gauge-label">نسبة توافقك مع التخصص</span>
       </div>
+      @endif
     </div>
   </div>
 </div>
@@ -314,8 +327,8 @@
 <div class="spec-cta">
   <div class="spec-cta-box">
     <p>مش متأكد/ة إذا هاد التخصص مناسب إلك؟ خدي استبيانك الذكي واعرفي نسبة توافقك بدقة.</p>
-    <a href="{{ route('pages.quiz') }}" class="btn-start-quiz">
-أعد الاختبار الذكي 
+    <a href="{{ route('student.quiz') }}" class="btn-start-quiz">
+أعد الاختبار الذكي
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
     </a>
   </div>
@@ -370,7 +383,7 @@
 </div>
 @endsection
 
-@section('scripts')
+@push('scripts')
 <script>
 (function(){
   'use strict';
@@ -419,4 +432,4 @@
   requestAnimationFrame(updateNumber);
 })();
 </script>
-@endsection
+@endpush

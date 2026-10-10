@@ -1,0 +1,322 @@
+/**
+ * ==============================================================================
+ * admin-sidebar.css
+ * التنسيق القياسي الموحد للقائمة الجانبية لجميع صفحات المشرف (Admin Pages)
+ * NextStep AI — منصة التوجيه الأكاديمي والمهني الذكية
+ * 
+ * الخصائص المعتمدة:
+ * - العرض: 260px
+ * - الارتفاع: min-height: 740px مع scroll داخلي انسيابي
+ * - خط Cairo للأزرار بحجم 15px ووزن 600، وتسميات المجموعات 12.5px
+ * - تباعد العناصر: padding 13.5px 16px مع أيقونات SVG بحجم 20px
+ * - التدرج اللوني للعنصر النشط: linear-gradient(135deg, #173873 0%, #2F68FF 100%)
+ * ==============================================================================
+ */
+
+/* 1. ضبط التخطيط العام للصفحة ليتناسق مع عرض القائمة 260px */
+.layout,
+.admin-app-layout,
+.dashboard-layout-wrap {
+  display: grid !important;
+  grid-template-columns: 260px 1fr !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 75px 0 40px !important;
+  gap: 24px !important;
+  padding: 20px 18px 60px 24px !important;
+  align-items: start !important;
+  direction: rtl !important;
+  box-sizing: border-box !important;
+}
+
+/* 2. الحاوية الرئيسية للقائمة الجانبية (Admin Unified Sidebar Panel) */
+aside.sidebar,
+aside.admin-sidebar,
+aside.dashboard-sidebar-panel,
+#adminSidebar {
+  grid-column: 1 !important;
+  background: #FFFFFF !important;
+  border-radius: 16px !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 4px 20px rgba(23, 55, 107, 0.07) !important;
+  padding: 22px 14px 24px !important;
+  position: sticky !important;
+  top: 84px !important;
+  min-height: 740px !important;
+  height: fit-content !important;
+  max-height: calc(100vh - 96px) !important;
+  width: 260px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  z-index: 10 !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  overflow-y: auto !important;
+  transition: box-shadow 0.3s ease !important;
+}
+
+aside.sidebar:hover,
+aside.admin-sidebar:hover,
+aside.dashboard-sidebar-panel:hover,
+#adminSidebar:hover {
+  box-shadow: 0 8px 25px rgba(23, 55, 107, 0.1) !important;
+}
+
+/* 3. عناوين مجموعات الروابط (Section Labels) */
+.sidebar .group-label,
+.admin-sidebar .group-label,
+.dashboard-sidebar-panel .group-label,
+#adminSidebar .group-label {
+  font-size: 12.5px !important;
+  color: #94A3B8 !important;
+  font-weight: 700 !important;
+  padding: 10px 14px 6px !important;
+  font-family: 'Cairo', sans-serif !important;
+  text-align: right !important;
+  letter-spacing: 0.4px !important;
+  user-select: none !important;
+}
+
+.sidebar .group-label:nth-of-type(2),
+.admin-sidebar .group-label:nth-of-type(2),
+.dashboard-sidebar-panel .group-label:nth-of-type(2),
+#adminSidebar .group-label:nth-of-type(2),
+#adminSidebar .sidebar-nav > .group-label:last-of-type {
+  margin-top: 14px !important;
+  padding-top: 12px !important;
+}
+
+/* 4. قائمة الروابط وعناصر التنقل (Navigation Items) */
+.sidebar .sidebar-nav,
+.admin-sidebar .sidebar-nav,
+.dashboard-sidebar-panel .sidebar-nav,
+#adminSidebar .sidebar-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.sidebar .sidebar-nav-item,
+.admin-sidebar .sidebar-nav-item,
+.dashboard-sidebar-panel .sidebar-nav-item,
+#adminSidebar .sidebar-nav-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 13.5px 16px !important;
+  min-height: 48px !important;
+  border-radius: 12px !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: #1F2937 !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  font-family: 'Cairo', sans-serif !important;
+  text-align: right !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  cursor: pointer !important;
+}
+
+.sidebar .sidebar-nav-item svg,
+.admin-sidebar .sidebar-nav-item svg,
+.dashboard-sidebar-panel .sidebar-nav-item svg,
+#adminSidebar .sidebar-nav-item svg {
+  width: 20px !important;
+  height: 20px !important;
+  color: #64748B !important;
+  stroke: currentColor !important;
+  flex-shrink: 0 !important;
+  transition: color 0.2s ease, stroke 0.2s ease, transform 0.2s ease !important;
+}
+
+.sidebar .sidebar-nav-item:hover,
+.admin-sidebar .sidebar-nav-item:hover,
+.dashboard-sidebar-panel .sidebar-nav-item:hover,
+#adminSidebar .sidebar-nav-item:hover {
+  background: #EFF6FF !important;
+  color: #2F68FF !important;
+  transform: translateX(-4px) !important;
+}
+
+.sidebar .sidebar-nav-item:hover svg,
+.admin-sidebar .sidebar-nav-item:hover svg,
+.dashboard-sidebar-panel .sidebar-nav-item:hover svg,
+#adminSidebar .sidebar-nav-item:hover svg {
+  color: #2F68FF !important;
+  stroke: #2F68FF !important;
+  transform: scale(1.06) !important;
+}
+
+/* 5. العنصر النشط المعتمد للهوية البصرية (Active State) */
+.sidebar .sidebar-nav-item.active,
+.admin-sidebar .sidebar-nav-item.active,
+.dashboard-sidebar-panel .sidebar-nav-item.active,
+#adminSidebar .sidebar-nav-item.active {
+  background: linear-gradient(135deg, #173873 0%, #2F68FF 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 18px rgba(47, 107, 255, 0.28) !important;
+  font-weight: 700 !important;
+  transform: none !important;
+}
+
+.sidebar .sidebar-nav-item.active svg,
+.admin-sidebar .sidebar-nav-item.active svg,
+.dashboard-sidebar-panel .sidebar-nav-item.active svg,
+#adminSidebar .sidebar-nav-item.active svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* 6. شارة الذكاء الاصطناعي (AI Pill Badge) */
+.sidebar-ai-pill,
+.sidebar-nav-pill-ai,
+#adminSidebar .sidebar-ai-pill {
+  background: #E0F2FE !important;
+  color: #0284C7 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 3px 8px !important;
+  border-radius: 999px !important;
+  margin-right: auto !important;
+  font-family: 'Poppins', sans-serif !important;
+  line-height: 1.2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border: 1px solid rgba(2, 132, 199, 0.25) !important;
+}
+
+#adminSidebar .sidebar-nav-item.active .sidebar-ai-pill {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* 7. الفاصل وزر تسجيل الخروج (Divider & Logout) */
+.sidebar-divider,
+#adminSidebar hr.sidebar-divider {
+  border: none !important;
+  border-top: 1px solid #E5E9F2 !important;
+  margin: 12px 10px !important;
+}
+
+.sidebar .sidebar-nav-item.logout,
+.admin-sidebar .sidebar-nav-item.logout,
+.dashboard-sidebar-panel .sidebar-nav-item.logout,
+#adminSidebar .sidebar-nav-item.logout {
+  color: #EF4444 !important;
+  margin-top: 2px !important;
+  min-height: 48px !important;
+  padding: 13.5px 16px !important;
+  font-weight: 700 !important;
+}
+
+.sidebar .sidebar-nav-item.logout svg,
+.admin-sidebar .sidebar-nav-item.logout svg,
+.dashboard-sidebar-panel .sidebar-nav-item.logout svg,
+#adminSidebar .sidebar-nav-item.logout svg {
+  color: #EF4444 !important;
+  stroke: #EF4444 !important;
+}
+
+.sidebar .sidebar-nav-item.logout:hover,
+.admin-sidebar .sidebar-nav-item.logout:hover,
+.dashboard-sidebar-panel .sidebar-nav-item.logout:hover,
+#adminSidebar .sidebar-nav-item.logout:hover {
+  background: #FEF2F2 !important;
+  color: #DC2626 !important;
+}
+
+.sidebar-panel-close {
+  display: none !important;
+}
+
+.mobile-sidebar-toggle-bar {
+  display: none !important;
+}
+
+/* 8. التجاوب الكامل للشاشات المتنقلة والصغيرة (Mobile Off-Canvas Drawer) */
+@media (max-width: 991px) {
+  .layout,
+  .admin-app-layout,
+  .dashboard-layout-wrap {
+    grid-template-columns: 1fr !important;
+    padding: 14px 16px 40px !important;
+    gap: 16px !important;
+  }
+
+  aside.sidebar,
+  aside.admin-sidebar,
+  aside.dashboard-sidebar-panel,
+  #adminSidebar {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: 0 !important;
+    width: 280px !important;
+    max-width: 85vw !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    min-height: 100vh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-left: 1px solid #E2E8F0 !important;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18) !important;
+    z-index: 1100 !important;
+    transform: translateX(110%) !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    padding: 20px 16px !important;
+  }
+
+  aside.sidebar.open,
+  aside.admin-sidebar.open,
+  aside.dashboard-sidebar-panel.open,
+  #adminSidebar.open {
+    transform: translateX(0) !important;
+  }
+
+  .sidebar-panel-close {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    border: 1px solid #E2E8F0 !important;
+    background: #F8FAFC !important;
+    color: #173873 !important;
+    margin-bottom: 16px !important;
+    cursor: pointer !important;
+    align-self: flex-start !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .sidebar-panel-close:hover {
+    background: #EFF6FF !important;
+    color: #2F68FF !important;
+  }
+
+  .sidebar-overlay-backdrop,
+  .mobile-sidebar-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(14, 42, 74, 0.5) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    z-index: 1050 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.3s ease, visibility 0.3s ease !important;
+  }
+
+  .sidebar-overlay-backdrop.active,
+  .mobile-sidebar-backdrop.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}

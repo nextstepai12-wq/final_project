@@ -39,4 +39,13 @@ return [
     'timeout'  => env('AI_SERVICE_TIMEOUT', 120),
 ],
 
+'chat_service' => [
+    'base_url' => env('CHAT_SERVICE_URL'),
+    'internal_key' => env('CHAT_SERVICE_INTERNAL_KEY'),
+    'timeout' => env('CHAT_SERVICE_TIMEOUT', 90),
+],
+'api' => [
+    'base_url' => env('API_BASE_URL', 'http://127.0.0.1:8000/api'),
+],
+
 ];

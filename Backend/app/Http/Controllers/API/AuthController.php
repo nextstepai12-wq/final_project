@@ -43,7 +43,6 @@ class AuthController extends Controller
             ];
 
             if ($request->student_type === 'new_student') {
-                $profileData['birth_date'] = $request->birth_date;
                 $profileData['high_school_branch_id'] = $request->high_school_branch_id;
                 $profileData['high_school_score'] = $request->high_school_score;
             } else if ($request->student_type === 'university_student') {

@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
   <link rel="stylesheet" href="{{ asset('css/dashboardcss/admin-shell.css') }}">
   <link rel="stylesheet" href="{{ asset('css/dashboardcss/students.css') }}">
+  <style>
+    .cascade-step[hidden] { display: none; }
+  </style>
 </head>
 <body data-page="students">
 
@@ -125,14 +128,14 @@
         <span class="header-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </span>
-        اختيار الكلية والعمادة والتخصص
+        <span id="filterModalTitle">اختيار الكلية والعمادة والتخصص</span>
       </h3>
     </div>
 
     <div class="filter-modal-body">
       <div class="cascade-fields" id="cascadeFields">
 
-        <div class="cascade-step" id="stepCollege">
+        <div class="cascade-step" id="stepCollege" @if(!$isUniversity) hidden @endif>
           <span class="cascade-step-num">1</span>
           <div class="cascade-step-body">
             <label for="filterCollege">الكلية</label>
@@ -191,7 +194,7 @@
     notifications: "{{ Route::has('university.notifications') ? route('university.notifications') : '#' }}",
     addProgram:    "{{ Route::has('university.Majors') ? route('university.Majors') : '#' }}",
     addDeanship:   "{{ Route::has('university.DeanshipFaculty.create') ? route('university.DeanshipFaculty.create') : '#' }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}"
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png'))
   };
 
   // ==== بيانات حقيقية جاية من الكنترولر ====
@@ -199,7 +202,8 @@
     colleges: @json($collegesJson),
     deanships: @json($deanshipsJson),
     majorsByDeanship: @json($majorsJson),
-    students: @json($studentsJson)
+    students: @json($studentsJson),
+    isUniversity: @json($isUniversity)
   };
 </script>
 <script src="{{ asset('js/admin-shell.js') }}"></script>
@@ -229,12 +233,14 @@
 
     var MOCK_COLLEGES = rawData.colleges;
     var MOCK_DEANSHIPS = rawData.deanships;
+    var IS_UNIVERSITY = rawData.isUniversity === true;
 
     // { deanshipId: [{id, title}] }
     var MOCK_MAJORS_BY_DEANSHIP = rawData.majorsByDeanship || {};
 
     function getDeanshipsByCollege(collegeId) {
-      return MOCK_DEANSHIPS.filter(function(d) { return d.collegeId == collegeId; });
+      if (!IS_UNIVERSITY) return MOCK_DEANSHIPS;
+      return MOCK_DEANSHIPS.filter(function(d) { return d.college_id == collegeId; });
     }
 
     var ACADEMIC_WARNING_GPA = 2.0;
@@ -262,6 +268,7 @@
     var stepCollege = document.getElementById('stepCollege');
     var stepDeanship = document.getElementById('stepDeanship');
     var stepMajor = document.getElementById('stepMajor');
+    var filterModalTitle = document.getElementById('filterModalTitle');
     var cascadeHint = document.getElementById('cascadeHint');
     var applyBtn = document.getElementById('applyFilterBtn');
     var resetBtn = document.getElementById('resetFilterBtn');
@@ -320,10 +327,35 @@
     }
 
     function updateApplyButtonState() {
-      var collegeOk = filterCollege.value !== '';
+      var collegeOk = !IS_UNIVERSITY || filterCollege.value !== '';
       var deanshipOk = filterDeanship.disabled || filterDeanship.value !== '';
       var majorOk = filterMajor.disabled || filterMajor.value !== '';
       applyBtn.disabled = !(collegeOk && deanshipOk && majorOk);
+    }
+
+    function populateDeanshipSelect(collegeVal) {
+      resetDeanshipSelect();
+      var allOpt = document.createElement('option');
+      allOpt.value = 'ALL';
+      allOpt.textContent = IS_UNIVERSITY ? '🔎 الكل (كل عمادات الكلية)' : '🔎 الكل (كل العمادات)';
+      filterDeanship.appendChild(allOpt);
+      getDeanshipsByCollege(collegeVal).forEach(function(d) {
+        var opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = d.name;
+        filterDeanship.appendChild(opt);
+      });
+      filterDeanship.disabled = false;
+      stepDeanship.classList.remove('is-disabled');
+    }
+
+    if (!IS_UNIVERSITY) {
+      filterCollege.value = 'ALL';
+      stepDeanship.querySelector('.cascade-step-num').textContent = '1';
+      stepMajor.querySelector('.cascade-step-num').textContent = '2';
+      filterModalTitle.textContent = 'اختيار العمادة والتخصص';
+      cascadeHint.textContent = 'اختر من قائمة العمادة (فيها خيار "الكل" لو ما بدك تحديد).';
+      populateDeanshipSelect('ALL');
     }
 
     filterCollege.addEventListener('change', function() {
@@ -343,19 +375,7 @@
         cascadeHint.textContent = 'اخترت "الكل" بالكلية، فرح تنعرض بيانات كل الطلاب مباشرة.';
       } else if (collegeVal) {
         stepCollege.classList.add('is-complete');
-        var deanships = getDeanshipsByCollege(collegeVal);
-        var allOpt = document.createElement('option');
-        allOpt.value = 'ALL';
-        allOpt.textContent = '🔎 الكل (كل عمادات الكلية)';
-        filterDeanship.appendChild(allOpt);
-        deanships.forEach(function(d) {
-          var opt = document.createElement('option');
-          opt.value = d.id;
-          opt.textContent = d.name;
-          filterDeanship.appendChild(opt);
-        });
-        filterDeanship.disabled = false;
-        stepDeanship.classList.remove('is-disabled');
+        populateDeanshipSelect(collegeVal);
         cascadeHint.textContent = 'اختر من قائمة العمادة (فيها خيار "الكل" لو ما بدك تحديد).';
       } else {
         stepCollege.classList.remove('is-complete');
@@ -376,7 +396,9 @@
         stepDeanship.classList.add('is-complete');
         filterMajor.disabled = true;
         stepMajor.classList.add('is-disabled');
-        cascadeHint.textContent = 'اخترت "الكل" بالعمادة، فرح تنعرض بيانات كل طلاب الكلية.';
+        cascadeHint.textContent = IS_UNIVERSITY
+          ? 'اخترت "الكل" بالعمادة، فرح تنعرض بيانات كل طلاب الكلية.'
+          : 'اخترت "الكل" بالعمادة، فرح تنعرض بيانات كل الطلاب.';
       } else if (deanshipVal && MOCK_MAJORS_BY_DEANSHIP[deanshipVal]) {
         stepDeanship.classList.add('is-complete');
         var allOpt = document.createElement('option');
@@ -760,17 +782,31 @@
     });
 
     resetBtn.addEventListener('click', function() {
-      filterCollege.selectedIndex = 0;
-      resetDeanshipSelect();
+      if (IS_UNIVERSITY) {
+        filterCollege.selectedIndex = 0;
+        resetDeanshipSelect();
+        filterDeanship.disabled = true;
+        stepCollege.classList.remove('is-complete');
+        cascadeHint.textContent = 'اختر من قائمة الكلية للبدء (فيها خيار "الكل" لو ما بدك تحديد).';
+      } else {
+        filterCollege.value = 'ALL';
+        populateDeanshipSelect('ALL');
+        filterDeanship.value = 'ALL';
+        stepCollege.classList.add('is-complete');
+        stepDeanship.classList.add('is-complete');
+        cascadeHint.textContent = 'اختر من قائمة العمادة (فيها خيار "الكل" لو ما بدك تحديد).';
+      }
       resetMajorSelect();
-      filterDeanship.disabled = true;
       filterMajor.disabled = true;
-      stepDeanship.classList.add('is-disabled');
       stepMajor.classList.add('is-disabled');
-      stepCollege.classList.remove('is-complete');
-      stepDeanship.classList.remove('is-complete');
       stepMajor.classList.remove('is-complete');
-      cascadeHint.textContent = 'اختر من قائمة الكلية للبدء (فيها خيار "الكل" لو ما بدك تحديد).';
+      if (IS_UNIVERSITY) {
+        stepDeanship.classList.add('is-disabled');
+        stepDeanship.classList.remove('is-complete');
+      } else {
+        stepDeanship.classList.remove('is-disabled');
+        stepDeanship.classList.add('is-complete');
+      }
       updateApplyButtonState();
 
       state.collegeId = '';
@@ -928,13 +964,16 @@
     overview:      "{{ route('university.overview') }}",
     students:      "{{ route('university.students') }}",
     programs:      "{{ route('university.academic-content') }}",
+
     statistics:    "{{ route('university.statistics') }}",
     support:       "{{route('university.support')}}",
+
+
     settings:      "{{ route('university.settings') }}",
     notifications: "{{ route('university.notifications')}}",
     addProgram:    "{{ route('university.majors') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png')),
 
     userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
     userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",

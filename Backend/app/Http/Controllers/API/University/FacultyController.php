@@ -23,6 +23,7 @@ class FacultyController extends Controller
     )]
     public function index(): JsonResponse
     {
+        $this->authorizeFacultyManagement();
         $universityId = auth()->user()->university_id;
 
         $faculties = Faculty::where('university_id', $universityId)
@@ -58,6 +59,7 @@ class FacultyController extends Controller
     )]
     public function show($id): JsonResponse
     {
+        $this->authorizeFacultyManagement();
         $universityId = auth()->user()->university_id;
 
         $faculty = Faculty::where('university_id', $universityId)
@@ -103,6 +105,7 @@ class FacultyController extends Controller
     )]
     public function store(Request $request): JsonResponse
     {
+        $this->authorizeFacultyManagement();
         $universityId = auth()->user()->university_id;
 
         $validated = $request->validate([
@@ -164,6 +167,7 @@ class FacultyController extends Controller
     )]
     public function update(Request $request, $id): JsonResponse
     {
+        $this->authorizeFacultyManagement();
         $universityId = auth()->user()->university_id;
 
         $faculty = Faculty::where('university_id', $universityId)
@@ -228,6 +232,7 @@ class FacultyController extends Controller
     )]
     public function destroy($id): JsonResponse
     {
+        $this->authorizeFacultyManagement();
         $universityId = auth()->user()->university_id;
 
         $faculty = Faculty::where('university_id', $universityId)
@@ -250,5 +255,16 @@ class FacultyController extends Controller
             'status' => 'success',
             'message' => 'تم حذف الكلية بنجاح.',
         ]);
+    }
+
+    private function authorizeFacultyManagement(): void
+    {
+        $university = auth()->user()->university;
+
+        abort_unless(
+            $university && !$university->isCollege(),
+            403,
+            'إدارة الكليات غير متاحة لهذا النوع من المؤسسات.'
+        );
     }
 }

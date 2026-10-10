@@ -35,7 +35,12 @@
        header.css هي transparent. */
 }
 
+.uni-heart.active { color: #e11d48; }
 
+.article-card { position: relative; }
+.article-fav-form { position: absolute; top: 12px; left: 12px; margin: 0; }
+.article-heart { background: none; border: 0; font-size: 22px; cursor: pointer; color: #94a3b8; }
+.article-heart.active { color: #e11d48; }
 /* =========================================================
    RESET
    ========================================================= */

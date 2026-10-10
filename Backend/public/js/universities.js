@@ -1,5 +1,5 @@
 /* =========================================================
-   NEXTSTEP AI — UNIVERSITIES JS (Connected to real API)
+   NEXTSTEP AI — UNIVERSITIES JS
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -13,11 +13,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextButton = document.getElementById("carouselNext");
     const dots = document.getElementById("carouselDots");
 
+    if (!grid) return;
+
     let currentFilter = "all";
     let universities = [];
-    let currentData = [];
+    let autoScroll;
 
-    const API_BASE = window.API_BASE_URL || "/api";
+    const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
 
 
     /* =====================================================
@@ -33,43 +35,50 @@ document.addEventListener("DOMContentLoaded", () => {
     const modalLocation = document.getElementById("uniModalLocation");
     const modalStudents = document.getElementById("uniModalStudents");
     const modalMajors = document.getElementById("uniModalMajors");
-    const modalDeanships = document.getElementById("uniModalDeanships");
+    const modalFaculties = document.getElementById("uniModalFaculties");
     const modalDesc = document.getElementById("uniModalDesc");
     const modalMoreBtn = document.getElementById("uniModalMoreBtn");
 
     function formatModalCount(n) {
-        if (n === null || n === undefined) return "—";
+        if (n === null || n === undefined || n === "") return "—";
+        n = Number(n);
+        if (Number.isNaN(n)) return "—";
         if (n >= 1000) return Math.round(n / 1000) + "K+";
         return String(n);
     }
 
     function openUniModal(uni) {
 
-        modalImage.src = uni.image;
         modalImage.alt = uni.name;
+        modalImage.onerror = () => { modalImage.style.display = "none"; };
+        if (uni.image) {
+            modalImage.style.display = "block";
+            modalImage.src = uni.image;
+        } else {
+            modalImage.style.display = "none";
+            modalImage.removeAttribute("src");
+        }
 
-        modalLogoFallback.textContent = uni.logo;
+        modalLogoFallback.textContent = uni.name.charAt(0);
         modalLogoImg.style.display = "none";
         modalLogoFallback.style.display = "flex";
-
-        if (uni.logo && uni.logo.startsWith('http')) {
-            modalLogoImg.onload = () => {
-                modalLogoImg.style.display = "block";
-                modalLogoFallback.style.display = "none";
-            };
-            modalLogoImg.onerror = () => {
-                modalLogoImg.style.display = "none";
-                modalLogoFallback.style.display = "flex";
-            };
-            modalLogoImg.src = uni.logo;
-        }
+        modalLogoImg.onload = () => {
+            modalLogoImg.style.display = "block";
+            modalLogoFallback.style.display = "none";
+        };
+        modalLogoImg.onerror = () => {
+            modalLogoImg.style.display = "none";
+            modalLogoFallback.style.display = "flex";
+        };
+        modalLogoImg.removeAttribute("src");
+        if (uni.logo_url) modalLogoImg.src = uni.logo_url;
 
         modalName.textContent = uni.name;
         modalLocation.textContent = uni.city;
 
         modalStudents.textContent = formatModalCount(uni.students_count);
-        modalMajors.textContent = uni.majors_count ?? "—";
-        modalDeanships.textContent = uni.deanships_count ?? "—";
+        modalMajors.textContent = uni.majors_count || "—";
+        modalFaculties.textContent = uni.faculties_count || "—";
 
         modalDesc.textContent =
             uni.description || "ما في نبذة متوفرة حالياً عن هاي الجامعة.";
@@ -97,63 +106,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       FETCH REAL DATA FROM API
+       READ CARDS FROM THE PAGE (data-* attributes)
        ===================================================== */
 
-    async function loadUniversities() {
-
-        grid.innerHTML = `<div class="loading-state">جاري تحميل الجامعات...</div>`;
-
-        try {
-            const res = await fetch(`${API_BASE}/universities`, {
-                headers: { 'Accept': 'application/json' }
-            });
-            const result = await res.json();
-
-            if (!res.ok || result.status !== 'success') {
-                throw new Error('fetch failed');
-            }
-
-            universities = result.data.map(uni => ({
-                id: uni.id,
-                name: uni.name,
-                city: uni.location || 'غير محدد',
-                type: uni.sector || 'عام',
-                image: uni.cover_image || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80',
-                logo: uni.logo || uni.name.charAt(0),
-                description: uni.description || 'ما في نبذة متوفرة حالياً عن هاي الجامعة.',
-                students_count: uni.students_count,
-                majors_count: uni.majors_count,
-                deanships_count: uni.deanships_count ?? null
-            }));
-
-            buildFilterChips();
-            renderUniversities(universities);
-
-        } catch (err) {
-            grid.innerHTML = `
-                <div class="empty-state">
-                    <div>⚠</div>
-                    <h3>تعذّر تحميل الجامعات</h3>
-                    <p>حاولي تحديث الصفحة بعد قليل.</p>
-                </div>
-            `;
-            count.textContent = "0";
-        }
-    }
+    universities = [...grid.querySelectorAll(".uni-card")].map(card => ({
+        el: card,
+        id: card.dataset.id,
+        name: card.dataset.name || "",
+        city: card.dataset.city || "غير محدد",
+        type: card.dataset.type || "عام",
+        image: card.dataset.cover,
+        logo_url: card.dataset.logo,
+        description: card.dataset.desc,
+        students_count: card.dataset.students || null,
+        majors_count: card.dataset.majors || null,
+        faculties_count: card.dataset.faculties || null,
+    }));
 
 
     /* =====================================================
-       BUILD FILTER CHIPS DYNAMICALLY
+       FILTER CHIPS
        ===================================================== */
 
     function buildFilterChips() {
+
+        if (!filterContainer) return;
 
         const types = [...new Set(universities.map(u => u.type).filter(Boolean))];
 
         filterContainer.innerHTML = `
             <button class="filter-chip active" data-filter="all">الكل</button>
-            ${types.map(t => `<button class="filter-chip" data-filter="${t}">${t}</button>`).join('')}
+            ${types.map(t => `<button class="filter-chip" data-filter="${t}">${t}</button>`).join("")}
         `;
 
         filterContainer.querySelectorAll(".filter-chip").forEach(button => {
@@ -176,134 +159,78 @@ document.addEventListener("DOMContentLoaded", () => {
        ===================================================== */
 
     function renderUniversities(data) {
-
-        currentData = data;
-
-        grid.innerHTML = "";
-
-        count.textContent = data.length;
-
-
-        if (!data.length) {
-
-            grid.innerHTML = `
-                <div class="empty-state">
-                    <div>⌕</div>
-                    <h3>ما لقينا جامعة بهذا الاسم</h3>
-                    <p>جربي البحث باسم مختلف.</p>
-                </div>
-            `;
-
-            dots.innerHTML = "";
-
-            return;
-        }
-
-
-        data.forEach((uni, index) => {
-
-            const card = document.createElement("article");
-
-            card.className = "uni-card";
-
-            card.style.animationDelay = `${index * 70}ms`;
-
-
-            card.innerHTML = `
-
-                <div class="uni-image">
-
-                    <img
-                        class="uni-card-cover"
-                        src="${uni.image}"
-                        alt="${uni.name}"
-                        loading="lazy">
-
-                    <button
-                        class="uni-heart"
-                        type="button"
-                        aria-label="إضافة للمفضلة">
-                        ♡
-                    </button>
-
-                    <button
-                        class="uni-quickview-btn"
-                        type="button"
-                        aria-label="نظرة سريعة على ${uni.name}">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
-                            <circle cx="12" cy="12" r="3"/>
-                        </svg>
-                        نظرة سريعة
-                    </button>
-
-                </div>
-
-
-                <div class="uni-logo">
-                    ${uni.logo && uni.logo.startsWith('http')
-                        ? `<img class="uni-logo-img" src="${uni.logo}" alt="">`
-                        : `<span class="uni-logo-fallback">${uni.logo}</span>`
-                    }
-                </div>
-
-
-                <div class="uni-card-body">
-
-                    <h3>${uni.name}</h3>
-
-                    <span class="uni-location">
-                        ${uni.city}
-                    </span>
-
-                    <button
-                        class="uni-card-btn"
-                        type="button">
-                        عرض الجامعة ←
-                    </button>
-
-                </div>
-            `;
-
-
-            const heart = card.querySelector(".uni-heart");
-
-            heart.addEventListener("click", (event) => {
-                event.stopPropagation();
-                heart.classList.toggle("liked");
-                heart.textContent = heart.classList.contains("liked") ? "♥" : "♡";
-            });
-
-
-            const quickViewBtn = card.querySelector(".uni-quickview-btn");
-
-            quickViewBtn.addEventListener("click", (event) => {
-                event.stopPropagation();
-                openUniModal(uni);
-            });
-
-
-            const detailsButton = card.querySelector(".uni-card-btn");
-
-            detailsButton.addEventListener("click", () => {
-                window.location.href = `/universities/${uni.id}`;
-            });
-
-
-            const imageBox = card.querySelector(".uni-image");
-
-            imageBox.addEventListener("click", () => {
-                window.location.href = `/universities/${uni.id}`;
-            });
-
-
-            grid.appendChild(card);
-
+        const visible = new Set(data.map(u => u.id));
+        universities.forEach(u => {
+            u.el.style.display = visible.has(u.id) ? "" : "none";
         });
-
-
+        if (count) count.textContent = data.length;
         updateDots();
     }
+
+    universities.forEach(uni => {
+        const card = uni.el;
+
+        card.querySelector(".uni-quickview-btn")?.addEventListener("click", e => {
+            e.stopPropagation();
+            openUniModal(uni);
+        });
+
+        card.querySelector(".uni-card-btn")?.addEventListener("click", () => {
+            window.location.href = `/universities/${uni.id}`;
+        });
+
+        card.querySelector(".uni-image")?.addEventListener("click", (e) => {
+            if (e.target.closest(".uni-heart, .uni-quickview-btn")) return;
+            window.location.href = `/universities/${uni.id}`;
+        });
+    });
+
+
+    /* =====================================================
+       FAVORITES (مرتبط بالباك)
+       ===================================================== */
+
+    grid.addEventListener("click", async (e) => {
+
+        const heart = e.target.closest(".uni-heart");
+        if (!heart) return;
+
+        e.stopPropagation();
+
+        if (heart.dataset.loading) return;
+        heart.dataset.loading = "1";
+
+        const id = heart.closest(".uni-card").dataset.id;
+
+        try {
+            const res = await fetch(`/student/universities/${id}/favorite`, {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": csrf,
+                    "Accept": "application/json",
+                },
+            });
+
+            if (res.status === 401 || res.status === 419) {
+                window.location.href = "/login";
+                return;
+            }
+
+            if (!res.ok) {
+                console.error("Favorite failed", res.status);
+                return;
+            }
+
+            const json = await res.json();
+            heart.classList.toggle("active", json.favorited);
+            heart.textContent = json.favorited ? "♥" : "♡";
+
+        } catch (err) {
+            console.error(err);
+        } finally {
+            delete heart.dataset.loading;
+        }
+    });
 
 
     /* =====================================================
@@ -314,11 +241,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const search = searchInput.value.trim().toLowerCase();
 
-        let filtered = universities.filter(uni => {
+        const filtered = universities.filter(uni => {
 
             const filterMatch =
-                currentFilter === "all" ||
-                uni.type === currentFilter;
+                currentFilter === "all" || uni.type === currentFilter;
 
             const searchMatch =
                 !search ||
@@ -330,7 +256,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         renderUniversities(filtered);
     }
-
 
     searchButton.addEventListener("click", applyFilters);
 
@@ -349,23 +274,16 @@ document.addEventListener("DOMContentLoaded", () => {
        ===================================================== */
 
     function getScrollAmount() {
-
         const firstCard = grid.querySelector(".uni-card");
-
         if (!firstCard) return 300;
-
-        const gap = 16;
-
-        return firstCard.offsetWidth + gap;
+        return firstCard.offsetWidth + 16;
     }
 
-
-    nextButton.addEventListener("click", () => {
+    nextButton?.addEventListener("click", () => {
         grid.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
     });
 
-
-    prevButton.addEventListener("click", () => {
+    prevButton?.addEventListener("click", () => {
         grid.scrollBy({ left: getScrollAmount(), behavior: "smooth" });
     });
 
@@ -374,73 +292,42 @@ document.addEventListener("DOMContentLoaded", () => {
        DOTS
        ===================================================== */
 
+    function getVisibleCards() {
+        const width = window.innerWidth;
+        if (width <= 600) return 1;
+        if (width <= 850) return 2;
+        if (width <= 1100) return 3;
+        return 4;
+    }
+
     function updateDots() {
 
+        if (!dots) return;
         dots.innerHTML = "";
 
-        const cards = grid.querySelectorAll(".uni-card");
+        const cards = [...grid.querySelectorAll(".uni-card")]
+            .filter(c => c.style.display !== "none");
 
         if (!cards.length) return;
 
-
-        const amount = Math.max(
-            1,
-            Math.ceil(cards.length / getVisibleCards())
-        );
-
+        const amount = Math.max(1, Math.ceil(cards.length / getVisibleCards()));
 
         for (let i = 0; i < amount; i++) {
 
             const dot = document.createElement("span");
-
             dot.className = "carousel-dot";
-
             if (i === 0) dot.classList.add("active");
 
             dot.addEventListener("click", () => {
                 grid.scrollTo({
-                    left: i * getScrollAmount() * getVisibleCards(),
-                    behavior: "smooth"
+                    left: -(i * getScrollAmount() * getVisibleCards()),
+                    behavior: "smooth",
                 });
             });
 
             dots.appendChild(dot);
         }
     }
-
-
-    function getVisibleCards() {
-
-        const width = window.innerWidth;
-
-        if (width <= 600) return 1;
-        if (width <= 850) return 2;
-        if (width <= 1100) return 3;
-
-        return 4;
-    }
-
-
-    grid.addEventListener("scroll", () => {
-
-        const max = grid.scrollWidth - grid.clientWidth;
-
-        if (max <= 0) return;
-
-        const progress = Math.abs(grid.scrollLeft) / max;
-
-        const dotCount = dots.children.length;
-
-        const activeIndex = Math.min(
-            dotCount - 1,
-            Math.round(progress * (dotCount - 1))
-        );
-
-
-        [...dots.children].forEach((dot, index) => {
-            dot.classList.toggle("active", index === activeIndex);
-        });
-    });
 
 
     /* =====================================================
@@ -454,24 +341,18 @@ document.addEventListener("DOMContentLoaded", () => {
             const item = button.closest(".faq-item");
             const answer = item.querySelector(".faq-answer");
 
-
             document.querySelectorAll(".faq-item.active").forEach(openItem => {
-
                 if (openItem !== item) {
                     openItem.classList.remove("active");
                     openItem.querySelector(".faq-answer").style.maxHeight = null;
                 }
             });
 
-
             item.classList.toggle("active");
 
-
-            if (item.classList.contains("active")) {
-                answer.style.maxHeight = answer.scrollHeight + "px";
-            } else {
-                answer.style.maxHeight = null;
-            }
+            answer.style.maxHeight = item.classList.contains("active")
+                ? answer.scrollHeight + "px"
+                : null;
         });
     });
 
@@ -480,12 +361,11 @@ document.addEventListener("DOMContentLoaded", () => {
        FILTER ARROWS
        ===================================================== */
 
-    document.getElementById("filterPrev").addEventListener("click", () => {
+    document.getElementById("filterPrev")?.addEventListener("click", () => {
         filterContainer.scrollBy({ left: 220, behavior: "smooth" });
     });
 
-
-    document.getElementById("filterNext").addEventListener("click", () => {
+    document.getElementById("filterNext")?.addEventListener("click", () => {
         filterContainer.scrollBy({ left: -220, behavior: "smooth" });
     });
 
@@ -494,12 +374,9 @@ document.addEventListener("DOMContentLoaded", () => {
        AUTO CAROUSEL
        ===================================================== */
 
-    let autoScroll;
-
     function startAutoScroll() {
-
+        stopAutoScroll();
         autoScroll = setInterval(() => {
-
             const max = grid.scrollWidth - grid.clientWidth;
 
             if (Math.abs(grid.scrollLeft) >= max - 10) {
@@ -507,15 +384,12 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 grid.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
             }
-
         }, 4500);
     }
-
 
     function stopAutoScroll() {
         clearInterval(autoScroll);
     }
-
 
     grid.addEventListener("mouseenter", stopAutoScroll);
     grid.addEventListener("mouseleave", startAutoScroll);
@@ -525,11 +399,10 @@ document.addEventListener("DOMContentLoaded", () => {
        INITIALIZE
        ===================================================== */
 
-    loadUniversities().then(() => {
-        startAutoScroll();
-    });
+    buildFilterChips();
+    renderUniversities(universities);
+    startAutoScroll();
 
-
-    window.addEventListener("resize", () => updateDots());
+    window.addEventListener("resize", updateDots);
 
 });

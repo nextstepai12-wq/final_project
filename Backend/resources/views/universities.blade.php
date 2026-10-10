@@ -1,24 +1,17 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دليل الجامعات — NextStep AI</title>
+@section('title', 'دليل الجامعات — NextStep AI')
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/universities.css') }}">
+@endpush
 
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/app.css') }}">ببيثثثث  ؟
-<link rel="stylesheet" href="{{ asset('css/header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/universities.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
-</head>
+@section('content')
+    {{-- المحتوى: من <section class="uni-hero"> حتى نهاية الـ modal --}}
+
 
 <body>
 
-@include('partials.header')
 
     <!-- ================= HERO ================= -->
     <section class="uni-hero">
@@ -132,30 +125,27 @@
              data-name="{{ $uni->name }}"
              data-city="{{ $uni->location ?? '' }}"
              data-type="{{ $uni->type ?? '' }}"
-             data-students="{{ $uni->students_count ?? '' }}"
-             data-majors="{{ $uni->majors_count ?? '' }}"
-             data-deanships="{{ $uni->deanships_count ?? '' }}"
+             data-cover="{{ $uni->cover_url }}"
+             data-logo="{{ $uni->logo_url }}"
+  data-students="{{ $uni->students_count ?? '' }}"
+data-majors="{{ $uni->majors_count ?? '' }}"
+data-faculties="{{ $uni->isCollege() ? $uni->deanships_count : $uni->faculties_count }}"
              data-desc="{{ $uni->description ?? '' }}">
 
             <div class="uni-image">
-                <img
-                    class="uni-card-cover"
-                    src="{{ !empty($uni->cover_image) ? $uni->cover_image : asset('Front_end/assets/universities/'.$uni->id.'/cover.jpg') }}"
-                    data-fallback="{{ asset('Front_end/assets/default-cover.jpg') }}"
-                    alt="{{ $uni->name }}"
-                    loading="lazy">
+                <img class="uni-card-cover"
+                     @if($uni->cover_url) src="{{ $uni->cover_url }}" @endif
+                     alt="{{ $uni->name }}"
+                     onerror="this.style.display='none'"
+                     loading="lazy">
 
-                <button
-                    class="uni-heart"
-                    type="button"
-                    aria-label="إضافة للمفضلة">
-                    ♡
-                </button>
 
-                <button
-                    class="uni-quickview-btn"
-                    type="button"
-                    aria-label="نظرة سريعة على {{ $uni->name }}">
+@php $isFav = in_array($uni->id, $favoriteIds ?? []); @endphp
+<button class="uni-heart {{ $isFav ? 'active' : '' }}" type="button" aria-label="إضافة للمفضلة">
+    {{ $isFav ? '♥' : '♡' }}
+</button>
+
+                <button class="uni-quickview-btn" type="button" aria-label="نظرة سريعة على {{ $uni->name }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
                         <circle cx="12" cy="12" r="3"/>
@@ -165,26 +155,19 @@
             </div>
 
             <div class="uni-logo">
-                <img
-                    class="uni-logo-img"
-                    src="{{ !empty($uni->logo) ? $uni->logo : asset('Front_end/assets/universities/'.$uni->id.'/logo.png') }}"
-                    alt=""
-                    style="display:none;">
-                <span class="uni-logo-fallback">
-                    {{ mb_substr($uni->name, 0, 2) }}
-                </span>
+                <img class="uni-logo-img"
+                     @if($uni->logo_url) src="{{ $uni->logo_url }}" @endif
+                     alt=""
+                     onload="this.style.display='block'; this.nextElementSibling.style.display='none'"
+                     onerror="this.style.display='none'"
+                     style="display:none;">
+                <span class="uni-logo-fallback">{{ mb_substr($uni->name, 0, 2) }}</span>
             </div>
 
             <div class="uni-card-body">
                 <h3>{{ $uni->name }}</h3>
-                <span class="uni-location">
-                    {{ $uni->location ?? 'فلسطين' }}
-                </span>
-                <button
-                    class="uni-card-btn"
-                    type="button">
-                    عرض الجامعة ←
-                </button>
+                <span class="uni-location">{{ $uni->location ?? 'فلسطين' }}</span>
+                <button class="uni-card-btn" type="button">عرض الجامعة ←</button>
             </div>
 
         </article>
@@ -236,41 +219,51 @@
             <!-- ARTICLES + FAQ -->
             <div class="bottom-content">
 
-                <section class="articles-section">
-                    <div class="section-small-head">
-                        <div>
-                            <span>محتوى يساعدك</span>
-                            <h2>مقالات تهمك</h2>
-                        </div>
-                        <a href="#">عرض الكل ←</a>
-                    </div>
+         <section class="articles-section">
+    <div class="section-small-head">
+        <div>
+            <span>محتوى يساعدك</span>
+            <h2>مقالات تهمك</h2>
+        </div>
+        <a href="#">عرض الكل ←</a>
+    </div>
 
-                    <div class="articles-grid">
-                        <article class="article-card">
-                            <div class="article-icon blue">🎓</div>
-                            <span>دليل الطالب</span>
-                            <h3>كيف تختار الجامعة المناسبة؟</h3>
-                            <p>أهم المعايير التي يجب أن تضعيها في اعتبارك قبل اختيار جامعتك.</p>
-                            <a href="#">اقرئي المزيد ←</a>
-                        </article>
+    <div class="articles-grid">
+        @php $iconColors = ['blue', 'cyan', 'purple']; @endphp
 
-                        <article class="article-card">
-                            <div class="article-icon cyan">⚖</div>
-                            <span>مقارنة</span>
-                            <h3>الفرق بين الجامعات الحكومية والخاصة</h3>
-                            <p>مقارنة سريعة تساعدك على فهم الفروقات بين الخيارات المتاحة.</p>
-                            <a href="#">اقرأ المزيد ←</a>
-                        </article>
+        @forelse($articles as $article)
+            @php $artSaved = in_array($article->id, $favoriteArticleIds ?? []); @endphp
 
-                        <article class="article-card">
-                            <div class="article-icon purple">💡</div>
-                            <span>نصائح</span>
-                            <h3>نصائح لأول سنة جامعية</h3>
-                            <p>خطوات عملية تساعدك على بدء مشوارك الجامعي بثقة ووضوح.</p>
-                            <a href="#">اقرأ المزيد ←</a>
-                        </article>
-                    </div>
-                </section>
+            <article class="article-card">
+                <div class="article-icon {{ $iconColors[$loop->index % 3] }}">
+                    {{ ['🎓', '⚖', '💡'][$loop->index % 3] }}
+                </div>
+
+                <span>{{ $article->category }}</span>
+                <h3>{{ $article->title }}</h3>
+                <p>{{ $article->summary }}</p>
+                <small>{{ $article->read_minutes }} دقائق قراءة</small>
+
+                <a href="{{ $article->url ?? '#' }}" target="_blank" rel="noopener">اقرئي المزيد ←</a>
+
+                @auth
+                <form method="POST"
+                      action="{{ route($artSaved ? 'favorites.destroy' : 'favorites.store', ['type' => 'article', 'id' => $article->id]) }}"
+                      class="article-fav-form">
+                    @csrf
+                    @if($artSaved) @method('DELETE') @endif
+                    <button type="submit" class="article-heart {{ $artSaved ? 'active' : '' }}"
+                            aria-label="{{ $artSaved ? 'إزالة من المفضلة' : 'حفظ المقال' }}">
+                        {{ $artSaved ? '♥' : '♡' }}
+                    </button>
+                </form>
+                @endauth
+            </article>
+        @empty
+            <p>لا توجد مقالات حالياً.</p>
+        @endforelse
+    </div>
+</section>
 
                 <!-- FAQ -->
                 <section class="faq-section">
@@ -353,7 +346,7 @@
                         <span>تخصص</span>
                     </div>
                     <div class="uni-modal-stat">
-                        <b id="uniModalDeanships">—</b>
+                        <b id="uniModalFaculties">—</b>
                         <span>كلية</span>
                     </div>
                 </div>
@@ -366,11 +359,13 @@
             </div>
         </div>
     </div>
+@endsection
 
-   @include('partials.footer')
-<script src="{{ asset('js/footer-index.js') }}"></script>
-    <!-- ملف الـ JS الآن سيعمل على البطاقات التي تم إنشاؤها من قاعدة البيانات -->
-    <script src="{{ asset('Front_end/js/universities.js') }}" defer></script>
+@push('scripts')
+<script src="{{ asset('js/universities.js') }}" defer></script>
+@endpush
+
+
 
 </body>
 </html>

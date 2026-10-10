@@ -11,6 +11,10 @@
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
   <link rel="stylesheet" href="{{ asset('css/dashboardcss/admin-shell.css') }}">
   <link rel="stylesheet" href="{{ asset('css/dashboardcss/statistics.css') }}">
+  <style>
+    /* لإخفاء خطوة الكلية بالمؤسسات بدون كليات */
+    .cascade-step[hidden] { display: none; }
+  </style>
 </head>
 <body data-page="statistics">
 
@@ -71,7 +75,7 @@
       </button>
     </div>
 
-    <!-- ====== KPI CARDS (بيانات حقيقية من الـ Controller) ====== -->
+    <!-- ====== KPI CARDS ====== -->
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">إجمالي الطلاب المسجّلين</div>
@@ -117,7 +121,6 @@
         </div>
       </div>
 
-      <!-- توزيع الطلاب حسب النوع — بيانات حقيقية -->
       <div class="admin-panel">
         <div class="chart-card-head">
           <h3>توزيع الطلاب حسب النوع</h3>
@@ -137,14 +140,15 @@
     <div class="stats-chart-grid-2">
       <div class="admin-panel">
         <div class="chart-card-head">
-          <h3 id="deanshipChartTitle">{{ $scopeLabel ? 'عدد الطلاب — ' . $scopeLabel : 'عدد الطلاب حسب الكلية' }}</h3>
+          <h3 id="deanshipChartTitle">
+            {{ $scopeLabel ? 'عدد الطلاب — ' . $scopeLabel : ($isUniversity ? 'عدد الطلاب حسب الكلية' : 'عدد الطلاب حسب العمادة') }}
+          </h3>
         </div>
         <div class="chart-holder sm">
           <canvas id="deanshipBarChart"></canvas>
         </div>
       </div>
 
-      <!-- المصدر: recommendation_results.match_percentage — موزّع على فئات -->
       <div class="admin-panel">
         <div class="chart-card-head">
           <h3>توزيع الطلاب حسب نسبة التوافق</h3>
@@ -181,7 +185,7 @@
 </div>
 
 <!-- =========================================================
-     FILTER SELECTION MODAL — كلية → عمادة → تخصص، ببيانات حقيقية
+     FILTER SELECTION MODAL
 ========================================================= -->
 <div class="app-modal-overlay" id="filterModalOverlay" style="z-index:9999;">
   <div class="app-modal filter-modal" role="dialog" aria-modal="true" style="max-width:520px;">
@@ -190,7 +194,7 @@
         <span class="header-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </span>
-        اختيار الكلية والعمادة والتخصص
+        <span id="filterModalTitle">اختيار الكلية والعمادة والتخصص</span>
       </h3>
       <p style="font-size:0.85rem;color:var(--gray);font-weight:400;margin:8px 0 0;">لازم تختار من كل قائمة قبل ما تقدر تعرض الإحصائيات — ولو كان اختيارك "الكل".</p>
     </div>
@@ -204,8 +208,8 @@
           <div class="cascade-step-body">
             <label for="filterCollege">الكلية</label>
             <select id="filterCollege">
-              <option value="" disabled {{ !$collegeId && !$deanshipId && !$majorId ? 'selected' : '' }}>-- اختر --</option>
-              <option value="ALL" {{ !$collegeId && !$deanshipId && !$majorId ? '' : '' }}>🔎 الكل (كل الكليات)</option>
+              <option value="" disabled selected>-- اختر --</option>
+              <option value="ALL">🔎 الكل (كل الكليات)</option>
             </select>
           </div>
         </div>
@@ -250,14 +254,19 @@
 
 <script>
   // ==========================================================================
-  // بيانات حقيقية جاية من StatisticsController — مطبوعة هون كـ JSON آمن
+  // بيانات جاية من StatisticsController
   // ==========================================================================
   const REAL_DATA = {
-    totalStudents: {{ $totalStudents }},
-    newStudentCount: {{ $newStudentCount }},
-    universityStudentCount: {{ $universityStudentCount }},
-    newStudentPercent: {{ $newStudentPercent }},
-    universityStudentPercent: {{ $universityStudentPercent }},
+    totalStudents: @json($totalStudents),
+    newStudentCount: @json($newStudentCount),
+    universityStudentCount: @json($universityStudentCount),
+    newStudentPercent: @json($newStudentPercent),
+    universityStudentPercent: @json($universityStudentPercent),
+    highMatchPercent: @json($highMatchPercent),
+    avgMatchPercentage: @json($avgMatchPercentage),
+    topMajorName: @json($topMajorName),
+    topMajorStudentCount: @json($topMajorStudentCount),
+    scopeLabel: @json($scopeLabel ?: 'All University'),
 
     studentsByFaculty: @json($studentsByFaculty),
     matchPercentageDistribution: @json($matchPercentageDistribution),
@@ -265,28 +274,35 @@
     bottomPrograms: @json($bottomPrograms),
     growthRaw: @json($growthRaw),
 
-    // هرم الكلية → العمادة → التخصص (حقيقي، من الداتابيس)
+    // الهرم: كلية → عمادة → تخصص
     faculties: @json($allFaculties),
-    deanships: @json($allDeanships),
-    majors: @json($allMajors),
+    deanships: @json($allDeanships),   // [{id, college_id, name}]
+    majors: @json($allMajors),         // [{id, title, deanship_id}]
 
-    // الفلتر الحالي المطبّق فعليًا على الصفحة
+    isUniversity: @json($isUniversity),
+
     selected: {
       collegeId: @json($collegeId),
       deanshipId: @json($deanshipId),
       majorId: @json($majorId)
     },
-    range: {{ $range }}
+    range: @json($range)
   };
 
   (function() {
     const cairoFont = { family: "'Cairo', sans-serif", weight: '600' };
 
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      }[ch]));
+    }
+
     // ========================================================================
     // 1. نمو الطلاب عبر الوقت
     // ========================================================================
-    const growthLabels = Object.keys(REAL_DATA.growthRaw);
-    const growthValues = Object.values(REAL_DATA.growthRaw);
+    const growthLabels = Object.keys(REAL_DATA.growthRaw || {});
+    const growthValues = Object.values(REAL_DATA.growthRaw || {});
 
     const lineCtx = document.getElementById('growthLineChart');
     if (lineCtx) {
@@ -368,7 +384,7 @@
     }
 
     // ========================================================================
-    // 3. عدد الطلاب حسب الكلية — بيانات حقيقية (مفلترة من السيرفر أصلًا)
+    // 3. عدد الطلاب حسب الكلية / العمادة
     // ========================================================================
     const facultyColors = ['#16233D', '#2F6BFF', '#16C088', '#B4790C', '#5B6B79', '#C62828'];
     const deanshipCtx = document.getElementById('deanshipBarChart');
@@ -399,7 +415,7 @@
     }
 
     // ========================================================================
-    // 4. توزيع الطلاب حسب نسبة التوافق — بيانات حقيقية
+    // 4. توزيع الطلاب حسب نسبة التوافق
     // ========================================================================
     const statusCtx = document.getElementById('statusBarChart');
     if (statusCtx) {
@@ -457,9 +473,9 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td><span class="rank-badge ${i === 0 ? 'top' : ''}">${i + 1}</span></td>
-          <td><strong>${p.name}</strong></td>
+          <td><strong>${escapeHtml(p.name)}</strong></td>
           <td>${Number(p.students).toLocaleString('en-US')}</td>
-          <td>${p.acceptance}%</td>
+          <td>${Number(p.acceptance)}%</td>
         `;
         topBody.appendChild(tr);
       });
@@ -512,14 +528,14 @@
         doc.text('Statistics Report - NextStep AI', marginX, y);
         y += 18;
         doc.setFontSize(9);
-        doc.text('Generated: ' + new Date().toISOString().slice(0, 10) + '   |   Scope: {{ $scopeLabel ?: "All University" }}', marginX, y);
+        doc.text('Generated: ' + new Date().toISOString().slice(0, 10) + '   |   Scope: ' + REAL_DATA.scopeLabel, marginX, y);
         y += 22;
 
         const kpiRows = [
           ['Total Students', REAL_DATA.totalStudents],
-          ['High-Match Students', '{{ $highMatchPercent }}%'],
-          ['Avg. Match Percentage', '{{ $avgMatchPercentage }}%'],
-          ['Top Program', '{{ $topMajorName }} ({{ $topMajorStudentCount }})']
+          ['High-Match Students', REAL_DATA.highMatchPercent + '%'],
+          ['Avg. Match Percentage', REAL_DATA.avgMatchPercentage + '%'],
+          ['Top Program', REAL_DATA.topMajorName + ' (' + REAL_DATA.topMajorStudentCount + ')']
         ];
         doc.autoTable({
           startY: y,
@@ -555,7 +571,7 @@
 
         addChart('growthLineChart', 'Student Growth Over Time');
         addChart('degreeDonut', 'Students by Type');
-        addChart('deanshipBarChart', 'Students by Faculty');
+        addChart('deanshipBarChart', REAL_DATA.isUniversity ? 'Students by Faculty' : 'Students by Deanship');
         addChart('statusBarChart', 'Match Percentage Distribution');
 
         const list = tableState.sort === 'bottom' ? REAL_DATA.bottomPrograms : REAL_DATA.topPrograms;
@@ -582,10 +598,11 @@
     });
 
     // ========================================================================
-    // 7. مودال الفلتر (كلية → عمادة → تخصص) — يبني الروابط من بيانات حقيقية
-    //    وبيعمل reload كامل للصفحة (نفس أسلوب فلتر المدى الزمني) عشان
-    //    الفلترة تصير فعليًا عالسيرفر بالداتا الحقيقية.
+    // 7. مودال الفلتر (كلية → عمادة → تخصص)
+    //    بالمؤسسات بدون كليات: تختفي خطوة الكلية وتظهر العمادات مباشرة
     // ========================================================================
+    const IS_UNI = !!REAL_DATA.isUniversity;
+
     const filterModal = document.getElementById('filterModalOverlay');
     const filterCollege = document.getElementById('filterCollege');
     const filterDeanship = document.getElementById('filterDeanship');
@@ -611,7 +628,8 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && filterModal.classList.contains('is-open')) closeModal(); });
 
     function getDeanshipsByCollege(collegeId) {
-      return REAL_DATA.deanships.filter(d => d.faculty_id == collegeId);
+      if (!IS_UNI) return REAL_DATA.deanships;
+      return REAL_DATA.deanships.filter(d => d.college_id == collegeId);
     }
     function getMajorsByDeanship(deanshipId) {
       return REAL_DATA.majors.filter(m => m.deanship_id == deanshipId);
@@ -640,7 +658,7 @@
       const deanships = getDeanshipsByCollege(collegeVal);
       const allOpt = document.createElement('option');
       allOpt.value = 'ALL';
-      allOpt.textContent = '🔎 الكل (كل عمادات الكلية)';
+      allOpt.textContent = IS_UNI ? '🔎 الكل (كل عمادات الكلية)' : '🔎 الكل (كل العمادات)';
       filterDeanship.appendChild(allOpt);
       deanships.forEach(d => {
         const opt = document.createElement('option');
@@ -712,7 +730,9 @@
         stepDeanship.classList.add('is-complete');
         filterMajor.disabled = true;
         stepMajor.classList.add('is-disabled');
-        cascadeHint.textContent = 'اخترت "الكل" بالعمادة، فرح تنعرض إحصائيات كل طلاب الكلية.';
+        cascadeHint.textContent = IS_UNI
+          ? 'اخترت "الكل" بالعمادة، فرح تنعرض إحصائيات كل طلاب الكلية.'
+          : 'اخترت "الكل" بالعمادة، فرح تنعرض إحصائيات كل الطلاب.';
       } else if (deanshipVal) {
         stepDeanship.classList.add('is-complete');
         populateMajorsFor(deanshipVal);
@@ -741,7 +761,7 @@
 
     // إعادة بناء الرابط وتحميل الصفحة من جديد بالفلتر المختار
     function buildStatsUrl({ range, collegeId, deanshipId, majorId }) {
-      const base = "{{ route('university.statistics') }}";
+      const base = @json(route('university.statistics'));
       const params = new URLSearchParams();
       params.set('range', range);
       if (collegeId)  params.set('college_id', collegeId);
@@ -782,15 +802,45 @@
       });
     });
 
-    // تهيئة المودال ليعرض الاختيار الحالي (لو موجود) عند فتحه من جديد
+    // تهيئة المودال ليعرض الاختيار الحالي عند فتحه
     function prefillModalFromSelection() {
       const sel = REAL_DATA.selected;
 
+      // ---------- مؤسسة بدون كليات: الكلية = "الكل" دايمًا ----------
+      if (!IS_UNI) {
+        filterCollege.value = 'ALL';
+        stepCollege.classList.add('is-complete');
+
+        if (sel.majorId) {
+          const major = REAL_DATA.majors.find(m => m.id == sel.majorId);
+          const deanshipId = major ? major.deanship_id : null;
+          populateDeanshipsFor('ALL', deanshipId);
+          stepDeanship.classList.add('is-complete');
+          if (deanshipId) {
+            populateMajorsFor(deanshipId, sel.majorId);
+            stepMajor.classList.add('is-complete');
+          }
+        } else if (sel.deanshipId) {
+          populateDeanshipsFor('ALL', sel.deanshipId);
+          stepDeanship.classList.add('is-complete');
+          filterMajor.disabled = true;
+          stepMajor.classList.add('is-disabled');
+        } else {
+          populateDeanshipsFor('ALL', 'ALL');
+          stepDeanship.classList.add('is-complete');
+          filterMajor.disabled = true;
+          stepMajor.classList.add('is-disabled');
+        }
+        updateApplyButtonState();
+        return;
+      }
+
+      // ---------- جامعة بكليات ----------
       if (sel.majorId) {
         const major = REAL_DATA.majors.find(m => m.id == sel.majorId);
         const deanshipId = major ? major.deanship_id : null;
         const deanship = REAL_DATA.deanships.find(d => d.id == deanshipId);
-        const collegeId = deanship ? deanship.faculty_id : null;
+        const collegeId = deanship ? deanship.college_id : null;
 
         if (collegeId) {
           filterCollege.value = collegeId;
@@ -802,7 +852,7 @@
         }
       } else if (sel.deanshipId) {
         const deanship = REAL_DATA.deanships.find(d => d.id == sel.deanshipId);
-        const collegeId = deanship ? deanship.faculty_id : null;
+        const collegeId = deanship ? deanship.college_id : null;
 
         if (collegeId) {
           filterCollege.value = collegeId;
@@ -833,25 +883,34 @@
       updateApplyButtonState();
     }
 
+    // تجهيز واجهة المودال للمؤسسات بدون كليات (قبل الـ prefill)
+    if (!IS_UNI) {
+      stepCollege.hidden = true;
+      stepDeanship.querySelector('.cascade-step-num').textContent = '1';
+      stepMajor.querySelector('.cascade-step-num').textContent = '2';
+      document.getElementById('filterModalTitle').textContent = 'اختيار العمادة والتخصص';
+      cascadeHint.textContent = 'اختر من قائمة العمادة (فيها خيار "الكل" لو ما بدك تحديد).';
+    }
+
     prefillModalFromSelection();
 
   })();
 </script>
 
 <!-- ====== HEADER DATA (admin-shell.js) ====== -->
- <script>
+<script>
   window.NextStepRoutes = {
     home:          "{{ route('home') }}",
     overview:      "{{ route('university.overview') }}",
     students:      "{{ route('university.students') }}",
     programs:      "{{ route('university.academic-content') }}",
     statistics:    "{{ route('university.statistics') }}",
-    support:       "{{route('university.support')}}",
+    support:       "{{ route('university.support') }}",
     settings:      "{{ route('university.settings') }}",
-    notifications: "{{ route('university.notifications')}}",
-    addProgram:    "{{ route('university.majors') }}",
+    notifications: "{{ route('university.notifications') }}",
+    addProgram:    "{{ route('university.majors.create') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png')),
 
     userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
     userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",

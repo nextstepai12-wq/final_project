@@ -3,36 +3,34 @@
 namespace App\Http\Controllers\University;
 
 use App\Http\Controllers\Controller;
-use App\Models\University;
-use App\Models\Faculty;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\University\Concerns\ResolvesInstitution;
+use App\Models\Major;
 
 class Settingsdashboardcontroller extends Controller
 {
+    use ResolvesInstitution;
+
     /**
      * لوحة إعدادات الجامعة
      * GET /university/settings-dashboard
      */
     public function index()
     {
-        $universityId = Auth::user()->university_id;
-
-        // التأكد أن الحساب مربوط بجامعة
-        abort_if(
-            !$universityId,
-            403,
-            'حسابك غير مربوط بأي جامعة.'
+        $user = auth()->user();
+        abort_unless(
+            $user->hasPermission('manage-general-settings')
+                || $user->hasPermission('manage-academic-content')
+                || $user->hasPermission('manage-team'),
+            403
         );
 
-        // جلب الجامعة التابعة للحساب
-        $university = University::findOrFail($universityId);
+        [$university] = $this->institution();
 
-        // إحصائيات الجامعة
         $stats = [
-            'majors_count' => Faculty::where('university_id', $universityId)
-                ->withCount('majors')
-                ->get()
-                ->sum('majors_count'),
+            'majors_count' => Major::whereHas(
+                'deanship',
+                fn ($query) => $query->where('university_id', $university->id)
+            )->count(),
         ];
 
         return view(

@@ -52,6 +52,7 @@
          اندمجت جوا "المحتوى الأكاديمي" كتبويب "إعدادات Matching". -->
     <div class="settings-dashboard-grid">
 
+      @if(auth()->user()->hasPermission('manage-general-settings'))
       <!-- ====== CARD 1: الملف العام ====== -->
       <div class="settings-card" onclick="window.location.href='{{ route('university.settings-general') }}'">
         <div class="settings-card-icon" style="background:rgba(47,107,255,0.08);color:#2F6BFF;">
@@ -66,7 +67,9 @@
         <span class="settings-card-status" id="statusGeneral">—</span>
         <span class="settings-card-arrow">→</span>
       </div>
+      @endif
 
+      @if(auth()->user()->hasPermission('manage-academic-content'))
       <!-- ====== CARD 2: المحتوى الأكاديمي ====== -->
       <div class="settings-card" onclick="window.location.href='{{ route('university.academic-content') }}'">
         <div class="settings-card-icon" style="background:rgba(22,192,136,0.08);color:#16C088;">
@@ -82,6 +85,7 @@
         <span class="settings-card-status" id="statusAcademic">—</span>
         <span class="settings-card-arrow">→</span>
       </div>
+      @endif
 
       <!-- ====== CARD 3: الفريق والصلاحيات ====== -->
  @if(auth()->user()->hasPermission('manage-team'))
@@ -105,21 +109,6 @@
 
 
 
-      <!-- ====== CARD 6: الإشعارات ====== -->
-      <div class="settings-card" onclick="window.location.href='{{ route('university.notifications') }}'">
-        <div class="settings-card-icon" style="background:rgba(91,107,121,0.08);color:#5B6B79;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-        </div>
-        <h3>الإشعارات</h3>
-        <p>تنبيهات التوصيات الجديدة، تذاكر الدعم، والملخص الأسبوعي.</p>
-        <!-- المصدر: notification_preferences -->
-        <span class="settings-card-status" id="statusNotifications">—</span>
-        <span class="settings-card-arrow">→</span>
-      </div>
-
 
 
     </div>
@@ -141,22 +130,16 @@
       notificationsEnabled: 2      // عدد التفضيلات المفعّلة من notification_preferences
     };
 
-    document.getElementById('statusGeneral').textContent = MOCK_STATUS.isPublished ? '✓ منشورة' : '● مسودة';
-    document.getElementById('statusAcademic').textContent = MOCK_STATUS.majorsCount + ' تخصص';
-    document.getElementById('statusTeam').textContent = MOCK_STATUS.activeTeamMembers + ' أعضاء';
-    document.getElementById('statusNotifications').textContent = MOCK_STATUS.notificationsEnabled + ' مفعّلة';
+    function setStatus(id, value) {
+      var element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
 
-    // تأثير hover إضافي على الكروت
-    document.querySelectorAll('.settings-card').forEach(function(card) {
-      card.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-6px)';
-        this.style.boxShadow = 'var(--shadow-hover)';
-      });
-      card.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0)';
-        this.style.boxShadow = 'var(--shadow)';
-      });
-    });
+    setStatus('statusGeneral', MOCK_STATUS.isPublished ? '✓ منشورة' : '● مسودة');
+    setStatus('statusAcademic', MOCK_STATUS.majorsCount + ' تخصص');
+    setStatus('statusTeam', MOCK_STATUS.activeTeamMembers + ' أعضاء');
+    setStatus('statusNotifications', MOCK_STATUS.notificationsEnabled + ' مفعّلة');
+
 
   })();
 </script>
@@ -174,7 +157,7 @@
     notifications: "{{ route('university.notifications')}}",
     addProgram:    "{{ route('university.majors') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png')),
 
     userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
     userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",

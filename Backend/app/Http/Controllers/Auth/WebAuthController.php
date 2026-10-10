@@ -94,7 +94,7 @@ class WebAuthController extends Controller
                 $hasCompletedQuiz = $user->surveyResponses()->exists();
 
                 if (!$hasCompletedQuiz) {
-                    return redirect()->route('pages.quiz');
+                    return redirect()->route('student.quiz');
                 }
 
                 /*
@@ -104,15 +104,15 @@ class WebAuthController extends Controller
                 | الفرق بينهما موجود في student_profiles.student_type
                 */
 
-                if ($user->profile?->student_type === 'university_student') {
-                    return redirect()->route('student.university.dashboard');
+                if ($user->profile?->student_type === 'home') {
+                    return redirect()->route('home');
                 }
 
                 /*
                 | الطالب الجديد
                 */
 
-                return redirect()->route('student.dashboard');
+                return redirect()->route('home');
 
 
             /*
@@ -142,7 +142,7 @@ class WebAuthController extends Controller
             */
 
             case 'admin':
-                return redirect()->route('admin.dashboard');
+                return redirect()->route('admin.admin-dashboard');
 
 
             /*
@@ -178,12 +178,8 @@ class WebAuthController extends Controller
      */
     public function showRegister()
     {
-<<<<<<< HEAD
-        $branches = HighSchoolBranch::where('is_active', 'true')->get();
-=======
         $branches = HighSchoolBranch::where('is_active', true)->get();
 
->>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
         $universities = University::all();
 
         return view('auth.register', compact(

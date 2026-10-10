@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Models\StudyPlan;
-
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Major extends Model
 {
   protected $fillable = [
@@ -86,4 +86,26 @@ public function latestStudyPlan(): HasOne
 {
     return $this->hasOne(StudyPlan::class)->latestOfMany();
 }
+
+
+
+
+
+public function highSchoolBranches(): BelongsToMany
+{
+    return $this->belongsToMany(
+        HighSchoolBranch::class,
+        'major_high_school_branch',
+        'major_id',
+        'high_school_branch_id'
+    );
+}
+
+
+
+public function psychometricProfile(): HasOne
+{
+    return $this->hasOne(MajorPsychometricProfile::class, 'major_id');
+}
+
 }

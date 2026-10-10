@@ -134,13 +134,7 @@
 
           </div>
           <div class="notif-actions">
-            <button class="btn-notif-manage" id="btnManageNotifications" type="button" onclick="openNotifPrefsModal()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-              </svg>
-              إدارة الإشعارات
-            </button>
+
 
             <button class="btn-mark-read" id="btnMarkRead" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
@@ -169,10 +163,7 @@
               <div class="stat-value" id="totalCount">—</div>
               <div class="stat-label">إجمالي الإشعارات</div>
             </div>
-            <button class="btn-notif-settings" type="button" onclick="openNotifPrefsModal()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83-2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              تفضيلات الإشعارات
-            </button>
+
           </div>
 
           <!-- Center: notification list -->
@@ -195,12 +186,7 @@
 <!-- ======================= NOTIF PREFS MODAL ======================= -->
 <div class="notif-modal-overlay" id="notifPrefsOverlay" onclick="if(event.target===this) closeNotifPrefsModal()">
   <div class="notif-modal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
-    <div class="notif-modal-head">
-      <h4 id="notifModalTitle">تفضيلات الإشعارات</h4>
-      <button type="button" class="notif-modal-close" onclick="closeNotifPrefsModal()" aria-label="إغلاق">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
-      </button>
-    </div>
+
     <div class="notif-modal-body">
       <div class="notif-prefs" id="prefsPanel">
 
@@ -291,7 +277,7 @@
     notifications: "{{ route('university.notifications') }}",
     addProgram:    "{{ route('university.majors') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png')),
 
     userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
     userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",
@@ -416,7 +402,7 @@ function escapeHtml(str) {
 /* عند النقر: تعليم كمقروء والانتقال للقسم فوراً */
 async function handleNotifClick(notifId, targetUrl) {
   try {
-    apiFetch(`/notifications/${notifId}/mark-read`, { method: 'POST' }).catch(() => {});
+    await apiFetch(`/notifications/${notifId}/read`, { method: 'POST' });
 
     const row = document.querySelector(`.notif-row[data-id="${notifId}"]`);
     if (row && row.classList.contains('unread')) {
@@ -431,6 +417,9 @@ async function handleNotifClick(notifId, targetUrl) {
         if (unreadTabCount) unreadTabCount.textContent = count - 1;
       }
     }
+    await window.NextStepNotifications?.refreshFromServer();
+  } catch (error) {
+    console.error('تعذر تحديد الإشعار كمقروء:', error);
   } finally {
     if (targetUrl && targetUrl !== 'null' && targetUrl !== '') {
       window.location.href = targetUrl;
@@ -499,15 +488,16 @@ document.querySelectorAll('.day-filter-btn').forEach((btn) => {
 /* تحديد الكل كمقروء */
 document.getElementById('btnMarkRead').addEventListener('click', async () => {
   try {
-    await apiFetch('/notifications/mark-all-read', { method: 'POST' });
+    const result = await apiFetch('/notifications/mark-all-read', { method: 'POST' });
     document.querySelectorAll('.notif-row.unread').forEach((row) => {
       row.classList.remove('unread');
       row.querySelector('.notif-dot')?.remove();
     });
-    document.getElementById('unreadCount').textContent = '0';
+    document.getElementById('unreadCount').textContent = String(result.unread_count ?? 0);
     const unreadTabCount = document.querySelector('.notif-tab[data-filter="unread"] .tab-count');
-    if (unreadTabCount) unreadTabCount.textContent = '0';
+    if (unreadTabCount) unreadTabCount.textContent = String(result.unread_count ?? 0);
     document.querySelector('#adminSidebar .sidebar-badge')?.remove();
+    await window.NextStepNotifications?.refreshFromServer();
   } catch (err) {
     alert('حدث خطأ أثناء تحديد الكل كمقروء');
     console.error(err);
@@ -519,62 +509,6 @@ document.getElementById('btnLoadMore').addEventListener('click', () => {
   alert('لا توجد إشعارات إضافية حالياً');
 });
 
-/* ============================================================
-   مودال تفضيلات الإشعارات
-   ============================================================ */
-const notifPrefsOverlay = document.getElementById('notifPrefsOverlay');
-const PREF_ORDER = [
-  'students_recommendations',
-  'tickets',
-  'programs',
-  'team',
-  'billing',
-  'weekly_summary',
-];
-
-async function openNotifPrefsModal() {
-  notifPrefsOverlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
-
-  try {
-    const { data } = await apiFetch('/notification-preferences');
-    const checkboxes = document.querySelectorAll('#prefsPanel input[type="checkbox"]');
-    checkboxes.forEach((cb, i) => {
-      cb.checked = !!data[PREF_ORDER[i]];
-    });
-  } catch (err) {
-    console.error('تعذر جلب التفضيلات', err);
-  }
-}
-
-function closeNotifPrefsModal() {
-  notifPrefsOverlay.classList.remove('open');
-  document.body.style.overflow = '';
-  saveNotifPrefs();
-}
-
-async function saveNotifPrefs() {
-  const checkboxes = document.querySelectorAll('#prefsPanel input[type="checkbox"]');
-  const payload = {};
-  checkboxes.forEach((cb, i) => {
-    payload[PREF_ORDER[i]] = cb.checked;
-  });
-
-  try {
-    await apiFetch('/notification-preferences', {
-      method: 'PUT',
-      body: JSON.stringify(payload),
-    });
-  } catch (err) {
-    console.error('تعذر حفظ التفضيلات', err);
-  }
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && notifPrefsOverlay.classList.contains('open')) {
-    closeNotifPrefsModal();
-  }
-});
 
 /* تشغيل أولي */
 loadNotifications();

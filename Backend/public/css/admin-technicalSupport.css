@@ -1,0 +1,1599 @@
+/* ==========================================================================
+   admin-technicalSupport.css
+   NextStep AI — مركز الدعم الفني وصندوق المحادثات المباشرة (Helpdesk & Live Chat)
+   مطابقة 100% للتصميم بالصورة المرفقة وللهوية البصرية الرسمية لـ NextStep AI
+   دعم كامل للغة العربية (RTL) وتجاوب مثالي مع كافة مقاسات الشاشات
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. تثبيت الهيكل العام وتناغم الشبكة لصفحات الأدمن
+   -------------------------------------------------------------------------- */
+.layout,
+.admin-app-layout,
+.dashboard-layout-wrap {
+  display: grid !important;
+  grid-template-columns: 260px minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 75px 0 40px !important;
+  gap: 24px !important;
+  padding: 20px 24px 60px 24px !important;
+  align-items: start !important;
+  direction: rtl !important;
+  box-sizing: border-box !important;
+}
+
+.main,
+.admin-main-wrap,
+.admin-content-body {
+  grid-column: 2 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. شريط إحصائيات التذاكر السريع وأدوات الفرز (Tickets Stats & Triage Bar)
+   -------------------------------------------------------------------------- */
+.support-stats-strip {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 16px;
+  padding: 14px 20px;
+  box-shadow: 0 4px 16px rgba(23, 56, 115, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.support-metrics-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.metric-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.metric-pill-item:hover {
+  background: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+.metric-pill-item .metric-count {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+}
+
+.metric-pill-item.total {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.metric-pill-item.open {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.metric-pill-item.in-progress {
+  background: #fefce8;
+  color: #ca8a04;
+  border-color: #fef08a;
+}
+
+.metric-pill-item.waiting {
+  background: #f8fafc;
+  color: #64748b;
+  border-color: #e2e8f0;
+}
+
+.metric-pill-item.solved {
+  background: #f0fdf4;
+  color: #16a34a;
+  border-color: #bbf7d0;
+}
+
+.metric-pill-item.closed {
+  background: #f1f5f9;
+  color: #64748b;
+  border-color: #e2e8f0;
+}
+
+.support-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.unassigned-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.unassigned-badge-btn:hover {
+  background: #fef3c7;
+}
+
+.btn-support-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-support-refresh:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+.btn-create-ticket-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-create-ticket-top:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   2. المساحة التشغيلية الثلاثية (3-Column Helpdesk Workspace Grid)
+   -------------------------------------------------------------------------- */
+.support-workspace-grid {
+  display: grid;
+  grid-template-columns: 330px 1fr 310px;
+  gap: 18px;
+  align-items: stretch;
+  min-height: 740px;
+}
+
+/* --------------------------------------------------------------------------
+   3. العمود الأيمن: قائمة التذاكر وصندوق الرسائل (Tickets Inbox Panel)
+   -------------------------------------------------------------------------- */
+.support-inbox-panel {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(23, 56, 115, 0.03);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.inbox-panel-header {
+  padding: 18px 18px 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inbox-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inbox-title {
+  font-family: 'Cairo', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.inbox-count-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.inbox-search-box {
+  position: relative;
+  width: 100%;
+}
+
+.inbox-search-input {
+  width: 100%;
+  padding: 8px 34px 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 12.5px;
+  color: #1e293b;
+  outline: none;
+  direction: rtl;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.inbox-search-input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.inbox-search-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.inbox-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.inbox-tab-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  background: #f8fafc;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.inbox-tab-btn:hover {
+  color: #0f172a;
+}
+
+.inbox-tab-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* قائمة بطاقات التذاكر */
+.ticket-items-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-card-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.ticket-card-item:hover {
+  background: #f8fafc;
+}
+
+.ticket-card-item.active {
+  background: #eff6ff;
+  border-right: 3px solid #2563eb;
+}
+
+.ticket-meta-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+
+.ticket-id-tag {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.ticket-time-tag {
+  color: #94a3b8;
+}
+
+.ticket-status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.ticket-status-pill.open {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.ticket-status-pill.in-progress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ticket-status-pill.waiting {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.ticket-status-pill.solved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ticket-user-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.ticket-subject-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+  margin: 0;
+}
+
+.ticket-snippet-text {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ticket-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 11.5px;
+}
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.priority-badge.high {
+  color: #ef4444;
+}
+
+.priority-badge.medium {
+  color: #f59e0b;
+}
+
+.priority-badge.low {
+  color: #10b981;
+}
+
+.agent-assigned-tag {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.inbox-panel-footer {
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   4. العمود الأوسط: المحادثة والتفاعل المباشر (Active Chat Panel)
+   -------------------------------------------------------------------------- */
+.support-chat-panel {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(23, 56, 115, 0.03);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-panel-topbar {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+}
+
+.chat-topbar-primary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ticket-identity-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ticket-id-large-pill {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.chat-ticket-title {
+  font-family: 'Cairo', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.chat-topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-resolve-ticket {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  background: #10b981;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-resolve-ticket:hover {
+  background: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.btn-resolve-ticket:active {
+  transform: translateY(0);
+}
+
+.chat-options-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.btn-icon-options {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-icon-options:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.chat-options-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 120;
+  animation: dropdownPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chat-options-dropdown.open {
+  display: flex;
+}
+
+@keyframes dropdownPop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: right;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chat-dd-item:hover {
+  background: #f8fafc;
+  color: #2563eb;
+}
+
+.chat-dd-item.danger:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.chat-dd-divider {
+  height: 1px;
+  background: #f1f5f9;
+  margin: 4px 6px;
+}
+
+.chat-topbar-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 12px;
+  color: #64748b;
+  flex-wrap: wrap;
+}
+
+.chat-sub-info-item strong {
+  color: #1e293b;
+}
+
+/* شريط الرسائل التفاعلية */
+.chat-messages-stream {
+  flex: 1;
+  padding: 20px;
+  background: #f8fafc;
+  overflow-y: auto;
+  max-height: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message-bubble-row {
+  display: flex;
+  gap: 10px;
+  max-width: 85%;
+}
+
+.message-bubble-row.incoming {
+  align-self: flex-start;
+}
+
+.message-bubble-row.outgoing {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.msg-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #475569;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.msg-avatar.agent {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.msg-body-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.msg-meta-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.message-bubble-row.outgoing .msg-meta-header {
+  flex-direction: row-reverse;
+}
+
+.msg-sender-name {
+  font-weight: 700;
+  color: #334155;
+}
+
+.msg-bubble-content {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.message-bubble-row.incoming .msg-bubble-content {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-top-right-radius: 4px;
+}
+
+.message-bubble-row.outgoing .msg-bubble-content {
+  background: #2563eb;
+  color: #ffffff;
+  border-top-left-radius: 4px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+}
+
+/* بطاقة الملاحظة الداخلية */
+.internal-note-card {
+  width: 100%;
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.internal-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.internal-note-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.internal-note-body {
+  font-size: 13px;
+  color: #78350f;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* صندوق كتابة الردود */
+.chat-composer-box {
+  padding: 14px 20px;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.composer-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 8px;
+}
+
+.composer-mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.composer-mode-btn {
+  background: transparent;
+  border: none;
+  font-family: 'Cairo', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #64748b;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.composer-mode-btn.active {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.composer-hint-label {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.composer-textarea {
+  width: 100%;
+  min-height: 80px;
+  max-height: 160px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13.5px;
+  color: #1e293b;
+  resize: vertical;
+  outline: none;
+  direction: rtl;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.composer-textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.composer-textarea.internal-mode {
+  border-color: #fde68a;
+  background: #fffdf5;
+}
+
+.composer-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.composer-quick-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.canned-responses-select {
+  padding: 6px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 12.5px;
+  color: #475569;
+  cursor: pointer;
+  direction: rtl;
+  outline: none;
+}
+
+.canned-responses-select:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.btn-attach-file {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-attach-file:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.btn-send-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.btn-send-message:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   5. العمود الأيسر: الملف التعريفي للطالب والنشاط الذكي (Student Profile Panel)
+   -------------------------------------------------------------------------- */
+.support-profile-panel {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(23, 56, 115, 0.03);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 20px;
+  gap: 16px;
+}
+
+.profile-identity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.profile-avatar-large {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #bfdbfe;
+  position: relative;
+}
+
+.online-pulse-dot {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #ffffff;
+}
+
+.profile-user-name {
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.profile-role-tag {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+
+.profile-contact-line {
+  font-size: 12px;
+  color: #475569;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+.profile-status-pill {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* الأقسام الداخلية للملف */
+.profile-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-section-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-pair-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.info-pair-row strong {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+/* كرت نشاط الذكاء الاصطناعي */
+.ai-activity-box {
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-activity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-pill-brand {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.ai-progress-track {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ai-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+}
+
+.ai-rec-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e40af;
+  margin: 0;
+}
+
+/* روابط الإجراءات السريعة */
+.quick-action-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quick-action-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-action-link-btn:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+  transform: translateX(-2px);
+}
+
+.ticket-sla-meta-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.sla-status-positive {
+  color: #10b981;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   6. استجابة التصميم والتجاوب لكافة الشاشات (Responsive Design)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .support-workspace-grid {
+    grid-template-columns: 320px 1fr;
+  }
+
+  .support-profile-panel {
+    display: none;
+  }
+
+  .support-profile-panel.mobile-active {
+    display: flex;
+    position: fixed;
+    top: 75px;
+    left: 20px;
+    width: 320px;
+    max-height: calc(100vh - 100px);
+    z-index: 999;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+}
+
+@media (max-width: 900px) {
+  .support-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .support-inbox-panel {
+    max-height: 400px;
+  }
+
+  .support-stats-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .support-strip-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-topbar-primary-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chat-topbar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .composer-actions-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-send-message {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .modal-form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .new-ticket-modal-card {
+    max-width: 95% !important;
+  }
+
+  .new-ticket-modal-card .modal-card-head {
+    padding: 16px 18px;
+  }
+
+  .new-ticket-modal-card .modal-card-body {
+    padding: 18px;
+  }
+
+  .new-ticket-modal-card .modal-card-foot {
+    padding: 14px 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. زر تصدير السجل بالبانر (Hero Export Log Button) — مطابق لـ media_1791034599572.png
+   -------------------------------------------------------------------------- */
+.hero-export-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 18px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  font-family: 'Cairo', sans-serif !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.hero-export-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18) !important;
+  transform: translateY(-1px) !important;
+}
+
+.hero-export-btn:active {
+  transform: translateY(0) !important;
+}
+
+.hero-export-btn svg {
+  flex-shrink: 0;
+  stroke: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   8. نافذة إنشاء تذكرة جديدة (New Ticket Modal) — مطابقة لـ media_1791034531495.png
+   -------------------------------------------------------------------------- */
+.modal-backdrop-wrap {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 18, 32, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-backdrop-wrap.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.new-ticket-modal-card {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 24px 60px -12px rgba(8, 18, 32, 0.25) !important;
+  width: 100% !important;
+  max-width: 490px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  transform: scale(0.95) translateY(10px) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.modal-backdrop-wrap.open .new-ticket-modal-card {
+  transform: scale(1) translateY(0) !important;
+}
+
+.new-ticket-modal-card .modal-card-head {
+  padding: 20px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.new-ticket-modal-card .modal-title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.new-ticket-modal-card .modal-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1.5px solid #dbeafe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.new-ticket-modal-card .modal-icon-badge svg {
+  width: 22px;
+  height: 22px;
+  stroke: #2563eb;
+}
+
+.new-ticket-modal-card .modal-head-title {
+  font-family: 'Cairo', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.new-ticket-modal-card .modal-close-box-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.new-ticket-modal-card .modal-close-box-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.new-ticket-modal-card .modal-card-body {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #ffffff;
+}
+
+.new-ticket-modal-card .form-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.new-ticket-modal-card label {
+  font-family: 'Cairo', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #334155;
+  margin: 0;
+}
+
+.new-ticket-modal-card input {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13.5px;
+  color: #0f172a;
+  background: #ffffff;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.new-ticket-modal-card input:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.new-ticket-modal-card input::placeholder {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.modal-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.new-ticket-modal-card select {
+  width: 100%;
+  padding: 11px 14px 11px 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13.5px;
+  color: #0f172a;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 12px center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.new-ticket-modal-card select:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.new-ticket-modal-card .modal-card-foot {
+  padding: 16px 24px;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-modal-cancel {
+  background: transparent;
+  border: none;
+  color: #0f172a;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-modal-cancel:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.btn-modal-confirm {
+  background: transparent;
+  border: none;
+  color: #0f172a;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-modal-confirm:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  transform: translateY(-1px);
+}
+
+/* فقاعة إشعار حل التذكرة داخل المحادثة */
+.resolution-notice-bubble {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  color: #166534;
+  align-self: center;
+  max-width: 90%;
+  animation: dropdownPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.resolution-notice-bubble .resolution-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.resolution-notice-bubble strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #14532d;
+  margin-bottom: 2px;
+}
+
+.resolution-notice-bubble p {
+  margin: 0;
+  color: #15803d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* نظام التنبيهات العائمة (Toast Container) */
+.toast-floating-container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-pill-message {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: toastSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  direction: rtl;
+}
+
+.toast-pill-message.success {
+  background: #064e3b;
+  border-color: #059669;
+}
+
+.toast-pill-message.warning {
+  background: #78350f;
+  border-color: #d97706;
+}
+
+.toast-pill-message.error {
+  background: #7f1d1d;
+  border-color: #dc2626;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* وميض إضافة كرت جديد للقائمة */
+@keyframes newCardGlow {
+  0% {
+    background-color: #dbeafe;
+    transform: scale(1.02);
+  }
+  100% {
+    background-color: #ffffff;
+    transform: scale(1);
+  }
+}
+
+.ticket-card-item.just-added {
+  animation: newCardGlow 1.2s ease-out;
+}

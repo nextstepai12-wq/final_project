@@ -10,6 +10,192 @@
 <link href="../css/header.css" rel="stylesheet">
 <link href="../css/university-details.css" rel="stylesheet">
 <link href="../css/footer.css" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.png">
+
+<style>
+/* =========================================================
+   نافذة "نسبة توافقك مع الجامعة" — أبقيتها هون كـ style
+   مؤقت لعدم توفر ملف university-details.css عندي حالياً.
+   الأفضل تنقليها لنفس الملف مع باقي الأنماط.
+   ========================================================= */
+
+.match-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.match-modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.match-modal-box {
+    position: relative;
+    width: min(420px, 100%);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 34px 26px 28px;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, .25);
+    text-align: center;
+    transform: translateY(18px) scale(.97);
+    transition: transform .3s ease;
+}
+
+.match-modal-overlay.open .match-modal-box {
+    transform: translateY(0) scale(1);
+}
+
+.match-modal-close {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.match-modal-close:hover {
+    background: var(--blue, #2f6bff);
+    color: #ffffff;
+}
+
+.match-modal-circle {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(47, 107, 255, .08), transparent 70%);
+    border: 6px solid rgba(47, 107, 255, .12);
+}
+
+.match-modal-pct {
+    font-family: "Poppins", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--blue, #2f6bff);
+}
+
+.match-modal-pct span {
+    font-size: 16px;
+}
+
+.match-modal-tier {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.match-modal-tier.tier-high {
+    color: var(--mint, #22c55e);
+    background: rgba(72, 230, 176, .14);
+}
+
+.match-modal-tier.tier-good {
+    color: var(--blue, #2f6bff);
+    background: rgba(47, 107, 255, .1);
+}
+
+.match-modal-tier.tier-medium {
+    color: var(--orange, #f5a623);
+    background: rgba(245, 166, 35, .12);
+}
+
+.match-modal-box h3 {
+    margin: 0 0 8px;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.match-modal-box p {
+    margin: 0 0 20px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.match-modal-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    text-align: right;
+}
+
+.match-modal-note svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    stroke: var(--blue, #2f6bff);
+}
+
+.match-modal-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(47, 107, 255, .1);
+    color: var(--blue, #2f6bff);
+}
+
+.match-modal-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.match-modal-retake {
+    display: block;
+    width: 100%;
+    height: 46px;
+    line-height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #173873, var(--blue, #2f6bff));
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.match-modal-retake:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(47, 107, 255, .25);
+}
+</style>
+
 </head>
 <body>
 
@@ -34,6 +220,47 @@
       <div class="cover-img">
         <img id="uniCoverImg" src="" alt="غلاف الجامعة" class="cover-img-real" style="display:none;">
       </div>
+
+      <!-- TEXT / META -->
+      <div class="hero-card-text">
+        <h1 id="uniName">جارٍ التحميل...</h1>
+        <div class="uni-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="uniLocation">—</span>
+          </span>
+          <span id="uniWebsiteRow" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+            <a id="uniWebsiteLink" href="#" target="_blank" rel="noopener">www.najah.edu</a>
+          </span>
+        </div>
+      </div>
+
+      <!-- STATS BOXES INSIDE HERO CARD -->
+      <div class="hero-stats-group">
+        <div class="stat-item">
+          <div class="stat-icon-bg purple-bg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4"/></svg>
+          </div>
+          <b id="statDeanships">—</b>
+          <span>كلية</span>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon-bg blue-bg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
+          </div>
+          <b id="statMajors">—</b>
+          <span>تخصص</span>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon-bg green-bg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <b id="statStudents">—</b>
+          <span>طالب</span>
+        </div>
+      </div>
+
     </div>
 
     <!-- HERO INFO CARD -->
@@ -240,11 +467,12 @@
 
   <!-- ---- العمادات والكليات ---- -->
   <div class="uni-panel" data-panel="deanships" style="display:none;">
-    <p class="deanships-intro">هون كل عمادات الجامعة. فلّتري حسب الكلية للوصول أسرع، أو اختاري "الكل" لعرضهم جميعاً.</p>
-   <div class="deanships-filter-bar" id="deanshipsFilterBar" style="display:none;">
-  <select id="deanshipsFilterSelect" class="deanships-filter-select"></select>
-  <input type="text" id="deanshipSearch" placeholder="ابحثي عن عمادة أو كلية...">
-</div>
+    <p class="deanships-intro">هون كل عمادات الجامعة. ابحثي بالاسم أو فلّتري حسب الكلية للوصول أسرع، أو اختاري "كل الكليات" لعرضهم جميعاً.</p>
+    <div class="deanships-filter-bar" id="deanshipsFilterBar" style="display:none;">
+      <input type="text" id="deanshipSearch" placeholder="ابحثي عن عمادة أو كلية...">
+      <select id="deanshipsFilterSelect" class="deanships-filter-select"></select>
+      <span class="deanships-count" id="deanshipsCount">— عمادة</span>
+    </div>
     <div class="deanships-grid" id="deanshipsGrid">
       <div class="no-results">جارٍ التحميل...</div>
     </div>

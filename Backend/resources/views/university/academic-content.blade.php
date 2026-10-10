@@ -50,6 +50,7 @@
             <h3 class="academic-stepper-title">أقسام المحتوى الأكاديمي</h3>
 
             <ul class="academic-stepper-list">
+                @if($showFaculties)
                 <li>
                     <button type="button" class="academic-step active" data-target="panelColleges">
                         <span class="academic-step-number">1</span>
@@ -59,9 +60,10 @@
                         </span>
                     </button>
                 </li>
+                @endif
 
                 <li>
-                    <button type="button" class="academic-step" data-target="panelDeanships">
+                    <button type="button" class="academic-step {{ $showFaculties ? '' : 'active' }}" data-target="panelDeanships">
                         <span class="academic-step-number">2</span>
                         <span class="academic-step-text">
                             <strong>العمادات</strong>
@@ -76,6 +78,7 @@
         <div>
 
             {{-- ===================== 1 — COLLEGES ===================== --}}
+            @if($showFaculties)
             <section class="academic-panel active" id="panelColleges">
 
                 <div class="academic-panel-head">
@@ -123,14 +126,15 @@
                             </div>
                         </div>
                     @empty
-                        <div class="academic-list-empty">ما في كليات مضافة بعد.</div>
+                        <div class="academic-list-empty">لا يوجد كليات مضافة .</div>
                     @endforelse
                 </div>
 
             </section>
+            @endif
 
             {{-- ===================== 2 — DEANSHIPS ===================== --}}
-            <section class="academic-panel" id="panelDeanships">
+            <section class="academic-panel {{ $showFaculties ? '' : 'active' }}" id="panelDeanships">
 
                 <div class="academic-panel-head">
                     <div>
@@ -197,7 +201,7 @@
                             </div>
                         </div>
                     @empty
-                        <div class="academic-list-empty">ما في عمادات مضافة بعد.</div>
+                        <div class="academic-list-empty"> لا يوجد كليات مضافة.</div>
                     @endforelse
                 </div>
 
@@ -259,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
             majorsModal.classList.add('open');
 
             if (!url) {
-                majorsModalList.innerHTML = '<div class="academic-list-empty">تعذر تحميل التخصصات لهاي العمادة.</div>';
+                majorsModalList.innerHTML = '<div class="academic-list-empty">تعذر تحميل التخصصات لهذه العمادة.</div>';
                 return;
             }
 
@@ -270,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const majors = data.majors || [];
 
                     if (majors.length === 0) {
-                        majorsModalList.innerHTML = '<div class="academic-list-empty">ما في تخصصات مضافة لهاي العمادة بعد.</div>';
+                        majorsModalList.innerHTML = '<div class="academic-list-empty">لا يوجد تخصصات مضافة لهذه العمادة بعد.</div>';
                         return;
                     }
 
@@ -285,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
                 })
                 .catch(() => {
-                    majorsModalList.innerHTML = '<div class="academic-list-empty">صار خطأ أثناء تحميل التخصصات، حاول مرة أخرى.</div>';
+                    majorsModalList.innerHTML = '<div class="academic-list-empty">حدث خطأ أثناء تحميل التخصصات، حاول مرة أخرى.</div>';
                 });
         });
     });
@@ -312,7 +316,7 @@ function closeMajorsModal() {
     notifications: "{{ route('university.notifications')}}",
     addProgram:    "{{ route('university.majors') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png')),
 
     userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
     userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",

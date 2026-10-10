@@ -16,6 +16,17 @@
     return ROUTES[key] || '#';
   }
 
+  var BRAND_LOGO_URL;
+  try {
+    var homeUrl = routeUrl('home');
+    BRAND_LOGO_URL = new URL(
+      'assets/logo.png',
+      homeUrl !== '#' ? homeUrl : window.location.origin + '/'
+    ).href;
+  } catch (e) {
+    BRAND_LOGO_URL = '/assets/logo.png';
+  }
+
   // بيانات المستخدم الحالية (تؤخذ من Laravel layout أو الـ Fallback)
   var CURRENT_USER = {
     name: ROUTES.userName || 'أدمن الجامعة',
@@ -138,45 +149,50 @@
   // 7. NOTIFICATIONS SYSTEM
   // ========================================================================
 
-  var NOTIFICATIONS_KEY = 'nextstep_notifications';
-
-  var defaultNotifications = [
-    { id: 1, title: 'طلب تسجيل جديد', message: 'أحمد محمود قدم طلب تسجيل في برنامج علوم الحاسوب.', time: 'منذ 5 دقائق', read: false, type: 'info' },
-    { id: 2, title: 'تحديث الخطة الدراسية', message: 'تم تحديث خطة دراسة هندسة البرمجيات للفصل القادم.', time: 'منذ ساعة', read: false, type: 'success' },
-    { id: 3, title: 'تنبيه: موعد نهائي', message: 'موعد تقديم طلبات التخرج يقترب (15 ديسمبر).', time: 'منذ 3 ساعات', read: false, type: 'warning' },
-    { id: 4, title: 'تقرير جديد', message: 'تم إنشاء تقرير إحصائي عن الطلاب للفصل الحالي.', time: 'منذ 5 ساعات', read: true, type: 'info' }
-  ];
-
-  function getNotifications() {
-    var stored = localStorage.getItem(NOTIFICATIONS_KEY);
-    if (stored) {
-      try { return JSON.parse(stored); } catch (e) {}
-    }
-    localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(defaultNotifications));
-    return defaultNotifications;
-  }
-
-  function saveNotifications(notifs) {
-    localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notifs));
-  }
+  var unreadNotificationCount = 0;
 
   function getUnreadCount() {
-    return getNotifications().filter(function (n) { return !n.read; }).length;
+    return unreadNotificationCount;
   }
 
   function updateNotificationBadge() {
-    var count = getUnreadCount();
-    var dot = document.querySelector('.admin-icon-btn .dot');
-    if (dot) {
-      if (count > 0) {
-        dot.style.display = 'flex';
-        dot.textContent = count > 9 ? '9+' : count;
-      } else {
-        dot.style.display = 'none';
+    var notificationsUrl = routeUrl('notifications').replace(/\/+$/, '');
+
+    function applyCount(count) {
+      unreadNotificationCount = count;
+      var dot = document.querySelector('.admin-icon-btn[aria-label="الإشعارات"] .dot');
+      if (dot) {
+        dot.style.display = count > 0 ? 'flex' : 'none';
+        dot.textContent = count > 9 ? '9+' : String(count);
       }
+      var countEl = document.getElementById('notifCount');
+      if (countEl) countEl.textContent = String(count);
+      return count;
     }
-    var countEl = document.getElementById('notifCount');
-    if (countEl) { countEl.textContent = count; }
+
+    if (!notificationsUrl || notificationsUrl === '#') {
+      return Promise.resolve(applyCount(0));
+    }
+
+    return fetch(notificationsUrl + '/data?category=all', {
+      credentials: 'same-origin',
+      headers: {
+        'Accept': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+      }
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Notifications request failed');
+        return response.json();
+      })
+      .then(function (result) {
+        var count = Number(result && result.meta && result.meta.unread_count);
+        if (!Number.isFinite(count)) throw new Error('Unread count is missing');
+        return applyCount(count);
+      })
+      .catch(function () {
+        return applyCount(0);
+      });
   }
 
 
@@ -187,15 +203,10 @@
   var unreadCount = getUnreadCount();
 
   var topbarContent =
-    '<div class="admin-topbar-inner">' +
+    '<div class="admin-topbar-inner" dir="rtl">' +
 
       '<a href="' + routeUrl('home') + '" class="admin-brand">' +
-        '<span class="brand-icon">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
-            '<path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/>' +
-            '<path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/>' +
-          '</svg>' +
-        '</span>' +
+        '<img src="' + BRAND_LOGO_URL + '" alt="NextStep AI" class="admin-brand-logo" style="width:42px;height:42px;object-fit:contain;flex:0 0 42px;">' +
         '<span class="brand-text">NextStep AI</span>' +
       '</a>' +
 
@@ -207,7 +218,7 @@
         '<input type="text" placeholder="ابحث عن طالب، برنامج، أو طلب...">' +
       '</div>' +
 
-      '<div class="admin-user-actions" style="display:flex; align-items:center; gap:12px; margin-inline-start:auto;">' +
+      '<div class="admin-user-actions" style="display:flex; flex-direction:row-reverse; direction:rtl; align-items:center; gap:12px; margin-inline-start:auto;">' +
 
         // 1. زر الدعم الفني
         '<a href="' + routeUrl('support') + '" class="admin-icon-btn" aria-label="المساعدة" style="text-decoration:none; color:inherit;">' +
@@ -419,10 +430,9 @@
   // ========================================================================
 
   window.NextStepNotifications = {
-    getNotifications: getNotifications,
-    saveNotifications: saveNotifications,
     getUnreadCount: getUnreadCount,
-    updateNotificationBadge: updateNotificationBadge
+    updateNotificationBadge: updateNotificationBadge,
+    refreshFromServer: updateNotificationBadge
   };
 
   window.NextStepUniversity = {

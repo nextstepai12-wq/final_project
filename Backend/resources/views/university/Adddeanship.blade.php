@@ -70,7 +70,7 @@
       <h1 id="pageHeadTitle">إضافة عمادة جديدة</h1>
 
       <p id="pageHeadDesc">
-        اضف بيانات العمادة وتفاصيل التواصل الخاصة فيها. هذه البيانات بتُستخدم
+        اضف بيانات العمادة وتفاصيل التواصل الخاصة فيها. هذه البيانات تُستخدم
         لربط التخصصات الأكاديمية بالعمادة وعرضها بشكل كامل للطلاب.
       </p>
     </div>
@@ -1968,7 +1968,7 @@ document.addEventListener('DOMContentLoaded', () => {
     notifications: "{{ route('university.notifications')}}",
     addProgram:    "{{ route('university.majors') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png')),
 
     userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
     userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",

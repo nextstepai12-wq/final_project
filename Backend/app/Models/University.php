@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class University extends Model
 {
@@ -67,4 +68,35 @@ class University extends Model
     {
         return $this->hasMany(StudyPlan::class);
     }
+
+
+protected $appends = ['logo_url', 'cover_url'];
+
+public function getLogoUrlAttribute(): ?string
+{
+    return $this->resolveImageUrl($this->logo);
+}
+
+public function getCoverUrlAttribute(): ?string
+{
+    return $this->resolveImageUrl($this->cover_image);
+}
+
+protected function resolveImageUrl(?string $path): ?string
+{
+    if (!$path) return null;
+
+    if (Str::startsWith($path, ['http://', 'https://'])) {
+        return $path;
+    }
+
+    return asset('storage/' . ltrim($path, '/'));
+}
+
+
+
+public function studentProfiles()
+{
+    return $this->hasMany(StudentProfile::class, 'current_university_id');
+}
 }

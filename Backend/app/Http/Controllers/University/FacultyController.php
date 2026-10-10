@@ -33,6 +33,7 @@ class FacultyController extends Controller
      */
     public function create()
     {
+        $this->authorizeFacultyManagement();
         $faculty = null; // null = وضع إضافة
 
         return view('university.add-college', compact('faculty'));
@@ -44,6 +45,7 @@ class FacultyController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizeFacultyManagement();
         $university = Auth::user()->university;
 
         $validated = $request->validate([
@@ -82,6 +84,7 @@ class FacultyController extends Controller
      */
     public function edit(Faculty $faculty)
     {
+        $this->authorizeFacultyManagement();
         $this->authorizeUniversity($faculty);
 
         return view('university.add-college', compact('faculty'));
@@ -93,6 +96,7 @@ class FacultyController extends Controller
      */
     public function update(Request $request, Faculty $faculty)
     {
+        $this->authorizeFacultyManagement();
         $this->authorizeUniversity($faculty);
 
         $validated = $request->validate([
@@ -139,6 +143,7 @@ class FacultyController extends Controller
      */
     public function destroy(Faculty $faculty)
     {
+        $this->authorizeFacultyManagement();
         $this->authorizeUniversity($faculty);
 
         if ($faculty->cover_image) {
@@ -162,6 +167,17 @@ class FacultyController extends Controller
         abort_unless(
             $faculty->university_id === $university->id,
             403
+        );
+    }
+
+    private function authorizeFacultyManagement(): void
+    {
+        $university = Auth::user()->university;
+
+        abort_unless(
+            $university && !$university->isCollege(),
+            403,
+            'إدارة الكليات غير متاحة لهذا النوع من المؤسسات.'
         );
     }
 }

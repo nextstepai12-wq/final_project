@@ -576,19 +576,9 @@
 
       '<a href="../../index.html" class="admin-brand">' +
 
-        '<span class="brand-icon">' +
+        '<img src="../../assets/logo.png" alt="NextStep AI Logo" class="brand-logo-img">' +
 
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
-
-            '<path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/>' +
-
-            '<path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/>' +
-
-          '</svg>' +
-
-        '</span>' +
-
-        '<span class="brand-text">NextStep AI</span>' +
+        '<span class="brand-text">NextStep <span class="ai-tag">AI</span></span>' +
 
       '</a>' +
 

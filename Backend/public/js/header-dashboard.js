@@ -7,17 +7,6 @@
 
 (function () {
 
-<<<<<<< HEAD
-    var homeUrl = '/';
-    var logoUrl = '/assets/logo.png';
-    var aboutUrl = '/about';
-    var universitiesUrl = '/universities';
-    var quizUrl = '/quiz';
-    var notificationsUrl = '/student/dashboard';
-    var profileUrl = '/profile';
-    var settingsUrl = '/settings';
-    var logoutUrl = '/logout';
-=======
     var isFile = window.location.protocol === 'file:';
     var path = window.location.pathname.replace(/\\/g, '/');
     var base;
@@ -46,7 +35,6 @@
     var profileUrl = base + 'fronted/student/student-profile.html';
     var settingsUrl = base + 'fronted/student/student-settings.html';
     var logoutUrl = base + 'index.html';
->>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
 
 
     /* ========================================================
@@ -155,10 +143,7 @@
                 '<div class="nav-actions">' +
 
                     /* زر الإشعارات */
-<<<<<<< HEAD
-=======
                     /* رابط زر الإشعارات */
->>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
                     '<a href="' + notificationsUrl + '" class="icon-btn notif-btn" aria-label="الإشعارات">' +
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
                             '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />' +
@@ -219,11 +204,7 @@
 
                                 '<div class="dd-divider"></div>' +
 
-<<<<<<< HEAD
-                                '<a href="' + logoutUrl + '" class="dd-item logout" onclick="event.preventDefault(); var f=document.createElement(\'form\'); f.method=\'POST\'; f.action=\'' + logoutUrl + '\'; var c=document.querySelector(\'meta[name=csrf-token]\'); if(c){ var inp=document.createElement(\'input\'); inp.type=\'hidden\'; inp.name=\'_token\'; inp.value=c.content; f.appendChild(inp); } document.body.appendChild(f); f.submit();">' +
-=======
                                 '<a href="' + logoutUrl + '" class="dd-item logout">' +
->>>>>>> 2ccdeef9d99d1901ee3aa9785faac96b323cb3d0
                                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>' +
                                     'تسجيل الخروج' +
                                 '</a>' +

@@ -41,35 +41,41 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Cairo', 'Tajawal', sans-serif;
-  background: var(--gray-bg);
+  font-family: 'Cairo', 'Poppins', 'Tajawal', sans-serif;
+  background-color: var(--gray-bg);
+  background-image: radial-gradient(circle at top left, rgba(53, 208, 255, 0.08), transparent 30%),
+                    radial-gradient(circle at bottom right, rgba(47, 104, 255, 0.06), transparent 35%);
   color: var(--gray-dark);
   line-height: 1.7;
   direction: rtl;
 }
 
-/* ===== TOP BAR ===== */
+/* ===== TOP BAR — شفاف تماماً كصفحة الطالب ===== */
 .admin-topbar {
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border-bottom: 1px solid rgba(47,107,255,0.06);
+  background: transparent !important;
+  background-color: transparent !important;
+  border-bottom: 1px solid transparent !important;
   padding: 0 32px;
   height: 72px;
   display: flex;
   align-items: center;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
+  box-shadow: none !important;
   transition: var(--transition);
 }
 
 .admin-topbar.scrolled {
-  box-shadow: 0 4px 24px rgba(11,26,51,0.06);
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(229, 233, 242, 0.7) !important;
+  box-shadow: 0 4px 20px rgba(23, 56, 115, 0.04) !important;
 }
 
 .admin-topbar-inner {
-  max-width: 1440px;
+  max-width: 100% !important;
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -83,10 +89,47 @@ body {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--navy);
+  font-family: 'Poppins', sans-serif;
+  font-size: 21px;
   font-weight: 800;
-  font-size: 1.3rem;
+  letter-spacing: -0.5px;
+  color: #173873;
   flex-shrink: 0;
+  transition: opacity 0.2s ease;
+}
+
+.admin-brand:hover {
+  opacity: 0.92;
+}
+
+.admin-brand .brand-logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(23, 56, 115, 0.16));
+  transition: transform 0.25s ease;
+}
+
+.admin-brand:hover .brand-logo-img {
+  transform: scale(1.05);
+}
+
+.admin-brand .brand-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: #173873;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.admin-brand .ai-tag {
+  color: #35D0FF;
+  font-weight: 800;
 }
 
 .brand-icon {
@@ -103,13 +146,6 @@ body {
 .brand-icon svg {
   width: 22px;
   height: 22px;
-}
-
-.brand-text {
-  background: linear-gradient(135deg, var(--navy), var(--blue));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 /* --- شريط البحث --- */
@@ -221,27 +257,34 @@ body {
 
 /* ===== LAYOUT ===== */
 .admin-layout {
-  max-width: 1440px;
-  margin: 0 ;
-  padding: 28px 32px 40px;
+  max-width: 100% !important;
+  width: 100%;
+  margin: 0;
+  padding: 24px 32px 60px;
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 32px;
+  grid-template-columns: 250px 1fr;
+  gap: 24px;
   min-height: calc(100vh - 72px);
+  box-sizing: border-box;
 }
 
 /* ===== SIDEBAR ===== */
 .admin-sidebar {
   position: sticky;
-  top: 96px;
+  top: 84px;
   align-self: start;
-  background: white;
-  border-radius: var(--radius);
-  padding: 24px 16px;
-  box-shadow: var(--shadow);
-  border: 1px solid rgba(47,107,255,0.04);
+  background: #FFFFFF !important;
+  border-radius: 16px !important;
+  padding: 20px 14px !important;
+  box-shadow: 0 4px 18px rgba(23, 55, 107, 0.06) !important;
+  border: 1px solid #E5E7EB !important;
   height: fit-content;
-  transition: var(--transition);
+  box-sizing: border-box !important;
+  transition: box-shadow 0.3s ease !important;
+}
+
+.admin-sidebar:hover {
+  box-shadow: 0 8px 25px rgba(23, 55, 107, 0.08) !important;
 }
 
 .admin-sidebar-head {
@@ -296,12 +339,13 @@ body {
 }
 
 .admin-sidebar-link:hover {
-  background: var(--gray-bg);
-  color: var(--navy);
+  background: #EFF6FF !important;
+  color: var(--blue) !important;
+  transform: translateX(-3px) !important;
 }
 
 .admin-sidebar-link:hover svg {
-  color: var(--blue);
+  color: var(--blue) !important;
 }
 
 .admin-sidebar-link.active {

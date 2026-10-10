@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\University;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\University\Concerns\ResolvesInstitution;
 
 
 class UniversitydashboardController extends Controller
 {
+    use ResolvesInstitution;
+
    public function dashboard()
     {
         return redirect()->route('university.overview');
@@ -15,7 +18,7 @@ class UniversitydashboardController extends Controller
 
 public function overview()
 {
-    $university = auth()->user()->university;
+    [$university] = $this->institution();
 
     // نطاقات التاريخ للمقارنة (آخر 30 يوم مقابل الـ 30 يوم يلي قبلها)
     $now          = \Carbon\Carbon::now();
@@ -33,20 +36,22 @@ public function overview()
 
     // IDs كل التخصصات التابعة لهاي الجامعة
     $majorIds = \App\Models\Major::whereIn('deanship_id', $deanshipIds)->pluck('id');
+    $studentUserIds = \App\Models\StudentProfile::where('current_university_id', $university->id)
+        ->select('user_id');
+    $recs = fn () => \App\Models\RecommendationResult::whereIn('user_id', $studentUserIds)
+        ->whereIn('major_id', $majorIds);
 
     // 1) طلاب مرشّحون لجامعتكم
-    $candidatesTotal    = \App\Models\RecommendationResult::whereIn('major_id', $majorIds)->count();
-    $candidatesCurrent  = \App\Models\RecommendationResult::whereIn('major_id', $majorIds)
-        ->where('created_at', '>=', $currentFrom)->count();
-    $candidatesPrevious = \App\Models\RecommendationResult::whereIn('major_id', $majorIds)
-        ->whereBetween('created_at', [$previousFrom, $previousTo])->count();
+    $candidatesTotal    = $recs()->distinct('user_id')->count('user_id');
+    $candidatesCurrent  = $recs()->where('created_at', '>=', $currentFrom)->distinct('user_id')->count('user_id');
+    $candidatesPrevious = $recs()->whereBetween('created_at', [$previousFrom, $previousTo])->distinct('user_id')->count('user_id');
     $candidatesTrend = $this->calcTrend($candidatesCurrent, $candidatesPrevious);
 
     // 2) متوسط نسبة التوافق
-    $avgMatchTotal = \App\Models\RecommendationResult::whereIn('major_id', $majorIds)->avg('match_percentage');
-    $avgMatchCurrent = \App\Models\RecommendationResult::whereIn('major_id', $majorIds)
+    $avgMatchTotal = $recs()->avg('match_percentage');
+    $avgMatchCurrent = $recs()
         ->where('created_at', '>=', $currentFrom)->avg('match_percentage');
-    $avgMatchPrevious = \App\Models\RecommendationResult::whereIn('major_id', $majorIds)
+    $avgMatchPrevious = $recs()
         ->whereBetween('created_at', [$previousFrom, $previousTo])->avg('match_percentage');
     $avgMatchTrend = $this->calcTrend($avgMatchCurrent, $avgMatchPrevious);
 
@@ -67,19 +72,18 @@ public function overview()
     $enrolledTrend = $this->calcTrend($enrolledCurrent, $enrolledPrevious);
 
     // 5) أعلى 3 تخصصات إقبالاً
-    $topMajorsRaw = \App\Models\RecommendationResult::whereIn('major_id', $majorIds)
-        ->select('major_id', \Illuminate\Support\Facades\DB::raw('count(*) as total'))
+    $topMajorsRaw = $recs()
+        ->select('major_id', \Illuminate\Support\Facades\DB::raw('count(distinct user_id) as total'))
         ->groupBy('major_id')
         ->orderByDesc('total')
         ->limit(3)
         ->with('major:id,title')
         ->get();
 
-    $topMajors = $topMajorsRaw->map(function ($row, $index) use ($currentFrom, $previousFrom, $previousTo) {
-        $current = \App\Models\RecommendationResult::where('major_id', $row->major_id)
-            ->where('created_at', '>=', $currentFrom)->count();
-        $previous = \App\Models\RecommendationResult::where('major_id', $row->major_id)
-            ->whereBetween('created_at', [$previousFrom, $previousTo])->count();
+    $topMajors = $topMajorsRaw->map(function ($row, $index) use ($currentFrom, $previousFrom, $previousTo, $recs) {
+        $base = $recs()->where('major_id', $row->major_id);
+        $current = (clone $base)->where('created_at', '>=', $currentFrom)->distinct('user_id')->count('user_id');
+        $previous = (clone $base)->whereBetween('created_at', [$previousFrom, $previousTo])->distinct('user_id')->count('user_id');
 
         return [
             'rank'  => $index + 1,
@@ -136,19 +140,13 @@ private function calcTrend($current, $previous): string
 
     public function students()
 {
-    $university = auth()->user()->university;
+        [$university] = $this->institution();
 
-    // الكليات التابعة للجامعة
-    $faculties = \App\Models\Faculty::where('university_id', $university->id)
-        ->get(['id', 'name'])
-        ->map(fn ($f) => ['id' => $f->id, 'name' => $f->name])
-        ->values();
+        $faculties = $this->facultiesFor($university);
 
-    // العمادات التابعة لكليات هاي الجامعة (بس يلي إلها faculty_id، للفلتر المتسلسل)
-    $deanships = \App\Models\Deanship::where('university_id', $university->id)
-        ->whereNotNull('faculty_id')
-        ->get(['id', 'faculty_id', 'name'])
-        ->map(fn ($d) => ['id' => $d->id, 'collegeId' => $d->faculty_id, 'name' => $d->name])
+        // تشمل العمادات التابعة للكليات والعمادات العامة بلا كلية
+        $deanships = $this->deanshipsFor($university)
+            ->map(fn ($d) => ['id' => $d['id'], 'collegeId' => $d['college_id'], 'name' => $d['name']])
         ->values();
 
     // التخصصات مجمّعة حسب العمادة: { deanship_id: [{id, title}] }
@@ -160,14 +158,19 @@ private function calcTrend($current, $previous): string
     // الطلاب الجامعيين التابعين لهاي الجامعة بس
     $students = \App\Models\StudentProfile::where('current_university_id', $university->id)
         ->where('student_type', 'university_student')
-        ->with(['user:id,name', 'currentMajor:id,title,deanship_id'])
+        ->with([
+            'user:id,name',
+            'currentMajor' => fn ($query) => $query
+                ->whereHas('deanship', fn ($deanship) => $deanship->where('university_id', $university->id))
+                ->select('id', 'title', 'deanship_id'),
+        ])
         ->get()
         ->map(function ($s) {
             return [
                 'id'           => $s->id,
                 'name'         => $s->user->name ?? '-',
                 'universityId' => $s->user_id, // بديل مؤقت لحد ما يصير عمود student_number حقيقي
-                'majorId'      => $s->current_major_id,
+                'majorId'      => $s->currentMajor->id ?? null,
                 'major'        => $s->currentMajor->title ?? '-',
                 'deanshipId'   => $s->currentMajor->deanship_id ?? null,
                 'level'        => $s->academic_level ?? '-',

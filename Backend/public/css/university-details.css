@@ -818,3 +818,11 @@ body {
   .majors-toolbar .majors-college-filter { flex-shrink: 1; }
   .deanships-filter-bar input[type="text"] { min-width: 100%; }
 }
+
+.major-card { position: relative; }
+.major-card-link { display: block; text-decoration: none; color: inherit; }
+.major-fav-form { position: absolute; top: 10px; left: 10px; margin: 0; }
+.major-heart { background: none; border: 0; font-size: 22px; cursor: pointer; color: #94a3b8; }
+.major-heart.active { color: #e11d48; }
+
+

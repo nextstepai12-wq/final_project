@@ -149,11 +149,7 @@ const scholarships = window.scholarshipsData || [
   }
 ];
 
-const defaultSaved = [
-  { scholarshipId: 'turkiye-2025', saved: true, currentStep: 1, progress: 28 },
-  { scholarshipId: 'birzeit-excellence', saved: true, currentStep: 2, progress: 54 },
-  { scholarshipId: 'chevening', saved: true, currentStep: 0, progress: 10 }
-];
+const defaultSaved = [];
 
 // حالة التطبيق (State)
 const state = {
@@ -361,15 +357,12 @@ function renderHomeRecommended() {
   const grid = document.getElementById('home-recommended-grid');
   if (!grid) return;
 
-  // اختيار 4 منح رئيسية متنوعة (بيرزيت، تركيا، تشيفنينغ، النجاح)
-  const recommendedIds = ['birzeit-excellence', 'turkiye-2025', 'chevening', 'najah-excellence'];
-  const items = recommendedIds
-    .map(id => scholarships.find(s => s.id === id))
-    .filter(Boolean);
+  const items = [...scholarships]
+    .sort((a, b) => b.match - a.match)
+    .slice(0, 4);
 
-  grid.innerHTML = items.map(item => renderScholarshipCard(item)).join('');
+  grid.innerHTML = items.map(renderScholarshipCard).join('');
 }
-
 // رندر كل المنح في صفحة القائمة
 function renderScholarshipsList() {
   const grid = document.getElementById('scholarships-list-grid');
@@ -772,7 +765,17 @@ function init() {
       if (id) toggleSave(id);
       return;
     }
-
+function populateFilterOptions() {
+  const fill = (selectId, allLabel, key) => {
+    const el = document.getElementById(selectId);
+    if (!el) return;
+    const values = [...new Set(scholarships.map(s => s[key]).filter(Boolean))];
+    el.innerHTML = `<option value="الكل">${allLabel}</option>` +
+      values.map(v => `<option value="${v}">${v}</option>`).join('');
+  };
+  fill('filter-field', 'كل التخصصات', 'field');
+  fill('filter-coverage', 'كل أنواع التغطية', 'coverage');
+}
     const advanceBtn = e.target.closest('[data-advance]');
     if (advanceBtn) {
       e.preventDefault();

@@ -1,28 +1,25 @@
-@extends('layouts.app')
+@extends('layouts.student')
+
 @section('title', 'الدورات التدريبية المقترحة — NextStep AI')
 
-@section('css')
-    <link rel="stylesheet" href="{{ asset('css/studentdashboard.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/course-modal.css') }}">
-    <style>
-        body {
-            background: radial-gradient(circle at top left, rgba(53,208,255,0.18), transparent 28%), radial-gradient(circle at bottom right, rgba(47,107,255,0.16), transparent 30%), linear-gradient(135deg, #f4f8ff 0%, #eef4ff 45%, #f8fbff 100%);
-        }
-        .sidebar {
-            height: 100%;
-            min-height: 791px;
-            border: 1px solid var(--border-gray);
-        }
-    </style>
+@section('header')
+    @include('partials.header')
+    <script src="{{ asset('js/header-index.js') }}"></script>
 @endsection
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/header-dashboard-account.css') }}">
+<link rel="stylesheet" href="{{ asset('css/student-profile.css') }}">
+<link rel="stylesheet" href="{{ asset('css/course-modal.css') }}">
+@endpush
+
 @section('content')
-<!-- Main Page Layout (Responsive Grid with Sidebar) -->
-<div class="layout" style="margin-top: 80px;">
-    
+
+  <!-- ===== MAIN CONTENT ===== -->
+
     <!-- ===== MAIN CONTENT ===== -->
-    <main class="main">
-        
+
+
         <!-- Hero Banner (Figma Design) -->
         <section class="courses-hero-banner">
             <div class="hero-text-content">
@@ -35,10 +32,10 @@
                 <h1>دورات تدريبية مخصصة <span class="highlight-cyan">لبناء مستقبلك</span> الأكاديمي</h1>
                 <p>اخترنا لك هذه البرامج التطويرية بالاعتماد على خوارزميات تحليل تخصصك، متطلبات سوق العمل، وشراكاتنا مع منصات التعليم العالمية.</p>
             </div>
-            
+
             <!-- Glass Stats Card -->
             <div class="hero-stats-card">
-               
+
                 <div class="hero-stat-row">
                     <div class="stat-icon-circle blue">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -83,7 +80,6 @@
     </main>
 
     <!-- Sidebar Navigation -->
-    @include('partials.student-sidebar')
 
 </div>
 
@@ -150,9 +146,13 @@
     </a>
 </div>
 
+
 @endsection
 
-@section('scripts')
+
+@push('scripts')
+
+
 <script>
     // Courses data fetched from database
     const trainingCourses = @json($trainingCourses);
@@ -173,7 +173,7 @@
     // Render courses to grid
     function renderCourses() {
         const filtered = trainingCourses.filter(c => currentFilter === 'all' || c.level === currentFilter);
-        
+
         // Update counter badge
         coursesCountBadge.textContent = `عرض ${filtered.length} من أصل ${trainingCourses.length} دورات`;
 
@@ -288,4 +288,7 @@
         if (e.key === 'Escape' && courseModalOverlay.classList.contains('open')) closeCourseModal();
     });
 </script>
-@endsection
+
+
+@endpush
+

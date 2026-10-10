@@ -3,297 +3,195 @@
 namespace App\Http\Controllers\University;
 
 use App\Http\Controllers\Controller;
-use App\Models\Faculty;
+use App\Http\Controllers\University\Concerns\ResolvesInstitution;
 use App\Models\Deanship;
 use App\Models\Major;
-use App\Models\StudentProfile;
 use App\Models\RecommendationResult;
+use App\Models\StudentProfile;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class StatisticsController extends Controller
 {
+    use ResolvesInstitution;
+
     public function index(Request $request)
     {
-        $universityId = Auth::user()->university_id;
+        [$university, $isUniversity, $isCollege] = $this->institution();
 
-        /*
-        |--------------------------------------------------------------------------
-        | 0) قراءة الفلاتر من الرابط
-        |--------------------------------------------------------------------------
-        */
         $range = (int) $request->query('range', 90);
-        if (!in_array($range, [30, 90, 365])) {
+        if (!in_array($range, [30, 90, 365], true)) {
             $range = 90;
         }
 
-        // 'ALL' أو فاضي = بدون تحديد
-        $collegeId   = $request->query('college_id')   ?: null;
-        $deanshipId  = $request->query('deanship_id')  ?: null;
-        $majorId     = $request->query('major_id')     ?: null;
+        // الهرم الكامل للمؤسسة (يُستخدم بمودال الفلتر)
+        $allFaculties = $this->facultiesFor($university);
+        $allDeanships = $this->deanshipsFor($university);
+        $allMajors = Major::whereIn('deanship_id', $allDeanships->pluck('id'))
+            ->get(['id', 'title', 'deanship_id']);
 
-        if ($collegeId === 'ALL')  $collegeId = null;
-        if ($deanshipId === 'ALL') $deanshipId = null;
-        if ($majorId === 'ALL')    $majorId = null;
+        // قراءة الفلاتر والتحقق إنها تابعة لهاي المؤسسة
+        $collegeId  = $this->cleanId($request->query('college_id'));
+        $deanshipId = $this->cleanId($request->query('deanship_id'));
+        $majorId    = $this->cleanId($request->query('major_id'));
 
-        // تأكيد إنه القيم فعلاً تابعة لهاي الجامعة (حماية بسيطة)
-        if ($majorId && !Major::whereHas('deanship.faculty', function ($q) use ($universityId) {
-                $q->where('university_id', $universityId);
-            })->where('id', $majorId)->exists()) {
-            $majorId = null;
-        }
-        if ($deanshipId && !Deanship::whereHas('faculty', function ($q) use ($universityId) {
-                $q->where('university_id', $universityId);
-            })->where('id', $deanshipId)->exists()) {
-            $deanshipId = null;
-        }
-        if ($collegeId && !Faculty::where('university_id', $universityId)->where('id', $collegeId)->exists()) {
+        if ($collegeId && !$allFaculties->contains('id', $collegeId)) {
             $collegeId = null;
         }
-
-        /*
-        |--------------------------------------------------------------------------
-        | 1) بيانات هرم الكلية → العمادة → التخصص (تُستخدم بمودال الفلتر بالـ JS)
-        |--------------------------------------------------------------------------
-        */
-        $allFaculties = Faculty::where('university_id', $universityId)
-            ->get(['id', 'name']);
-
-        $allDeanships = Deanship::whereHas('faculty', function ($q) use ($universityId) {
-                $q->where('university_id', $universityId);
-            })->get(['id', 'name', 'faculty_id']);
-
-        $allMajors = Major::whereHas('deanship.faculty', function ($q) use ($universityId) {
-                $q->where('university_id', $universityId);
-            })->get(['id', 'title', 'deanship_id']);
-
-        /*
-        |--------------------------------------------------------------------------
-        | 2) تحديد "الكلية الفعلية" ضمن النطاق المختار (لعنوان الرسم والفلترة)
-        |--------------------------------------------------------------------------
-        */
-        $effectiveFacultyId = null;
-        if ($majorId) {
-            $effectiveFacultyId = Major::find($majorId)?->deanship?->faculty_id;
-        } elseif ($deanshipId) {
-            $effectiveFacultyId = Deanship::find($deanshipId)?->faculty_id;
-        } elseif ($collegeId) {
-            $effectiveFacultyId = (int) $collegeId;
+        if ($deanshipId && !$allDeanships->contains('id', $deanshipId)) {
+            $deanshipId = null;
+        }
+        if ($majorId && !$allMajors->contains('id', $majorId)) {
+            $majorId = null;
         }
 
-        // تسمية النطاق المختار (لعرضها بالعنوان الفرعي وبتقرير الـ PDF)
-        $scopeLabel = null;
-        if ($majorId) {
-            $scopeLabel = Major::find($majorId)?->title;
-        } elseif ($deanshipId) {
-            $scopeLabel = Deanship::find($deanshipId)?->name;
-        } elseif ($collegeId) {
-            $facultyName = Faculty::find($collegeId)?->name;
-            $scopeLabel = $facultyName ? 'كلية ' . $facultyName : null;
-        }
+        // التخصصات ضمن النطاق المختار (مصدر واحد للفلترة)
+        $scopedMajors = $allMajors
+            ->when($majorId, fn ($c) => $c->where('id', $majorId))
+            ->when(!$majorId && $deanshipId, fn ($c) => $c->where('deanship_id', $deanshipId))
+            ->when(!$majorId && !$deanshipId && $collegeId, function ($c) use ($allDeanships, $collegeId) {
+                $ids = $allDeanships->where('college_id', $collegeId)->pluck('id');
+                return $c->whereIn('deanship_id', $ids);
+            });
 
-        /*
-        |--------------------------------------------------------------------------
-        | 3) استعلام الطلاب الأساسي (مع تطبيق الفلتر الهرمي) — دالة تُعيد Query جديد بكل استدعاء
-        |--------------------------------------------------------------------------
-        */
-        $baseStudentsQuery = function () use ($universityId, $majorId, $deanshipId, $collegeId) {
-            $q = StudentProfile::where('current_university_id', $universityId);
+        $scopedMajorIds = $scopedMajors->pluck('id')->values();
+        $filtered = $majorId || $deanshipId || $collegeId;
 
-            if ($majorId) {
-                $q->where('current_major_id', $majorId);
-            } elseif ($deanshipId) {
-                $q->whereHas('currentMajor', function ($qq) use ($deanshipId) {
-                    $qq->where('deanship_id', $deanshipId);
-                });
-            } elseif ($collegeId) {
-                $q->whereHas('currentMajor.deanship', function ($qq) use ($collegeId) {
-                    $qq->where('faculty_id', $collegeId);
-                });
-            }
-
-            return $q;
+        $scopeLabel = match (true) {
+            (bool) $majorId    => $allMajors->firstWhere('id', $majorId)['title'] ?? $allMajors->firstWhere('id', $majorId)?->title,
+            (bool) $deanshipId => $allDeanships->firstWhere('id', $deanshipId)['name'] ?? null,
+            (bool) $collegeId  => ($n = $allFaculties->firstWhere('id', $collegeId)['name'] ?? null) ? 'كلية ' . $n : null,
+            default            => null,
         };
 
-        /*
-        |--------------------------------------------------------------------------
-        | 4) إجمالي الطلاب المسجلين (ضمن النطاق)
-        |--------------------------------------------------------------------------
-        */
-        $totalStudents = $baseStudentsQuery()->count();
+        // طلاب النطاق: لو في فلتر، حسب التخصص الحالي. لو لا، كل طلاب المؤسسة
+        $students = fn () => StudentProfile::where('current_university_id', $university->id)
+            ->when($filtered, fn ($q) => $q->whereIn('current_major_id', $scopedMajorIds));
 
-        /*
-        |--------------------------------------------------------------------------
-        | 5) توزيع الطلاب حسب النوع (طالب جديد / طالب جامعي)
-        |--------------------------------------------------------------------------
-        */
-        $studentTypeDistribution = $baseStudentsQuery()
+        $totalStudents = $students()->count();
+
+        $typeCounts = $students()
             ->select('student_type', DB::raw('count(*) as total'))
             ->groupBy('student_type')
             ->pluck('total', 'student_type');
 
-        $newStudentCount = $studentTypeDistribution['new_student'] ?? 0;
-        $universityStudentCount = $studentTypeDistribution['university_student'] ?? 0;
-        $newStudentPercent = $totalStudents > 0 ? round(($newStudentCount / $totalStudents) * 100) : 0;
+        $newStudentCount = (int) ($typeCounts['new_student'] ?? 0);
+        $universityStudentCount = (int) ($typeCounts['university_student'] ?? 0);
+        $newStudentPercent = $totalStudents > 0 ? (int) round($newStudentCount / $totalStudents * 100) : 0;
         $universityStudentPercent = $totalStudents > 0 ? 100 - $newStudentPercent : 0;
 
-        /*
-        |--------------------------------------------------------------------------
-        | 6) التخصصات ضمن النطاق المختار (لاستخدامها بالتوصيات)
-        |--------------------------------------------------------------------------
-        */
-        $majorIdsQuery = Major::whereHas('deanship.faculty', function ($q) use ($universityId) {
-            $q->where('university_id', $universityId);
-        });
+        // التوصيات لطلاب المؤسسة فقط، ضمن نطاق التخصصات المختار
+        $studentUserIds = StudentProfile::where('current_university_id', $university->id)
+            ->when($filtered, fn ($q) => $q->whereIn('current_major_id', $scopedMajorIds))
+            ->select('user_id');
+        $recs = fn () => RecommendationResult::whereIn('user_id', $studentUserIds)
+            ->whereIn('major_id', $scopedMajorIds);
 
-        if ($majorId) {
-            $majorIdsQuery->where('id', $majorId);
-        } elseif ($deanshipId) {
-            $majorIdsQuery->where('deanship_id', $deanshipId);
-        } elseif ($collegeId) {
-            $majorIdsQuery->whereHas('deanship', function ($q) use ($collegeId) {
-                $q->where('faculty_id', $collegeId);
-            });
-        }
-
-        $majorIds = $majorIdsQuery->pluck('id');
-
-        /*
-        |--------------------------------------------------------------------------
-        | 7) متوسط نسبة التوافق + نسبة الطلاب بتوافق مرتفع (>= 80%)
-        |--------------------------------------------------------------------------
-        */
-        $recommendations = RecommendationResult::whereIn('major_id', $majorIds)->get();
-
-        $avgMatchPercentage = $recommendations->count() > 0
-            ? round($recommendations->avg('match_percentage'), 1)
-            : 0;
-
-        $highMatchPercent = $recommendations->count() > 0
-            ? round(($recommendations->where('match_percentage', '>=', 80)->count() / $recommendations->count()) * 100)
-            : 0;
-
-        /*
-        |--------------------------------------------------------------------------
-        | 8) التخصص الأكثر إقبالاً (أعلى عدد توصيات) ضمن النطاق
-        |--------------------------------------------------------------------------
-        */
-        $topMajorRow = RecommendationResult::whereIn('major_id', $majorIds)
-            ->select('major_id', DB::raw('count(*) as total'))
-            ->groupBy('major_id')
-            ->orderByDesc('total')
-            ->with('major')
+        $recSummary = $recs()
+            ->selectRaw('count(*) as total, avg(match_percentage) as avg_match,
+                         sum(case when match_percentage >= 80 then 1 else 0 end) as high')
             ->first();
 
-        $topMajorName = $topMajorRow?->major?->title ?? '—';
-        $topMajorStudentCount = $topMajorRow?->total ?? 0;
+        $recTotal = (int) ($recSummary->total ?? 0);
+        $avgMatchPercentage = $recTotal ? round((float) $recSummary->avg_match, 1) : 0;
+        $highMatchPercent = $recTotal ? (int) round($recSummary->high / $recTotal * 100) : 0;
 
-        /*
-        |--------------------------------------------------------------------------
-        | 9) عدد الطلاب حسب الكلية — لو في نطاق محدد بيظهر عمود الكلية هاي بس
-        |--------------------------------------------------------------------------
-        */
-        $facultiesForChart = $effectiveFacultyId
-            ? $allFaculties->where('id', $effectiveFacultyId)
-            : $allFaculties;
-
-        $studentsByFaculty = $facultiesForChart->map(function ($faculty) use ($deanshipId, $majorId) {
-            $q = StudentProfile::whereHas('currentMajor.deanship', function ($qq) use ($faculty) {
-                $qq->where('faculty_id', $faculty->id);
-            });
-
-            if ($majorId) {
-                $q->where('current_major_id', $majorId);
-            } elseif ($deanshipId) {
-                $q->whereHas('currentMajor', function ($qq) use ($deanshipId) {
-                    $qq->where('deanship_id', $deanshipId);
-                });
-            }
-
-            return [
-                'id' => $faculty->id,
-                'name' => $faculty->name,
-                'count' => $q->count(),
-            ];
-        })->values();
-
-        /*
-        |--------------------------------------------------------------------------
-        | 10) أفضل / أقل 5 تخصصات إقبالاً (ضمن النطاق)
-        |--------------------------------------------------------------------------
-        */
-        $programStats = RecommendationResult::whereIn('major_id', $majorIds)
-            ->select('major_id', DB::raw('count(*) as students'), DB::raw('avg(match_percentage) as avg_match'))
+        // أداء كل تخصص
+        $programStats = $recs()
+            ->select('major_id', DB::raw('count(distinct user_id) as students'), DB::raw('avg(match_percentage) as avg_match'))
             ->groupBy('major_id')
-            ->with('major')
-            ->get()
-            ->map(function ($row) {
-                return [
-                    'name' => $row->major?->title ?? '—',
-                    'students' => $row->students,
-                    'acceptance' => round($row->avg_match),
-                ];
-            });
+            ->get();
+
+        $titles = $scopedMajors->pluck('title', 'id');
+
+        $programStats = $programStats->map(fn ($r) => [
+            'name'       => $titles[$r->major_id] ?? '—',
+            'students'   => (int) $r->students,
+            'acceptance' => (int) round($r->avg_match),
+        ]);
 
         $topPrograms = $programStats->sortByDesc('students')->take(5)->values();
         $bottomPrograms = $programStats->sortBy('students')->take(5)->values();
 
-        /*
-        |--------------------------------------------------------------------------
-        | 11) نمو الطلاب عبر الوقت (بحسب الفلتر الزمني والهرمي معًا)
-        |--------------------------------------------------------------------------
-        */
-        $growthRaw = $baseStudentsQuery()
+        $topMajorName = $topPrograms->first()['name'] ?? '—';
+        $topMajorStudentCount = $topPrograms->first()['students'] ?? 0;
+
+        // الطلاب حسب الكلية (أو حسب العمادة لو المؤسسة بدون كليات): استعلام واحد
+        $countsByMajor = $students()
+            ->select('current_major_id', DB::raw('count(*) as total'))
+            ->whereNotNull('current_major_id')
+            ->groupBy('current_major_id')
+            ->pluck('total', 'current_major_id');
+
+        $majorToDeanship = $allMajors->pluck('deanship_id', 'id');
+
+        if ($isUniversity) {
+            $deanshipToCollege = $allDeanships->pluck('college_id', 'id');
+            $byGroup = [];
+            foreach ($countsByMajor as $mId => $cnt) {
+                $cId = $deanshipToCollege[$majorToDeanship[$mId] ?? null] ?? null;
+                if ($cId) {
+                    $byGroup[$cId] = ($byGroup[$cId] ?? 0) + $cnt;
+                }
+            }
+            $studentsByFaculty = $allFaculties
+                ->when($collegeId, fn ($c) => $c->where('id', $collegeId))
+                ->map(fn ($f) => ['id' => $f['id'], 'name' => $f['name'], 'count' => (int) ($byGroup[$f['id']] ?? 0)])
+                ->values();
+        } else {
+            $byGroup = [];
+            foreach ($countsByMajor as $mId => $cnt) {
+                $dId = $majorToDeanship[$mId] ?? null;
+                if ($dId) {
+                    $byGroup[$dId] = ($byGroup[$dId] ?? 0) + $cnt;
+                }
+            }
+            $studentsByFaculty = $allDeanships
+                ->when($deanshipId, fn ($c) => $c->where('id', $deanshipId))
+                ->map(fn ($d) => ['id' => $d['id'], 'name' => $d['name'], 'count' => (int) ($byGroup[$d['id']] ?? 0)])
+                ->values();
+        }
+
+        // النمو عبر الزمن
+        $growthRaw = $students()
             ->where('created_at', '>=', now()->subDays($range))
             ->select(DB::raw("TO_CHAR(created_at, 'YYYY-MM') as month"), DB::raw('count(*) as total'))
             ->groupBy('month')
             ->orderBy('month')
             ->pluck('total', 'month');
 
-        /*
-        |--------------------------------------------------------------------------
-        | 12) توزيع الطلاب حسب نسبة التوافق (Buckets) — ضمن النطاق
-        |--------------------------------------------------------------------------
-        */
-        $matchBuckets = [
-            ['name' => 'أقل من 50%', 'min' => 0,  'max' => 49],
-            ['name' => '50% - 59%',  'min' => 50, 'max' => 59],
-            ['name' => '60% - 69%',  'min' => 60, 'max' => 69],
-            ['name' => '70% - 79%',  'min' => 70, 'max' => 79],
-            ['name' => '80% وأكثر',  'min' => 80, 'max' => 100],
-        ];
+        // توزيع نسب التوافق: استعلام واحد
+        $bucketRow = $recs()->selectRaw("
+            sum(case when match_percentage < 50 then 1 else 0 end) as b1,
+            sum(case when match_percentage >= 50 and match_percentage < 60 then 1 else 0 end) as b2,
+            sum(case when match_percentage >= 60 and match_percentage < 70 then 1 else 0 end) as b3,
+            sum(case when match_percentage >= 70 and match_percentage < 80 then 1 else 0 end) as b4,
+            sum(case when match_percentage >= 80 then 1 else 0 end) as b5
+        ")->first();
 
-        $matchPercentageDistribution = collect($matchBuckets)->map(function ($bucket) use ($recommendations) {
-            return [
-                'name'  => $bucket['name'],
-                'count' => $recommendations->whereBetween('match_percentage', [$bucket['min'], $bucket['max']])->count(),
-            ];
-        })->values();
+        $matchPercentageDistribution = collect([
+            ['name' => 'أقل من 50%', 'count' => (int) ($bucketRow->b1 ?? 0)],
+            ['name' => '50% - 59%',  'count' => (int) ($bucketRow->b2 ?? 0)],
+            ['name' => '60% - 69%',  'count' => (int) ($bucketRow->b3 ?? 0)],
+            ['name' => '70% - 79%',  'count' => (int) ($bucketRow->b4 ?? 0)],
+            ['name' => '80% وأكثر',  'count' => (int) ($bucketRow->b5 ?? 0)],
+        ]);
 
         return view('university.statistics', compact(
-            'totalStudents',
-            'newStudentCount',
-            'universityStudentCount',
-            'newStudentPercent',
-            'universityStudentPercent',
-            'avgMatchPercentage',
-            'highMatchPercent',
-            'topMajorName',
-            'topMajorStudentCount',
-            'studentsByFaculty',
-            'topPrograms',
-            'bottomPrograms',
-            'growthRaw',
-            'matchPercentageDistribution',
-            'range',
-            'allFaculties',
-            'allDeanships',
-            'allMajors',
-            'collegeId',
-            'deanshipId',
-            'majorId',
-            'scopeLabel'
+            'totalStudents', 'newStudentCount', 'universityStudentCount',
+            'newStudentPercent', 'universityStudentPercent',
+            'avgMatchPercentage', 'highMatchPercent',
+            'topMajorName', 'topMajorStudentCount',
+            'studentsByFaculty', 'topPrograms', 'bottomPrograms',
+            'growthRaw', 'matchPercentageDistribution', 'range',
+            'allFaculties', 'allDeanships', 'allMajors',
+            'collegeId', 'deanshipId', 'majorId', 'scopeLabel',
+            'isUniversity', 'isCollege'
         ));
+    }
+
+    private function cleanId($value): ?int
+    {
+        return ($value && $value !== 'ALL' && is_numeric($value)) ? (int) $value : null;
     }
 }

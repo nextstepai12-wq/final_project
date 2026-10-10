@@ -70,9 +70,9 @@
 
       <p>
         @if (isset($faculty))
-          حدّثي بيانات الكلية. أي تغيير رح ينعكس على صفحات العمادات والتخصصات المرتبطة فيها.
+          حدّث بيانات الكلية. أي تغيير  ينعكس على صفحات العمادات والتخصصات المرتبطة بهذه الكلية.
         @else
-          اضف بيانات الكلية وتفاصيلها الأساسية. هذه البيانات بتُستخدم
+          أضف بيانات الكلية وتفاصيلها الأساسية. هذه البيانات تُستخدم
           لربط العمادات والتخصصات الأكاديمية بالكلية وعرضها بشكل كامل للطلاب.
         @endif
       </p>
@@ -83,7 +83,7 @@
 
   @if ($errors->any())
     <div class="alert alert-error">
-      <strong>في مشكلة ببيانات الفورم:</strong>
+      <strong>يوجد مشكلة ببيانات الفورم:</strong>
       <ul>
         @foreach ($errors->all() as $error)
           <li>{{ $error }}</li>
@@ -404,11 +404,11 @@
 
           @if (!empty($faculty->cover_image ?? null))
             <p class="field-hint">
-              الشعار الحالي مرفوع، رفع شعار جديد رح يستبدله. تركه بدون تغيير رح يبقّي الشعار الحالي.
+              الشعار الحالي مرفوع، رفع شعار جديد يتم استبداله. تركه بدون تغيير  يبقّي الشعار الحالي.
             </p>
           @else
             <p class="field-hint">
-              رفع شعار الكلية اختياري، وبيظهر بجانب اسمها بصفحة الكليات وصفحات العمادات والتخصصات التابعة لها.
+              رفع شعار الكلية اختياري، ويظهر بجانب اسمها بصفحة الكليات وصفحات العمادات والتخصصات التابعة لها.
             </p>
           @endif
 
@@ -686,7 +686,7 @@ document.addEventListener('DOMContentLoaded', () => {
     notifications: "{{ route('university.notifications')}}",
     addProgram:    "{{ route('university.majors') }}",
     addDeanship:   "{{ route('university.browse-deanships') }}",
-    avatarUrl:     "{{ asset('assets/admin-avatar.png') }}",
+    avatarUrl: @json(auth()->user()?->university?->logo ? (filter_var(auth()->user()->university->logo, FILTER_VALIDATE_URL) ? auth()->user()->university->logo : asset('storage/' . auth()->user()->university->logo)) : asset('assets/admin-avatar.png')),
 
     userName:      "{{ auth()->check() ? auth()->user()->name : 'أدمن الجامعة' }}",
     userEmail:     "{{ auth()->check() ? auth()->user()->email : '' }}",

@@ -85,6 +85,37 @@ body {
   color: var(--blue);
 }
 
+/* تثبيت مطلق للشعار ومنع أي اهتزاز أو حركة نهائياً */
+.brand-mark,
+.brand-mark:hover,
+.brand-mark:focus,
+.brand-mark:active,
+.brand-mark *,
+.brand-mark *:hover,
+.brand-logo,
+.brand-logo:hover,
+.brand-logo-box,
+.brand-logo-box:hover,
+.brand-logo-box * {
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.brand-mark::before,
+.brand-mark::after,
+.brand-mark:hover::before,
+.brand-mark:hover::after {
+  display: none !important;
+  content: none !important;
+}
+
 .main-nav ul {
   display: flex;
   list-style: none;
@@ -125,7 +156,6 @@ body {
   position: relative;
   padding: 160px 0 80px;
   overflow: hidden;
-  text-align: center;
 }
 
 .hero-glow {

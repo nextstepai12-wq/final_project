@@ -70,14 +70,44 @@ header.site-header.ready{
   font-weight:700;
   font-size:clamp(1.5rem, 3vw, 2.5rem);
   color:#1E4FD1;
-  transition:transform 0.3s ease;
+  transition:none !important;
   display:flex;
   align-items:center;
   gap:0.25rem;
   text-shadow:0 1px 3px rgba(0,0,0,0.28);
 }
 .brand-mark .brand-text span{color:var(--cyan);}
-.brand-mark .brand-text:hover{transform:translateY(-0.35rem);}
+
+/* تثبيت مطلق للشعار ومنع أي اهتزاز أو حركة نهائياً */
+.brand-mark,
+.brand-mark:hover,
+.brand-mark:focus,
+.brand-mark:active,
+.brand-mark *,
+.brand-mark *:hover,
+.brand-logo,
+.brand-logo:hover,
+.brand-logo-box,
+.brand-logo-box:hover,
+.brand-logo-box * {
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.brand-mark::before,
+.brand-mark::after,
+.brand-mark:hover::before,
+.brand-mark:hover::after {
+  display: none !important;
+  content: none !important;
+}
 
 nav.main-nav ul{
   display:flex;
