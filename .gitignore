@@ -25,3 +25,45 @@ Ai_Services/uploaded_plans/
 
 vendor/
 Backend/vendor/
+# Environment and secrets
+.env.*
+!.env.example
+.neon
+
+# Database backups
+nextstep.dump
+nextstep.sql
+
+# Backup and archive files
+*.zip
+*.bak
+
+
+
+# Secrets
+.env
+.env.*
+!.env.example
+.neon
+
+# Database backups
+*.dump
+*.sql
+
+# Archives and backups
+*.zip
+*.bak
+
+
+
+
+
+.env
+.env.*
+!.env.example
+.neon
+*.dump
+*.sql
+*.zip
+*.bak
+*.patch

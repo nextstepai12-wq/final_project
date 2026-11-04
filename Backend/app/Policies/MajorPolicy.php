@@ -6,11 +6,9 @@ use App\Models\Major;
 use App\Models\User;
 
 /**
- * ==============================================================================
  * سياسة صلاحيات التخصصات (Major)
- * ==============================================================================
- * Major مربوط بالجامعة بشكل غير مباشر: إما عبر faculty_id أو عبر deanship_id
- * (حسب القرار المعماري المثبت: كلاهما nullable، واحد منهم فقط موجود لكل تخصص).
+ * التخصص مربوط دائماً بعمادة، وبكلية اختيارياً.
+ * كل الروابط الموجودة لازم تتبع جامعة المستخدم.
  */
 class MajorPolicy
 {
@@ -40,10 +38,22 @@ class MajorPolicy
             return false;
         }
 
-        $universityId = $major->faculty_id
-            ? $major->faculty?->university_id
-            : ($major->deanship_id ? $major->deanship?->university_id : null);
+        $universityId = (int) $user->university_id;
 
-        return $universityId !== null && $universityId === $user->university_id;
+        $deanshipUniversity = $major->deanship?->university_id;
+
+        if ($deanshipUniversity === null || (int) $deanshipUniversity !== $universityId) {
+            return false;
+        }
+
+        if ($major->faculty_id) {
+            $facultyUniversity = $major->faculty?->university_id;
+
+            if ($facultyUniversity === null || (int) $facultyUniversity !== $universityId) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

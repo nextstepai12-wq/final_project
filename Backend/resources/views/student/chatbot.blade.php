@@ -16,7 +16,7 @@
   <link href="../css/chatbot.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/footer.css">
     <link href="../css/app.css" rel="stylesheet">
-  <link rel="stylesheet" href="../css/home.css">
+
 </head>
 
 <body>

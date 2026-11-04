@@ -10,26 +10,41 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Scholarship extends Model
 {
-    protected $fillable = [
-        'university_id',
-        'deanship_faculty_id',
-        'major_id',
-        'title',
-        'description',
-        'min_score',
-        'max_score',
-        'discount_percentage',
-        'type',
-        'cover_image',
-        'is_active',
-    ];
-
-    protected $casts = [
-        'min_score' => 'decimal:2',
-        'max_score' => 'decimal:2',
-        'discount_percentage' => 'decimal:2',
-        'is_active' => 'boolean',
-    ];
+protected $fillable = [
+    'university_id',
+    'faculty_id',
+    'deanship_id',
+    'major_id',
+    'title',
+    'description',
+    'min_score',
+    'max_score',
+    'discount_percentage',
+    'type',
+    'cover_image',
+    'is_active',
+    'deadline',
+    'apply_url',
+    'country',
+    'is_external',
+    'provider',
+    'location',
+    'benefits',
+    'eligibility',
+    'documents',
+    'steps',
+];
+ protected $casts = [
+    'min_score'           => 'decimal:2',
+    'max_score'           => 'decimal:2',
+    'discount_percentage' => 'decimal:2',
+    'is_active'           => 'boolean',
+    'is_external'         => 'boolean',
+    'benefits'            => 'array',
+    'eligibility'         => 'array',
+    'documents'           => 'array',
+    'steps'               => 'array',
+];
 
     public function university(): BelongsTo
     {

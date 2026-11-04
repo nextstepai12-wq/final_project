@@ -8,21 +8,43 @@ use App\Models\NotificationPreference;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
-
+use OpenApi\Attributes as OA;
 class NotificationController extends Controller
 {
- /**
-     * @OA\Get(
-     *      path="/api/notifications",
-     *      operationId="getNotifications",
-     *      tags={"University - Notifications"},
-     *      summary="جلب قائمة الإشعارات مع الفلاتر",
-     *      security={{"sanctum":{}}},
-     *      @OA\Parameter(name="category", in="query", required=false, @OA\Schema(type="string", example="programs")),
-     *      @OA\Parameter(name="day", in="query", required=false, @OA\Schema(type="string", example="today")),
-     *      @OA\Response(response=200, description="تم جلب الإشعارات بنجاح")
-     * )
-     */
+
+#[OA\Get(
+    path: '/api/notifications',
+    operationId: 'getNotifications',
+    tags: ['University - Notifications'],
+    summary: 'جلب قائمة الإشعارات مع الفلاتر',
+    security: [['sanctum' => []]],
+    parameters: [
+        new OA\Parameter(
+            name: 'category',
+            in: 'query',
+            required: false,
+            schema: new OA\Schema(type: 'string', example: 'programs')
+        ),
+        new OA\Parameter(
+            name: 'day',
+            in: 'query',
+            required: false,
+            schema: new OA\Schema(type: 'string', example: 'today')
+        ),
+    ],
+    responses: [
+        new OA\Response(
+            response: 200,
+            description: 'تم جلب الإشعارات بنجاح'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+    ]
+)]
+
     public function index(Request $request)
     {
         $universityId = $this->currentUniversityId($request);
@@ -61,18 +83,25 @@ class NotificationController extends Controller
 //////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
+#[OA\Post(
+    path: '/api/notifications/mark-all-read',
+    operationId: 'markAllNotificationsAsRead',
+    tags: ['University - Notifications'],
+    summary: 'تحديد جميع الإشعارات كمقروءة',
+    security: [['sanctum' => []]],
+    responses: [
+        new OA\Response(
+            response: 200,
+            description: 'تم تحديد الكل كمقروء بنجاح'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+    ]
+)]
 
-
-    /**
-     * @OA\Post(
-     *      path="/api/notifications/mark-all-read",
-     *      operationId="markAllNotificationsAsRead",
-     *      tags={"University - Notifications"},
-     *      summary="تحديد جميع الإشعارات كمقروءة",
-     *      security={{"sanctum":{}}},
-     *      @OA\Response(response=200, description="تم تحديد الكل كمقروء بنجاح")
-     * )
-     */
 
     public function markAllRead(Request $request)
     {
@@ -92,17 +121,33 @@ class NotificationController extends Controller
 
 
 
-    /**
-     * @OA\Post(
-     *      path="/api/notifications/{notification}/read",
-     *      operationId="markNotificationAsRead",
-     *      tags={"University - Notifications"},
-     *      summary="تحديد إشعار فردي كمقروء",
-     *      security={{"sanctum":{}}},
-     *      @OA\Parameter(name="notification", in="path", required=true, @OA\Schema(type="integer")),
-     *      @OA\Response(response=200, description="تم تحديد الإشعار كمقروء")
-     * )
-     */
+#[OA\Post(
+    path: '/api/notifications/{notification}/read',
+    operationId: 'markNotificationAsRead',
+    tags: ['University - Notifications'],
+    summary: 'تحديد إشعار فردي كمقروء',
+    security: [['sanctum' => []]],
+    parameters: [
+        new OA\Parameter(
+            name: 'notification',
+            in: 'path',
+            required: true,
+            schema: new OA\Schema(type: 'integer')
+        ),
+    ],
+    responses: [
+        new OA\Response(
+            response: 200,
+            description: 'تم تحديد الإشعار كمقروء'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+    ]
+)]
+
     public function markRead(Request $request, Notification $notification)
     {
         $this->authorizeUniversity($request, $notification->university_id);
@@ -119,16 +164,25 @@ class NotificationController extends Controller
 
 
 
-    /**
-     * @OA\Get(
-     *      path="/api/notification-preferences",
-     *      operationId="getNotificationPreferences",
-     *      tags={"University - Notifications"},
-     *      summary="جلب تفضيلات الإشعارات للجامعة",
-     *      security={{"sanctum":{}}},
-     *      @OA\Response(response=200, description="تم جلب التفضيلات بنجاح")
-     * )
-     */
+#[OA\Get(
+    path: '/api/notification-preferences',
+    operationId: 'getNotificationPreferences',
+    tags: ['University - Notifications'],
+    summary: 'جلب تفضيلات الإشعارات للجامعة',
+    security: [['sanctum' => []]],
+    responses: [
+        new OA\Response(
+            response: 200,
+            description: 'تم جلب التفضيلات بنجاح'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+    ]
+)]
+
     public function getPreferences(Request $request)
     {
         $universityId = $this->currentUniversityId($request);
@@ -142,27 +196,63 @@ class NotificationController extends Controller
 
 
     ////////////////////////////////////////////////////////
-/**
-     * @OA\Put(
-     *      path="/api/notification-preferences",
-     *      operationId="updateNotificationPreferences",
-     *      tags={"University - Notifications"},
-     *      summary="تحديث وحفظ تفضيلات الإشعارات",
-     *      security={{"sanctum":{}}},
-     *      @OA\RequestBody(
-     *          required=true,
-     *          @OA\JsonContent(
-     *              @OA\Property(property="students_recommendations", type="boolean", example=true),
-     *              @OA\Property(property="tickets", type="boolean", example=true),
-     *              @OA\Property(property="programs", type="boolean", example=true),
-     *              @OA\Property(property="team", type="boolean", example=false),
-     *              @OA\Property(property="billing", type="boolean", example=true),
-     *              @OA\Property(property="weekly_summary", type="boolean", example=true)
-     *          )
-     *      ),
-     *      @OA\Response(response=200, description="تم تحديث التفضيلات بنجاح")
-     * )
-     */
+
+#[OA\Put(
+    path: '/api/notification-preferences',
+    operationId: 'updateNotificationPreferences',
+    tags: ['University - Notifications'],
+    summary: 'تحديث وحفظ تفضيلات الإشعارات',
+    security: [['sanctum' => []]],
+    requestBody: new OA\RequestBody(
+        required: true,
+        content: new OA\JsonContent(
+            properties: [
+                new OA\Property(
+                    property: 'students_recommendations',
+                    type: 'boolean',
+                    example: true
+                ),
+                new OA\Property(
+                    property: 'tickets',
+                    type: 'boolean',
+                    example: true
+                ),
+                new OA\Property(
+                    property: 'programs',
+                    type: 'boolean',
+                    example: true
+                ),
+                new OA\Property(
+                    property: 'team',
+                    type: 'boolean',
+                    example: false
+                ),
+                new OA\Property(
+                    property: 'billing',
+                    type: 'boolean',
+                    example: true
+                ),
+                new OA\Property(
+                    property: 'weekly_summary',
+                    type: 'boolean',
+                    example: true
+                ),
+            ]
+        )
+    ),
+    responses: [
+        new OA\Response(
+            response: 200,
+            description: 'تم تحديث التفضيلات بنجاح'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+    ]
+)]
+
     public function updatePreferences(Request $request)
     {
         $universityId = $this->currentUniversityId($request);

@@ -8,19 +8,35 @@ use App\Models\Faculty;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-
+use OpenApi\Attributes as OA;
 class DeanshipController extends Controller
 {
-      /**
-     * @OA\Get(
-     *      path="/api/university/deanships",
-     *      operationId="getDeanships",
-     *      tags={"University - Deanships"},
-     *      summary="جلب قائمة عمادات الجامعة",
-     *      security={{"sanctum":{}}},
-     *      @OA\Response(response=200, description="تم الجلب بنجاح")
-     * )
-     */
+
+#[OA\Get(
+  path: '/api/university/deanships',
+   operationId: 'getDeanships',
+   tags: ['University - Deanships'],
+    summary: 'جلب قائمة عمادات الجامعة',
+  security: [['sanctum' => []]],
+   responses: [
+       new OA\Response(
+          response: 200,
+           description: 'تم الجلب بنجاح'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+        new OA\Response(
+            response: 403,
+            description: 'غير مصرح - يتطلب دور الجامعة وصلاحية إدارة المحتوى',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+   ]
+)]
+
+
     public function index(): JsonResponse
     {
         $universityId = auth()->user()->university_id;
@@ -37,17 +53,40 @@ class DeanshipController extends Controller
         ]);
     }
 
-     /**
-     * @OA\Get(
-     *      path="/api/university/deanships/{id}",
-     *      operationId="getDeanshipById",
-     *      tags={"University - Deanships"},
-     *      summary="عرض تفاصيل عمادة محددة",
-     *      security={{"sanctum":{}}},
-     *      @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *      @OA\Response(response=200, description="تم بنجاح")
-     * )
-     */
+
+#[OA\Get(
+    path: '/api/university/deanships/{id}',
+    operationId: 'getDeanshipById',
+    tags: ['University - Deanships'],
+    summary: 'عرض تفاصيل عمادة محددة',
+    security: [['sanctum' => []]],
+    parameters: [
+        new OA\Parameter(
+            name: 'id',
+            in: 'path',
+            required: true,
+            schema: new OA\Schema(type: 'integer')
+        ),
+    ],
+    responses: [
+        new OA\Response(
+            response: 200,
+            description: 'تم بنجاح'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+        new OA\Response(
+            response: 403,
+            description: 'غير مصرح - يتطلب دور الجامعة وصلاحية إدارة المحتوى',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+    ]
+)]
+
+
     public function show($id): JsonResponse
     {
         $universityId = auth()->user()->university_id;
@@ -70,23 +109,44 @@ class DeanshipController extends Controller
         ]);
     }
 
-     /**
-     * @OA\Post(
-     *      path="/api/university/deanships",
-     *      operationId="createDeanship",
-     *      tags={"University - Deanships"},
-     *      summary="إنشاء عمادة جديدة",
-     *      security={{"sanctum":{}}},
-     *      @OA\RequestBody(
-     *          required=true,
-     *          @OA\JsonContent(
-     *              required={"name"},
-     *              @OA\Property(property="name", type="string", example="عمادة القبول والتسجيل")
-     *          )
-     *      ),
-     *      @OA\Response(response=201, description="تمت إضافة العمادة بنجاح")
-     * )
-     */
+
+#[OA\Post(
+    path: '/api/university/deanships',
+    operationId: 'createDeanship',
+    tags: ['University - Deanships'],
+    summary: 'إنشاء عمادة جديدة',
+    security: [['sanctum' => []]],
+    requestBody: new OA\RequestBody(
+        required: true,
+        content: new OA\JsonContent(
+            required: ['name'],
+            properties: [
+                new OA\Property(
+                    property: 'name',
+                    type: 'string',
+                    example: 'عمادة القبول والتسجيل'
+                ),
+            ]
+        )
+    ),
+    responses: [
+        new OA\Response(
+            response: 201,
+            description: 'تمت إضافة العمادة بنجاح'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+        new OA\Response(
+            response: 403,
+            description: 'غير مصرح - يتطلب دور الجامعة وصلاحية إدارة المحتوى',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+    ]
+)]
+
     public function store(Request $request): JsonResponse
     {
         $universityId = auth()->user()->university_id;
@@ -140,23 +200,51 @@ class DeanshipController extends Controller
             'data' => $deanship->load('faculty'),
         ], 201);
     }
-   /**
-     * @OA\Put(
-     *      path="/api/university/deanships/{id}",
-     *      operationId="updateDeanship",
-     *      tags={"University - Deanships"},
-     *      summary="تعديل بيانات عمادة",
-     *      security={{"sanctum":{}}},
-     *      @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *      @OA\RequestBody(
-     *          required=true,
-     *          @OA\JsonContent(
-     *              @OA\Property(property="name", type="string", example="عمادة شؤون الطلبة")
-     *          )
-     *      ),
-     *      @OA\Response(response=200, description="تم التحديث بنجاح")
-     * )
-     */
+
+#[OA\Put(
+    path: '/api/university/deanships/{id}',
+    operationId: 'updateDeanship',
+    tags: ['University - Deanships'],
+    summary: 'تعديل بيانات عمادة',
+    security: [['sanctum' => []]],
+    parameters: [
+        new OA\Parameter(
+            name: 'id',
+            in: 'path',
+            required: true,
+            schema: new OA\Schema(type: 'integer')
+        ),
+    ],
+    requestBody: new OA\RequestBody(
+        required: true,
+        content: new OA\JsonContent(
+            properties: [
+                new OA\Property(
+                    property: 'name',
+                    type: 'string',
+                    example: 'عمادة شؤون الطلبة'
+                ),
+            ]
+        )
+    ),
+    responses: [
+        new OA\Response(
+            response: 200,
+            description: 'تم التحديث بنجاح'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+        new OA\Response(
+            response: 403,
+            description: 'غير مصرح - يتطلب دور الجامعة وصلاحية إدارة المحتوى',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+    ]
+)]
+
     public function update(Request $request, $id): JsonResponse
     {
         $universityId = auth()->user()->university_id;
@@ -223,17 +311,39 @@ class DeanshipController extends Controller
     }
 
 
-    /**
-     * @OA\Delete(
-     *      path="/api/university/deanships/{id}",
-     *      operationId="deleteDeanship",
-     *      tags={"University - Deanships"},
-     *      summary="حذف عمادة",
-     *      security={{"sanctum":{}}},
-     *      @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *      @OA\Response(response=200, description="تم الحذف بنجاح")
-     * )
-     */
+
+#[OA\Delete(
+    path: '/api/university/deanships/{id}',
+    operationId: 'deleteDeanship',
+    tags: ['University - Deanships'],
+    summary: 'حذف عمادة',
+    security: [['sanctum' => []]],
+    parameters: [
+        new OA\Parameter(
+            name: 'id',
+            in: 'path',
+            required: true,
+            schema: new OA\Schema(type: 'integer')
+        ),
+    ],
+    responses: [
+        new OA\Response(
+            response: 200,
+            description: 'تم الحذف بنجاح'
+        ),
+        new OA\Response(
+            response: 401,
+            description: 'غير مصرح - يلزم تسجيل الدخول',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+        new OA\Response(
+            response: 403,
+            description: 'غير مصرح - يتطلب دور الجامعة وصلاحية إدارة المحتوى',
+            content: new OA\JsonContent(ref: '#/components/schemas/ApiErrorResponse')
+        ),
+    ]
+)]
+
     public function destroy($id): JsonResponse
     {
         $universityId = auth()->user()->university_id;

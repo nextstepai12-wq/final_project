@@ -45,10 +45,20 @@ class ScholarshipController extends Controller
 
         $allScholarships = $query->latest()->get();
 
-        // Calculate dynamic match and prepare rich payload
-        $studentGpa = auth()->check() && auth()->user()->studentProfile ? auth()->user()->studentProfile->gpa : null;
+        // معدل الطالب لحساب نسبة التوافق
+        $studentGpa = auth()->check() && auth()->user()->studentProfile
+            ? auth()->user()->studentProfile->gpa
+            : null;
 
-        $transformed = $allScholarships->map(function ($item) use ($studentGpa) {
+        // ✅ جديد: المنح المحفوظة للمستخدم من جدول favorites
+        $favoriteIds = auth()->check()
+            ? auth()->user()->favorites()
+                ->where('favorite_type', 'scholarship')
+                ->pluck('favorite_id')
+                ->all()
+            : [];
+
+        $transformed = $allScholarships->map(function ($item) use ($studentGpa, $favoriteIds) {
             $match = 94;
             if ($studentGpa) {
                 if ($studentGpa >= $item->min_score) {
@@ -70,6 +80,7 @@ class ScholarshipController extends Controller
 
             return [
                 'id' => (string)$item->id,
+                'saved' => in_array($item->id, $favoriteIds), // ✅ جديد
                 'title' => $item->title,
                 'provider' => $item->provider ?: ($item->university?->name ?? 'NextStep AI'),
                 'country' => $item->country ?: ($item->is_external ? 'دولي' : 'فلسطين'),
@@ -106,17 +117,16 @@ class ScholarshipController extends Controller
         $externalScholarships = $allScholarships->where('is_external', true);
         $scholarshipsJson = $transformed->values()->all();
 
-        $user = auth()->user()
-            ?? \App\Models\User::where('role', 'student')->with('profile.currentMajor', 'profile.highSchoolBranch')->first()
-            ?? \App\Models\User::with('profile.currentMajor', 'profile.highSchoolBranch')->first();
+        // ✅ معدّل: بس المستخدم المسجّل، بدون جلب طالب عشوائي
+        $user = auth()->user();
+        $user?->loadMissing('profile.currentMajor', 'profile.highSchoolBranch');
 
         $profile = $user?->profile;
 
-        $studentName = $user?->name ?? 'أحمد محمد';
+        $studentName = $user?->name ?? 'زائر';
         $studentMajor = $profile?->currentMajor?->title
-            ?? ($profile?->highSchoolBranch?->name ? 'طالب ' . $profile->highSchoolBranch->name : 'علوم الحاسوب');
+            ?? ($profile?->highSchoolBranch?->name ? 'طالب ' . $profile->highSchoolBranch->name : '');
 
-        $avatarUrl = null;
         if ($profile && $profile->avatar_path) {
             $avatarUrl = str_starts_with($profile->avatar_path, 'http')
                 ? $profile->avatar_path

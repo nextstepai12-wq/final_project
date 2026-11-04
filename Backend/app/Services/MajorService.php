@@ -2,16 +2,15 @@
 
 namespace App\Services;
 
+use App\Models\Deanship;
+use App\Models\Faculty;
 use App\Models\Major;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class MajorService
 {
-
-    /**
-     * هنا المنطق
-     */
     public function rules(): array
     {
         return [
@@ -39,7 +38,6 @@ class MajorService
             'study_plan'      => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
             'status'          => ['required', 'in:draft,published'],
 
-            // الحقول اللي كانت ناقصة
             'min_high_school_score' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'credit_hour_fee'       => ['nullable', 'numeric', 'min:0'],
             'total_credit_hours'    => ['nullable', 'integer', 'min:0'],
@@ -95,8 +93,6 @@ class MajorService
             'deanship_id'            => $validated['deanship_id'],
             'degree'                 => $validated['degree'],
             'duration_years'         => $validated['duration_years'],
-            // الأعمدة القديمة غير nullable؛ الحقول المعروضة كاختيارية تُخزّن 0
-            // عند تركها فارغة، بدون تغيير واجهة الصفحة الحالية.
             'min_high_school_score'  => $validated['min_high_school_score'] ?? 0,
             'credit_hour_fee'        => $validated['credit_hour_fee'] ?? 0,
             'total_credit_hours'     => $validated['total_credit_hours'] ?? 0,
@@ -123,19 +119,100 @@ class MajorService
         return $data;
     }
 
+    /**
+     * يقيّد العمادة والكلية (والتخصص نفسه عند التعديل) بجامعة المستخدم.
+     * الـ admin يتجاوز، وأي دور غير university مرفوض.
+     */
+protected function assertOwnership(Request $request, array $validated, ?Major $major = null): void
+{
+    $user = $request->user();
+
+    abort_unless($user, 401);
+
+    $isAdmin = $user->role === 'admin';
+
+    if (! $isAdmin) {
+        abort_if(
+            $user->role !== 'university' || $user->university_id === null,
+            403,
+            'غير مصرّح لك بهذا الإجراء.'
+        );
+
+        $universityId = (int) $user->university_id;
+
+        // عند التعديل: كل الروابط الحالية للتخصص لازم تتبع جامعته
+        if ($major) {
+            $major->loadMissing(['faculty:id,university_id', 'deanship:id,university_id']);
+
+            $linked = collect([
+                $major->faculty?->university_id,
+                $major->deanship?->university_id,
+            ])->filter(fn ($id) => $id !== null);
+
+            abort_if(
+                $linked->isEmpty() || $linked->contains(fn ($id) => (int) $id !== $universityId),
+                403,
+                'هذا التخصص لا يتبع جامعتك.'
+            );
+        }
+    }
+
+    $errors = [];
+
+    $deanship = Deanship::select('id', 'university_id', 'faculty_id')->find($validated['deanship_id']);
+
+    if (! $isAdmin && (! $deanship || (int) $deanship->university_id !== $universityId)) {
+        $errors['deanship_id'] = ['العمادة المحددة لا تتبع جامعتك.'];
+    }
+
+    if (! empty($validated['college_id'])) {
+        $faculty = Faculty::select('id', 'university_id')->find($validated['college_id']);
+
+        if (! $isAdmin && (! $faculty || (int) $faculty->university_id !== $universityId)) {
+            $errors['college_id'] = ['الكلية المحددة لا تتبع جامعتك.'];
+        } elseif ($deanship && $faculty
+            && (int) $faculty->university_id !== (int) $deanship->university_id) {
+            // يغطي حالة الـ admin: كلية من جامعة وعمادة من جامعة ثانية
+            $errors['college_id'] = ['الكلية والعمادة من جامعتين مختلفتين.'];
+        } elseif ($deanship && $deanship->faculty_id !== null
+            && (int) $deanship->faculty_id !== (int) $validated['college_id']) {
+            $errors['college_id'] = ['الكلية المحددة لا تتبع العمادة المختارة.'];
+        }
+    }
+
+    if ($errors) {
+        throw ValidationException::withMessages($errors);
+    }
+}
     public function create(Request $request): Major
     {
         $validated = $request->validate($this->rules(), $this->messages());
-        $data = $this->mapRequestToMajorData($request, $validated);
+        $this->assertOwnership($request, $validated);
 
-        return Major::create($data);
+        return Major::create($this->mapRequestToMajorData($request, $validated));
     }
 
     public function update(Request $request, Major $major): Major
     {
         $validated = $request->validate($this->rules(), $this->messages());
+        $this->assertOwnership($request, $validated, $major);
+
         $major->update($this->mapRequestToMajorData($request, $validated));
 
         return $major->fresh();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

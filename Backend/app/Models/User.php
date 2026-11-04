@@ -134,4 +134,8 @@ public function studentCourses(): HasMany
     return $this->hasMany(StudentCourse::class);
 }
 
+public function userNotifications()
+{
+    return $this->hasMany(UserNotification::class);
+}
 }

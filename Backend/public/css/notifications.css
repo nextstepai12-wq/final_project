@@ -77,7 +77,7 @@ aside.sidebar,
   padding: 20px 14px !important;
   position: sticky !important;
   top: 84px !important;
-  height: 791px !important;
+  height: fit-content !important;
   width: 260px !important;
   box-sizing: border-box !important;
   transition: box-shadow 0.3s ease !important;
@@ -1095,14 +1095,14 @@ aside.sidebar,
 
 .float-btn.ai-guide-btn {
   background: linear-gradient(135deg, #2261FE, #35CBFD);
-  padding: 2px;
+  padding: 0; border: none; overflow: hidden;
 }
 
 .float-btn.ai-guide-btn .ai-guide-avatar {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 2px solid #FFFFFF;
+  border: none; object-fit: cover;
   display: block;
 }
 
@@ -1213,26 +1213,9 @@ aside.sidebar,
 
 /* الشاشات الصغيرة والهواتف (max-width: 768px) */
 @media (max-width: 768px) {
-  header.site-header {
-    width: 100% !important;
-    max-width: 100vw !important;
-    overflow: visible !important;
-    z-index: 2000 !important;
-  }
-
-  .site-header .header-orb {
-    display: none !important;
-  }
-
-  header.site-header .nav-inner {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 16px !important;
-  }
-
   .layout {
     padding: 14px 14px 35px !important;
-    margin-top: 72px !important;
+    margin-top: 14px !important;
   }
 }
 
@@ -2211,9 +2194,11 @@ margin-left: 416px;}
 .sidebar .nav-item.logout svg {
     color: var(--danger);
 }
-.sidebar{
-  height: 861px;
-  .float-btn.ai-guide-btn {
+.sidebar {
+  height: fit-content;
+}
+
+.float-btn.ai-guide-btn {
   position: fixed;
   bottom: 24px;
   left: 24px;
@@ -2228,7 +2213,7 @@ margin-left: 416px;}
   z-index: 1000;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   text-decoration: none;
-  padding: 3px; /* لإعطاء إطار جمالي متدرج حول الصورة */
+  padding: 0; border: none; overflow: hidden; /* لإعطاء إطار جمالي متدرج حول الصورة */
   margin: 93px 10px;
 }
 
@@ -2238,7 +2223,7 @@ margin-left: 416px;}
   height: 100%;
   
   border-radius: 50%;
-  border: 2px solid #fff;
+  border: none; object-fit: cover;
 }
 
 /* تأثير التحويم (Hover) */
@@ -2272,3 +2257,5 @@ margin-left: 416px;}
   background: var(--border, #E5E9F2);
 }
 
+.notif-card.is-unread { box-shadow: 0 0 0 2px rgba(37, 99, 235, .25); }
+.notif-card:not(.is-unread) { opacity: .85; }

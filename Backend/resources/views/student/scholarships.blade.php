@@ -128,14 +128,7 @@
         </button>
       </div>
 
-      <div class="sidebar-ai-box">
-        <span class="ai-badge-sm">
-          <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M13 2L3 14h7v8l10-12h-7z"/></svg>
-          مرشد المنح الذكي
-        </span>
-        <p>هل تريد مساعدة مخصصة لاختيار المنحة الأنسب لمسارك؟</p>
-        <button class="button-link-ai" type="button" id="btn-sidebar-ai-advisor">استشر المرشد الآن ←</button>
-      </div>
+     
     </aside>
 
     {{-- ===== MAIN CONTENT ===== --}}
@@ -521,8 +514,8 @@
 @push('scripts')
 <script>
     window.scholarshipsData = @json($scholarshipsJson ?? []);
+    window.favoriteToggleUrl = "{{ url('/student/favorites/scholarship') }}";
 </script>
 {{-- لازم يجي بعد scholarshipsData --}}
 <script src="{{ asset('js/scholarships.js') }}"></script>
-<script src="{{ asset('js/floating-widgets.js') }}"></script>
 @endpush

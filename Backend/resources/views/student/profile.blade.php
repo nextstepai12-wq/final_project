@@ -72,6 +72,7 @@
 
     /* هوية الطالب مخفية جزئياً */
     $nationalId = $profile?->national_id;
+    $studentNumber = $profile?->student_number;
     $maskedId   = $nationalId
         ? str_repeat('*', max(strlen($nationalId) - 3, 0)) . substr($nationalId, -3)
         : null;
@@ -595,8 +596,11 @@
         <p class="verify-desc">تمت مراجعة معدلات التوجيهي العامة ومعايير القبول ومطابقتها مع بوابات الجامعات الفلسطينية الشريكة وهيئة الاعتماد والجودة.</p>
       </div>
     </div>
-
-    @if($maskedId)
+@if($studentNumber)
+  <div class="student-id-badge">
+    <span>الرقم الجامعي: <strong dir="ltr">{{ $studentNumber }}</strong></span>
+  </div>
+@endif    @if($maskedId)
       <div class="verify-bar-left">
         <div class="student-id-badge">
           <span>رقم هوية الطالب: <strong dir="ltr">{{ $maskedId }}</strong></span>

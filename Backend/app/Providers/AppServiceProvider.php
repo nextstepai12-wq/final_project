@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Schema;
+use App\Models\UserNotification;
+use Illuminate\Support\Facades\Route;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -17,9 +19,12 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
+   public function boot(): void
     {
-        //
-         Schema::defaultStringLength(191);
+ Route::bind('userNotification', function ($value) {
+    return UserNotification::where('id', $value)
+        ->where('user_id', auth()->id())
+        ->firstOrFail();
+});
     }
 }

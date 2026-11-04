@@ -10,16 +10,26 @@ use App\Models\User;
 use App\Models\StudentArticle;
 class HomeController extends Controller
 {
- public function index()
+
+public function index()
 {
-    // 1. حساب الأعداد من قاعدة البيانات
+    // منع حساب الجامعة من دخول الصفحة الرئيسية العامة
+    if (auth()->check() && auth()->user()->role === 'university') {
+        return redirect()->route('university.dashboard');
+    }
+
+    // حساب الإحصائيات
     $universitiesCount = University::count();
     $majorsCount = Major::count();
     $studentsCount = User::where('role', 'student')->count();
 
-    // 2. إرسال المتغيرات إلى الـ View
-    return view('index', compact('universitiesCount', 'majorsCount', 'studentsCount'));
+    return view('index', compact(
+        'universitiesCount',
+        'majorsCount',
+        'studentsCount'
+    ));
 }
+
 
 
 

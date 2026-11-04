@@ -316,6 +316,9 @@ class ScholarshipSeeder extends Seeder
                 ],
                 'apply_url' => 'https://www.aaup.edu/'
             ]
+
+
+
         ];
 
         foreach ($scholarships as $data) {
@@ -325,4 +328,7 @@ class ScholarshipSeeder extends Seeder
             );
         }
     }
+
+
+    
 }

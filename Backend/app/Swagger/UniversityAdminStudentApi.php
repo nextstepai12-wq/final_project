@@ -172,10 +172,20 @@ class UniversityAdminStudentApi
                     ]
                 )
             ),
-            new OA\Response(
-                response: 401,
-                description: 'Unauthenticated.'
-            )
+          new OA\Response(
+    response: 401,
+    description: 'غير مصرح - يلزم تسجيل الدخول',
+    content: new OA\JsonContent(
+        ref: '#/components/schemas/ApiErrorResponse'
+    )
+),
+new OA\Response(
+    response: 403,
+    description: 'غير مصرح - يتطلب صلاحية إدارة النظام',
+    content: new OA\JsonContent(
+        ref: '#/components/schemas/ApiErrorResponse'
+    )
+)
         ]
     )]
     public function index()

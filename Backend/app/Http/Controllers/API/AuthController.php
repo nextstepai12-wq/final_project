@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 
 class AuthController extends Controller
 {
@@ -248,6 +250,25 @@ public function resetPassword(ResetPasswordRequest $request)
             'error'   => $e->getMessage(),
         ], 500);
     }
+}
+
+
+
+/**
+ * تسجيل الخروج وإلغاء Token الجهاز الحالي فقط.
+ */
+public function logout(Request $request): JsonResponse
+{
+    $currentToken = $request->user()->currentAccessToken();
+
+    if ($currentToken && method_exists($currentToken, 'delete')) {
+        $currentToken->delete();
+    }
+
+    return response()->json([
+        'status' => 'success',
+        'message' => 'تم تسجيل الخروج بنجاح.',
+    ]);
 }
 }
 

@@ -24,6 +24,7 @@
 
     <!-- ======================= HEADER ======================= -->
 @include('partials.header')
+<script src="{{ asset('js/header-index.js') }}"></script>
     <div class="auth-bg" aria-hidden="true">
         <div class="auth-grid"></div>
     </div>
@@ -299,18 +300,10 @@
            هو يلي بيتحقق ويوجّه المستخدم حسب دوره.
            ========================================= */
 
-        /* =========================================
-           GOOGLE
-           ========================================= */
 
-        document.getElementById("googleLogin")
-            .addEventListener("click", () => {
-                console.log("Google Login");
-            });
     </script>
 
     <!-- ======================= FOOTER ======================= -->
-    <script src="{{ asset('js/footer-index.js') }}"></script>
 
 </body>
 </html>

@@ -21,6 +21,7 @@
 
 <!-- ======================= HEADER ======================= -->
 @include('partials.header')
+<script src="{{ asset('js/header-index.js') }}"></script>
 
 <!-- BACKGROUND -->
 <div class="auth-bg">

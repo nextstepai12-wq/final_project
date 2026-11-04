@@ -158,10 +158,11 @@ class AuthApi
                 ]
             )
         ),
-        responses: [
+              responses: [
             new OA\Response(
                 response: 200,
-                description: 'Login successful'
+                description: 'Login successful',
+                content: new OA\JsonContent(ref: '#/components/schemas/LoginResponse')
             ),
             new OA\Response(
                 response: 401,
@@ -324,6 +325,41 @@ class AuthApi
             )
         ]
     )]
+
+    #[OA\Post(
+        path: '/api/logout',
+        operationId: 'logoutCurrentUser',
+        summary: 'Logout',
+        description: 'Revokes the current authenticated Sanctum token only. Other device tokens remain active.',
+        tags: ['Authentication'],
+        security: [['sanctum' => []]],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Logged out successfully',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'status',
+                            type: 'string',
+                            example: 'success'
+                        ),
+                        new OA\Property(
+                            property: 'message',
+                            type: 'string',
+                            example: 'تم تسجيل الخروج بنجاح.'
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 401,
+                description: 'Unauthenticated - a valid Bearer token is required'
+            )
+        ]
+    )]
+
     public function endpoints(): void
     {
         // Swagger documentation only.

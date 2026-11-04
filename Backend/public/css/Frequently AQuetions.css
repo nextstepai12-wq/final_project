@@ -1,7 +1,7 @@
 /* تنسيقات عامة وخلفية الصفحة */
 body {
     background-color: #0d1b3d;
-    background-image: 
+    background-image:
         radial-gradient(circle at 10% 20%, rgba(53, 208, 255, 0.15) 0%, transparent 40%),
         radial-gradient(circle at 90% 80%, rgba(72, 230, 128, 0.1) 0%, transparent 40%);
     min-height: 100vh;
@@ -281,7 +281,7 @@ html, body {
 
         body {
             background-color: #0d1b3d;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 10% 20%, rgba(53, 208, 255, 0.15) 0%, transparent 40%),
                 radial-gradient(circle at 90% 80%, rgba(72, 230, 128, 0.1) 0%, transparent 40%);
             /* أزلنا الـ display: flex والـ flex-direction هنا تماماً */
@@ -308,7 +308,7 @@ html, body {
             transform: rotate(180deg);
             color: #35D0FF;
         }
-        
+
         .faq-card {
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
@@ -349,7 +349,7 @@ html, body {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
-       
+
         html, body {
             height: auto;
             margin: 0;
@@ -358,7 +358,7 @@ html, body {
 
         body {
             background-color: #0d1b3d;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 10% 20%, rgba(53, 208, 255, 0.15) 0%, transparent 40%),
                 radial-gradient(circle at 90% 80%, rgba(72, 230, 128, 0.1) 0%, transparent 40%);
         }
@@ -384,7 +384,7 @@ html, body {
             transform: rotate(180deg);
             color: #35D0FF;
         }
-        
+
         .faq-card {
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
@@ -426,7 +426,7 @@ html, body {
             transform: translateX(-50%) translateY(0);
         }
 
-    
+
     body {
          direction: rtl; /* يعيد محتويات الصفحة والنصوص للغة العربية من اليمين لليسار */
     }
@@ -494,4 +494,34 @@ html, body {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
+}body {
+    background-color: #0d1b3d;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(53, 208, 255, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(72, 230, 128, 0.1) 0%, transparent 40%);
+    color: #F7FAFC;
+}
+
+.faq-accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+    opacity: 0;
+}
+.faq-accordion.active .faq-accordion-content {
+    max-height: 500px;
+    opacity: 1;
+}
+.faq-accordion.active .icon-expand {
+    transform: rotate(180deg);
+    color: #35D0FF;
+}
+
+.faq-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.faq-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(53, 208, 255, 0.4);
+    box-shadow: 0 10px 25px -5px rgba(47, 107, 255, 0.15);
 }

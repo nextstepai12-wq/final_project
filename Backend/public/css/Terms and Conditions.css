@@ -120,7 +120,7 @@ nav.main-nav a{
   position:relative;
   transition:color .25s ease, transform .25s ease, text-shadow .25s ease;
   padding-block:0.2rem;
-  
+
 }
 .main-nav ul li a:hover {
     color: var(--cyan); /* يتغير للون السماوي من هويتك البصرية */
@@ -373,7 +373,7 @@ nav.main-nav a{
   position:relative;
   transition:color .25s ease, transform .25s ease, text-shadow .25s ease;
   padding-block:0.2rem;
-  
+
 }
 .main-nav ul li a:hover {
     color: var(--cyan); /* يتغير للون السماوي من هويتك البصرية */
@@ -468,4 +468,32 @@ padding: 14px 16px;}
 .btn-signin:active {
   transform: translateY(0) scale(0.98);
   filter: brightness(0.96);
+}
+body {
+    background-color: #0d1b3d;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(53, 208, 255, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(72, 230, 128, 0.1) 0%, transparent 40%);
+    color: #F7FAFC;
+}
+
+.terms-page .bg-surface-container-lowest {
+    background-color: #1E4FD1;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+    opacity: 0;
+}
+.accordion-content.open {
+    max-height: 1000px;
+    opacity: 1;
+}
+.accordion-arrow {
+    transition: transform 0.3s ease;
+}
+.accordion-header.open .accordion-arrow {
+    transform: rotate(180deg);
 }

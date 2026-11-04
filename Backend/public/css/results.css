@@ -2813,3 +2813,137 @@ body {
     page-break-inside: avoid;
   }
 }
+/* =====================================================================
+   تحسين مودال تفاصيل التخصص + مودال التسجيل
+   ===================================================================== */
+
+/* الغلاف: توسيط + سكرول لو الشاشة قصيرة */
+.match-modal-overlay {
+  overflow-y: auto;
+  padding: 24px 16px;
+}
+
+/* ---------- مودال تفاصيل التخصص ---------- */
+.match-modal-box {
+  max-width: 620px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 40px 36px 30px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scrollbar-width: thin;
+}
+
+.match-modal-box::-webkit-scrollbar { width: 6px; }
+.match-modal-box::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+
+/* دائرة النسبة: أكبر وأوضح */
+.match-modal-circle {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 18px;
+  border-width: 5px;
+  flex-shrink: 0;
+}
+
+.match-modal-pct { font-size: 36px; }
+.match-modal-pct span { font-size: 18px; margin-inline-start: 1px; }
+
+.match-modal-tier {
+  padding: 6px 20px;
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+
+/* اسم التخصص */
+.match-modal-box h3 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* سطر الجامعة — كبسولة بدل نص عادي */
+.match-modal-major-label {
+  display: inline-block;
+  max-width: 100%;
+  background: var(--ns-light);
+  border: 1px solid var(--ns-border);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+/* الوصف: صندوق مقروء مع سكرول داخلي */
+.match-modal-desc {
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.9;
+  background: #FFFFFF;
+  border: 1px solid var(--ns-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 0 0 16px;
+  white-space: pre-line;
+  scrollbar-width: thin;
+}
+
+.match-modal-note {
+  width: 100%;
+  margin-bottom: 14px;
+  text-align: right;
+  justify-content: flex-start;
+}
+
+.match-modal-retake {
+  width: 100%;
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ---------- مودال التسجيل ---------- */
+.reg-modal-box {
+  max-width: 580px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 36px 32px 28px;
+  scrollbar-width: thin;
+}
+
+.reg-modal-box::-webkit-scrollbar { width: 6px; }
+.reg-modal-box::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+
+/* ---------- مودال الخطة ---------- */
+.plan-modal-box {
+  margin: auto;
+}
+
+/* ---------- الجوال ---------- */
+@media (max-width: 640px) {
+  .match-modal-overlay { padding: 12px; align-items: flex-end; }
+
+  .match-modal-box,
+  .reg-modal-box {
+    max-width: 100%;
+    max-height: calc(100vh - 24px);
+    padding: 28px 18px 20px;
+    border-radius: 22px;
+  }
+
+  .match-modal-circle { width: 92px; height: 92px; }
+  .match-modal-pct { font-size: 30px; }
+  .match-modal-box h3 { font-size: 20px; }
+  .match-modal-desc { max-height: 170px; padding: 14px; font-size: 13.5px; }
+}

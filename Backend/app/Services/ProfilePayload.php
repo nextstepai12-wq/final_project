@@ -184,4 +184,36 @@ class ProfilePayload
             'fields'    => array_values($fields),
         ];
     }
+
+    public static function fromData(
+    $experiences,
+    $projects,
+    $languages,
+    $workPreferences,
+    $preferredLocations,
+    $careerGoals,
+    $scholarshipGoals,
+    array $jobRoles
+): array {
+    $techs = [];
+    foreach ($projects as $p) {
+        $techs[$p->id] = $p->skills
+            ->map(fn ($s) => $s->name ?: ($s->name_en ?: $s->name_ar))
+            ->filter()->values()->all();
+    }
+
+    return [
+        'experiences' => $experiences->map(fn ($r) => self::experience($r))->values()->all(),
+        'projects'    => $projects->map(fn ($r) => self::project($r, $techs[$r->id] ?? []))->values()->all(),
+        'languages'   => $languages->map(fn ($r) => self::language($r))->values()->all(),
+        'work'        => self::work($workPreferences),
+        'locations'   => $preferredLocations->map(fn ($r) => self::location($r))->values()->all(),
+        'targets'     => $careerGoals
+            ->filter(fn ($g) => $g->job_role_name !== null)   // كان inner join
+            ->map(fn ($g) => ['id' => $g->id, 'name' => $g->job_role_name])
+            ->values()->all(),
+        'scholarship' => self::scholarship($scholarshipGoals),
+        'jobRoles'    => $jobRoles,
+    ];
+}
 }

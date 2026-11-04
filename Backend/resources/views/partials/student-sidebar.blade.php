@@ -20,14 +20,14 @@
         </a>
     </nav>
 
-    <div class="group-label">أدواتي</div>
-    <nav>
-        <a href="{{ route('student.favorites') }}"
-           class="nav-item {{ request()->routeIs('student.favorites') ? 'active' : '' }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
-            المفضلة
-        </a>
-    </nav>
+ <div class="group-label">أدواتي</div>
+<nav>
+    <a href="{{ Route::has('student.favorites') ? route('student.favorites') : '#' }}"
+       class="nav-item {{ request()->routeIs('student.favorites') ? 'active' : '' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
+        المفضلة
+    </a>
+</nav>
 
     <div class="group-label">حسابي</div>
     <nav>

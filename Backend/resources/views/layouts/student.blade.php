@@ -22,9 +22,8 @@
 </head>
 <body>
 
-<script src="{{ asset('js/header-dashboard.js') }}"></script>
 
-@yield('header')
+@include('partials.header')
 
 <div class="layout">
     @include('partials.student-sidebar')
@@ -35,6 +34,9 @@
 @include('partials.student-floating-widgets')
 
 @stack('modals')
+<script src="{{ asset('js/header-index.js') }}"></script>
+<script src="{{ asset('js/notifications-bell.js') }}"></script>
 @stack('scripts')
+
 </body>
 </html>

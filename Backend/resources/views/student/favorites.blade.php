@@ -408,16 +408,16 @@
 
                     <div class="fav-card-foot">
 
-                        <button
-                            class="fav-quick-btn"
-                            type="button"
-                            data-title="{{ $university->name }}"
-                            data-location="{{ $university->location ?: 'الموقع غير محدد' }}"
-                            data-description="{{ $university->description ?: '' }}"
-                            data-url="{{ route('universities.show', $university->id) }}"
-                        >
-                            معاينة سريعة
-                        </button>
+                     <button
+    class="fav-quick-btn"
+    type="button"
+    data-title="{{ $university->name }}"
+    data-location="{{ $university->location ?: 'الموقع غير محدد' }}"
+    data-description="{{ $university->description ?: '' }}"
+    data-url="{{ route('universities.show', $university->id) }}"
+>
+    معاينة سريعة
+</button>
 
 
                         <a
@@ -926,8 +926,7 @@
 
                         <a
                             class="fav-scholarship-title-link"
-                            href="{{ route('scholarships.index') . '#scholarships/' . $scholarship->id }}"
-                        >
+href="{{ route('student.scholarships') . '#scholarships/' . $scholarship->id }}"                        >
 
                             <h3>
                                 {{ $scholarship->title }}
@@ -964,14 +963,15 @@
                             data-title="{{ $scholarship->title }}"
                             data-location="{{ $scholarship->provider ?: 'منحة دراسية' }}"
                             data-description="{{ $scholarship->description ?: '' }}"
-                            data-url="{{ route('scholarships.index') . '#scholarships/' . $scholarship->id }}"
+                            data-url="{{ route('student.scholarships') . '#scholarships/' . $scholarship->id }}"
                         >
+
                             معاينة
                         </button>
 
 
                         <a
-                            href="{{ route('scholarships.index') . '#scholarships/' . $scholarship->id }}"
+                           href="{{ route('student.scholarships') . '#scholarships/' . $scholarship->id }}"
                             class="fav-detail-link"
                         >
                             شروط التقديم ›

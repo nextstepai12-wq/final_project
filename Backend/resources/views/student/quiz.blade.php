@@ -1,23 +1,14 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta name="csrf-token" content="{{ csrf_token() }}">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الاستبيان الذكي — NextStep AI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="{{ asset('css/app.css') }}" rel="stylesheet">
-<link href="{{ asset('css/header.css') }}" rel="stylesheet">
-<link href="{{ asset('css/quiz.css') }}" rel="stylesheet">
-<link href="{{ asset('css/footer.css') }}" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/home.css') }}">
-</head>
-<body>
+@extends('layouts.student')
 
-<!-- ======================= HEADER ======================= -->
-@include('partials.header')
-<script src="{{ asset('js/header-index.js') }}"></script>
+
+@section('title', 'الاستبيان الذكي | NextStep AI')
+
+@push('styles')
+<link href="{{ asset('css/quiz.css') }}" rel="stylesheet">
+@endpush
+
+@section('content')
+
 <!-- ======================= QUIZ ======================= -->
 <div class="quiz-wrap">
 
@@ -85,8 +76,11 @@
     </div>
   </div>
 </div>
-
+@endsection
 <!-- ======================= FOOTER ======================= -->
+
+
+@push('scripts')
 
 <script>
 /* ======================= QUIZ DATA ======================= */
@@ -270,9 +264,8 @@ btnFinish.addEventListener('click', async () => {
       },
       body: JSON.stringify(payload)
     });
-
     if (res.ok) {
-      await fetch('/quiz/generate-recommendations', {
+      const gen = await fetch('/quiz/generate-recommendations', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -280,13 +273,22 @@ btnFinish.addEventListener('click', async () => {
           'X-CSRF-TOKEN': csrfToken
         }
       });
+
+      if (!gen.ok) {
+        const g = await gen.json().catch(() => ({}));
+        alert(g.message || 'تعذر احتساب النتائج، حاول مرة أخرى.');
+        btnFinish.disabled = false;
+        btnFinish.textContent = "إنهاء الاختبار";
+        return;
+      }
+
       questionView.style.display = 'none';
       doneView.style.display = 'block';
       ringWrap.classList.add('complete');
       spawnConfetti();
     } else {
-      const data = await res.json();
-      alert('خطأ في إرسال الإجابات: ' + (data.message || 'Unknown error'));
+      const data = await res.json().catch(() => ({}));
+      alert(data.message || 'خطأ في إرسال الإجابات');
       btnFinish.disabled = false;
       btnFinish.textContent = "إنهاء الاختبار";
     }
@@ -300,6 +302,4 @@ btnFinish.addEventListener('click', async () => {
 
 loadQuestions();
 </script>
-
-</body>
-</html>
+@endpush

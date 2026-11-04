@@ -96,7 +96,7 @@ nav.main-nav a{
   position:relative;
   transition:color .25s ease, transform .25s ease, text-shadow .25s ease;
   padding-block:0.2rem;
-  
+
 }
 .main-nav ul li a:hover {
     color: var(--cyan); /* يتغير للون السماوي من هويتك البصرية */
@@ -239,4 +239,61 @@ nav.main-nav a:focus-visible::after{width:100%;}
   .brand-mark .brand-logo{width:3.25rem;height:3.25rem;}
   .brand-mark .brand-text{font-size:1.5rem;}
   .header-spacer{height:5rem;}
+}
+/* Fix: Student account dropdown */
+header.site-header .account-wrap {
+    position: relative !important;
+    flex-shrink: 0;
+}
+
+header.site-header .account-trigger {
+    cursor: pointer;
+    font-family: "Cairo", sans-serif;
+}
+
+header.site-header .dropdown {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    left: auto !important;
+    min-width: 230px;
+    max-width: min(320px, calc(100vw - 24px));
+    z-index: 2000 !important;
+    direction: rtl;
+    text-align: right;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+header.site-header .dropdown.open {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    pointer-events: auto;
+}
+
+header.site-header .dropdown:not(.open) {
+    display: none !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+header.site-header .dropdown .dd-list form {
+    margin: 0;
+}
+
+header.site-header .dropdown .dd-item {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: right;
+    text-decoration: none;
+    font-family: "Cairo", sans-serif;
+    cursor: pointer;
+}
+
+header.site-header .dropdown .dd-list form button.dd-item {
+    border: 0;
+    background: transparent;
 }

@@ -1,95 +1,106 @@
-/* ============================================================
-   header-index.js
-   NextStep AI — Premium Animated Header (Blade version)
-   الهيدر نفسه جاي من partials/header.blade.php
-   هاد الملف بس للتأثيرات الحركية + منطق الحساب
-   ============================================================ */
 
 (function () {
-
     function init() {
-
-        var header = document.querySelector('.site-header');
+        const header = document.querySelector('.site-header');
         if (!header) return;
 
-        /* SCROLL */
+        // Header scroll state
         function onScroll() {
-            if (window.scrollY > 20) header.classList.add('scrolled');
-            else header.classList.remove('scrolled');
+            header.classList.toggle('scrolled', window.scrollY > 20);
         }
 
-        /* MOUSE PARALLAX */
-        var orbs = header.querySelectorAll('.header-orb');
-        var mouseX = 0, mouseY = 0, currentX = 0, currentY = 0;
-
-        function mouseMove(e) {
-            mouseX = (e.clientX / window.innerWidth) - 0.5;
-            mouseY = (e.clientY / window.innerHeight) - 0.5;
-        }
-
-        function animateParallax() {
-            currentX += (mouseX - currentX) * 0.035;
-            currentY += (mouseY - currentY) * 0.035;
-
-            if (orbs.length) {
-                orbs[0].style.transform = 'translate(' + (currentX * 18) + 'px,' + (currentY * 10) + 'px)';
-                if (orbs[1]) orbs[1].style.transform = 'translate(' + (currentX * -12) + 'px,' + (currentY * -8) + 'px)';
-                if (orbs[2]) orbs[2].style.transform = 'translate(' + (currentX * 8) + 'px,' + (currentY * -5) + 'px)';
-            }
-
-            requestAnimationFrame(animateParallax);
-        }
-
-        /* ACTIVE LINK */
-        var links = header.querySelectorAll('.main-nav a');
-        var currentPath = window.location.pathname;
-
-        links.forEach(function (link) {
-            var linkPath = new URL(link.href, window.location.origin).pathname;
-            if (linkPath === currentPath) link.classList.add('active');
-        });
-
-        requestAnimationFrame(function () {
-            header.classList.add('ready');
-            onScroll();
-            animateParallax();
-        });
-
+        onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('mousemove', mouseMove, { passive: true });
 
-        /* BUTTON MICRO INTERACTION */
-        header.querySelectorAll('.btn-signin').forEach(function (button) {
-            button.addEventListener('mouseenter', function () { button.classList.add('is-hovered'); });
-            button.addEventListener('mouseleave', function () { button.classList.remove('is-hovered'); });
+        // Active navigation link
+        const currentPath = window.location.pathname;
+
+        header.querySelectorAll('.main-nav a').forEach(function (link) {
+            try {
+                const linkPath = new URL(link.href, window.location.origin).pathname;
+
+                if (linkPath === currentPath) {
+                    link.classList.add('active');
+                }
+            } catch (error) {
+                // Ignore invalid links
+            }
         });
 
-        /* ACCOUNT DROPDOWN */
-        var accountTrigger = header.querySelector('#accountTrigger');
-        var accountDropdown = header.querySelector('#accountDropdown');
+        // Mobile navigation
+        const nav = header.querySelector('#mainNav');
+        const toggle = header.querySelector('#navToggle');
+
+        function closeMobileNav() {
+            if (!nav || !toggle) return;
+
+            nav.classList.remove('is-open');
+            toggle.classList.remove('is-active');
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (nav && toggle) {
+            toggle.addEventListener('click', function (event) {
+                event.stopPropagation();
+
+                const isOpen = nav.classList.toggle('is-open');
+
+                toggle.classList.toggle('is-active', isOpen);
+                toggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            nav.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', closeMobileNav);
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+                    closeMobileNav();
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeMobileNav();
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 960) {
+                    closeMobileNav();
+                }
+            });
+        }
+
+        // Account dropdown
+        const accountTrigger = header.querySelector('#accountTrigger');
+        const accountDropdown = header.querySelector('#accountDropdown');
 
         if (accountTrigger && accountDropdown) {
-            accountTrigger.addEventListener('click', function (e) {
-                e.stopPropagation();
-                var isOpen = accountDropdown.classList.toggle('open');
-                accountTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            accountTrigger.addEventListener('click', function (event) {
+                event.stopPropagation();
+
+                const isOpen = accountDropdown.classList.toggle('open');
+                accountTrigger.setAttribute('aria-expanded', String(isOpen));
             });
 
-            document.addEventListener('click', function (e) {
-                if (!accountDropdown.contains(e.target) && !accountTrigger.contains(e.target)) {
+            document.addEventListener('click', function (event) {
+                if (
+                    !accountDropdown.contains(event.target) &&
+                    !accountTrigger.contains(event.target)
+                ) {
                     accountDropdown.classList.remove('open');
                     accountTrigger.setAttribute('aria-expanded', 'false');
                 }
             });
 
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') {
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
                     accountDropdown.classList.remove('open');
                     accountTrigger.setAttribute('aria-expanded', 'false');
                 }
             });
         }
-
     }
 
     if (document.readyState === 'loading') {
@@ -97,5 +108,4 @@
     } else {
         init();
     }
-
 })();

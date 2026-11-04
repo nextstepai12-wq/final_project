@@ -83,26 +83,49 @@ $articles = $loadFavorites('article', StudentArticle::class);
     }
 
 
-    public function toggle(Request $request, University $university)
+public function toggle(Request $request, string $type, int $id)
 {
+    $modelClass = self::FAVORITE_TYPES[$type] ?? abort(404);
+    $modelClass::query()->findOrFail($id);
+
     $existing = $request->user()->favorites()
-        ->where('favorite_type', 'university')
-        ->where('favorite_id', $university->id);
+        ->where('favorite_type', $type)
+        ->where('favorite_id', $id);
 
     if ($existing->exists()) {
         $existing->delete();
         $favorited = false;
     } else {
         $request->user()->favorites()->create([
-            'favorite_type' => 'university',
-            'favorite_id'   => $university->id,
+            'favorite_type' => $type,
+            'favorite_id'   => $id,
         ]);
         $favorited = true;
     }
 
-    return response()->json([
-        'status'    => 'success',
-        'favorited' => $favorited,
-    ]);
+    return response()->json(['status' => 'success', 'favorited' => $favorited]);
+}
+
+public function toggleItem(Request $request, string $type, int $id)
+{
+    $modelClass = self::FAVORITE_TYPES[$type] ?? abort(404);
+    $modelClass::query()->findOrFail($id);
+
+    $existing = $request->user()->favorites()
+        ->where('favorite_type', $type)
+        ->where('favorite_id', $id);
+
+    if ($existing->exists()) {
+        $existing->delete();
+        $favorited = false;
+    } else {
+        $request->user()->favorites()->create([
+            'favorite_type' => $type,
+            'favorite_id'   => $id,
+        ]);
+        $favorited = true;
+    }
+
+    return response()->json(['status' => 'success', 'favorited' => $favorited]);
 }
 }

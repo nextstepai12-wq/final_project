@@ -1,26 +1,12 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>نتائج الاستبيان والتوصيات الذكية — NextStep AI</title>
+@extends('layouts.student')
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+@section('title', 'نتائج الاستبيان والتوصيات الذكية | NextStep AI')
 
-  <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/header.css') }}?v=7.0">
+@push('styles')
   <link rel="stylesheet" href="{{ asset('css/results.css') }}?v=7.0">
-  <link rel="stylesheet" href="{{ asset('css/footer.css') }}?v=7.0">
-  <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
-</head>
-<body class="results-page">
+@endpush
 
-  <!-- ======================= HEADER ======================= -->
-  @include('partials.header')
-  <script src="{{ asset('js/header-index.js') }}"></script>
+@section('content')
 
   <!-- ======================= MAIN ======================= -->
   <main class="results-wrap">
@@ -118,7 +104,7 @@
             </div>
           </article>
 
-          <!-- TOP MAJORS (cards are generated from the API) -->
+          <!-- TOP MAJORS -->
           <section id="majorsSection">
             <div class="section-title">
               <div class="section-title-start">
@@ -172,7 +158,7 @@
 
                 <div class="radar-legend">
                   <span><i class="legend-dot legend-you"></i> أنتِ (نتيجتك)</span>
-                  <span><i class="legend-dot legend-avg"></i> المتوسط العام</span>
+                  <span id="legendAvgWrap"><i class="legend-dot legend-avg"></i> المتوسط العام</span>
                 </div>
               </div>
 
@@ -250,8 +236,7 @@
 
       <!-- ======================= ACTIONS ======================= -->
       <div class="results-actions">
-        {{-- غيّري أسماء الـ routes حسب مشروعك. إذا الـ route مش موجود بيظهر # بدل ما تنهار الصفحة --}}
-        <a href="{{ Route::has('quiz') ? route('quiz') : '#' }}" class="btn-action btn-retake">
+        <a href="{{ route('student.quiz') }}" class="btn-action btn-retake">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
           <span>إعادة الاختبار</span>
         </a>
@@ -261,7 +246,7 @@
           <span>استعراض الخطة الدراسية</span>
         </button>
 
-        <a href="{{ Route::has('chatbot') ? route('chatbot') : '#' }}" class="btn-action btn-primary-cta">
+        <a href="{{ route('student.chatbot') }}" class="btn-action btn-primary-cta">
           <span>تواصل مع المرشد الذكي</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </a>
@@ -281,6 +266,7 @@
       </div>
       <div class="uni-bar"><div class="uni-bar-fill"></div></div>
       <div class="uni-name"></div>
+      <div class="uni-university" style="font-size:12px;opacity:.75;margin-top:2px;"></div>
       <div class="uni-bottom-row">
         <span class="uni-tier-label"></span>
         <span class="uni-cta-hint">عرض التفاصيل ←</span>
@@ -298,14 +284,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         </div>
         <div>
-          <h2 class="plan-modal-title">الخطة الدراسية الأكاديمية الاسترشادية</h2>
+          <h2 class="plan-modal-title">الخطة الدراسية للتخصص</h2>
           <p class="plan-modal-subtitle">مسار التخصص الموصى به: <b id="planModalMajorName" class="plan-modal-major-highlight">—</b></p>
         </div>
       </div>
 
       <div class="plan-modal-kpis">
-        <div class="plan-modal-kpi-item"><span class="plan-kpi-num" id="planModalTotalHours">132</span><span class="plan-kpi-lbl">ساعة معتمدة إجمالية</span></div>
-        <div class="plan-modal-kpi-item"><span class="plan-kpi-num">4</span><span class="plan-kpi-lbl">سنوات (8 فصول دراسية)</span></div>
+        <div class="plan-modal-kpi-item"><span class="plan-kpi-num" id="planModalTotalHours">—</span><span class="plan-kpi-lbl">ساعة معتمدة إجمالية</span></div>
+        <div class="plan-modal-kpi-item"><span class="plan-kpi-num" id="planModalYears">—</span><span class="plan-kpi-lbl">سنوات دراسية</span></div>
         <div class="plan-modal-kpi-item"><span class="plan-kpi-num" id="planModalDegree">بكالوريوس</span><span class="plan-kpi-lbl">الدرجة الأكاديمية</span></div>
         <div class="plan-modal-kpi-item"><span class="plan-kpi-num" id="planModalMatchPct" style="color:#059669;">—</span><span class="plan-kpi-lbl">نسبة التوافق مع قدراتك</span></div>
       </div>
@@ -313,23 +299,16 @@
       <div class="plan-modal-filter-bar">
         <div class="plan-modal-search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="planModalSearchInput" placeholder="ابحث في المساقات بالاسم أو الرمز (مثل CS101 أو خوارزميات)...">
+          <input type="text" id="planModalSearchInput" placeholder="ابحث في المساقات بالاسم أو الرمز...">
         </div>
         <div class="plan-modal-pills" id="planModalFilterPills">
           <button type="button" class="plan-pill-btn active" data-filter="all">جميع المساقات</button>
-          <button type="button" class="plan-pill-btn" data-filter="major-req">إجباري تخصص</button>
-          <button type="button" class="plan-pill-btn" data-filter="col-req">إجباري كلية</button>
-          <button type="button" class="plan-pill-btn" data-filter="uni-req">متطلب جامعة</button>
+          <button type="button" class="plan-pill-btn" data-filter="required">إجباري</button>
           <button type="button" class="plan-pill-btn" data-filter="elective">اختياري</button>
         </div>
       </div>
 
-      <div class="plan-year-tabs" id="planYearTabs">
-        <button type="button" class="plan-year-tab active" data-year="1"><span>السنة الأولى</span><small></small></button>
-        <button type="button" class="plan-year-tab" data-year="2"><span>السنة الثانية</span><small></small></button>
-        <button type="button" class="plan-year-tab" data-year="3"><span>السنة الثالثة</span><small></small></button>
-        <button type="button" class="plan-year-tab" data-year="4"><span>السنة الرابعة</span><small></small></button>
-      </div>
+      <div class="plan-year-tabs" id="planYearTabs"></div>
 
       <div class="plan-modal-body" id="planModalBody"></div>
 
@@ -339,7 +318,7 @@
           <span>طباعة الخطة</span>
         </button>
 
-        <a href="{{ Route::has('chatbot') ? route('chatbot') : '#' }}" class="btn-plan-modal-chat">
+        <a href="{{ route('student.chatbot') }}" class="btn-plan-modal-chat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           <span>استشيري المرشد الذكي حول الخطة</span>
         </a>
@@ -387,22 +366,10 @@
       </div>
 
       <h3 class="reg-modal-title">تأكيد التسجيل الأكاديمي</h3>
-      <p class="reg-modal-subtitle">اختاري التخصص والجامعة اللذين ترغبين بتأكيدهما بناءً على نتائج استبيانك:</p>
+      <p class="reg-modal-subtitle">اختاري الجامعة ثم التخصص، وأدخلي رقمك الجامعي لتأكيد تسجيلك:</p>
 
       <div class="reg-cards-summary">
-        <div class="reg-summary-item reg-major-item">
-          <div class="reg-item-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <div class="reg-item-details">
-            <span class="reg-item-tag">التخصص</span>
-            <div class="reg-uni-select-wrap">
-              <select id="regModalMajorSelect" class="reg-uni-select" aria-label="اختر التخصص"></select>
-            </div>
-            <span class="reg-item-sub">نسبة التوافق: <b id="regModalMajorPct">—</b></span>
-          </div>
-        </div>
-
+        <!-- الجامعة أولاً -->
         <div class="reg-summary-item reg-uni-item">
           <div class="reg-item-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
@@ -418,6 +385,22 @@
               </select>
             </div>
             <span class="reg-item-sub">المقر الأكاديمي: <b>فلسطين</b></span>
+          </div>
+        </div>
+
+        <!-- ثم التخصص (يتعبى حسب الجامعة) -->
+        <div class="reg-summary-item reg-major-item">
+          <div class="reg-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="reg-item-details">
+            <span class="reg-item-tag">التخصص</span>
+            <div class="reg-uni-select-wrap">
+              <select id="regModalMajorSelect" class="reg-uni-select" aria-label="اختر التخصص" disabled>
+                <option value="">اختاري الجامعة أولاً</option>
+              </select>
+            </div>
+            <span class="reg-item-sub">نسبة التوافق: <b id="regModalMajorPct">—</b></span>
           </div>
         </div>
       </div>
@@ -439,6 +422,14 @@
           </div>
         </div>
 
+        <div class="reg-form-row">
+          <label for="regUniNumber">الرقم الجامعي</label>
+          <div class="reg-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h10"/></svg>
+            <input type="text" id="regUniNumber" dir="ltr" maxlength="30" placeholder="أدخل رقمك الجامعي" autocomplete="off">
+          </div>
+        </div>
+
         <div class="reg-success-msg" id="regSuccessMsg" style="display:none;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           <span id="regSuccessText"></span>
@@ -453,157 +444,381 @@
       </form>
     </div>
   </div>
+@endsection
 
-  <!-- ======================= FOOTER ======================= -->
-  @include('partials.footer')
-  <script src="{{ asset('js/floating-widgets.js') }}"></script>
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', () => {
 
-  <!-- ======================= SCRIPT ======================= -->
-  <script>
-  document.addEventListener('DOMContentLoaded', async () => {
+  /* ===================== Config ===================== */
+  const CFG = {
+    resultsUrl : @json(route('student.results.data')),
+    loginUrl   : @json(url('/login')),
+    planUrl    : @json(url('/student/study-plan-data')),
+    regEndpoint: @json(route('student.registration.confirm')),
+    regRedirect: @json(route('student.study-plan-view')),
+    existingUniNumber: @json(auth()->user()?->profile?->student_number),
+  };
 
-    /* ---------- Config ---------- */
-    const RESULTS_URL  = '/student/results/data';
-    const LOGIN_URL    = '/login';
-    const REG_ENDPOINT = @json(route('student.registration.confirm'));
-    const REG_REDIRECT = @json(route('student.study-plan-view'));
+  const ALL_MAJORS   = @json($majors);       // [{id,title,university_id}]
+  const UNIVERSITIES = @json($universities); // [{id,name}]
+  const uniName    = id => UNIVERSITIES.find(u => Number(u.id) === Number(id))?.name || '';
+  const majorUniId = id => ALL_MAJORS.find(m => Number(m.id) === Number(id))?.university_id ?? null;
 
-    // المتوسط العام (قيم افتراضية لحد ما يكون عندك متوسط حقيقي من الداتابيس)
-    const AVG_SCORES = { analytical: 62, technical: 58, practical: 60, creative: 55, communicative: 60, leadership: 57 };
+  const DIMENSIONS = [
+    ['analytical',    'التفكير التحليلي'],
+    ['technical',     'المهارات التقنية'],
+    ['practical',     'الجانب العملي'],
+    ['creative',      'الإبداع'],
+    ['communicative', 'التواصل'],
+    ['leadership',    'القيادة'],
+  ];
 
-    // الأبعاد الستة (بنفس ترتيب محاور الرادار)
-    const DIMENSIONS = [
-      ['analytical',    'التفكير التحليلي'],
-      ['technical',     'المهارات التقنية'],
-      ['practical',     'الجانب العملي'],
-      ['creative',      'الإبداع'],
-      ['communicative', 'التواصل'],
-      ['leadership',    'القيادة'],
-    ];
+  /* ===================== State ===================== */
+  const state = {
+    top: null, topScore: 0,
+    recs: [], others: [],
+    uniNumber: CFG.existingUniNumber,
+    plan: null, year: 1, filter: 'all', search: '',
+  };
 
-    /* ---------- Helpers ---------- */
-    const $  = (s, r = document) => r.querySelector(s);
-    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-    const clamp = n => Math.max(0, Math.min(100, Number(n) || 0));
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-    const tierFor = score =>
-      score >= 80 ? ['high',   'توافق عالي'] :
-      score >= 60 ? ['good',   'توافق جيد']  :
-                    ['medium', 'توافق متوسط'];
+  /* ===================== Helpers ===================== */
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = n => Math.max(0, Math.min(100, Number(n) || 0));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || '';
+  const tierFor = score =>
+    score >= 80 ? ['high',   'توافق عالي'] :
+    score >= 60 ? ['good',   'توافق جيد']  :
+                  ['medium', 'توافق متوسط'];
 
-    function openOverlay(el)  { if (!el) return; el.classList.add('open');    el.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
-    function closeOverlay(el) { if (!el) return; el.classList.remove('open'); el.setAttribute('aria-hidden', 'true');  document.body.style.overflow = ''; }
+  const openOverlay  = o => { if (!o) return; o.classList.add('open');    o.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; };
+  const closeOverlay = o => { if (!o) return; o.classList.remove('open'); o.setAttribute('aria-hidden', 'true');  document.body.style.overflow = ''; };
 
-    function wireOverlay(overlay, ...closeButtons) {
-      if (!overlay) return;
-      closeButtons.forEach(b => b && b.addEventListener('click', () => closeOverlay(overlay)));
-      overlay.addEventListener('click', e => { if (e.target === overlay) closeOverlay(overlay); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeOverlay(overlay); });
+  /* ===================== Elements ===================== */
+  const el = {
+    topName: $('.top-match-name'), topDesc: $('.top-match-desc'),
+    topPct: $('.match-circle .pct'), ring: $('.ring-fill'),
+    grid: $('#majorsGrid'), cardTpl: $('#majorCardTpl'),
+    matchOverlay: $('#resMatchModalOverlay'),
+    planOverlay: $('#studyPlanModalOverlay'),
+    regOverlay: $('#regConfirmModalOverlay'),
+    majorSelect: $('#regModalMajorSelect'), majorPct: $('#regModalMajorPct'),
+    uniSelect: $('#regModalUniSelect'), uniNumber: $('#regUniNumber'),
+    planBody: $('#planModalBody'), planSearch: $('#planModalSearchInput'),
+    pills: $$('#planModalFilterPills .plan-pill-btn'),
+  };
+
+  /* ===================== Overlays ===================== */
+  function wireOverlay(overlay, ...btns) {
+    if (!overlay) return;
+    btns.forEach(b => b && b.addEventListener('click', () => closeOverlay(overlay)));
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeOverlay(overlay); });
+  }
+  wireOverlay(el.matchOverlay, $('#resMatchModalClose'));
+  wireOverlay(el.planOverlay,  $('#studyPlanModalClose'), $('#btnPlanModalCloseAction'));
+  wireOverlay(el.regOverlay,   $('#regConfirmModalClose'));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    [el.matchOverlay, el.planOverlay, el.regOverlay].forEach(o => o?.classList.contains('open') && closeOverlay(o));
+  });
+
+  /* ===================== Registration modal ===================== */
+  function showRegMsg(text, isError = false) {
+    const box = $('#regSuccessMsg');
+    $('#regSuccessText').textContent = text;
+    box.classList.toggle('is-error', isError);
+    box.style.display = 'flex';
+  }
+
+  const syncMajorPct = () => {
+    el.majorPct.textContent = el.majorSelect.selectedOptions[0]?.dataset.pct || '—';
+  };
+
+  // يبني قائمة التخصصات حسب الجامعة المختارة فقط
+  function fillMajorSelect(preferredMajorId = null) {
+    const uid = Number(el.uniSelect.value) || null;
+    el.majorSelect.innerHTML = '';
+
+    if (!uid) {
+      el.majorSelect.disabled = true;
+      el.majorSelect.add(new Option('اختاري الجامعة أولاً', ''));
+      el.majorPct.textContent = '—';
+      return;
     }
 
-    /* ---------- Elements ---------- */
-    const topName = $('.top-match-name');
-    const topDesc = $('.top-match-desc');
-    const topPct  = $('.match-circle .pct');
-    const ring    = $('.ring-fill');
-    const grid    = $('#majorsGrid');
-    const cardTpl = $('#majorCardTpl');
+    const recById = new Map(state.recs.map(m => [String(m.major_id), m]));
+    const rows = ALL_MAJORS
+      .filter(m => Number(m.university_id) === uid)
+      .map(m => ({ m, rec: recById.get(String(m.id)) }))
+      .sort((a, b) => clamp(b.rec?.match_percentage) - clamp(a.rec?.match_percentage));
 
-    const matchOverlay = $('#resMatchModalOverlay');
-    const planOverlay  = $('#studyPlanModalOverlay');
-    const regOverlay   = $('#regConfirmModalOverlay');
-
-    wireOverlay(matchOverlay, $('#resMatchModalClose'));
-    wireOverlay(planOverlay,  $('#studyPlanModalClose'), $('#btnPlanModalCloseAction'));
-    wireOverlay(regOverlay,   $('#regConfirmModalClose'));
-
-    /* ---------- Footer YouTube popover ---------- */
-    const trigger = $('.soon-trigger');
-    const wrapper = $('.popover-wrapper');
-    if (trigger && wrapper) {
-      trigger.addEventListener('click', e => { e.preventDefault(); wrapper.classList.toggle('active'); });
-      document.addEventListener('click', e => { if (!wrapper.contains(e.target)) wrapper.classList.remove('active'); });
+    if (!rows.length) {
+      el.majorSelect.disabled = true;
+      el.majorSelect.add(new Option('لا توجد تخصصات لهذه الجامعة', ''));
+      el.majorPct.textContent = '—';
+      return;
     }
 
-    /* ---------- Fetch ---------- */
-    let data;
+    el.majorSelect.disabled = false;
+    el.majorSelect.add(new Option('اختاري التخصص', ''));
+    rows.forEach(({ m, rec }) => {
+      const s = rec ? clamp(rec.match_percentage) : null;
+      const opt = new Option(s !== null ? `${m.title} (${s}% - ${tierFor(s)[1]})` : m.title, m.id);
+      opt.dataset.title = m.title;
+      opt.dataset.pct = s !== null ? `${s}% (${tierFor(s)[1]})` : 'غير محسوبة';
+      el.majorSelect.add(opt);
+    });
+
+    if (preferredMajorId && [...el.majorSelect.options].some(o => o.value === String(preferredMajorId))) {
+      el.majorSelect.value = String(preferredMajorId);
+    }
+    syncMajorPct();
+  }
+
+  el.uniSelect.addEventListener('change', () => fillMajorSelect());
+  el.majorSelect.addEventListener('change', syncMajorPct);
+
+  function openRegModal(majorId) {
+    if (!state.top) return;
+    const wanted = majorId || state.top.major_id || '';
+    const uid = majorUniId(wanted);
+
+    el.uniSelect.value = uid ? String(uid) : '';
+    fillMajorSelect(wanted);
+    el.uniNumber.value = state.uniNumber || '';
+
+    $('#regSuccessMsg').style.display = 'none';
+    const btn = $('#btnSubmitReg');
+    btn.disabled = false; btn.style.opacity = '';
+    btn.innerHTML = '<span>تأكيد التسجيل الآن</span>';
+    openOverlay(el.regOverlay);
+  }
+
+  $('#btnConfirmReg').addEventListener('click', () => {
+    if (!state.top) return alert('النتائج غير جاهزة بعد.');
+    openRegModal();
+  });
+
+  $('#btnConfirmFromMajorModal').addEventListener('click', e => {
+    const majorId = e.currentTarget.dataset.major;
+    closeOverlay(el.matchOverlay);
+    setTimeout(() => openRegModal(majorId), 150);
+  });
+
+  $('#regConfirmForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('#btnSubmitReg');
+    const number = el.uniNumber.value.trim();
+
+    if (!CFG.regEndpoint)      return showRegMsg('خدمة التسجيل غير متاحة حالياً.', true);
+    if (!el.uniSelect.value)   return showRegMsg('اختاري الجامعة أولاً.', true);
+    if (!el.majorSelect.value) return showRegMsg('اختاري التخصص.', true);
+    if (!number)               return showRegMsg('أدخلي رقمك الجامعي.', true);
+
+    btn.disabled = true; btn.style.opacity = '.7';
+    const uniOpt = el.uniSelect.selectedOptions[0];
+    const majorOpt = el.majorSelect.selectedOptions[0];
+
     try {
-      const response = await fetch(RESULTS_URL, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
-      if (response.status === 401) { window.location.href = LOGIN_URL; return; }
-      if (!response.ok) throw new Error('تعذر جلب النتائج');
-      data = await response.json();
+      const res = await fetch(CFG.regEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf() },
+        credentials: 'same-origin',
+        body: JSON.stringify({
+          university_id: Number(el.uniSelect.value),
+          major_id: Number(el.majorSelect.value),
+          student_number: number,
+        }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(Object.values(result.errors || {})[0]?.[0] || result.message || 'تعذر حفظ التسجيل.');
+
+      state.uniNumber = result.student_number || number;
+      showRegMsg(`تم تأكيد تسجيلك في (${majorOpt.dataset.title || majorOpt.text}) — ${uniOpt.text}. رقمك الجامعي: ${state.uniNumber}`);
+      btn.innerHTML = '<span>تم تأكيد التسجيل ✔</span>';
+      if (CFG.regRedirect) setTimeout(() => { window.location.href = CFG.regRedirect; }, 2500);
     } catch (err) {
-      console.error('تعذر تحميل نتيجة الاستبيان:', err);
-      if (topName) topName.textContent = 'تعذر تحميل النتيجة';
-      if (topDesc) topDesc.textContent = 'حدّثي الصفحة وحاولي مرة أخرى.';
+      console.error(err);
+      btn.disabled = false; btn.style.opacity = '';
+      showRegMsg(err.message || 'تعذر تأكيد التسجيل، حاولي مرة أخرى.', true);
+    }
+  });
+
+  /* ===================== Study plan modal (من القاعدة) ===================== */
+  const hoursOf = list => list.reduce((t, c) => t + (Number(c.hours) || 0), 0);
+  const semName = n => `الفصل الدراسي ${({1:'الأول',2:'الثاني',3:'الصيفي'})[n] || n}`;
+
+  const byYearSem = () => {
+    const years = {};
+    (state.plan?.courses || []).forEach(c => { ((years[c.year] ??= {})[c.semester] ??= []).push(c); });
+    return years;
+  };
+
+  function buildYearTabs() {
+    const grouped = byYearSem();
+    const years = Object.keys(grouped).map(Number).sort((a, b) => a - b);
+    const names = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة'];
+    $('#planYearTabs').innerHTML = years.map((y, i) => {
+      const h = hoursOf(Object.values(grouped[y]).flat());
+      return `<button type="button" class="plan-year-tab ${i === 0 ? 'active' : ''}" data-year="${y}"><span>السنة ${names[y-1] || y}</span><small>${h} ساعة معتمدة</small></button>`;
+    }).join('');
+    state.year = years[0] || 1;
+    $('#planModalYears').textContent = years.length || '—';
+    $$('#planYearTabs .plan-year-tab').forEach(tab => tab.addEventListener('click', () => {
+      $$('#planYearTabs .plan-year-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.year = parseInt(tab.dataset.year, 10);
+      renderPlan();
+    }));
+  }
+
+  function renderPlan() {
+    const query = state.search.trim().toLowerCase();
+    const sems = byYearSem()[state.year] || {};
+    let html = '', rendered = 0;
+
+    Object.keys(sems).map(Number).sort((a, b) => a - b).forEach(n => {
+      const all = sems[n];
+      const list = all.filter(c => {
+        const okCat = state.filter === 'all'
+          || (state.filter === 'elective' && c.elective)
+          || (state.filter === 'required' && !c.elective);
+        const okQ = !query || (c.name || '').toLowerCase().includes(query) || (c.code || '').toLowerCase().includes(query);
+        return okCat && okQ;
+      });
+      rendered += list.length;
+
+      html += `
+        <div class="plan-semester-card">
+          <div class="plan-semester-title-row">
+            <h3 class="plan-semester-title"><span>${esc(semName(n))}</span></h3>
+            <span class="plan-semester-hours">${hoursOf(all)} ساعة معتمدة (${all.length} مساقات)</span>
+          </div>
+          <div class="plan-courses-list">
+            ${list.length ? list.map(c => {
+              const pre = Array.isArray(c.prereq) ? c.prereq : [];
+              return `
+              <div class="plan-course-row">
+                <div class="plan-course-right">
+                  <span class="plan-course-code">${esc(c.code || '—')}</span>
+                  <div class="plan-course-info">
+                    <span class="plan-course-name">${esc(c.name || '')}</span>
+                    <span class="plan-course-prereq">المتطلب السابق: <strong>${esc(pre.length ? pre.join('، ') : 'لا يوجد')}</strong></span>
+                  </div>
+                </div>
+                <div class="plan-course-left">
+                  <span class="plan-course-badge ${c.elective ? 'badge-elective' : 'badge-major-req'}">${c.elective ? 'اختياري' : 'إجباري'}</span>
+                  <span class="plan-course-hours">${esc(c.hours ?? 0)} س</span>
+                </div>
+              </div>`;
+            }).join('')
+            : '<div style="padding:16px;text-align:center;">لا توجد مساقات تطابق الفلترة أو البحث.</div>'}
+          </div>
+        </div>`;
+    });
+
+    el.planBody.innerHTML = (rendered || !query) ? html : '<div style="padding:36px;text-align:center;">لم يتم العثور على أي مساق.</div>';
+  }
+
+  $('#btnOpenPlanModal').addEventListener('click', async () => {
+    if (!state.top) return alert('النتائج غير جاهزة بعد.');
+
+    $('#planModalMajorName').textContent = state.top.title || '';
+    $('#planModalDegree').textContent    = state.top.degree_type || 'بكالوريوس';
+    $('#planModalMatchPct').textContent  = `${state.topScore}%`;
+    $('#planModalTotalHours').textContent = '—';
+    $('#planModalYears').textContent      = '—';
+    $('#planYearTabs').innerHTML = '';
+    state.filter = 'all'; state.search = ''; el.planSearch.value = '';
+    el.pills.forEach(p => p.classList.toggle('active', p.dataset.filter === 'all'));
+
+    el.planBody.innerHTML = '<div style="padding:30px;text-align:center;">جارٍ تحميل الخطة...</div>';
+    openOverlay(el.planOverlay);
+
+    try {
+      const uid = majorUniId(state.top.major_id);
+      const qs  = uid ? `?university_id=${encodeURIComponent(uid)}` : '';
+      const res = await fetch(`${CFG.planUrl}/${encodeURIComponent(state.top.major_id)}${qs}`, {
+        headers: { Accept: 'application/json' }, credentials: 'same-origin',
+      });
+      if (!res.ok) throw new Error('plan request failed');
+      state.plan = await res.json();
+    } catch (err) { console.error(err); state.plan = null; }
+
+    if (!state.plan?.available) {
+      el.planBody.innerHTML = '<div style="padding:36px;text-align:center;">الخطة الدراسية لهذا التخصص غير متوفرة حالياً.</div>';
       return;
     }
+    $('#planModalTotalHours').textContent = state.plan.total_hours;
+    buildYearTabs();
+    renderPlan();
+  });
 
-    const recommendations = data.recommendations || [];
-    const otherMajors = data.other_majors || [];
-    const top = data.top_match || recommendations[0];
+  el.pills.forEach(pill => pill.addEventListener('click', () => {
+    el.pills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    state.filter = pill.dataset.filter || 'all';
+    renderPlan();
+  }));
+  el.planSearch.addEventListener('input', e => { state.search = e.target.value; renderPlan(); });
+  $('#btnPlanModalPrint').addEventListener('click', () => window.print());
 
-    if (!data.has_results || !top) {
-      if (topName) topName.textContent = 'لا توجد نتائج بعد';
-      if (topDesc) topDesc.textContent = data.message || 'أكملي الاستبيان لعرض نتيجتك.';
-      if (topPct)  topPct.innerHTML = '—<span>%</span>';
-      return;
-    }
+  /* ===================== Renderers ===================== */
+  function renderHero(top) {
+    const [, tierText] = tierFor(state.topScore);
+    el.topName.textContent = top.title || 'تخصص غير محدد';
+    el.topDesc.textContent = top.ai_feedback || top.description || '';
+    el.topPct.innerHTML = `${state.topScore}<span>%</span>`;
+    el.ring.style.strokeDashoffset = (364.4 * (1 - state.topScore / 100)).toFixed(1);
 
-    /* ---------- Hero ---------- */
-    const topScore = clamp(top.match_percentage);
-    const [, topTierText] = tierFor(topScore);
-
-    topName.textContent = top.title || 'تخصص غير محدد';
-    topDesc.textContent = top.ai_feedback || top.description || '';
-    topPct.innerHTML = `${topScore}<span>%</span>`;
-    ring.style.strokeDashoffset = (364.4 * (1 - topScore / 100)).toFixed(1);
-
-    $('#heroTagPct').textContent     = `${topTierText} ${topScore}%`;
-    $('#heroTagFaculty').textContent = top.deanship_name || 'جامعي';
-    $('#heroTagDegree').textContent  = top.degree_type || '';
+    $('#heroTagPct').textContent = `${tierText} ${state.topScore}%`;
+    $('#heroTagFaculty').textContent =
+      [uniName(top.university_id ?? majorUniId(top.major_id)), top.deanship_name].filter(Boolean).join(' — ') || 'جامعي';
+    $('#heroTagDegree').textContent = top.degree_type || '';
     $('#heroTags').hidden = false;
 
-    const stars = $$('#heroStars svg');
-    const filled = Math.max(1, Math.round(topScore / 20));
-    stars.forEach((s, i) => { s.style.opacity = i < filled ? '1' : '0.25'; });
+    const filled = Math.max(1, Math.round(state.topScore / 20));
+    $$('#heroStars svg').forEach((s, i) => { s.style.opacity = i < filled ? '1' : '0.25'; });
     $('#heroRatingNote').textContent =
-      topScore >= 80 ? 'مطابقة عالية مع مهاراتك وميولك' :
-      topScore >= 60 ? 'مطابقة جيدة مع مهاراتك وميولك'  :
-                       'مطابقة متوسطة مع مهاراتك وميولك';
+      state.topScore >= 80 ? 'مطابقة عالية مع مهاراتك وميولك' :
+      state.topScore >= 60 ? 'مطابقة جيدة مع مهاراتك وميولك'  :
+                             'مطابقة متوسطة مع مهاراتك وميولك';
     $('#heroRating').hidden = false;
+  }
 
-    /* ---------- Major cards ---------- */
-    grid.replaceChildren();
-    const cardsData = recommendations.slice(0, 6);
+  function openMajorModal(major) {
+    const score = clamp(major.match_percentage);
+    const [tier, tierText] = tierFor(score);
 
-    function openMajorModal(major) {
+    $('#resMatchPct').innerHTML = `${score}<span>%</span>`;
+    const tierEl = $('#resMatchTier');
+    tierEl.textContent = tierText;
+    tierEl.className = `match-modal-tier tier-${tier}`;
+    $('#resMatchUniName').textContent = major.title || '';
+
+    const mu = major.university_id ?? majorUniId(major.major_id);
+    $('#resMatchMajor').textContent =
+      [uniName(mu), major.degree_type, major.deanship_name].filter(Boolean).join(' — ');
+
+    const extra = [];
+    if (major.min_high_school_score) extra.push(`أدنى معدل قبول: ${major.min_high_school_score}%`);
+    if (major.total_credit_hours)    extra.push(`الساعات المعتمدة: ${major.total_credit_hours}`);
+    const desc = $('#resMatchDesc');
+    desc.textContent = [major.ai_feedback || major.description || '', extra.join(' | ')].filter(Boolean).join('\n\n');
+    desc.style.whiteSpace = 'pre-line';
+
+    $('#btnConfirmFromMajorModal').dataset.major = major.major_id || '';
+    openOverlay(el.matchOverlay);
+  }
+
+  function renderCards() {
+    el.grid.replaceChildren();
+    state.recs.slice(0, 6).forEach(major => {
       const score = clamp(major.match_percentage);
       const [tier, tierText] = tierFor(score);
-
-      $('#resMatchPct').innerHTML = `${score}<span>%</span>`;
-      const tierEl = $('#resMatchTier');
-      tierEl.textContent = tierText;
-      tierEl.className = `match-modal-tier tier-${tier}`;
-      $('#resMatchUniName').textContent = major.title || '';
-      $('#resMatchMajor').textContent = [major.degree_type, major.deanship_name].filter(Boolean).join(' — ');
-
-      const extra = [];
-      if (major.min_high_school_score) extra.push(`أدنى معدل قبول: ${major.min_high_school_score}%`);
-      if (major.total_credit_hours)    extra.push(`الساعات المعتمدة: ${major.total_credit_hours}`);
-      $('#resMatchDesc').textContent =
-        [major.ai_feedback || major.description || '', extra.join(' | ')].filter(Boolean).join('\n\n');
-      $('#resMatchDesc').style.whiteSpace = 'pre-line';
-
-      // نخزّن الـ id (مش العنوان)
-      $('#btnConfirmFromMajorModal').dataset.major = major.major_id || '';
-      openOverlay(matchOverlay);
-    }
-
-    cardsData.forEach(major => {
-      const score = clamp(major.match_percentage);
-      const [tier, tierText] = tierFor(score);
-      const card = cardTpl.content.firstElementChild.cloneNode(true);
+      const card = el.cardTpl.content.firstElementChild.cloneNode(true);
 
       card.dataset.tier = tier;
       card.dataset.majorId = major.major_id;
@@ -612,35 +827,42 @@
       $('.uni-bar-fill', card).style.width = `${score}%`;
       $('.uni-bar-fill', card).classList.add(`tier-${tier}-bg`);
       $('.uni-name', card).textContent = major.title || 'تخصص غير محدد';
+      $('.uni-university', card).textContent = uniName(major.university_id ?? majorUniId(major.major_id));
       $('.uni-tier-label', card).textContent = tierText;
       $('.uni-tier-label', card).classList.add(`tier-${tier}`);
 
       card.addEventListener('click', () => openMajorModal(major));
       card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMajorModal(major); } });
-      grid.append(card);
+      el.grid.append(card);
     });
+  }
 
-    /* ---------- Skills: radar + strengths ---------- */
-    const toScore = v => Math.round(clamp((Number(v) || 0) * 33.33));
-    const profile = top.profile || {};
-    const youScores = DIMENSIONS.map(([key]) => toScore(profile[key]));
-    const avgScores = DIMENSIONS.map(([key]) => AVG_SCORES[key]);
+  /* المتوسط يُعرض فقط إذا رجع من الـ API (بدون قيم وهمية) */
+  function renderSkills(data, top) {
+    const skills  = data.skills || {};
+    const student = skills.student
+      || Object.fromEntries(DIMENSIONS.map(([k]) => [k, clamp((Number(top.profile?.[k]) || 0) * 33.33)])); // fallback (0-3)
+    const average = skills.average || null;
+
+    const youScores = DIMENSIONS.map(([k]) => Math.round(clamp(student[k])));
+    const avgScores = average ? DIMENSIONS.map(([k]) => Math.round(clamp(average[k]))) : null;
 
     const CX = 120, CY = 120, R = 85;
-    const radarPoints = vals => vals.map((v, i) => {
-      const a = (-90 + 60 * i) * Math.PI / 180;
-      const r = R * clamp(v) / 100;
+    const pts = vals => vals.map((v, i) => {
+      const a = (-90 + 60 * i) * Math.PI / 180, r = R * clamp(v) / 100;
       return `${(CX + r * Math.cos(a)).toFixed(1)},${(CY + r * Math.sin(a)).toFixed(1)}`;
     }).join(' ');
 
-    $('#radarYou').setAttribute('points', radarPoints(youScores));
-    $('#radarAvg').setAttribute('points', radarPoints(avgScores));
-    $$('.radar-label').forEach((el, i) => { if (DIMENSIONS[i]) el.textContent = DIMENSIONS[i][1]; });
+    $('#radarYou').setAttribute('points', pts(youScores));
+    if (avgScores) {
+      $('#radarAvg').setAttribute('points', pts(avgScores));
+    } else {
+      $('#radarAvg').style.display = 'none';
+      $('#legendAvgWrap').style.display = 'none';
+    }
+    $$('.radar-label').forEach((t, i) => { if (DIMENSIONS[i]) t.textContent = DIMENSIONS[i][1]; });
 
-    const sorted = DIMENSIONS
-      .map(([key, label], i) => ({ label, score: youScores[i] }))
-      .sort((a, b) => b.score - a.score);
-
+    const sorted = DIMENSIONS.map(([, label], i) => ({ label, score: youScores[i] })).sort((a, b) => b.score - a.score);
     $$('.strength-row').forEach((row, i) => {
       const item = sorted[i];
       if (!item) return;
@@ -648,344 +870,66 @@
       $('.strength-bar-fill', row).style.width = `${item.score}%`;
       $('.strength-pct', row).textContent = `${item.score}%`;
     });
+  }
 
-    /* ---------- Other majors (chips) ---------- */
-    const otherTitles = otherMajors.map(m => m.title).filter(Boolean);
-    const otherList = $('#otherMajorsList');
-    otherList.replaceChildren();
-    if (!otherTitles.length) {
-      $('#otherMajorsSection').hidden = true;
-    } else {
-      otherTitles.forEach(title => {
-        const chip = document.createElement('span');
-        chip.className = 'major-chip';
-        chip.innerHTML = '<span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span>';
-        chip.append(document.createTextNode(title));
-        otherList.append(chip);
-      });
-    }
+  function renderOthers() {
+    const list = $('#otherMajorsList');
+    list.replaceChildren();
+    const titles = state.others.map(m => m.title).filter(Boolean);
+    if (!titles.length) { $('#otherMajorsSection').hidden = true; return; }
+    titles.forEach(title => {
+      const chip = document.createElement('span');
+      chip.className = 'major-chip';
+      chip.innerHTML = '<span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></span>';
+      chip.append(document.createTextNode(title));
+      list.append(chip);
+    });
+  }
 
-    /* ---------- Summary ---------- */
-    const summary = data.summary || {};
+  function renderSummary(summary = {}) {
     $('#sumDate').textContent = summary.completed_at
       ? new Intl.DateTimeFormat('ar', { dateStyle: 'long' }).format(new Date(summary.completed_at))
       : 'غير متاح';
     $('#sumQuestions').textContent = `${summary.answered_questions || 0} سؤال`;
     $('#sumDuration').textContent  = summary.duration_minutes ? `${summary.duration_minutes} دقائق` : 'غير متاح';
+  }
 
-    /* ---------- Save locally (used by other pages) ---------- */
+  /* ===================== Init ===================== */
+  (async function init() {
+    let data;
     try {
-      localStorage.setItem('nextstep_quiz_result', JSON.stringify({
-        topMajor: { name: top.title, percent: topScore, description: top.ai_feedback || top.description || '' },
-        recommendations,
-        otherMajors,
-        takenAt: Date.now()
-      }));
-    } catch (err) { console.warn('تعذر حفظ النتيجة محليًا:', err); }
-
-    /* =====================================================
-       Registration modal
-    ===================================================== */
-    const majorSelect = $('#regModalMajorSelect');
-    const majorPctEl  = $('#regModalMajorPct');
-    const uniSelect   = $('#regModalUniSelect');
-
-    // التوصيات (مع النسبة)
-    recommendations.forEach(m => {
-      if (!m.major_id) return;
-      const s = clamp(m.match_percentage);
-      const opt = new Option(`${m.title} (${s}% - ${tierFor(s)[1]})`, m.major_id);
-      opt.dataset.title = m.title;
-      opt.dataset.pct = `${s}% (${tierFor(s)[1]})`;
-      opt.dataset.universityId = m.university_id ?? '';
-      majorSelect.add(opt);
-    });
-
-    // التخصصات الأخرى (بدون نسبة) — لازم الـ API يرجّع major_id
-    otherMajors.forEach(m => {
-      if (!m.title || !m.major_id) return;
-      const opt = new Option(m.title, m.major_id);
-      opt.dataset.title = m.title;
-      opt.dataset.pct = 'غير محسوبة';
-      opt.dataset.universityId = m.university_id ?? '';
-      majorSelect.add(opt);
-    });
-
-    const syncMajorPct = () => {
-      const o = majorSelect.options[majorSelect.selectedIndex];
-      majorPctEl.textContent = o?.dataset.pct || '—';
-    };
-
-    const syncUniFromMajor = () => {
-      const uid = majorSelect.selectedOptions[0]?.dataset.universityId;
-      if (uid) uniSelect.value = uid;
-    };
-
-    majorSelect.addEventListener('change', () => {
-      syncMajorPct();
-      syncUniFromMajor();
-    });
-
-    function openRegModal(majorId) {
-      const wanted = String(majorId || top.major_id || '');
-      const idx = [...majorSelect.options].findIndex(o => o.value === wanted);
-      majorSelect.selectedIndex = idx >= 0 ? idx : 0;
-      syncMajorPct();
-      syncUniFromMajor();
-
-      $('#regSuccessMsg').style.display = 'none';
-      const btn = $('#btnSubmitReg');
-      btn.disabled = false;
-      btn.style.opacity = '';
-      btn.innerHTML = '<span>تأكيد التسجيل الآن</span>';
-      openOverlay(regOverlay);
+      const res = await fetch(CFG.resultsUrl, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
+      if (res.status === 401) { window.location.href = CFG.loginUrl; return; }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      data = await res.json();
+    } catch (err) {
+      console.error('تعذر تحميل نتيجة الاستبيان:', err);
+      el.topName.textContent = 'تعذر تحميل النتيجة';
+      el.topDesc.textContent = 'حدّثي الصفحة وحاولي مرة أخرى.';
+      return;
     }
 
-    $('#btnConfirmReg').addEventListener('click', () => openRegModal());
+    state.recs   = data.recommendations || [];
+    state.others = data.other_majors || [];
+    const top = data.top_match || state.recs[0];
 
-    $('#btnConfirmFromMajorModal').addEventListener('click', e => {
-      const majorId = e.currentTarget.dataset.major;
-      closeOverlay(matchOverlay);
-      setTimeout(() => openRegModal(majorId), 150);
-    });
-
-    $('#regConfirmForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = $('#btnSubmitReg');
-      const msgBox = $('#regSuccessMsg');
-      const msgText = $('#regSuccessText');
-
-      if (!uniSelect.value || !majorSelect.value) {
-        msgText.textContent = 'اختاري الجامعة والتخصص أولاً.';
-        msgBox.style.display = 'flex';
-        return;
-      }
-
-      btn.disabled = true;
-      btn.style.opacity = '.7';
-
-      const uniOpt   = uniSelect.options[uniSelect.selectedIndex];
-      const majorOpt = majorSelect.options[majorSelect.selectedIndex];
-
-      const payload = {
-        university_id: Number(uniSelect.value),
-        major_id: Number(majorSelect.value)
-      };
-
-      try {
-        const res = await fetch(REG_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').content
-          },
-          credentials: 'same-origin',
-          body: JSON.stringify(payload)
-        });
-
-        const result = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(result.message || Object.values(result.errors || {})[0]?.[0] || 'تعذر حفظ التسجيل.');
-        }
-
-        try { localStorage.setItem('nextstep_confirmed_registration', JSON.stringify(payload)); } catch (_) {}
-
-        msgText.textContent = `تم تأكيد رغبتك بدراسة (${majorOpt.dataset.title || majorOpt.text}) في (${uniOpt.text}) بنجاح!`;
-        msgBox.style.display = 'flex';
-        btn.innerHTML = '<span>تم تأكيد التسجيل ✔</span>';
-        if (REG_REDIRECT) setTimeout(() => { window.location.href = REG_REDIRECT; }, 1500);
-      } catch (err) {
-        console.error(err);
-        btn.disabled = false;
-        btn.style.opacity = '';
-        msgText.textContent = err.message || 'تعذر تأكيد التسجيل، حاولي مرة أخرى.';
-        msgBox.style.display = 'flex';
-      }
-    });
-
-    /* =====================================================
-       Study plan modal
-       (بيانات استرشادية ثابتة — بدك تربطيها بالداتابيس لاحقًا)
-    ===================================================== */
-    const CAT_LABEL = { 'major-req': 'إجباري تخصص', 'col-req': 'إجباري كلية', 'uni-req': 'متطلب جامعة', 'elective': 'اختياري' };
-    // [code, name, prereq, hours, cat, customLabel?]
-    const PLAN = {
-      1: { semesters: [
-        { name: 'الفصل الدراسي الأول', color: '#2F68FF', courses: [
-          ['CS101','مقدمة في البرمجة وحل المشكلات (Intro to Python)','لا يوجد',3,'major-req'],
-          ['MATH101','تفاضل وتكامل 1 (Calculus I)','لا يوجد',3,'col-req'],
-          ['ENG101','مهارات اللغة الإنجليزية العامة (English I)','لا يوجد',3,'uni-req'],
-          ['CS102','مهارات الحاسوب وتطبيقات المكاتب المتقدمة','لا يوجد',3,'uni-req'],
-          ['ARAB101','مهارات اللغة العربية والتعبير','لا يوجد',2,'uni-req'],
-          ['UNI101','التفكير النقدي ومهارات الحياة الجامعية','لا يوجد',2,'uni-req']
-        ]},
-        { name: 'الفصل الدراسي الثاني', color: '#10B981', courses: [
-          ['CS103','البرمجة كائنية التوجه (OOP - Java)','CS101',3,'major-req'],
-          ['MATH102','تفاضل وتكامل 2 (Calculus II)','MATH101',3,'col-req'],
-          ['PHYS101','فيزياء عامة للعلوم والتكنولوجيا (Physics)','لا يوجد',3,'col-req'],
-          ['CS104','الرياضيات المتقطعة (Discrete Mathematics)','لا يوجد',3,'major-req'],
-          ['ENG102','مهارات اللغة الإنجليزية المتقدمة والتقنية','ENG101',3,'uni-req'],
-          ['ISLM101','الثقافة الإسلامية وقضايا معاصرة','لا يوجد',2,'uni-req']
-        ]}
-      ]},
-      2: { semesters: [
-        { name: 'الفصل الدراسي الأول', color: '#8B5CF6', courses: [
-          ['CS201','هياكل البيانات والخوارزميات (Data Structures)','CS103',3,'major-req'],
-          ['CS202','تنظيم وعمارة الحاسوب (Computer Architecture)','CS104',3,'major-req'],
-          ['MATH201','الجبر الخطي والمصفوفات (Linear Algebra)','MATH101',3,'col-req'],
-          ['STAT201','الاحتمالات والإحصاء التطبيقي للحوسبة','MATH101',3,'col-req'],
-          ['CS203','تقنيات وتطوير تطبيقات الويب (Web Technologies)','CS101',3,'major-req'],
-          ['ELEC201','مساق اختياري كلية 1','لا يوجد',3,'elective','اختياري كلية']
-        ]},
-        { name: 'الفصل الدراسي الثاني', color: '#F59E0B', courses: [
-          ['CS204','نظم قواعد البيانات وتصميمها (Database Systems - SQL)','CS201',3,'major-req'],
-          ['CS205','نظم التشغيل والعمليات (Operating Systems)','CS202',3,'major-req'],
-          ['CS206','تصميم وتحليل الخوارزميات المتقدمة (Algorithms)','CS201',3,'major-req'],
-          ['SWE201','أساسيات هندسة البرمجيات ودورة حياتها','CS103',3,'major-req'],
-          ['ELEC202','مساق اختياري جامعة 1','لا يوجد',3,'elective','اختياري جامعة'],
-          ['ENV101','البيئة والمجتمع والتنمية المستدامة','لا يوجد',2,'uni-req']
-        ]}
-      ]},
-      3: { semesters: [
-        { name: 'الفصل الدراسي الأول', color: '#EC4899', courses: [
-          ['CS301','شبكات الحاسوب والاتصالات الرقمية (Networks)','CS205',3,'major-req'],
-          ['CS302','الذكاء الاصطناعي وتعلم الآلة (AI & Machine Learning)','CS201',3,'major-req'],
-          ['CS303','أمن المعلومات والأمن السيبراني (Cybersecurity)','CS201',3,'major-req'],
-          ['CS304','نظرية الحوسبة واللغات الصورية (Computation)','CS104',3,'major-req'],
-          ['ELEC301','اختياري تخصص: معالجة اللغات الطبيعية (NLP)','CS302',3,'elective','اختياري تخصص'],
-          ['RES301','مناهج البحث العلمي وأخلاقيات المهنة','60 ساعة',2,'col-req']
-        ]},
-        { name: 'الفصل الدراسي الثاني', color: '#06B6D4', courses: [
-          ['CS305','الحوسبة السحابية وهندسة الأنظمة (Cloud Computing)','CS301',3,'major-req'],
-          ['CS306','تطوير تطبيقات الهواتف الذكية (Mobile Apps)','CS201',3,'major-req'],
-          ['CS307','علم وتحليل البيانات الضخمة (Big Data)','CS204',3,'major-req'],
-          ['ELEC302','اختياري تخصص: الرؤية الحاسوبية (Computer Vision)','CS302',3,'elective','اختياري تخصص'],
-          ['ELEC303','مساق اختياري تخصص 3','لا يوجد',3,'elective','اختياري تخصص'],
-          ['PRAC301','التدريب الميداني والعملي في الشركات التكنولوجية','90 ساعة',2,'major-req','تدريب عملي']
-        ]}
-      ]},
-      4: { semesters: [
-        { name: 'الفصل الدراسي الأول', color: '#3B82F6', courses: [
-          ['CS401','مشروع التخرج 1 — البحث والتحليل والتصميم (Capstone I)','95 ساعة',3,'major-req'],
-          ['CS402','الأنظمة الموزعة والمعالجة المتوازية (Distributed Systems)','CS301',3,'major-req'],
-          ['ELEC401','اختياري تخصص: تقنيات البلوكشين وتطبيقاتها الحديثة','CS201',3,'elective','اختياري تخصص'],
-          ['ELEC402','اختياري تخصص: تصميم واجهات وتجربة المستخدم (UI/UX)','لا يوجد',3,'elective','اختياري تخصص'],
-          ['ELEC403','مساق اختياري جامعة 2','لا يوجد',3,'elective','اختياري جامعة']
-        ]},
-        { name: 'الفصل الدراسي الثاني (فصل التخرج)', color: '#10B981', courses: [
-          ['CS403','مشروع التخرج 2 — التنفيذ والاختبار والمناقشة (Capstone II)','CS401',3,'major-req'],
-          ['CS404','ريادة الأعمال وإدارة المشاريع الرقمية','لا يوجد',3,'col-req'],
-          ['CS405','إنترنت الأشياء والأنظمة الذكية المدمجة (IoT)','CS301',3,'elective','اختياري تخصص'],
-          ['SEM401','سيمينار وبحوث متقدمة في علوم الحاسوب','CS401',3,'major-req'],
-          ['ELEC404','مساق اختياري حر','لا يوجد',3,'elective','اختياري حر']
-        ]}
-      ]}
-    };
-
-    const sumHours  = sem => sem.courses.reduce((t, c) => t + c[3], 0);
-    const yearHours = y => PLAN[y].semesters.reduce((t, s) => t + sumHours(s), 0);
-    const totalHours = [1, 2, 3, 4].reduce((t, y) => t + yearHours(y), 0);
-
-    const planBody   = $('#planModalBody');
-    const planSearch = $('#planModalSearchInput');
-    const yearTabs   = $$('#planYearTabs .plan-year-tab');
-    const pills      = $$('#planModalFilterPills .plan-pill-btn');
-    let activeYear = 1, activeFilter = 'all', activeSearch = '';
-
-    yearTabs.forEach(tab => { $('small', tab).textContent = `${yearHours(tab.dataset.year)} ساعة معتمدة`; });
-
-    function renderPlan() {
-      const query = activeSearch.trim().toLowerCase();
-      let html = '<div style="padding:10px 14px;margin-bottom:12px;border-radius:10px;background:var(--ns-light);font-size:12.5px;color:var(--ns-gray);">خطة استرشادية نموذجية — قد تختلف المساقات والساعات حسب الجامعة والتخصص.</div>';
-      let rendered = 0;
-
-      PLAN[activeYear].semesters.forEach(sem => {
-        const list = sem.courses.filter(c => {
-          const [code, name, prereq, , cat] = c;
-          const okCat = activeFilter === 'all' || cat === activeFilter;
-          const okQ = !query || name.toLowerCase().includes(query) || code.toLowerCase().includes(query) || prereq.toLowerCase().includes(query);
-          return okCat && okQ;
-        });
-        rendered += list.length;
-
-        html += `
-          <div class="plan-semester-card">
-            <div class="plan-semester-title-row">
-              <h3 class="plan-semester-title">
-                <span class="plan-semester-accent-dot" style="background:${sem.color};"></span>
-                <span>${esc(sem.name)}</span>
-              </h3>
-              <span class="plan-semester-hours">${sumHours(sem)} ساعة معتمدة (${sem.courses.length} مساقات)</span>
-            </div>
-            <div class="plan-courses-list">`;
-
-        if (!list.length) {
-          html += '<div style="padding:16px;text-align:center;color:var(--ns-gray);font-size:13px;background:var(--ns-light);border-radius:8px;">لا توجد مساقات في هذا الفصل تطابق الفلترة أو البحث الحالي.</div>';
-        } else {
-          list.forEach(([code, name, prereq, hours, cat, label]) => {
-            const badge = cat === 'col-req' ? 'badge-col-req' : cat === 'uni-req' ? 'badge-uni-req' : cat === 'elective' ? 'badge-elective' : 'badge-major-req';
-            html += `
-              <div class="plan-course-row">
-                <div class="plan-course-right">
-                  <span class="plan-course-code">${esc(code)}</span>
-                  <div class="plan-course-info">
-                    <span class="plan-course-name">${esc(name)}</span>
-                    <span class="plan-course-prereq">المتطلب السابق: <strong>${esc(prereq)}</strong></span>
-                  </div>
-                </div>
-                <div class="plan-course-left">
-                  <span class="plan-course-badge ${badge}">${esc(label || CAT_LABEL[cat])}</span>
-                  <span class="plan-course-hours">${hours} س</span>
-                </div>
-              </div>`;
-          });
-        }
-        html += '</div></div>';
-      });
-
-      if (!rendered && query) {
-        html = `
-          <div style="padding:36px 20px;text-align:center;color:var(--ns-gray);background:var(--ns-light);border-radius:16px;border:1.5px dashed var(--ns-border);">
-            <h4 style="margin:0 0 6px;color:var(--ns-navy);font-size:15px;">لم يتم العثور على أي مساق</h4>
-            <p style="margin:0;font-size:13px;">لا توجد مساقات تطابق "${esc(activeSearch)}" في هذه السنة. جرّبي كلمة بحث أخرى أو سنة أخرى.</p>
-          </div>`;
-      }
-      planBody.innerHTML = html;
+    if (!data.has_results || !top) {
+      el.topName.textContent = 'لا توجد نتائج بعد';
+      el.topDesc.textContent = data.message || 'أكملي الاستبيان لعرض نتيجتك.';
+      el.topPct.innerHTML = '—<span>%</span>';
+      return;
     }
 
-    $('#btnOpenPlanModal').addEventListener('click', () => {
-      $('#planModalMajorName').textContent  = top.title || '';
-      $('#planModalDegree').textContent     = top.degree_type || 'بكالوريوس';
-      $('#planModalMatchPct').textContent   = `${topScore}%`;
-      $('#planModalTotalHours').textContent = totalHours;
+    state.top = top;
+    state.topScore = clamp(top.match_percentage);
 
-      activeYear = 1; activeFilter = 'all'; activeSearch = '';
-      planSearch.value = '';
-      yearTabs.forEach(t => t.classList.toggle('active', t.dataset.year === '1'));
-      pills.forEach(p => p.classList.toggle('active', p.dataset.filter === 'all'));
-      renderPlan();
-      openOverlay(planOverlay);
-    });
+    renderHero(top);
+    renderCards();
+    renderSkills(data, top);
+    renderOthers();
+    renderSummary(data.summary);
+  })();
 
-    yearTabs.forEach(tab => tab.addEventListener('click', () => {
-      yearTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      activeYear = parseInt(tab.dataset.year || '1', 10);
-      renderPlan();
-    }));
-
-    pills.forEach(pill => pill.addEventListener('click', () => {
-      pills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      activeFilter = pill.dataset.filter || 'all';
-      renderPlan();
-    }));
-
-    planSearch.addEventListener('input', e => { activeSearch = e.target.value; renderPlan(); });
-    $('#btnPlanModalPrint').addEventListener('click', () => window.print());
-  });
-  </script>
-
-</body>
-</html>
+});
+</script>
+@endpush

@@ -30,6 +30,7 @@ class StudentProfile extends Model
 'national_id',
 'current_year',
 'current_semester',
+'student_number',
     ];
 
     /**

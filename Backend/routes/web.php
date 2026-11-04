@@ -17,8 +17,10 @@ use App\Http\Controllers\StudentCourseController;
 use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\StudentEnrolledCoursesController;
 use App\Http\Controllers\StudentProfileController;
+use App\Http\Controllers\StudentProfileDataController as PD;
 use App\Http\Controllers\StudentRegistrationController;
 use App\Http\Controllers\StudentSettingsController;
+use App\Http\Controllers\StudyPlanDataController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\University\AcademicContentController;
 use App\Http\Controllers\University\BrowseDeanshipsController;
@@ -32,19 +34,27 @@ use App\Http\Controllers\University\StudentsController;
 use App\Http\Controllers\University\StudyPlanController;
 use App\Http\Controllers\University\SupportDashboardController;
 use App\Http\Controllers\University\UniversityProfileController;
+use App\Http\Controllers\UserNotificationController;
 use App\Models\OrganizationInvitation;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\StudentProfileDataController as PD;
 /*
 |--------------------------------------------------------------------------
 | الصفحة الرئيسية
 |--------------------------------------------------------------------------
 */
+Route::view('/jobs', 'jobs.index')->name('jobs.index');
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 
 
+
+
+    Route::view('/about', 'about')->name('about');
+Route::view('/privacy', 'privacy')->name('privacy');
+Route::view('/privacy', 'privacy')->name('privacy');
+Route::view('/terms', 'terms')->name('terms');
+Route::view('/faq', 'faq')->name('faq');
 /*
 |--------------------------------------------------------------------------
 | Authentication
@@ -109,7 +119,6 @@ Route::get('/coming-soon', function () {
     return view('university.coming-soon');
 })->name('coming-soon');
 
-
 /*
 |--------------------------------------------------------------------------
 | المستخدم المسجل دخولط
@@ -151,6 +160,15 @@ Route::middleware(['auth', 'student'])
 Route::middleware(['auth', 'student'])
     ->prefix('student')
     ->group(function () {
+
+Route::get('/notifications', [UserNotificationController::class, 'index'])
+    ->name('student.notifications');
+
+    Route::post(
+    '/confirm-registration',
+    [StudentRegistrationController::class, 'confirm']
+)->name('student.registration.confirm');
+
 
       //  Route::get('/dashboard', [StudentDashboardController::class, 'index'])
       //      ->name('student.dashboard');
@@ -222,6 +240,8 @@ Route::put('/settings/password', [StudentSettingsController::class, 'updatePassw
     Route::post('/favorites/{type}/{id}', [FavoritesController::class, 'store'])->name('favorites.store');
     Route::delete('/favorites/{type}/{id}', [FavoritesController::class, 'destroy'])->name('favorites.destroy');
 
+Route::get('/student/study-plan-data/{major}', [StudyPlanDataController::class, 'show'])
+    ->name('student.study-plan-data');
 
 
         Route::get('/favorites', function () {
@@ -234,20 +254,19 @@ Route::get('/results/data', [RecommendationController::class, 'show'])
     ->name('student.results.data');
 
 /// عرض التيحة
- Route::get('/results', function () {
-    $universities = \App\Models\University::query()
-        ->orderBy('name')
-        ->get(['id', 'name']);
+Route::get('/results', function () {
+    $universities = \App\Models\University::query()->orderBy('name')->get(['id', 'name']);
 
     $majors = \App\Models\Major::query()
-        ->with('deanship:id,university_id,name')
+        ->with(['deanship:id,university_id', 'faculty:id,university_id'])
         ->orderBy('title')
-        ->get([
-            'id',
-            'title',
-            'deanship_id',
-            'faculty_id',
-        ]);
+        ->get(['id', 'title', 'deanship_id', 'faculty_id'])
+        ->map(fn ($m) => [
+            'id'            => $m->id,
+            'title'         => $m->title,
+            'university_id' => $m->faculty?->university_id ?? $m->deanship?->university_id,
+        ])
+        ->values();
 
     return view('student.results', compact('universities', 'majors'));
 })->name('student.results');
@@ -286,7 +305,8 @@ Route::get('/scholarships', [ScholarshipController::class, 'index'])
 
 Route::get('/scholarships/{scholarship}', [ScholarshipController::class, 'show'])
     ->name('student.scholarships.show');
-
+Route::post('/favorites/{type}/{id}/toggle', [FavoritesController::class, 'toggleItem'])
+    ->name('student.favorites.toggle-item');
  Route::get('/study-plan', [StudentDashboardController::class, 'studyPlan'])->name('student.study-plan-view');
     Route::get('/enrolled-courses', [StudentDashboardController::class, 'enrolledCourses'])->name('student.enrolled-courses');
     Route::get('/study-plan/{studyPlan}/download-pdf', [StudentDashboardController::class, 'downloadPdf'])->name('student.study-plan.download-pdf');
@@ -300,7 +320,15 @@ Route::get('/scholarships/{scholarship}', [ScholarshipController::class, 'show']
 
     // المساقات المسجلةR
     Route::get('/enrolled-courses', [StudentEnrolledCoursesController::class, 'index'])->name('student.enrolled-courses');
-  Route::post('/courses/complete', [StudentEnrolledCoursesController::class, 'complete'])->name('student.courses.complete');});
+  Route::post('/courses/complete', [StudentEnrolledCoursesController::class, 'complete'])->name('student.courses.complete');
+
+
+
+
+
+
+
+  });
 
 
 
@@ -308,11 +336,6 @@ Route::get('/scholarships/{scholarship}', [ScholarshipController::class, 'show']
 
 
 // تاكيد  تسجيل الطالب كطالب جامعي
-
-Route::post(
-    '/confirm-registration',
-    [StudentRegistrationController::class, 'confirm']
-)->name('student.registration.confirm');
 
 
 
@@ -736,3 +759,30 @@ Route::get('/preview-invitation-password', function () {
     ]);
 
 })->name('preview.invitation.password');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/// الاشعارات العام ة
+Route::middleware('auth')->prefix('notifications')->name('notifications.')->group(function () {
+    Route::get('/', [UserNotificationController::class, 'index'])->name('index');
+    Route::get('/latest', [UserNotificationController::class, 'latest'])->name('latest');
+    Route::post('/read-all', [UserNotificationController::class, 'readAll'])->name('readAll');
+    Route::delete('/clear-read', [UserNotificationController::class, 'clearRead'])->name('clearRead');
+    Route::get('/{userNotification}/read', [UserNotificationController::class, 'read'])->name('read');
+    Route::post('/{userNotification}/mark-read', [UserNotificationController::class, 'markRead'])->name('markRead');
+    Route::delete('/{userNotification}', [UserNotificationController::class, 'destroy'])->name('destroy');
+});
+
+

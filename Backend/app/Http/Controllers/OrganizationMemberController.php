@@ -14,20 +14,33 @@ use App\Mail\OrganizationInvitationMail;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-
+use OpenApi\Attributes as OA;
 class OrganizationMemberController extends Controller
 {
 
-    /**
-     * @OA\Get(
-     *      path="/api/university/members",
-     *      operationId="getUniversityMembers",
-     *      tags={"University - Members"},
-     *      summary="جلب قائمة أعضاء فريق الجامعة",
-     *      security={{"sanctum":{}}},
-     *      @OA\Response(response=200, description="تم جلب الأعضاء بنجاح")
-     * )
-     */
+
+    #[OA\Get(
+        path: '/api/university/members',
+        operationId: 'getUniversityMembers',
+        tags: ['University - Members'],
+        summary: 'جلب قائمة أعضاء فريق الجامعة',
+        security: [['sanctum' => []]],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'تم جلب الأعضاء بنجاح'
+            ),
+            new OA\Response(
+                response: 401,
+                description: 'المستخدم غير مسجل الدخول'
+            ),
+            new OA\Response(
+                response: 403,
+                description: 'لا توجد صلاحية لعرض أعضاء الفريق'
+            ),
+        ]
+    )]
+
 
     public function index(Request $request): JsonResponse
     {
@@ -297,4 +310,172 @@ class OrganizationMemberController extends Controller
             'message' => 'تم التحقق من الهوية بنجاح.',
         ]);
     }
+
+
+        /**
+     * تعديل دور عضو في فريق الجامعة.
+     * PUT /api/university/members/{id}/role
+     */
+
+    public function updateRole(Request $request, int $id): JsonResponse
+    {
+        $user = $request->user();
+
+        if (!$user || !$user->hasPermission('manage-team')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'ليس لديك صلاحية لتعديل أدوار أعضاء الفريق.',
+            ], 403);
+        }
+
+        $validated = $request->validate([
+            'role' => ['required', 'string', 'in:admin,editor'],
+        ]);
+
+        $universityId = $user->university_id;
+
+        // البحث عن العضو ضمن الجامعة الحالية فقط.
+        $member = OrganizationMember::query()
+            ->where('id', $id)
+            ->where('organization_type', 'university')
+            ->where('organization_id', $universityId)
+            ->first();
+
+        if (!$member) {
+            return response()->json([
+                'success' => false,
+                'message' => 'العضو غير موجود ضمن فريق جامعتك.',
+            ], 404);
+        }
+
+        $newRole = $validated['role'];
+
+        // منع تخفيض آخر مدير فعّال في الجامعة.
+        if (
+            $member->status === 'active' &&
+            $member->role === 'admin' &&
+            $newRole !== 'admin'
+        ) {
+            $activeAdmins = OrganizationMember::query()
+                ->where('organization_type', 'university')
+                ->where('organization_id', $universityId)
+                ->where('role', 'admin')
+                ->where('status', 'active')
+                ->count();
+
+            if ($activeAdmins <= 1) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'لا يمكن تخفيض دور آخر مدير فعّال في الجامعة.',
+                ], 422);
+            }
+        }
+
+        DB::transaction(function () use ($member, $newRole, $universityId) {
+
+            $member->update([
+                'role' => $newRole,
+            ]);
+
+            // إذا كانت دعوة العضو ما زالت معلّقة، نحدّث دورها أيضًا.
+            OrganizationInvitation::query()
+                ->where('organization_type', 'university')
+                ->where('organization_id', $universityId)
+                ->where('user_id', $member->user_id)
+                ->where('status', 'pending')
+                ->update([
+                    'role' => $newRole,
+                ]);
+        });
+
+        $member->refresh();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'تم تعديل دور العضو بنجاح.',
+            'data' => [
+                'id' => $member->id,
+                'user_id' => $member->user_id,
+                'role' => $member->role,
+                'status' => $member->status,
+            ],
+        ]);
+    }
+
+
+    /**
+     * إزالة عضو من فريق الجامعة.
+     * DELETE /api/university/members/{id}
+     */
+  
+    public function destroy(Request $request, int $id): JsonResponse
+    {
+        $user = $request->user();
+
+        if (!$user || !$user->hasPermission('manage-team')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'ليس لديك صلاحية لإزالة أعضاء الفريق.',
+            ], 403);
+        }
+
+        $universityId = $user->university_id;
+
+        // التأكد أن العضو يتبع الجامعة الحالية.
+        $member = OrganizationMember::query()
+            ->where('id', $id)
+            ->where('organization_type', 'university')
+            ->where('organization_id', $universityId)
+            ->first();
+
+        if (!$member) {
+            return response()->json([
+                'success' => false,
+                'message' => 'العضو غير موجود ضمن فريق جامعتك.',
+            ], 404);
+        }
+
+        // منع إزالة آخر مدير فعّال.
+        if ($member->status === 'active' && $member->role === 'admin') {
+
+            $activeAdmins = OrganizationMember::query()
+                ->where('organization_type', 'university')
+                ->where('organization_id', $universityId)
+                ->where('role', 'admin')
+                ->where('status', 'active')
+                ->count();
+
+            if ($activeAdmins <= 1) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'لا يمكن إزالة آخر مدير فعّال في الجامعة.',
+                ], 422);
+            }
+        }
+
+        DB::transaction(function () use ($member, $universityId) {
+
+            // إلغاء الدعوات المعلّقة المرتبطة بهذا العضو.
+            OrganizationInvitation::query()
+                ->where('organization_type', 'university')
+                ->where('organization_id', $universityId)
+                ->where('user_id', $member->user_id)
+                ->where('status', 'pending')
+                ->delete();
+
+            // حذف العضوية فقط، وليس حساب المستخدم.
+            $member->delete();
+        });
+
+        return response()->json([
+            'success' => true,
+            'message' => 'تمت إزالة العضو من فريق الجامعة بنجاح.',
+            'data' => [
+                'member_id' => $id,
+                'user_id' => $member->user_id,
+            ],
+        ]);
+    }
+
+
 }

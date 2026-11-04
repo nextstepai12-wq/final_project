@@ -18,20 +18,20 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
 
-        $middleware->alias([
-            'admin' => AdminMiddleware::class,
-            'university' => UniversityMiddleware::class,
-             'permission' =>EnsurePermission::class,
-            'student' => StudentMiddleware::class,
-            'center' => CenterMiddleware::class,
-        ]);
+    $middleware->statefulApi();
 
-        // ← هاد السطر الناقص والأهم
-        $middleware->api(prepend: [
-            \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
-        ]);
+    $middleware->validateCsrfTokens(except: [
+        'api/*',
+    ]);
 
-    })
+    $middleware->alias([
+        'admin' => AdminMiddleware::class,
+        'university' => UniversityMiddleware::class,
+        'permission' => EnsurePermission::class,
+        'student' => StudentMiddleware::class,
+        'center' => CenterMiddleware::class,
+    ]);
+})
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();
