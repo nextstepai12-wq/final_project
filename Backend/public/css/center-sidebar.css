@@ -1,0 +1,366 @@
+/**
+ * ==============================================================================
+ * center-sidebar.css
+ * التنسيق القياسي الموحد لبوابة مراكز التدريب (Center Portal)
+ * NextStep AI — منصة التوجيه الأكاديمي والمهني الذكية
+ * 
+ * الخصائص المعتمدة:
+ * - العرض الموسع للقائمة الجانبية: 280px متناسق مع باقي لوحات تحكم المنصة
+ * - التخطيط الموسع لصفحات البوابة: 100% Fluid Enterprise Layout مع حواف 32px
+ * - الهوية البصرية: خط Cairo للعربية، Poppins للأرقام واللاتينية
+ * - لوحة الألوان: #16233D (الكحلي الداكن)، #2F6BFF (الأزرق الأساسي)، #35D0FF (السماوي)
+ * ==============================================================================
+ */
+
+:root {
+  --brand-navy: #16233D;
+  --brand-navy-light: #173873;
+  --brand-blue: #2F6BFF;
+  --brand-cyan: #35D0FF;
+  --brand-mint: #16C088;
+  --brand-light: #F4F6FA;
+  --brand-gray: #5B6B79;
+  --brand-dark: #1F2B4E;
+  --brand-border: #E2E8F0;
+  --brand-border-subtle: rgba(22, 35, 61, 0.08);
+  --brand-shadow: 0 4px 20px rgba(22, 35, 61, 0.05);
+  --brand-shadow-hover: 0 8px 30px rgba(47, 107, 255, 0.12);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+}
+
+/* 0. ضبط عام لمنع الانزلاق وتثبيت السكرول الأفقي على كافة الشاشات */
+html, body {
+  overflow-x: clip !important;
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+  font-family: 'Cairo', 'Poppins', sans-serif !important;
+  background-color: var(--brand-light) !important;
+  color: var(--brand-dark) !important;
+  direction: rtl !important;
+}
+
+@supports not (overflow-x: clip) {
+  html, body {
+    overflow-x: hidden !important;
+  }
+}
+
+/* 1. التخطيط العام الموسع للبوابة (Fluid Full-Width Enterprise Layout) */
+.center-layout-wrap {
+  display: grid !important;
+  grid-template-columns: 300px minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 76px 0 40px !important;
+  gap: 28px !important;
+  padding: 20px 32px 60px 32px !important;
+  align-items: start !important;
+  direction: rtl !important;
+  box-sizing: border-box !important;
+}
+
+.center-content-panel {
+  grid-column: 2 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 2. القائمة الجانبية الموسعة (Sidebar Panel - 300px) — كبيرة، رحبة وبدون أي سكرول */
+aside.center-sidebar {
+  grid-column: 1 !important;
+  background: #FFFFFF !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--brand-border) !important;
+  box-shadow: var(--brand-shadow) !important;
+  padding: 16px 14px 22px !important;
+  position: sticky !important;
+  top: 86px !important;
+  align-self: start !important;
+  height: auto !important;
+  max-height: none !important;
+  width: 300px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  z-index: 40 !important;
+  overflow: visible !important;
+  overflow-y: visible !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+aside.center-sidebar::-webkit-scrollbar,
+aside.center-sidebar *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+aside.center-sidebar:hover {
+  box-shadow: 0 8px 30px rgba(22, 35, 61, 0.08) !important;
+}
+
+/* 3. بروفايل المركز أعلى القائمة الجانبية — كبير، رحب وفخم */
+.sidebar-center-profile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 8px 10px 16px !important;
+  margin-bottom: 6px !important;
+  border-bottom: 1px solid #EDF2F7 !important;
+}
+
+.sidebar-center-avatar {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%) !important;
+  color: #FFFFFF !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 3px 10px rgba(47, 107, 255, 0.25) !important;
+}
+
+.sidebar-center-avatar svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.sidebar-center-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  line-height: 1.3 !important;
+}
+
+.sidebar-center-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--brand-navy) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-family: 'Cairo', sans-serif !important;
+}
+
+.sidebar-center-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--brand-mint) !important;
+  margin-top: 2px !important;
+  font-family: 'Cairo', sans-serif !important;
+}
+
+.sidebar-center-badge::before {
+  content: '' !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--brand-mint) !important;
+}
+
+/* 4. عناوين المجموعات — واضحة وبارزة */
+.center-sidebar .group-label {
+  font-size: 11.5px !important;
+  color: #64748B !important;
+  font-weight: 700 !important;
+  padding: 10px 10px 4px !important;
+  text-align: right !important;
+  letter-spacing: 0.1px !important;
+  user-select: none !important;
+  font-family: 'Cairo', sans-serif !important;
+}
+
+.center-sidebar .group-label:not(:first-of-type) {
+  margin-top: 8px !important;
+  padding-top: 8px !important;
+  border-top: 1px dashed #E2E8F0 !important;
+}
+
+/* 5. روابط القائمة الجانبية — رحبة، مريحة وواضحة جداً بدون أي سكرول */
+.sidebar-nav-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 9.5px 12px !important;
+  margin-bottom: 3px !important;
+  border-radius: var(--radius-sm) !important;
+  color: #334155 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative !important;
+  line-height: 1.4 !important;
+  font-family: 'Cairo', sans-serif !important;
+}
+
+.sidebar-nav-item svg,
+.sidebar-nav-item .material-symbols-outlined {
+  width: 20px !important;
+  height: 20px !important;
+  font-size: 20px !important;
+  color: #64748B !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+.sidebar-nav-item:hover {
+  background: #EFF6FF !important;
+  color: var(--brand-blue) !important;
+  transform: translateX(-3px) !important;
+}
+
+.sidebar-nav-item:hover svg,
+.sidebar-nav-item:hover .material-symbols-outlined {
+  color: var(--brand-blue) !important;
+}
+
+/* العنصر النشط (Active Item) — تدرج الهوية الرسمية */
+.sidebar-nav-item.active {
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 16px rgba(47, 107, 255, 0.26) !important;
+  font-weight: 700 !important;
+}
+
+.sidebar-nav-item.active svg,
+.sidebar-nav-item.active .material-symbols-outlined {
+  color: #FFFFFF !important;
+}
+
+.sidebar-nav-item .nav-badge {
+  margin-right: auto !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 1.5px 7px !important;
+  border-radius: 999px !important;
+  background: #EBF2FF !important;
+  color: var(--brand-blue) !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.sidebar-nav-item.active .nav-badge {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+/* زر إغلاق القائمة في الموبايل */
+.sidebar-panel-close {
+  display: none !important;
+  align-self: flex-start !important;
+  background: #EDF2F7 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 6px !important;
+  margin-bottom: 8px !important;
+  cursor: pointer !important;
+  color: #4A5568 !important;
+}
+
+/* خلفية التعتيم للشاشات الصغيرة */
+.mobile-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 35, 61, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 10004 !important;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.mobile-sidebar-backdrop.active {
+  display: block;
+  opacity: 1;
+}
+
+/* 6. التجاوب مع الشاشات (Responsive Breakpoints) */
+@media (max-width: 1280px) {
+  .center-layout-wrap {
+    grid-template-columns: 280px minmax(0, 1fr) !important;
+    padding: 16px 20px 40px !important;
+    gap: 20px !important;
+  }
+  aside.center-sidebar {
+    width: 280px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .center-layout-wrap {
+    grid-template-columns: 1fr !important;
+    padding: 14px 16px 40px !important;
+    margin-top: 72px !important;
+    gap: 16px !important;
+  }
+
+  .center-content-panel {
+    grid-column: 1 !important;
+  }
+
+  aside.center-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    right: -320px !important;
+    bottom: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    width: 290px !important;
+    border-radius: 0 !important;
+    border-left: 1px solid var(--brand-border) !important;
+    box-shadow: -8px 0 32px rgba(22, 35, 61, 0.2) !important;
+    z-index: 10005 !important;
+    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    padding: 18px 14px !important;
+    overflow-y: auto !important;
+  }
+
+  aside.center-sidebar.mobile-open {
+    right: 0 !important;
+  }
+
+  .sidebar-panel-close {
+    display: flex !important;
+  }
+
+  .sidebar-nav-item {
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .center-layout-wrap {
+    padding: 10px 12px 30px !important;
+  }
+}
+
+/* 7. التفاف الجداول وحمايتها من الانكسار في الشاشات الصغيرة */
+.table-responsive-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--brand-border) !important;
+  background: #FFFFFF !important;
+}
+
+.table-responsive-wrapper table {
+  min-width: 640px !important;
+  width: 100% !important;
+}

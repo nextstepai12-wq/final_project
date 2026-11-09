@@ -2,19 +2,14 @@
 
 namespace App\Models;
 
-use App\Models\AcademicInterest;
-use App\Models\Center;
-use App\Models\OrganizationMember;
-use App\Models\RecommendationResult;
-use App\Models\StudentProfile;
-use App\Models\StudentSurveyResponse;
-use App\Models\University;
+use App\Enums\CenterRole;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -30,7 +25,7 @@ class User extends Authenticatable
         'university_id',
         'center_id',
         'must_change_password',
-           'username',
+        'username',
     ];
 
     protected $hidden = [
@@ -43,7 +38,13 @@ class User extends Authenticatable
         'password' => 'hashed',
         'must_change_password' => 'boolean',
     ];
+
     public function profile(): HasOne
+    {
+        return $this->hasOne(StudentProfile::class);
+    }
+
+    public function studentProfile(): HasOne
     {
         return $this->hasOne(StudentProfile::class);
     }
@@ -63,6 +64,11 @@ class User extends Authenticatable
         return $this->hasMany(RecommendationResult::class);
     }
 
+    public function topRecommendation(): HasOne
+    {
+        return $this->hasOne(RecommendationResult::class)->orderByDesc('match_percentage');
+    }
+
     public function university(): BelongsTo
     {
         return $this->belongsTo(University::class);
@@ -73,69 +79,109 @@ class User extends Authenticatable
         return $this->belongsTo(Center::class);
     }
 
+    public function organizationMemberships(): HasMany
+    {
+        return $this->hasMany(OrganizationMember::class);
+    }
 
-public function organizationMemberships(): HasMany
-{
-    return $this->hasMany(OrganizationMember::class);
-}
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(Favorite::class);
+    }
 
-public function hasPermission(string $permission): bool
-{
-    if ($this->role !== 'university' || is_null($this->university_id)) {
+    public function studentCourses(): HasMany
+    {
+        return $this->hasMany(StudentCourse::class);
+    }
+
+    public function userNotifications(): HasMany
+    {
+        return $this->hasMany(UserNotification::class);
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        if ($this->role !== 'university' || is_null($this->university_id)) {
+            return false;
+        }
+
+        $membership = $this->organizationMemberships()
+            ->where('organization_type', 'university')
+            ->where('organization_id', $this->university_id)
+            ->where('status', 'active')
+            ->first();
+
+        if (! $membership) {
+            return false;
+        }
+
+        return match ($membership->role) {
+            'admin'  => true,
+            'editor' => in_array($permission, ['manage-academic-content'], true),
+            default  => false,
+        };
+    }
+
+    public function hasCenterPermission(string $permission): bool
+    {
+        if (! $this->center_id) {
+            return false;
+        }
+
+        $membership = DB::table('organization_members')
+            ->where('user_id', $this->id)
+            ->where('organization_type', 'center')
+            ->where('organization_id', $this->center_id)
+            ->where('status', 'active')
+            ->first();
+
+        if ($membership) {
+            $roleValue = $membership->center_role ?? 'viewer';
+            $role = CenterRole::tryFrom($roleValue);
+
+            if ($role) {
+                return in_array($permission, $role->permissions(), true);
+            }
+        }
+
+        if (in_array($this->role, ['center', 'center_admin'], true)) {
+            return in_array($permission, CenterRole::OWNER->permissions(), true);
+        }
+
+        if ($this->role === 'center_viewer') {
+            return in_array($permission, CenterRole::VIEWER->permissions(), true);
+        }
+
         return false;
     }
 
-    $membership = $this->organizationMemberships()
-        ->where('organization_type', 'university')
-        ->where('organization_id', $this->university_id)
-        ->where('status', 'active')
-        ->first();
+    public function centerRole(): ?CenterRole
+    {
+        if (! $this->center_id) {
+            return null;
+        }
 
-    if (! $membership) {
-        return false;
+        $membership = DB::table('organization_members')
+            ->where('user_id', $this->id)
+            ->where('organization_type', 'center')
+            ->where('organization_id', $this->center_id)
+            ->where('status', 'active')
+            ->first();
+
+        if ($membership) {
+            $roleValue = $membership->center_role ?? null;
+
+            return $roleValue ? CenterRole::tryFrom($roleValue) : null;
+        }
+
+        if (in_array($this->role, ['center', 'center_admin'], true)) {
+            return CenterRole::OWNER;
+        }
+
+        if ($this->role === 'center_viewer') {
+            return CenterRole::VIEWER;
+        }
+
+        return null;
     }
-
-    return match ($membership->role) {
-        'admin'  => true,
-        'editor' => in_array($permission, [
-            'manage-academic-content', // بس هاي مسموحة للـ editor
-        ], true),
-        default  => false,
-    };
-}
-
-
-
-
-
-//////
-public function studentProfile()
-{
-    return $this->hasOne(StudentProfile::class);
-}
-
-
-
-public function topRecommendation()
-{
-    return $this->hasOne(RecommendationResult::class)->orderByDesc('match_percentage');
-}
-
-
-public function favorites(): HasMany
-{
-    return $this->hasMany(Favorite::class);
-}
-
-
-
-public function studentCourses(): HasMany
-{
-    return $this->hasMany(StudentCourse::class);
-}
-
-public function userNotifications()
-{
-    return $this->hasMany(UserNotification::class);
-}
 }

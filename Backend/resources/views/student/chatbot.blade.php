@@ -1,40 +1,27 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="المساعد الذكي NextStep AI - مساعدك لاكتشاف التخصص والجامعة والمسار الجامعي المناسب">
-  <title>المساعد الذكي | NextStep AI</title>
+@extends('layouts.student')
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+@section('title', 'المساعد الذكي  — NextStep AI')
+@push('styles')
   <link href="../css/header.css" rel="stylesheet">
 
   <link href="../css/chatbot.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/footer.css">
     <link href="../css/app.css" rel="stylesheet">
 
-</head>
+@endpush
 
-<body>
 
   <!-- ======================= HEADER ======================= -->
 @include('partials.header')
 <script src="{{ asset('js/header-index.js') }}"></script>
 
-  <!-- ======================= PAGE ======================= -->
+
+
+
+@section('content')
   <main class="ai-page">
 
-    <!-- Ambient brand background -->
 
-
-    <!-- ======================= HERO ======================= -->
-
-
-    <!-- ======================= CHAT EXPERIENCE ======================= -->
     <section class="chat-section" id="chat">
       <div class="ai-container">
 
@@ -330,8 +317,11 @@
     <span class="tooltip">تواصل عبر واتساب</span>
   </a>
 </div>
+
+@endsection
   <!-- ======================= FOOTER ======================= -->
 <!-- Footer -->
+@push('scripts')`
     <script src="../../Frontend/js/footer-student.js"></script>
 
 
@@ -510,5 +500,4 @@ const chatEndpoint = @json(route('student.chatbot.send'));
     });
   });
 </script>
-</body>
-</html>
+@endpush

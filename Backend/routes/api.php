@@ -32,6 +32,7 @@ use App\Http\Controllers\API\University\SettingsDashboardController as Universit
 | API Routes
 |--------------------------------------------------------------------------
 */
+use App\Http\Controllers\API\Center\CourseDashboardApiController;
 
 
 // ==========================================================================
@@ -61,6 +62,9 @@ Route::get(
     '/lookups/universities/{id}/majors',
     [LookupController::class, 'universityMajors']
 );
+
+Route::get('/center/courses/{courseId}/dashboard', [CourseDashboardApiController::class, 'show'])
+    ->middleware('center')->name('api.center.courses.dashboard');
 
 
 // ==========================================================================

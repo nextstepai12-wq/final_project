@@ -34,7 +34,9 @@
                     <li>
                         <a href="{{ route('student.scholarships') }}">المنح</a>
                     </li>
-
+<li>
+    <a href="{{ url('/articles') }}">المقالات</a>
+</li>
                     <li>
 
                          <a href="{{ route('center.dashboard') }}">المراكز</a>

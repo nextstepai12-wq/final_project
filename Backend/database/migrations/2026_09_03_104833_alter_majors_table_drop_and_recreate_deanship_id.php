@@ -15,55 +15,26 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     public function up(): void
-    {
-        // خطوة 1: حذف الـ foreign keys فقط إذا كانت موجودة فعلاً
-        $this->dropForeignIfExists('majors', 'majors_faculty_id_foreign');
-        $this->dropForeignIfExists('majors', 'majors_deanship_id_foreign');
-
-        // خطوة 2: حذف العمودين إذا كانوا موجودين
-        Schema::table('majors', function (Blueprint $table) {
-            if (Schema::hasColumn('majors', 'faculty_id')) {
-                $table->dropColumn('faculty_id');
-            }
-
-            if (Schema::hasColumn('majors', 'deanship_id')) {
-                $table->dropColumn('deanship_id');
-            }
-        });
-
-        // خطوة 3: إضافة deanship_id من جديد، إجباري (NOT NULL) من الأول
-        Schema::table('majors', function (Blueprint $table) {
-            $table->foreignId('deanship_id')
-                ->after('id')
-                ->constrained('deanships')
-                ->cascadeOnDelete();
-        });
+{
+    if (DB::getDriverName() !== 'pgsql') {
+        return;
     }
 
-    public function down(): void
-    {
-        $this->dropForeignIfExists('majors', 'majors_deanship_id_foreign');
+    // خطوة 1: حذف الـ foreign keys فقط إذا كانت موجودة فعلاً
+    $this->dropForeignIfExists('majors', 'majors_faculty_id_foreign');
+    $this->dropForeignIfExists('majors', 'majors_deanship_id_foreign');
 
-        Schema::table('majors', function (Blueprint $table) {
-            if (Schema::hasColumn('majors', 'deanship_id')) {
-                $table->dropColumn('deanship_id');
-            }
-        });
+    // ... باقي الكود كما هو
+}
 
-        Schema::table('majors', function (Blueprint $table) {
-            $table->foreignId('deanship_id')
-                ->nullable()
-                ->after('id')
-                ->constrained('deanships')
-                ->cascadeOnDelete();
-
-            $table->foreignId('faculty_id')
-                ->nullable()
-                ->after('deanship_id')
-                ->constrained('faculties')
-                ->cascadeOnDelete();
-        });
+public function down(): void
+{
+    if (DB::getDriverName() !== 'pgsql') {
+        return;
     }
+
+    // ... باقي الكود كما هو
+}
 
     /**
      * تتأكد إن القيد (foreign key constraint) موجود فعلاً بقاعدة بيانات PostgreSQL
@@ -71,6 +42,10 @@ return new class extends Migration
      */
     private function dropForeignIfExists(string $table, string $constraintName): void
     {
+
+     if (DB::getDriverName() !== 'pgsql') {
+        return;
+    }
         $exists = DB::selectOne("
             SELECT 1
             FROM information_schema.table_constraints

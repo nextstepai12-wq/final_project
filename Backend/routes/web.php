@@ -1,17 +1,35 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminArticleController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminStudentManagementController;
 use App\Http\Controllers\Admin\AdminUniversitiesManagementController;
 use App\Http\Controllers\API\UniversityAdmin\NotificationController;
 use App\Http\Controllers\Auth\WebAuthController;
-use App\Http\Controllers\Center\CenterDashboardController;
+use App\Http\Controllers\Center\BillingController as CenterBillingController;
+use App\Http\Controllers\Center\CertificatesController as CenterCertificatesController;
+use App\Http\Controllers\Center\CoursesArchiveController as CenterCoursesArchiveController;
+use App\Http\Controllers\Center\CoursesController as CenterCoursesController;
+use App\Http\Controllers\Center\DashboardController as CenterDashboardController;
+use App\Http\Controllers\Center\DiscountsController as CenterDiscountsController;
+use App\Http\Controllers\Center\ProfileController as CenterProfileController;
+use App\Http\Controllers\Center\ProfileEditController as CenterProfileEditController;
+use App\Http\Controllers\Center\PromotionsController as CenterPromotionsController;
+use App\Http\Controllers\Center\QualificationController as CenterQualificationController;
+use App\Http\Controllers\Center\ReportsController as CenterReportsController;
+use App\Http\Controllers\Center\ReviewsController as CenterReviewsController;
+use App\Http\Controllers\Center\SettingsController as CenterSettingsController;
+use App\Http\Controllers\Center\StudentsController as CenterStudentsController;
+use App\Http\Controllers\Center\SubscriptionsController as CenterSubscriptionsController;
+use App\Http\Controllers\Center\SupportController as CenterSupportController;
 use App\Http\Controllers\FavoritesController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NotificationPageController;
 use App\Http\Controllers\OrganizationInvitationController;
+use App\Http\Controllers\PublicArticleController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\ScholarshipController;
+use App\Http\Controllers\StudentArticleController;
 use App\Http\Controllers\StudentChatbotController;
 use App\Http\Controllers\StudentCourseController;
 use App\Http\Controllers\StudentDashboardController;
@@ -37,12 +55,13 @@ use App\Http\Controllers\University\UniversityProfileController;
 use App\Http\Controllers\UserNotificationController;
 use App\Models\OrganizationInvitation;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PublicJobController;
 /*
 |--------------------------------------------------------------------------
 | الصفحة الرئيسية
 |--------------------------------------------------------------------------
 */
-Route::view('/jobs', 'jobs.index')->name('jobs.index');
+Route::get('/jobs', [PublicJobController::class, 'index'])->name('jobs.index');
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
@@ -118,7 +137,7 @@ Route::get('/universities/{university}', [HomeController::class, 'showUniversity
 Route::get('/coming-soon', function () {
     return view('university.coming-soon');
 })->name('coming-soon');
-
+Route::get('/articles', [PublicArticleController::class, 'index'])->name('articles.index');
 /*
 |--------------------------------------------------------------------------
 | المستخدم المسجل دخولط
@@ -170,6 +189,13 @@ Route::get('/notifications', [UserNotificationController::class, 'index'])
 )->name('student.registration.confirm');
 
 
+
+
+
+
+
+  Route::get('/articles', [StudentArticleController::class, 'index'])->name('student.articles.index');
+    Route::post('/articles', [StudentArticleController::class, 'store'])->name('student.articles.store');
       //  Route::get('/dashboard', [StudentDashboardController::class, 'index'])
       //      ->name('student.dashboard');
 
@@ -361,6 +387,21 @@ Route::post('/favorites/{type}/{id}/toggle', [FavoritesController::class, 'toggl
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->group(function () {
+Route::get('/articles', [AdminArticleController::class, 'index'])
+    ->name('admin.admin-articles');
+Route::post('/articles', [AdminArticleController::class, 'store'])
+    ->name('admin.admin-articles.store');
+Route::get('/articles/export', [AdminArticleController::class, 'export'])
+    ->name('admin.admin-articles.export');
+Route::post('/articles/{article}/approve', [AdminArticleController::class, 'approve'])
+    ->whereNumber('article')
+    ->name('admin.admin-articles.approve');
+Route::post('/articles/{article}/reject', [AdminArticleController::class, 'reject'])
+    ->whereNumber('article')
+    ->name('admin.admin-articles.reject');
+Route::delete('/articles/{article}', [AdminArticleController::class, 'destroy'])
+    ->whereNumber('article')
+    ->name('admin.admin-articles.destroy');
 
 Route::get('/dashboard', [AdminDashboardController::class, 'index'])
         ->name('admin.admin-dashboard');
@@ -418,6 +459,10 @@ Route::prefix('universities')->name('admin.universities.')->group(function () {
     Route::delete('/{university}', [AdminUniversitiesManagementController::class, 'destroy'])
         ->whereNumber('university')
         ->name('destroy');
+
+
+
+
 });
 
     Route::view('/question-management', 'admin.admin-question-management')
@@ -716,9 +761,167 @@ Route::middleware(['auth', 'center'])
     ->prefix('center')
     ->group(function () {
 
-        Route::get('/', [CenterDashboardController::class, 'dashboard'])
-            ->name('center.dashboard');
+        Route::redirect('/', '/center/dashboard');
+
+        // Dashboard: متاح للجميع (بعد تسجيل الدخول)
+        Route::get('/dashboard', CenterDashboardController::class)->name('center.dashboard');
+
+        // الدورات
+        Route::get('/courses', CenterCoursesController::class)
+            ->middleware('center.permission:courses.view')
+            ->name('center.courses');
+        Route::post('/courses', [CenterCoursesController::class, 'store'])
+            ->middleware('center.permission:courses.create')
+            ->name('center.courses.store');
+        Route::get('/courses/{course}/edit', [CenterCoursesController::class, 'edit'])
+            ->middleware('center.permission:courses.edit')
+            ->name('center.courses.edit');
+        Route::patch('/courses/{course}', [CenterCoursesController::class, 'update'])
+            ->middleware('center.permission:courses.edit')
+            ->name('center.courses.update');
+        Route::patch('/courses/{course}/publish', [CenterCoursesController::class, 'publish'])
+            ->middleware('center.permission:courses.publish')
+            ->name('center.courses.publish');
+        Route::post('/courses/{course}/restore', [CenterCoursesController::class, 'restore'])
+            ->middleware('center.permission:courses.edit')
+            ->name('center.courses.restore');
+        Route::delete('/courses/{courseId}', [CenterCoursesController::class, 'destroy'])
+            ->middleware(['center.access', 'throttle:30,1', 'center.permission:courses.delete'])
+            ->name('center.courses.destroy');
+        Route::get('/courses/archive', CenterCoursesArchiveController::class)
+            ->middleware('center.permission:courses.view')
+            ->name('center.courses.archive');
+
+        // الطلاب
+        Route::get('/students', CenterStudentsController::class)
+            ->middleware('center.permission:students.view')
+            ->name('center.students');
+        Route::post('/students', [CenterStudentsController::class, 'store'])
+            ->middleware('center.permission:students.enroll')
+            ->name('center.students.store');
+        Route::patch('/students/{student}', [CenterStudentsController::class, 'update'])
+            ->middleware('center.permission:students.edit')
+            ->name('center.students.update');
+        Route::delete('/students/{student}', [CenterStudentsController::class, 'destroy'])
+            ->middleware('center.permission:students.delete')
+            ->name('center.students.destroy');
+
+        // الشهادات
+        Route::get('/certificates', CenterCertificatesController::class)
+            ->middleware('center.permission:certs.view')
+            ->name('center.certificates');
+        Route::post('/certificates', [CenterCertificatesController::class, 'store'])
+            ->middleware('center.permission:certs.issue')
+            ->name('center.certificates.store');
+        Route::patch('/certificates/{certificate}/approve', [CenterCertificatesController::class, 'approve'])
+            ->middleware(['center.access', 'center.permission:certs.issue'])
+            ->name('center.certificates.approve');
+        Route::delete('/certificates/{certificate}', [CenterCertificatesController::class, 'destroy'])
+            ->middleware('center.permission:certs.revoke')
+            ->name('center.certificates.destroy');
+
+        // التقييمات
+        Route::get('/reviews', CenterReviewsController::class)
+            ->middleware('center.permission:reviews.view')
+            ->name('center.reviews');
+        Route::post('/reviews/{reviewId}/reply', [CenterReviewsController::class, 'reply'])
+            ->middleware(['center.access', 'throttle:30,1', 'center.permission:reviews.reply'])
+            ->name('center.reviews.reply');
+        Route::patch('/reviews/{review}', [CenterReviewsController::class, 'update'])
+            ->middleware('center.permission:reviews.reply')
+            ->name('center.reviews.update');
+        Route::delete('/reviews/{review}', [CenterReviewsController::class, 'destroy'])
+            ->middleware('center.permission:reviews.delete')
+            ->name('center.reviews.destroy');
+
+        // الخصومات والعروض
+        Route::get('/discounts', CenterDiscountsController::class)
+            ->middleware('center.permission:discounts.view')
+            ->name('center.discounts');
+        Route::post('/discounts', [CenterDiscountsController::class, 'store'])
+            ->middleware('center.permission:discounts.manage')
+            ->name('center.discounts.store');
+        Route::delete('/discounts/{discount}', [CenterDiscountsController::class, 'destroy'])
+            ->middleware('center.permission:discounts.manage')
+            ->name('center.discounts.destroy');
+        Route::get('/promotions', CenterPromotionsController::class)
+            ->middleware('center.permission:promotions.manage')
+            ->name('center.promotions');
+
+        // الفوترة والاشتراكات
+        Route::get('/billing', CenterBillingController::class)
+            ->middleware('center.permission:billing.view')
+            ->name('center.billing');
+        Route::post('/billing/export', [CenterBillingController::class, 'export'])
+            ->middleware('center.permission:billing.view')
+            ->name('center.billing.export');
+        Route::get('/subscriptions', CenterSubscriptionsController::class)
+            ->middleware('center.permission:billing.view')
+            ->name('center.subscriptions');
+
+        // التقارير والمؤشرات
+        Route::get('/reports', CenterReportsController::class)
+            ->middleware('center.permission:reports.view')
+            ->name('center.reports');
+
+        // المؤهلات والاعتمادات
+        Route::get('/qualification', CenterQualificationController::class)
+            ->middleware('center.permission:profile.view')
+            ->name('center.qualification');
+        Route::post('/qualification', [CenterQualificationController::class, 'store'])
+            ->middleware(['center.access', 'center.permission:profile.edit'])
+            ->name('center.qualification.store');
+        Route::delete('/qualification/{qualification}', [CenterQualificationController::class, 'destroy'])
+            ->middleware('center.permission:profile.edit')
+            ->name('center.qualification.destroy');
+
+        // الدعم الفني
+        Route::get('/support', CenterSupportController::class)
+            ->middleware('center.permission:support.view')
+            ->name('center.support');
+        Route::post('/support', [CenterSupportController::class, 'store'])
+            ->middleware('center.permission:support.create')
+            ->name('center.support.store');
+        Route::post('/support/{ticketId}/reply', [CenterSupportController::class, 'reply'])
+            ->middleware(['center.access', 'throttle:30,1', 'center.permission:support.reply'])
+            ->name('center.support.reply');
+        Route::patch('/support/{ticket}/close', [CenterSupportController::class, 'close'])
+            ->middleware('center.permission:support.create')
+            ->name('center.support.close');
+
+        // الإعدادات والملف الشخصي
+        Route::get('/settings', CenterSettingsController::class)
+            ->middleware('center.permission:settings.view')
+            ->name('center.settings');
+        Route::patch('/settings', [CenterSettingsController::class, 'update'])
+            ->middleware(['center.access', 'throttle:30,1', 'center.permission:settings.edit'])
+            ->name('center.settings.update');
+
+        Route::get('/profile', CenterProfileController::class)
+            ->middleware('center.permission:profile.view')
+            ->name('center.profile');
+        Route::get('/profile/edit', CenterProfileEditController::class)
+            ->middleware('center.permission:profile.edit')
+            ->name('center.profile.edit');
+        Route::patch('/profile', [CenterProfileEditController::class, 'update'])
+            ->middleware('center.permission:profile.edit')
+            ->name('center.profile.update');
+
     });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /*

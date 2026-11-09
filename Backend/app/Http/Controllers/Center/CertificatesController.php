@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Http\Controllers\Center;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\Center\ApproveCertificateRequest;
+use App\Services\CenterAuditService;
+use Symfony\Component\HttpFoundation\Response;
+use App\Models\CenterCertificate;
+use App\Services\CenterMetricsService;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+
+class CertificatesController extends CenterController
+{
+    use AuthorizesRequests;
+    public function __invoke(): Response
+    {
+        $center = $this->center();
+        $certificates = DB::table('center_certificates as certificates')
+            ->join('center_enrollments as enrollments', 'enrollments.id', '=', 'certificates.center_enrollment_id')
+            ->join('center_courses as courses', 'courses.id', '=', 'enrollments.center_course_id')
+            ->leftJoin('center_students as students', 'students.id', '=', 'enrollments.center_student_id')
+            ->where('courses.center_id', $center->id)
+            ->select('certificates.*', 'courses.title as course_title', 'students.name as student_name', 'students.email as student_email')
+            ->orderByDesc('certificates.created_at')
+            ->paginate(25)->withQueryString();
+        $certificateCount = $certificates->total();
+        $pendingCertificateCount = DB::table('center_certificates as certificates')
+            ->join('center_enrollments as enrollments', 'enrollments.id', '=', 'certificates.center_enrollment_id')
+            ->join('center_courses as courses', 'courses.id', '=', 'enrollments.center_course_id')
+            ->where('courses.center_id', $center->id)
+            ->whereIn('certificates.status', ['pending', 'under_review'])->count();
+        // نستدعي خدمة الإحصاءات الموحدة بدل تكرار استعلامات السايدبار.
+        $metrics = app(CenterMetricsService::class)->sidebarCounts($center->id);
+        $sidebarCourseCount = $metrics['courses'];
+        $sidebarStudentCount = $metrics['students'];
+
+        return response()->view('center.certificates', compact(
+            'center',
+            'certificates',
+            'certificateCount',
+            'pendingCertificateCount',
+            'sidebarCourseCount',
+            'sidebarStudentCount'
+        ));
+    }
+
+    public function approve(ApproveCertificateRequest $request, int $certificateId): RedirectResponse
+    {
+        $center = $this->center();
+        $certificate = CenterCertificate::query()->with('enrollment.course')->findOrFail($certificateId);
+        // اعتماد الشهادة عملية حساسة ولا يسمح بها إلا Policy المدير المرتبط بالمركز.
+        $this->authorize('update', $certificate);
+        DB::transaction(function () use ($certificateId): void {
+            DB::table('center_certificates')->where('id', $certificateId)->update([
+                'status' => 'approved', 'issued_at' => now(), 'updated_at' => now(),
+            ]);
+            app(CenterAuditService::class)->log('certificate.approved', null, [], ['certificate_id' => $certificateId]);
+        });
+        return back()->with('status', 'تم اعتماد الشهادة.');
+    }
+}

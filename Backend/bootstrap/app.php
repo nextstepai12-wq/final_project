@@ -8,6 +8,8 @@ use App\Http\Middleware\UniversityMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\EnsureCenterAccess;
+use App\Http\Middleware\EnsureCenterPermission;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -30,6 +32,9 @@ return Application::configure(basePath: dirname(__DIR__))
         'permission' => EnsurePermission::class,
         'student' => StudentMiddleware::class,
         'center' => CenterMiddleware::class,
+        'center.access' => EnsureCenterAccess::class,
+        'center.permission' => EnsureCenterPermission::class,
+
     ]);
 })
     ->withExceptions(function (Exceptions $exceptions): void {

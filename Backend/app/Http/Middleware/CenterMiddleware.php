@@ -8,18 +8,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CenterMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
+    /** معالجة الطلب والتحقق من ارتباط الحساب بمركز مسموح له بالدخول. */
     public function handle(Request $request, Closure $next): Response
     {
         if (!auth()->check()) {
             return redirect()->route('login');
         }
 
-        if (auth()->user()->role !== "center") {
+        if (! in_array(auth()->user()->role, ['center', 'center_admin', 'center_manager', 'center_viewer'], true)) {
             abort(403, 'انت غير مصرح للدخول');
         }
 

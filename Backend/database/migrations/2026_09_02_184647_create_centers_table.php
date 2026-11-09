@@ -14,6 +14,15 @@ return new class extends Migration
         Schema::create('centers', function (Blueprint $table) {
   $table->id();
     $table->string('name');
+    $table->text('description')->nullable();
+    $table->string('phone')->nullable();
+    $table->string('website')->nullable();
+    $table->string('logo_path')->nullable();
+    $table->string('address')->nullable();
+    $table->string('city')->nullable();
+    $table->string('country')->nullable();
+    $table->string('license_number')->nullable();
+    $table->string('status')->default('active');
     $table->timestamps();
         });
     }

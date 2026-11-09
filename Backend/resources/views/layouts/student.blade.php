@@ -31,7 +31,7 @@
         @yield('content')
     </main>
 </div>
-@include('partials.student-floating-widgets')
+
 
 @stack('modals')
 <script src="{{ asset('js/header-index.js') }}"></script>

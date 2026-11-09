@@ -22,6 +22,7 @@ public function index()
     $universitiesCount = University::count();
     $majorsCount = Major::count();
     $studentsCount = User::where('role', 'student')->count();
+    $articles = StudentArticle::approved()->latest()->take(3)->get();
 
     return view('index', compact(
         'universitiesCount',
