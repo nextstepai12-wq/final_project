@@ -24,7 +24,7 @@ class Phase5RoutesTest extends TestCase
             'center.courses.store',
             'center.courses.edit',
             'center.courses.update',
-            'center.courses.publish',
+            'center.courses.submit',
             'center.courses.restore',
             'center.students.store',
             'center.students.update',

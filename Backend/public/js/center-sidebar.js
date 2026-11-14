@@ -14,6 +14,7 @@
     return {
       overview: '/center/dashboard',
       courses: '/center/courses',
+      courseCreate: '/center/courses/create',
       archive: '/center/courses/archive',
       students: '/center/students',
       certificates: '/center/certificates',
@@ -38,7 +39,11 @@
       return sidebarEl.getAttribute('data-active').toLowerCase();
     }
 
-    var filename = window.location.pathname.split('/').pop().toLowerCase();
+    var path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    if (path.endsWith('/courses/create')) return 'course-create';
+    if (path.endsWith('/courses/archive')) return 'archive';
+
+    var filename = path.split('/').pop();
     if (!filename || filename === 'index' || filename.includes('dashboard')) return 'overview';
     if (filename.includes('archive')) return 'archive';
     if (filename.includes('course')) return 'courses';
@@ -58,7 +63,6 @@
 
     return 'overview';
   }
-
   // 3. بناء هيكل HTML للقائمة الجانبية — مصممة لتظهر كاملة بدون أي سكرول
   function generateSidebarHTML(activeKey) {
     var p = resolveCenterPaths();
@@ -68,6 +72,9 @@
     var courseCount = sidebar ? (sidebar.getAttribute('data-course-count') || '0') : '0';
     var studentCount = sidebar ? (sidebar.getAttribute('data-student-count') || '0') : '0';
     var certificateCount = sidebar ? (sidebar.getAttribute('data-certificate-count') || '0') : '0';
+
+    // يظهر رابط "إضافة دورة" إلا إذا الـ Blade صرّح صراحة إنه ممنوع (data-can-create-course="0")
+    var canCreateCourse = !sidebar || sidebar.getAttribute('data-can-create-course') !== '0';
 
     function item(key, href, iconSvg, label, badge) {
       var isActive = activeKey === key;
@@ -96,9 +103,9 @@
         '</div>' +
       '</div>';
 
-    // أيقونات SVG دقيقة ورشيقة
     var iconOverview = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>';
     var iconCourses = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>';
+    var iconAdd = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>';
     var iconArchive = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5" rx="1"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>';
     var iconStudents = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
     var iconCert = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>';
@@ -119,6 +126,7 @@
         '<div class="group-label">إدارة الدورات والمتدربين</div>' +
         item('overview', p.overview, iconOverview, 'لوحة التحكم') +
         item('courses', p.courses, iconCourses, 'قائمة الدورات', courseCount) +
+        (canCreateCourse ? item('course-create', p.courseCreate, iconAdd, 'إضافة دورة') : '') +
         item('archive', p.archive, iconArchive, 'أرشيف الدورات') +
         item('students', p.students, iconStudents, 'الطلاب المسجلون', studentCount) +
 
@@ -686,8 +694,8 @@
     // ----------------------------------------------------------------------------
     // و. تفعيل أزرار النماذج وتحديث البيانات
     // ----------------------------------------------------------------------------
-    document.querySelectorAll('form').forEach(function (form) {
-      form.addEventListener('submit', function (e) {
+document.querySelectorAll('form:not([action]):not([data-native])').forEach(function (form) {
+          form.addEventListener('submit', function (e) {
         e.preventDefault();
         window.showCenterToast('تم حفظ التغييرات وتحديث البيانات بنجاح!', 'success');
         var parentModal = form.closest('.center-modal-backdrop, [id$="Modal"], #student-modal');

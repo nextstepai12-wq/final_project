@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\RecommendationResult;
+use App\Models\CareerJob;
+use App\Models\Scholarship;
 use App\Models\StudentSurveyResponse;
 use App\Models\SurveyQuestionOption;
 
@@ -249,8 +251,108 @@ class StudentDashboardController extends Controller
 
     public function recommendations()
     {
-        $trainingCourses = \App\Models\TrainingCourse::all();
-        return view('student.recommendations', compact('trainingCourses'));
+        // 1) الدورات التدريبية
+        $trainingCourses = \App\Models\TrainingCourse::query()->get();
+
+        // 2) المنح الدراسية النشطة، مع العلاقات اللازمة لعرض الجهة والتخصص
+        $studentGpa = auth()->user()?->studentProfile?->gpa;
+
+        $scholarships = Scholarship::with(['university', 'major', 'faculty', 'deanship'])
+            ->where('is_active', true)
+            ->latest()
+            ->get()
+            ->map(function ($item) use ($studentGpa) {
+                $coverage = (float) $item->discount_percentage >= 100
+                    ? 'تمويل كامل'
+                    : ((float) $item->discount_percentage > 0
+                        ? 'إعفاء ' . (int) $item->discount_percentage . '%'
+                        : 'تمويل جزئي');
+
+                $match = 94;
+                if ($studentGpa !== null && $item->min_score !== null) {
+                    if ($studentGpa >= $item->min_score) {
+                        $match = min(98, round(88 + (($studentGpa - $item->min_score) / max(1, 100 - $item->min_score)) * 10));
+                    } else {
+                        $match = max(70, round(85 - (($item->min_score - $studentGpa) * 1.5)));
+                    }
+                } elseif ((float) $item->discount_percentage >= 100) {
+                    $match = 96;
+                } elseif ((float) $item->discount_percentage >= 75) {
+                    $match = 94;
+                } else {
+                    $match = 89;
+                }
+
+                return [
+                    'id' => (string) $item->id,
+                    'title' => $item->title,
+                    'provider' => $item->provider ?: ($item->university?->name ?? 'جهة مانحة'),
+                    'country' => $item->country ?: ($item->is_external ? 'دولي' : 'فلسطين'),
+                    'location' => $item->location ?: ($item->is_external ? 'جامعات معتمدة' : 'فلسطين'),
+                    'degree' => $item->type ?: 'بكالوريوس',
+                    'field' => $item->major?->title ?: 'جميع التخصصات',
+                    'deadline' => $item->deadline ?: 'مفتوحة الآن',
+                    'coverage' => $coverage,
+                    'discount_percentage' => (float) $item->discount_percentage,
+                    'match' => $match,
+                    'description' => $item->description ?: 'فرصة أكاديمية للطلبة المؤهلين.',
+                    'benefits' => $item->benefits ?: [],
+                    'eligibility' => $item->eligibility ?: [],
+                    'documents' => $item->documents ?: [],
+                    'link' => $item->apply_url ?: route('login'),
+                    'applyUrl' => $item->apply_url ?: route('login'),
+                    'type_label' => 'منحة دراسية',
+                ];
+            });
+
+        // 3) الوظائف وفرص التدريب المنشورة والظاهرة للطلاب
+        $jobRecommendations = CareerJob::visible()
+            ->with('skills:id,name,name_ar,name_en')
+            ->orderByDesc('source_posted_at')
+            ->orderByDesc('id')
+            ->get()
+            ->map(function ($job) {
+                $workplace = $job->workplace_type;
+                $modeLabel = match ($workplace) {
+                    'remote' => 'عن بُعد',
+                    'hybrid' => 'هجين',
+                    'onsite' => 'من مقر الشركة',
+                    default => 'غير محدد',
+                };
+
+                $employmentType = (string) ($job->employment_type ?? '');
+                $isInternship = str_contains(strtolower($employmentType), 'intern')
+                    || str_contains(strtolower($employmentType), 'training')
+                    || str_contains($employmentType, 'تدريب');
+
+                return [
+                    'id' => (string) $job->id,
+                    'title' => $job->title,
+                    'provider' => $job->company_name ?: 'جهة التوظيف',
+                    'company' => $job->company_name,
+                    'description' => $job->description ?? '',
+                    'country' => $job->country ?? '',
+                    'location' => $job->location ?? $job->country ?? 'غير محدد',
+                    'mode' => $workplace ?: 'remote',
+                    'mode_label' => $modeLabel,
+                    'job_type' => $employmentType ?: ($isInternship ? 'تدريب' : 'وظيفة'),
+                    'field' => $job->experience_level ?? '',
+                    'level' => $job->experience_level ?? 'غير محدد',
+                    'salary' => $job->salary ?? $job->salary_range ?? 'غير محدد',
+                    'skills' => $job->skills->map(fn ($skill) =>
+                        $skill->name_ar ?: ($skill->name ?: $skill->name_en)
+                    )->filter()->values()->all(),
+                    'link' => $job->application_url ?? $job->apply_url ?? $job->url ?? '#',
+                    'match' => 0,
+                    'type_label' => $isInternship ? 'فرصة تدريبية' : 'فرصة وظيفية',
+                ];
+            });
+
+        return view('student.recommendations', compact(
+            'trainingCourses',
+            'scholarships',
+            'jobRecommendations'
+        ));
     }
 public function studyPlan()
 {

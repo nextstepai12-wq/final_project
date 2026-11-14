@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminArticleController;
+use App\Http\Controllers\Admin\AdminCentersController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminStudentManagementController;
 use App\Http\Controllers\Admin\AdminUniversitiesManagementController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\API\UniversityAdmin\NotificationController;
 use App\Http\Controllers\Auth\WebAuthController;
 use App\Http\Controllers\Center\BillingController as CenterBillingController;
 use App\Http\Controllers\Center\CertificatesController as CenterCertificatesController;
+use App\Http\Controllers\Center\CourseFormController as CenterCourseFormController;
 use App\Http\Controllers\Center\CoursesArchiveController as CenterCoursesArchiveController;
 use App\Http\Controllers\Center\CoursesController as CenterCoursesController;
 use App\Http\Controllers\Center\DashboardController as CenterDashboardController;
@@ -22,11 +24,13 @@ use App\Http\Controllers\Center\SettingsController as CenterSettingsController;
 use App\Http\Controllers\Center\StudentsController as CenterStudentsController;
 use App\Http\Controllers\Center\SubscriptionsController as CenterSubscriptionsController;
 use App\Http\Controllers\Center\SupportController as CenterSupportController;
+use App\Http\Controllers\CenterGeneralController;
 use App\Http\Controllers\FavoritesController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NotificationPageController;
 use App\Http\Controllers\OrganizationInvitationController;
 use App\Http\Controllers\PublicArticleController;
+use App\Http\Controllers\PublicJobController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\ScholarshipController;
 use App\Http\Controllers\StudentArticleController;
@@ -55,7 +59,7 @@ use App\Http\Controllers\University\UniversityProfileController;
 use App\Http\Controllers\UserNotificationController;
 use App\Models\OrganizationInvitation;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PublicJobController;
+
 /*
 |--------------------------------------------------------------------------
 | الصفحة الرئيسية
@@ -66,14 +70,46 @@ Route::get('/jobs', [PublicJobController::class, 'index'])->name('jobs.index');
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 
+/*
+|--------------------------------------------------------------------------
+| المراكز العامة (General Centers)
+|--------------------------------------------------------------------------
+| /general-centers                                   قائمة المراكز
+| /general-centers/{center}                          تفاصيل المركز
+| /general-centers/{center}/courses/{course}         صفحة الدورة (تسجيل دخول)
+| /general-centers/{center}/courses/{course}/register فورم التسجيل (تسجيل دخول)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('general-centers')->name('centers.general.')->group(function () {
+    Route::get('/', [CenterGeneralController::class, 'index'])->name('index');
+    Route::get('/{center}', [CenterGeneralController::class, 'details'])->name('details');
 
+    Route::post('/{center}/enroll', [CenterGeneralController::class, 'enroll'])
+        ->middleware('throttle:6,1')->name('enroll');
 
+    Route::middleware('auth')->group(function () {
+        Route::get('/{center}/courses/{course}', [CenterGeneralController::class, 'course'])->name('course');
 
-    Route::view('/about', 'about')->name('about');
-Route::view('/privacy', 'privacy')->name('privacy');
+        // فورم التسجيل اللي عمله المركز
+        Route::get('/{center}/courses/{course}/register', [CenterGeneralController::class, 'registerForm'])->name('course.register');
+        Route::post('/{center}/courses/{course}/register', [CenterGeneralController::class, 'submitForm'])
+            ->middleware('throttle:10,1')->name('course.register.submit');
+
+        // تقييم الدورة (للمسجلين فقط)
+        Route::post('/{center}/courses/{course}/reviews', [CenterGeneralController::class, 'storeReview'])
+            ->middleware('throttle:10,1')->name('course.review');
+
+        // تسجيل مباشر (إذا ما في فورم)
+        Route::post('/{center}/courses/{course}/enroll', [CenterGeneralController::class, 'enrollCourse'])
+            ->middleware('throttle:10,1')->name('course.enroll');
+    });
+});
+
+Route::view('/about', 'about')->name('about');
 Route::view('/privacy', 'privacy')->name('privacy');
 Route::view('/terms', 'terms')->name('terms');
 Route::view('/faq', 'faq')->name('faq');
+
 /*
 |--------------------------------------------------------------------------
 | Authentication
@@ -106,14 +142,10 @@ Route::middleware('guest')->group(function () {
     Route::get('/forgot-password', [WebAuthController::class, 'showForgotPassword'])
         ->name('forgot-password');
 
-
-
     Route::post('/forgot-password', [WebAuthController::class, 'sendResetLink'])
         ->name('forgot-password.send');
 
-
 });
-
 
 
 /*
@@ -130,17 +162,17 @@ Route::get('/universities', [HomeController::class, 'universities'])
 
 // تفاصيل جامعة
 Route::get('/universities/{university}', [HomeController::class, 'showUniversity'])
-
     ->name('universities.show');
-/** */
+
 // Coming Soon
 Route::get('/coming-soon', function () {
     return view('university.coming-soon');
 })->name('coming-soon');
 Route::get('/articles', [PublicArticleController::class, 'index'])->name('articles.index');
+
 /*
 |--------------------------------------------------------------------------
-| المستخدم المسجل دخولط
+| المستخدم المسجل دخول
 |--------------------------------------------------------------------------
 | Routes مشتركة بين أنواع الحسابات المختلفة
 |--------------------------------------------------------------------------
@@ -158,7 +190,8 @@ Route::middleware('auth')->group(function () {
         ->name('change-password.submit');
 
 });
-                Route::get('/verify-reset-code', function () {
+
+Route::get('/verify-reset-code', function () {
     return view('auth.verify-reset-code');
 })->name('verify-reset-code');
 
@@ -187,11 +220,6 @@ Route::get('/notifications', [UserNotificationController::class, 'index'])
     '/confirm-registration',
     [StudentRegistrationController::class, 'confirm']
 )->name('student.registration.confirm');
-
-
-
-
-
 
 
   Route::get('/articles', [StudentArticleController::class, 'index'])->name('student.articles.index');
@@ -235,9 +263,6 @@ Route::get('/profile', [StudentProfileController::class, 'show'])
     });
 
 
-
-
-
     // الاسئلة
     Route::get('/quiz/questions', [SurveyController::class, 'getQuestions'])
     ->name('student.quiz.questions');
@@ -246,7 +271,6 @@ Route::get('/profile', [StudentProfileController::class, 'show'])
     //نتيجة
     Route::post('/quiz/responses', [SurveyController::class, 'submitResponses'])
     ->name('student.quiz.responses');
-
 
 
 ///////////////////////////////////////////////////////////////////
@@ -298,19 +322,14 @@ Route::get('/results', function () {
 })->name('student.results');
 
 
-
 /// شات بوت
 
 Route::get('/chatbot', function () {
     return view('student.chatbot');
 })->name('student.chatbot');
 
-
-
 Route::post('/chatbot/message', [StudentChatbotController::class, 'send'])
     ->name('student.chatbot.send');
-
-
 
 
     Route::post('/universities/{university}/favorite', [FavoritesController::class, 'toggle'])
@@ -338,44 +357,17 @@ Route::post('/favorites/{type}/{id}/toggle', [FavoritesController::class, 'toggl
     Route::get('/study-plan/{studyPlan}/download-pdf', [StudentDashboardController::class, 'downloadPdf'])->name('student.study-plan.download-pdf');
 
 
-
        // API لحفظ وإزالة المواد
-   // API لحفظ وإزالة المواد
     Route::post('/courses/enroll', [StudentCourseController::class, 'enroll'])->name('student.courses.enroll');
     Route::post('/courses/unenroll', [StudentCourseController::class, 'unenroll'])->name('student.courses.unenroll');
 
-    // المساقات المسجلةR
+    // المساقات المسجلة
     Route::get('/enrolled-courses', [StudentEnrolledCoursesController::class, 'index'])->name('student.enrolled-courses');
   Route::post('/courses/complete', [StudentEnrolledCoursesController::class, 'complete'])->name('student.courses.complete');
 
-
-
-
-
-
-
   });
 
-
-
-
-
-
-// تاكيد  تسجيل الطالب كطالب جامعي
-
-
-
-
-
-
 ///// نهاية الطالب
-
-
-
-
-
-
-
 
 
 /*
@@ -430,12 +422,6 @@ Route::get('/dashboard', [AdminDashboardController::class, 'index'])
         ->name('admin.admin-student-management.destroy');
 
 
-//Route::get('/universities', [AdminUniversitiesManagementController::class, 'index'])
- //   ->name('admin.admin-universities-management');
-
-
-
-
  Route::get('/universities', [AdminUniversitiesManagementController::class, 'index'])
     ->name('admin.admin-universities-management');
 
@@ -460,9 +446,6 @@ Route::prefix('universities')->name('admin.universities.')->group(function () {
         ->whereNumber('university')
         ->name('destroy');
 
-
-
-
 });
 
     Route::view('/question-management', 'admin.admin-question-management')
@@ -473,17 +456,38 @@ Route::prefix('universities')->name('admin.universities.')->group(function () {
 
     Route::view('/jobs', 'admin.admin-jobs')
         ->name('admin.admin-jobs');
+Route::get('/centers', [AdminCentersController::class, 'index'])
+    ->name('admin.admin-centers');
 
-    Route::view('/centers', 'admin.admin-centers')
-        ->name('admin.admin-centers');
+Route::patch('/centers/{center}/approve', [AdminCentersController::class, 'approveCenter'])
+    ->whereNumber('center')
+    ->name('admin.admin-centers.approve');
+
+Route::patch('/centers/{center}/suspend', [AdminCentersController::class, 'suspend'])
+    ->whereNumber('center')
+    ->name('admin.admin-centers.suspend');
+
+Route::patch('/centers/{center}/activate', [AdminCentersController::class, 'activate'])
+    ->whereNumber('center')
+    ->name('admin.admin-centers.activate');
+Route::get('/courses/review', [AdminCentersController::class, 'pendingCourses'])
+    ->name('admin.courses.review');
+Route::get('/centers/{center}', [AdminCentersController::class, 'show'])
+    ->whereNumber('center')
+    ->name('admin.admin-centers.show');
+Route::patch('/courses/{course}/approve', [AdminCentersController::class, 'approve'])
+    ->whereNumber('course')
+    ->name('admin.courses.approve');
+
+Route::patch('/courses/{course}/reject', [AdminCentersController::class, 'reject'])
+    ->whereNumber('course')
+    ->name('admin.courses.reject');
 
     Route::view('/ai-assistant', 'admin.admin-ai-assistant')
         ->name('admin.admin-ai-assistant');
 
     Route::view('/settings', 'admin.admin-settings-general')
         ->name('admin.admin-settings-general');
-
-
 
     });
 
@@ -770,18 +774,24 @@ Route::middleware(['auth', 'center'])
         Route::get('/courses', CenterCoursesController::class)
             ->middleware('center.permission:courses.view')
             ->name('center.courses');
+        Route::get('/courses/create', [CenterCoursesController::class, 'create'])
+            ->middleware('center.permission:courses.create')
+            ->name('center.courses.create');
         Route::post('/courses', [CenterCoursesController::class, 'store'])
             ->middleware('center.permission:courses.create')
             ->name('center.courses.store');
+        Route::patch('/courses/{course}/submit', [CenterCoursesController::class, 'submitForReview'])
+            ->middleware('center.permission:courses.edit')->whereNumber('course')
+            ->name('center.courses.submit');
         Route::get('/courses/{course}/edit', [CenterCoursesController::class, 'edit'])
             ->middleware('center.permission:courses.edit')
             ->name('center.courses.edit');
         Route::patch('/courses/{course}', [CenterCoursesController::class, 'update'])
             ->middleware('center.permission:courses.edit')
             ->name('center.courses.update');
-        Route::patch('/courses/{course}/publish', [CenterCoursesController::class, 'publish'])
-            ->middleware('center.permission:courses.publish')
-            ->name('center.courses.publish');
+     //   Route::patch('/courses/{course}/publish', [CenterCoursesController::class, 'publish'])
+      //      ->middleware('center.permission:courses.publish')
+         //   ->name('center.courses.publish');
         Route::post('/courses/{course}/restore', [CenterCoursesController::class, 'restore'])
             ->middleware('center.permission:courses.edit')
             ->name('center.courses.restore');
@@ -791,6 +801,17 @@ Route::middleware(['auth', 'center'])
         Route::get('/courses/archive', CenterCoursesArchiveController::class)
             ->middleware('center.permission:courses.view')
             ->name('center.courses.archive');
+
+        // فورم تسجيل الدورة (يبنيه المركز) + إجابات الطلاب
+        Route::get('/courses/{course}/form', [CenterCourseFormController::class, 'edit'])
+            ->middleware('center.permission:courses.edit')->whereNumber('course')
+            ->name('center.courses.form');
+        Route::put('/courses/{course}/form', [CenterCourseFormController::class, 'update'])
+            ->middleware('center.permission:courses.edit')->whereNumber('course')
+            ->name('center.courses.form.update');
+        Route::get('/courses/{course}/submissions', [CenterCourseFormController::class, 'submissions'])
+            ->middleware('center.permission:courses.view')->whereNumber('course')
+            ->name('center.courses.submissions');
 
         // الطلاب
         Route::get('/students', CenterStudentsController::class)
@@ -910,20 +931,6 @@ Route::middleware(['auth', 'center'])
     });
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*
 |--------------------------------------------------------------------------
 |  الدعوة للاعضاء
@@ -942,10 +949,9 @@ Route::prefix('organization/invitation/{token}')->name('organization.invitation.
 });
 
 
-
-
 Route::get('/majors/{major}', [HomeController::class, 'showMajor'])
     ->name('majors.show');
+
 /// للتجربة
 Route::get('/preview-invitation-password', function () {
 
@@ -964,20 +970,7 @@ Route::get('/preview-invitation-password', function () {
 })->name('preview.invitation.password');
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-/// الاشعارات العام ة
+/// الاشعارات العامة
 Route::middleware('auth')->prefix('notifications')->name('notifications.')->group(function () {
     Route::get('/', [UserNotificationController::class, 'index'])->name('index');
     Route::get('/latest', [UserNotificationController::class, 'latest'])->name('latest');
@@ -987,5 +980,3 @@ Route::middleware('auth')->prefix('notifications')->name('notifications.')->grou
     Route::post('/{userNotification}/mark-read', [UserNotificationController::class, 'markRead'])->name('markRead');
     Route::delete('/{userNotification}', [UserNotificationController::class, 'destroy'])->name('destroy');
 });
-
-

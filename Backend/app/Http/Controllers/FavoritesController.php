@@ -8,7 +8,8 @@ use App\Models\Scholarship;
 use App\Models\StudentArticle;
 use App\Models\University;
 use Illuminate\Http\Request;
-
+use App\Models\TrainingCourse;
+use App\Models\CareerJob;
 class FavoritesController extends Controller
 {
     private const FAVORITE_TYPES = [
@@ -16,6 +17,8 @@ class FavoritesController extends Controller
         'major' => Major::class,
         'scholarship' => Scholarship::class,
         'article' => StudentArticle::class,
+        'course' => TrainingCourse::class,
+        'job' => CareerJob::class,
     ];
 
     public function index(Request $request)
@@ -33,7 +36,8 @@ class FavoritesController extends Controller
                 ->filter()
                 ->values();
         };
-
+$trainingCourses = $loadFavorites('course', TrainingCourse::class);
+$jobs = $loadFavorites('job', CareerJob::class);
         $universities = $loadFavorites('university', University::class);
         $majors = $loadFavorites('major', Major::class);
         $scholarships = $loadFavorites('scholarship', Scholarship::class);
@@ -48,13 +52,18 @@ $articles = $loadFavorites('article', StudentArticle::class);
             ->unique('major_id')
             ->pluck('match_percentage', 'major_id');
 
+    
+
+
         return view('student.favorites', compact(
-            'universities',
-            'majors',
-            'scholarships',
-            'articles',
-            'majorMatches'
-        ));
+    'universities',
+    'majors',
+    'scholarships',
+    'articles',
+    'majorMatches',
+    'trainingCourses',
+    'jobs'
+));
     }
 
     public function store(Request $request, string $type, int $id)

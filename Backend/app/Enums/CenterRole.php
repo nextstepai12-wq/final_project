@@ -39,7 +39,7 @@ enum CenterRole: string
         return match($this) {
             self::OWNER => [
                 'courses.view', 'courses.create', 'courses.edit', 'courses.delete', 'courses.publish',
-                'students.view', 'students.enroll', 'students.edit', 'students.delete',
+                'students.view', 'students.enroll', 'students.edit', 'students.delete', 'courses.submit',
                 'certs.view', 'certs.issue', 'certs.revoke',
                 'reviews.view', 'reviews.respond',
                 'discounts.view', 'discounts.create', 'discounts.delete',
@@ -51,7 +51,7 @@ enum CenterRole: string
                 'promotions.view', 'promotions.create',
             ],
             self::ACADEMIC => [
-                'courses.view', 'courses.create', 'courses.edit', 'courses.publish',
+                'courses.view', 'courses.create', 'courses.edit', 'courses.publish','courses.submit',
                 'students.view', 'students.enroll', 'students.edit',
                 'certs.view', 'certs.issue',
                 'reviews.view', 'reviews.respond',

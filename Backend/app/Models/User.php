@@ -99,89 +99,101 @@ class User extends Authenticatable
         return $this->hasMany(UserNotification::class);
     }
 
-    public function hasPermission(string $permission): bool
-    {
-        if ($this->role !== 'university' || is_null($this->university_id)) {
-            return false;
-        }
+private array $universityMembershipCache = [];
 
-        $membership = $this->organizationMemberships()
+public function hasPermission(string $permission): bool
+{
+    if ($this->role !== 'university' || is_null($this->university_id)) {
+        return false;
+    }
+
+    if (! array_key_exists($this->university_id, $this->universityMembershipCache)) {
+        $this->universityMembershipCache[$this->university_id] = $this->organizationMemberships()
             ->where('organization_type', 'university')
             ->where('organization_id', $this->university_id)
             ->where('status', 'active')
             ->first();
-
-        if (! $membership) {
-            return false;
-        }
-
-        return match ($membership->role) {
-            'admin'  => true,
-            'editor' => in_array($permission, ['manage-academic-content'], true),
-            default  => false,
-        };
     }
 
-    public function hasCenterPermission(string $permission): bool
-    {
-        if (! $this->center_id) {
-            return false;
-        }
+    $membership = $this->universityMembershipCache[$this->university_id];
 
-        $membership = DB::table('organization_members')
-            ->where('user_id', $this->id)
-            ->where('organization_type', 'center')
-            ->where('organization_id', $this->center_id)
-            ->where('status', 'active')
-            ->first();
-
-        if ($membership) {
-            $roleValue = $membership->center_role ?? 'viewer';
-            $role = CenterRole::tryFrom($roleValue);
-
-            if ($role) {
-                return in_array($permission, $role->permissions(), true);
-            }
-        }
-
-        if (in_array($this->role, ['center', 'center_admin'], true)) {
-            return in_array($permission, CenterRole::OWNER->permissions(), true);
-        }
-
-        if ($this->role === 'center_viewer') {
-            return in_array($permission, CenterRole::VIEWER->permissions(), true);
-        }
-
+    if (! $membership) {
         return false;
     }
 
-    public function centerRole(): ?CenterRole
-    {
-        if (! $this->center_id) {
-            return null;
+    return match ($membership->role) {
+        'admin'  => true,
+        'editor' => in_array($permission, ['manage-academic-content'], true),
+        default  => false,
+    };
+}
+public function hasCenterPermission(string $permission): bool
+{
+    if (! $this->center_id) {
+        return false;
+    }
+
+    $membership = $this->centerMembership($this->center_id);
+
+    if ($membership) {
+        $roleValue = $membership->center_role ?? 'viewer';
+        $role = CenterRole::tryFrom($roleValue);
+
+        if ($role) {
+            return in_array($permission, $role->permissions(), true);
         }
+    }
 
-        $membership = DB::table('organization_members')
-            ->where('user_id', $this->id)
-            ->where('organization_type', 'center')
-            ->where('organization_id', $this->center_id)
-            ->where('status', 'active')
-            ->first();
+    if (in_array($this->role, ['center', 'center_admin'], true)) {
+        return in_array($permission, CenterRole::OWNER->permissions(), true);
+    }
 
-        if ($membership) {
-            $roleValue = $membership->center_role ?? null;
+    if ($this->role === 'center_viewer') {
+        return in_array($permission, CenterRole::VIEWER->permissions(), true);
+    }
 
-            return $roleValue ? CenterRole::tryFrom($roleValue) : null;
-        }
-
-        if (in_array($this->role, ['center', 'center_admin'], true)) {
-            return CenterRole::OWNER;
-        }
-
-        if ($this->role === 'center_viewer') {
-            return CenterRole::VIEWER;
-        }
-
+    return false;
+}
+public function centerRole(): ?CenterRole
+{
+    if (! $this->center_id) {
         return null;
     }
+
+    $membership = $this->centerMembership($this->center_id);
+
+    if ($membership) {
+        $roleValue = $membership->center_role ?? null;
+
+        return $roleValue ? CenterRole::tryFrom($roleValue) : null;
+    }
+
+    if (in_array($this->role, ['center', 'center_admin'], true)) {
+        return CenterRole::OWNER;
+    }
+
+    if ($this->role === 'center_viewer') {
+        return CenterRole::VIEWER;
+    }
+
+    return null;
+}
+
+
+
+private array $membershipCache = [];
+
+public function centerMembership(int $centerId): ?OrganizationMember
+{
+    if (! array_key_exists($centerId, $this->membershipCache)) {
+        $this->membershipCache[$centerId] = OrganizationMember::query()
+            ->where('user_id', $this->id)
+            ->where('organization_type', 'center')
+            ->where('organization_id', $centerId)
+            ->where('status', 'active')
+            ->first();
+    }
+
+    return $this->membershipCache[$centerId];
+}
 }

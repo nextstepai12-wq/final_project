@@ -194,19 +194,18 @@ header.topbar:hover {
   box-shadow:
     0 5px 14px rgba(34, 97, 254, .18);
 
-  transition: none !important;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
 }
 
-.brand,
-.brand:hover,
-.brand *,
-.brand *:hover,
-.brand .logo-badge,
 .brand:hover .logo-badge {
-  transform: none !important;
-  transition: none !important;
-  animation: none !important;
-  box-shadow: 0 5px 14px rgba(34, 97, 254, .18) !important;
+
+  transform:
+    rotate(-3deg) scale(1.05);
+
+  box-shadow:
+    0 7px 18px rgba(34, 97, 254, .25);
 }
 
 .brand .logo-badge svg {
@@ -916,12 +915,12 @@ header.topbar:hover {
 
   top:
     84px;
-height: 861px;
 
+  height:
+    fit-content;
 
   transition:
     box-shadow .25s ease;
-    height: 861px;
 }
 
 .sidebar:hover {
@@ -2792,14 +2791,10 @@ height: 861px;
     grid-template-columns: 1fr !important;
   }
 }
-.sidebar{
-  height: 861px;
+.sidebar {
+  height: fit-content;
   border: 1px solid var(--border-gray);
 }
-
-.sidebar{
-height: 791px;
-border: 1px solid var(--border-gray);}
 
 .spec-card.bg-cs {
   position: relative;
@@ -2883,4 +2878,4 @@ border: 1px solid var(--border-gray);}
 
 .legal-links .sep {
   color: #CBD5E1;
-}
+}
