@@ -164,11 +164,197 @@ $studentStats = DB::table('center_enrollments as e')
         ->orderByDesc('c.updated_at')
         ->get();
 
-    return view('admin.admin-center-show', [
-        'center'       => $centerRow,
-        'courseStats'  => $courseStats,
-        'studentStats' => $studentStats,
-        'courses'      => $courses,
+
+
+
+        // الطلاب المسجلون بدورات المركز (كل تسجيل = صف: طالب + دورة)
+$enrolledStudents = DB::table('center_enrollments as e')
+    ->join('center_courses as c', 'c.id', '=', 'e.center_course_id')
+    ->join('center_students as s', 's.id', '=', 'e.center_student_id')
+    ->where('c.center_id', $center)
+    ->select(
+        'e.id as enrollment_id', 'e.status as enrollment_status', 'e.enrolled_at', 'e.completed_at', 'e.final_grade',
+        's.id as student_id', 's.name as student_name', 's.email as student_email', 's.phone as student_phone',
+        's.student_number', 's.progress_percentage',
+        'c.id as course_id', 'c.title as course_title'
+    )
+    ->orderByDesc('e.enrolled_at')
+    ->limit(200)
+    ->get();
+
+
+
+
+
+
+
+
+    // حسابات المركز (المالك + الفريق)
+$centerAdmins = DB::table('users as u')
+    ->leftJoin('organization_members as m', function ($j) use ($center) {
+        $j->on('m.user_id', '=', 'u.id')
+          ->where('m.organization_type', 'center')
+          ->where('m.organization_id', $center);
+    })
+    ->where('u.center_id', $center)
+    ->select('u.id', 'u.name', 'u.email', 'u.role as account_role', 'u.created_at',
+             'm.center_role', 'm.status as member_status')
+    ->orderBy('u.created_at')
+    ->get();
+
+
+
+// ورشات المركز + عدد المسجلين
+$workshops = DB::table('workshops as w')
+    ->leftJoin('workshop_registrations as r', function ($j) {
+        $j->on('r.workshop_id', '=', 'w.id')->where('r.status', 'registered');
+    })
+    ->where('w.center_id', $center)
+    ->groupBy('w.id')
+    ->select('w.*', DB::raw('count(r.id) as registered_count'))
+    ->orderByRaw("case w.status when 'pending_review' then 0 when 'published' then 1 when 'draft' then 2 else 3 end")
+    ->orderByDesc('w.starts_at')
+    ->get();
+
+
+
+return view('admin.admin-center-show', [
+    'center'           => $centerRow,
+    'courseStats'      => $courseStats,
+    'studentStats'     => $studentStats,
+    'courses'          => $courses,
+    'enrolledStudents' => $enrolledStudents,
+    'centerAdmins'     => $centerAdmins,
+    'workshops'        => $workshops,   
+]);
+
+}
+
+
+
+
+private const CENTER_ROLES = ['owner', 'admin', 'manager', 'editor', 'viewer'];
+
+/** تغيير دور عضو بالمركز */
+public function updateMemberRole(Request $request, int $center, int $user): RedirectResponse
+{
+    $data = $request->validate(['center_role' => 'required|in:' . implode(',', self::CENTER_ROLES)]);
+
+    $member = DB::table('organization_members')
+        ->where('organization_type', 'center')
+        ->where('organization_id', $center)
+        ->where('user_id', $user)
+        ->first();
+
+    if (! $member) {
+       return redirect()->to(route('admin.admin-centers.show', $center) . '#admins')
+    ->withErrors(['member' => '...نفس الرسالة...']);
+    }
+
+    // منع تخفيض آخر مالك/مدير فعّال
+    $isTopRole = in_array($member->center_role, ['owner', 'admin'], true);
+    $newIsTop  = in_array($data['center_role'], ['owner', 'admin'], true);
+
+    if ($member->status === 'active' && $isTopRole && ! $newIsTop && $this->activeTopCount($center) <= 1) {
+return redirect()->to(route('admin.admin-centers.show', $center) . '#admins')
+    ->withErrors(['member' => '...نفس الرسالة...']);    }
+
+    DB::table('organization_members')->where('id', $member->id)
+        ->update(['center_role' => $data['center_role'], 'updated_at' => now()]);
+
+   return redirect()->to(route('admin.admin-centers.show', $center) . '#admins')
+    ->with('status', 'تم تحديث حالة العضو.');
+}
+
+/** تفعيل / إيقاف عضو */
+public function toggleMember(int $center, int $user): RedirectResponse
+{
+    $member = DB::table('organization_members')
+        ->where('organization_type', 'center')
+        ->where('organization_id', $center)
+        ->where('user_id', $user)
+        ->first();
+
+    if (! $member) {
+       return redirect()->to(route('admin.admin-centers.show', $center) . '#admins')
+    ->withErrors(['member' => '...نفس الرسالة...']);
+    }
+
+    $isTopRole = in_array($member->center_role, ['owner', 'admin'], true);
+
+    if ($member->status === 'active' && $isTopRole && $this->activeTopCount($center) <= 1) {
+        return redirect()->to(route('admin.admin-centers.show', $center) . '#admins')
+            ->withErrors(['member' => '...نفس الرسالة...']);
+    }
+
+    DB::table('organization_members')->where('id', $member->id)->update([
+        'status'     => $member->status === 'active' ? 'inactive' : 'active',
+        'updated_at' => now(),
     ]);
+return redirect()->to(route('admin.admin-centers.show', $center) . '#admins')
+    ->with('status', 'تم تعديل دور العضو.');
+}
+
+private function activeTopCount(int $center): int
+{
+    return DB::table('organization_members')
+        ->where('organization_type', 'center')
+        ->where('organization_id', $center)
+        ->whereIn('center_role', ['owner', 'admin'])
+        ->where('status', 'active')
+        ->count();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/** موافقة على ورشة ← تُنشر */
+public function approveWorkshop(int $workshop): RedirectResponse
+{
+    $updated = DB::table('workshops')
+        ->where('id', $workshop)
+        ->whereIn('status', ['pending_review', 'draft', 'cancelled'])
+        ->whereIn('center_id', DB::table('centers')->where('status', 'active')->select('id'))
+        ->update([
+            'status'       => 'published',
+            'published_at' => now(),
+            'updated_at'   => now(),
+        ]);
+
+    return back()->with('status', $updated
+        ? 'تم نشر الورشة.'
+        : 'تعذّر النشر: تأكد أن مركز الورشة معتمد (active).');
+}
+
+/** رفض ← ترجع مسودة */
+public function rejectWorkshop(int $workshop): RedirectResponse
+{
+    DB::table('workshops')
+        ->where('id', $workshop)
+        ->where('status', 'pending_review')
+        ->update(['status' => 'draft', 'updated_at' => now()]);
+
+    return back()->with('status', 'تم رفض الورشة وإعادتها للمركز.');
+}
+/** إلغاء ورشة منشورة */
+public function cancelWorkshop(int $workshop): RedirectResponse
+{
+    DB::table('workshops')
+        ->where('id', $workshop)
+        ->whereIn('status', ['published', 'pending_review'])
+        ->update(['status' => 'cancelled', 'updated_at' => now()]);
+
+    return back()->with('status', 'تم إلغاء الورشة.');
 }
 }

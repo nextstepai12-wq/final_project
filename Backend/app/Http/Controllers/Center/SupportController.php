@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use App\Models\CenterSupportTicket;
 use App\Models\CenterSupportMessage;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Str;
 
 class SupportController extends CenterController
 {
@@ -73,27 +74,29 @@ class SupportController extends CenterController
 
         // نضيف التذكرة أولاً، ثم الرسالة الأولى الخاصة بها داخل المعاملة الواحدة.
         DB::transaction(function () use ($center, $validated): void {
-            $ticketId = DB::table('center_support_tickets')->insertGetId([
-                'center_id' => $center->id,
-                'created_by' => auth()->id(),
-                'subject' => $validated['subject'],
-                'category' => $validated['category'] ?? null,
-                'priority' => $validated['priority'] ?? 'normal',
-                'status' => 'open',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+      $ticketId = DB::table('center_support_tickets')->insertGetId([
+    'ticket_number' => 'TKT-' . now()->format('ymd') . '-' . strtoupper(Str::random(5)),
+    'center_id'     => $center->id,
+    'created_by'    => auth()->id(),
+    'subject'       => $validated['subject'],
+    'category'      => $validated['category'] ?? null,
+    'priority'      => $validated['priority'] ?? 'normal',
+    'status'        => 'open',
+    'created_at'    => now(),
+    'updated_at'    => now(),
+]);
 
-            DB::table('center_support_messages')->insert([
-                'ticket_id' => $ticketId,
-                'center_id' => $center->id,
-                'user_id' => auth()->id(),
-                'message' => $validated['message'],
-                'is_internal' => false,
-                'attachments' => null,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+         DB::table('center_support_messages')->insert([
+    'ticket_id'       => $ticketId,
+    'center_id'       => $center->id,
+    'sender_id'       => auth()->id(),
+    'sender_type'     => 'center',
+    'body'            => $validated['message'],
+    'is_internal'     => false,
+    'attachment_path' => null,
+    'created_at'      => now(),
+    'updated_at'      => now(),
+]);
 
             app(CenterAuditService::class)->log('support.created', null, [], [
                 'ticket_id' => $ticketId,
@@ -113,14 +116,15 @@ class SupportController extends CenterController
         $this->authorize('update', $ticket);
 
         DB::transaction(function () use ($request, $ticket): void {
-            CenterSupportMessage::query()->create([
-                'ticket_id' => $ticket->id,
-                'center_id' => $ticket->center_id,
-                'user_id' => auth()->id(),
-                'message' => $request->validated('message'),
-                'is_internal' => (bool) $request->validated('is_internal', false),
-                'attachments' => $request->validated('attachments'),
-            ]);
+CenterSupportMessage::query()->create([
+    'ticket_id'       => $ticket->id,
+    'center_id'       => $ticket->center_id,
+    'sender_id'       => auth()->id(),
+    'sender_type'     => 'center',
+    'body'            => $request->validated('message'),
+    'is_internal'     => (bool) $request->validated('is_internal', false),
+    'attachment_path' => $request->validated('attachments'),
+]);
             $ticket->update([
                 'status' => 'in_progress',
             ]);

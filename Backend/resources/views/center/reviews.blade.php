@@ -400,7 +400,6 @@
 
         <form id="replyForm" method="POST" action="">
           @csrf
-          @method('PATCH')
           <div>
             <label class="text-xs font-bold text-slate-700 block mb-1">نص الرد الرسمي</label>
             <textarea name="response" class="form-input w-full text-sm font-cairo h-28" placeholder="اكتب رد الأكاديمية الرسمي بكل مهنية وترحيب..." required></textarea>
@@ -428,7 +427,7 @@
      */
     function openReplyModal(reviewId, reviewerName, courseTitle) {
       var form = document.getElementById('replyForm');
-      if (form) form.action = '/center/reviews/' + reviewId + '/response';
+     if (form) form.action = '/center/reviews/' + reviewId + '/reply';
       var info = document.getElementById('replyReviewerInfo');
       if (info) info.value = reviewerName + ' — ' + (courseTitle || 'بدون دورة');
       openCenterModal('replyModal');

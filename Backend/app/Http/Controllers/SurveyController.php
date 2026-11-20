@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Models\SurveyQuestion;
 use App\Models\SurveyQuestionOption;
 use App\Models\StudentSurveyResponse;
+use App\Services\QuizAttemptPolicy;
 
 class SurveyController extends Controller
 {
@@ -22,6 +23,14 @@ class SurveyController extends Controller
         if (!$user) {
             return response()->json(['status' => 'error', 'message' => 'غير مصرح'], 401);
         }
+        $status = app(QuizAttemptPolicy::class)->status($user);
+
+if (!$status['allowed']) {
+    return response()->json([
+        'status'  => 'error',
+        'message' => 'يمكنك إعادة الاختبار بعد ' . $status['available_at']->locale('ar')->diffForHumans(null, true) . '.',
+    ], 429);
+}
 
         $profile = $user->profile;
         $highSchoolScore = $profile?->high_school_score !== null ? (float) $profile->high_school_score : null;
@@ -173,6 +182,14 @@ class SurveyController extends Controller
             return response()->json(['status' => 'error', 'message' => 'غير مصرح'], 401);
         }
 
+        $status = app(QuizAttemptPolicy::class)->status($user);
+
+if (!$status['allowed']) {
+    return response()->json([
+        'status'  => 'error',
+        'message' => 'يمكنك إعادة الاختبار بعد ' . $status['available_at']->locale('ar')->diffForHumans(null, true) . '.',
+    ], 429);
+}
         $validator = Validator::make($request->all(), [
             'interest_id' => 'required|integer',
             'attempt_token' => 'required|string',
@@ -283,16 +300,17 @@ class SurveyController extends Controller
             }
         }
 
-        DB::transaction(function () use ($userId, $attemptQuestionIds, $insertRows) {
-            // حذف أي إجابات سابقة لنفس الأسئلة لمنع التراكم عند إعادة الاستبيان
-            StudentSurveyResponse::where('user_id', $userId)
-                ->whereIn('question_id', $attemptQuestionIds)
-                ->delete();
+   DB::transaction(function () use ($userId, $interestId, $insertRows) {
+    $interestQuestionIds = SurveyQuestion::where('interest_id', $interestId)->pluck('id');
 
-            if (!empty($insertRows)) {
-                StudentSurveyResponse::insert($insertRows);
-            }
-        });
+    StudentSurveyResponse::where('user_id', $userId)
+        ->whereIn('question_id', $interestQuestionIds)
+        ->delete();
+
+    if (!empty($insertRows)) {
+        StudentSurveyResponse::insert($insertRows);
+    }
+});
 
         return response()->json([
             'status' => 'success',

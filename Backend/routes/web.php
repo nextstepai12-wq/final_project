@@ -24,6 +24,7 @@ use App\Http\Controllers\Center\SettingsController as CenterSettingsController;
 use App\Http\Controllers\Center\StudentsController as CenterStudentsController;
 use App\Http\Controllers\Center\SubscriptionsController as CenterSubscriptionsController;
 use App\Http\Controllers\Center\SupportController as CenterSupportController;
+use App\Http\Controllers\Center\WorkshopsController as CenterWorkshopsController;
 use App\Http\Controllers\CenterGeneralController;
 use App\Http\Controllers\FavoritesController;
 use App\Http\Controllers\HomeController;
@@ -31,6 +32,7 @@ use App\Http\Controllers\NotificationPageController;
 use App\Http\Controllers\OrganizationInvitationController;
 use App\Http\Controllers\PublicArticleController;
 use App\Http\Controllers\PublicJobController;
+use App\Http\Controllers\PublicWorkshopController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\ScholarshipController;
 use App\Http\Controllers\StudentArticleController;
@@ -42,6 +44,7 @@ use App\Http\Controllers\StudentProfileController;
 use App\Http\Controllers\StudentProfileDataController as PD;
 use App\Http\Controllers\StudentRegistrationController;
 use App\Http\Controllers\StudentSettingsController;
+use App\Http\Controllers\StudentTrainingController;
 use App\Http\Controllers\StudyPlanDataController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\University\AcademicContentController;
@@ -169,6 +172,8 @@ Route::get('/coming-soon', function () {
     return view('university.coming-soon');
 })->name('coming-soon');
 Route::get('/articles', [PublicArticleController::class, 'index'])->name('articles.index');
+Route::get('/workshops', [PublicWorkshopController::class, 'index'])->name('workshops.index');
+Route::get('/workshops/{workshop:slug}', [PublicWorkshopController::class, 'show'])->name('workshops.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -227,6 +232,13 @@ Route::get('/notifications', [UserNotificationController::class, 'index'])
       //  Route::get('/dashboard', [StudentDashboardController::class, 'index'])
       //      ->name('student.dashboard');
 
+Route::middleware('auth')->get('/training', [StudentTrainingController::class, 'index'])
+    ->name('student.training');
+
+          Route::post('/workshops/{workshop}/register', [PublicWorkshopController::class, 'register'])
+        ->whereNumber('workshop')->name('workshops.register');
+    Route::delete('/workshops/{workshop}/register', [PublicWorkshopController::class, 'cancel'])
+        ->whereNumber('workshop')->name('workshops.cancel');
 
         Route::get('/university-dashboard', function () {
             return view('student.university-dashboard');
@@ -395,6 +407,24 @@ Route::delete('/articles/{article}', [AdminArticleController::class, 'destroy'])
     ->whereNumber('article')
     ->name('admin.admin-articles.destroy');
 
+
+
+
+    Route::view('/reports', 'admin.admin-reports')->name('admin.admin-reports');
+    Route::view('/courses', 'admin.admin-courses')->name('admin.admin-courses');
+    Route::view('/course-dashboard', 'admin.admin-course-dashboard')->name('admin.admin-course-dashboard');
+    Route::view('/jobs', 'admin.admin-jobs')->name('admin.admin-jobs');
+    Route::view('/questions', 'admin.admin-questions')->name('admin.admin-questions');
+    Route::view('/scholarships', 'admin.admin-scholarships')->name('admin.admin-scholarships');
+    Route::view('/partners', 'admin.admin-partners-analytics')->name('admin.admin-partners-analytics');
+    Route::view('/support', 'admin.admin-technical-support')->name('admin.admin-technical-support');
+    Route::view('/notifications', 'admin.admin-notifications')->name('admin.admin-notifications');
+    Route::view('/users', 'admin.admin-user-management')->name('admin.admin-user-management');
+
+
+
+
+
 Route::get('/dashboard', [AdminDashboardController::class, 'index'])
         ->name('admin.admin-dashboard');
 
@@ -483,11 +513,39 @@ Route::patch('/courses/{course}/reject', [AdminCentersController::class, 'reject
     ->whereNumber('course')
     ->name('admin.courses.reject');
 
+
+
+    Route::patch('/workshops/{workshop}/approve', [AdminCentersController::class, 'approveWorkshop'])
+    ->whereNumber('workshop')
+    ->name('admin.workshops.approve');
+
+Route::patch('/workshops/{workshop}/reject', [AdminCentersController::class, 'rejectWorkshop'])
+    ->whereNumber('workshop')
+    ->name('admin.workshops.reject');
+
+Route::patch('/workshops/{workshop}/cancel', [AdminCentersController::class, 'cancelWorkshop'])
+    ->whereNumber('workshop')
+    ->name('admin.workshops.cancel');
+
     Route::view('/ai-assistant', 'admin.admin-ai-assistant')
         ->name('admin.admin-ai-assistant');
 
     Route::view('/settings', 'admin.admin-settings-general')
         ->name('admin.admin-settings-general');
+Route::patch('/centers/{center}/members/{user}/role', [AdminCentersController::class, 'updateMemberRole'])
+    ->whereNumber(['center', 'user'])
+    ->name('admin.admin-centers.members.role');
+
+Route::patch('/centers/{center}/members/{user}/toggle', [AdminCentersController::class, 'toggleMember'])
+    ->whereNumber(['center', 'user'])
+    ->name('admin.admin-centers.members.toggle');
+
+
+
+
+
+
+
 
     });
 
@@ -880,6 +938,27 @@ Route::middleware(['auth', 'center'])
             ->middleware('center.permission:billing.view')
             ->name('center.subscriptions');
 
+
+            ////
+                    Route::get('/workshops', [CenterWorkshopsController::class, 'index'])
+            ->middleware('center.permission:workshops.view')->name('center.workshops');
+        Route::get('/workshops/create', [CenterWorkshopsController::class, 'create'])
+            ->middleware('center.permission:workshops.create')->name('center.workshops.create');
+        Route::post('/workshops', [CenterWorkshopsController::class, 'store'])
+            ->middleware('center.permission:workshops.create')->name('center.workshops.store');
+        Route::get('/workshops/{workshop}/edit', [CenterWorkshopsController::class, 'edit'])
+            ->whereNumber('workshop')->middleware('center.permission:workshops.edit')->name('center.workshops.edit');
+        Route::patch('/workshops/{workshop}', [CenterWorkshopsController::class, 'update'])
+            ->whereNumber('workshop')->middleware('center.permission:workshops.edit')->name('center.workshops.update');
+        Route::patch('/workshops/{workshop}/submit', [CenterWorkshopsController::class, 'submit'])
+            ->whereNumber('workshop')->middleware('center.permission:workshops.submit')->name('center.workshops.submit');
+        Route::delete('/workshops/{workshop}', [CenterWorkshopsController::class, 'destroy'])
+            ->whereNumber('workshop')->middleware('center.permission:workshops.delete')->name('center.workshops.destroy');
+
+            Route::get('/workshops/{workshop}/registrations', [CenterWorkshopsController::class, 'registrations'])
+    ->whereNumber('workshop')
+    ->middleware('center.permission:workshops.view')
+    ->name('center.workshops.registrations');
         // التقارير والمؤشرات
         Route::get('/reports', CenterReportsController::class)
             ->middleware('center.permission:reports.view')

@@ -14,18 +14,17 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/logo.png">
 
   <!-- External CSS Stylesheets: الهيدر الموحد وقائمة الحساب كما في باقي صفحات الأدمن -->
-<link rel="stylesheet" href="{{ asset('../../css/header.css') }}">
-  <link rel="stylesheet" href="{{ asset('../../css/header-dashboard-account.css') }}">
-
+  <link rel="stylesheet" href="../../css/header.css">
+  <link rel="stylesheet" href="../../css/header-dashboard-account.css">
 
   <!-- Master Admin Stylesheet: يوفر التناسق التام بنسبة 100% مع باقي صفحات لوحة المشرف -->
-  <link rel="stylesheet" href="{{ asset('../../css/dashboardcss/admin-StudentManagement.css') }}">
+  <link rel="stylesheet" href="../../css/admin-StudentManagement.css">
 
   <!-- Main Question & 8D Matrix Stylesheet — مطابق 100% للتصميم بالصورة -->
-  <link rel="stylesheet" href="{{ asset('../../css/dashboardcss/admin-QuestionManagement.css') }}">
+  <link rel="stylesheet" href="../../css/admin-QuestionManagement.css">
 
   <!-- Unified Admin Sidebar Master Stylesheet -->
-  <link rel="stylesheet" href="{{ asset('../../css/admin-sidebar.css') }}">
+  <link rel="stylesheet" href="../../css/admin-sidebar.css">
 </head>
 <body data-page="questions">
 
@@ -41,7 +40,7 @@
       <!-- اليسار: الشعار الرسمي للمنصة -->
       <a href="admin-dashboard.html" class="brand-mark">
         <span class="brand-logo-box">
-
+          <img src="../../assets/logo.png" alt="NextStep AI" class="brand-logo">
         </span>
         <div class="brand-text">
           NextStep<span>AI</span>
@@ -51,7 +50,7 @@
       <!-- اليمين: أدوات الإجراءات السريعة وحساب المشرف -->
       <div class="nav-actions">
         <!-- زر التحديث السريع -->
-        <button class="icon-btn notif-btn" id="topbarRefreshBtn" title="تحديث البيانات" type="button" onclick="showToast('تمت مزامنة مصفوفة الأوزان 8D بنجاح');">
+        <button class="icon-btn notif-btn" id="topbarRefreshBtn" title="تحديث البيانات" type="button">
           <svg id="topbarRefreshIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M23 4v6h-6"></path>
             <path d="M1 20v-6h6"></path>
@@ -60,7 +59,7 @@
         </button>
 
         <!-- زر الإشعارات -->
-        <a href="../dashboard/notifications.html" class="icon-btn notif-btn" id="topbarNotifBtn" title="الإشعارات" aria-label="الإشعارات">
+        <a href="admin-notifications.html" class="icon-btn notif-btn" id="topbarNotifBtn" title="الإشعارات" aria-label="الإشعارات">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
@@ -112,39 +111,17 @@
                 <span>لوحة التحكم الرئيسية</span>
               </a>
 
-              <a href="admin-StudentManagement.html" class="dd-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                </svg>
-                <span>إدارة شؤون الطلاب</span>
-              </a>
-
-              <a href="admin-universitiesManagement.html" class="dd-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"></path>
-                </svg>
-                <span>إدارة الجامعات</span>
-              </a>
-
-              <a href="admin-QuestionManagement.html" class="dd-item active">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                </svg>
-                <span>المسح الذكي ومصفوفة 8D</span>
-              </a>
-
               <a href="../dashboard/settings-general.html" class="dd-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="12" cy="12" r="3"></circle>
-                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
                 </svg>
                 <span>الإعدادات</span>
               </a>
 
               <div class="dd-divider"></div>
 
-              <a href="../../index.html" class="dd-item logout" onclick="showToast('تم تسجيل الخروج بنجاح');">
+              <a href="../../index.html" class="dd-item logout" onclick="if(window.showToast)showToast('تم تسجيل الخروج بنجاح');">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                   <polyline points="16 17 21 12 16 7"></polyline>
@@ -690,6 +667,49 @@
           </div>
         </div>
       </section>
+
+      <!-- ====================================================================
+           تذييل صفحات الإدارة القياسي الموحد (Unified Admin Dashboard Footer)
+           ==================================================================== -->
+      <footer class="admin-dashboard-footer" id="adminSiteFooter">
+        <div class="admin-footer-inner">
+          <!-- اليمين: معلومات المنصة وحقوق الملكية -->
+          <div class="admin-footer-brand-side">
+            <div class="admin-footer-brand-row">
+              <span class="admin-footer-logo-dot"></span>
+              <span class="admin-footer-brand-name">NextStep<strong>AI</strong></span>
+              <span class="admin-footer-version-tag">v2.4 Enterprise</span>
+            </div>
+            <p class="admin-footer-copy">
+              منظومة التوجيه الأكاديمي والمهني الذكية المدعومة بنماذج الذكاء الاصطناعي — جميع الحقوق محفوظة © 2026
+            </p>
+          </div>
+
+          <!-- الوسط: مؤشرات صحة النظام والذكاء الاصطناعي في الوقت الفعلي -->
+          <div class="admin-footer-status-pill">
+            <span class="admin-footer-pulse-dot"></span>
+            <span class="admin-footer-status-text">خوادم المنظومة تعمل بكفاءة <strong>99.9%</strong></span>
+            <span class="admin-footer-sep">|</span>
+            <span class="admin-footer-latency">استجابة النموذج: <strong>118ms</strong></span>
+          </div>
+
+          <!-- اليسار: روابط سريعة للمشرف وزر الصعود للأعلى -->
+          <div class="admin-footer-actions-side">
+            <div class="admin-footer-links-row">
+              <a href="admin-technicalSupport.html" class="admin-footer-link" title="مركز الدعم الفني">الدعم الفني</a>
+              <span class="admin-footer-sep">•</span>
+              <a href="../privacy-policy.html" class="admin-footer-link" target="_blank" title="سياسة الخصوصية">الخصوصية والأمان</a>
+              <span class="admin-footer-sep">•</span>
+              <a href="../Frequently AQuetions.html" class="admin-footer-link" target="_blank" title="الأسئلة الشائعة">مركز المساعدة</a>
+            </div>
+            <button type="button" class="admin-footer-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="الرجوع لأعلى الصفحة" aria-label="الرجوع للأعلى">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
 
     </main>
   </div>

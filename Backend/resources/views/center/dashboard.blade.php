@@ -191,10 +191,7 @@
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               <span>إضافة دورة جديدة</span>
             </a>
-            <button type="button" class="btn-outline-action" onclick="exportCenterData('csv', 'التقرير_الفصلي_أكاديمية_رواد_المستقبل')">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span>تصدير التقرير الفصلي</span>
-            </button>
+    
           </div>
         </div>
       </section>
@@ -266,69 +263,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- قسم ذكاء السوق وفجوة المهارات (Market Gap AI Insights) -->
-        <div class="lg:col-span-1 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[18px]">radar</span>
-                </div>
-                <h2 class="text-base font-bold text-slate-900">المهارات الأكثر طلباً في السوق</h2>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">توصية AI</span>
-            </div>
-            <p class="text-xs text-slate-500 mb-4">لا توجد بيانات تحليل سوق مرتبطة بهذا المركز في قاعدة البيانات حاليًا.</p>
 
-            <div class="space-y-3">
-              @if ($centerCourseCount > 0)
-              <!-- مهارة 1 -->
-              <div class="border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-3.5 transition-colors">
-                <div class="flex items-center justify-between mb-1.5">
-                  <h4 class="text-xs font-bold text-slate-800">تحليل البيانات بالذكاء الاصطناعي</h4>
-                  <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">طلب عالي جداً</span>
-                </div>
-                <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
-                  <span>احتياج السوق: 450+ طالب</span>
-                  <span class="text-rose-600 font-semibold flex items-center gap-0.5">
-                    <span class="material-symbols-outlined text-[14px]">error</span> 0 دورة مغطية
-                  </span>
-                </div>
-                <a href="{{ route('center.courses') }}" class="w-full py-1.5 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all text-xs font-bold flex items-center justify-center gap-1">
-                  <span class="material-symbols-outlined text-[14px]">add</span> إنشاء دورة بهذه المهارة
-                </a>
-              </div>
-
-              <!-- مهارة 2 -->
-              <div class="border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-3.5 transition-colors">
-                <div class="flex items-center justify-between mb-1.5">
-                  <h4 class="text-xs font-bold text-slate-800">إدارة المشاريع الرشيقة (Agile Scrum)</h4>
-                  <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">طلب متزايد</span>
-                </div>
-                <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
-                  <span>احتياج السوق: 310+ طالب</span>
-                  <span class="text-amber-600 font-semibold flex items-center gap-0.5">
-                    <span class="material-symbols-outlined text-[14px]">info</span> تغطية جزئية
-                  </span>
-                </div>
-                <a href="{{ route('center.courses') }}" class="w-full py-1.5 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all text-xs font-bold flex items-center justify-center gap-1">
-                  <span class="material-symbols-outlined text-[14px]">add</span> إضافة مسار تدريبي
-                </a>
-              </div>
-              @else
-              <div class="rounded-xl border border-slate-100 bg-slate-50/50 p-4 text-xs text-slate-500">
-                لا توجد توصيات قابلة للعرض.
-              </div>
-              @endif
-            </div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-100 text-center">
-            <a href="{{ route('center.reports') }}" class="text-xs font-bold text-blue-600 hover:underline">عرض التحليل الموسّع للسوق الأكاديمي ←</a>
-          </div>
-        </div>
 
         <!-- قسم أحدث الدورات وحالاتها (Recent Courses & Workflow) -->
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between">
+        <div class="lg:col-span-full bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-2">

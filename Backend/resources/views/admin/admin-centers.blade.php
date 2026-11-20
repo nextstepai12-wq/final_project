@@ -203,7 +203,7 @@
                         @endif
                       </div>
                       <div>
-                        <div style="font-weight:700;color:#0F172A;font-size:14px;">{{ $center->name }}</div>
+                     <a href="{{ route('admin.admin-centers.show', $center->id) }}" style="font-weight:700;color:#2166FF;font-size:14px;text-decoration:none;">{{ $center->name }}</a>
                         <div style="font-size:12px;color:#64748B;">{{ $center->email ?: '—' }}</div>
                       </div>
                     </div>
@@ -223,6 +223,7 @@
                     @endif
                   </td>
                   <td style="text-align:center;">
+                    <a href="{{ route('admin.admin-centers.show', $center->id) }}" class="action-btn" title="عرض التفاصيل">عرض</a>
                     @if ($center->status === 'pending')
                       <form class="row-form" method="POST" action="{{ route('admin.admin-centers.approve', $center->id) }}">
                         @csrf @method('PATCH')

@@ -39,6 +39,24 @@
         </svg>
         المقالات
     </a>
+
+
+
+
+<a href="{{ url('/student/training') }}"
+   class="nav-item {{ request()->is('student/training*') ? 'active' : '' }}">
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2">
+        <path d="M22 10v6"/>
+        <path d="M2 10l10-5 10 5-10 5-10-5z"/>
+        <path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/>
+    </svg>
+    نشاطي التدريبي
+</a>
+
+
+
+
 </nav>
 
     <div class="group-label">حسابي</div>

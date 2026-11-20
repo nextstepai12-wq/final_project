@@ -29,6 +29,69 @@
     .reject-box.active{display:flex}
     .reject-card{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:460px}
     .reject-card textarea{width:100%;min-height:100px;border:1.5px solid #CBD5E1;border-radius:10px;padding:10px;font-family:inherit;font-size:13px;margin:12px 0}
+
+    .tabs-bar{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px;padding:6px;background:#fff;border:1px solid #E5E9F2;border-radius:14px}
+    .tab-btn{flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:none;background:transparent;border-radius:10px;font-family:inherit;font-size:13px;font-weight:700;color:#64748B;cursor:pointer;transition:all .2s}
+    .tab-btn:hover{background:#F1F5F9;color:#0F172A}
+    .tab-btn.active{background:#2166FF;color:#fff;box-shadow:0 4px 12px rgba(33,102,255,.25)}
+    .tab-count{min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:rgba(100,116,139,.15);font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif}
+    .tab-btn.active .tab-count{background:rgba(255,255,255,.25)}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+    .soon-box{padding:48px 20px;text-align:center;color:#64748B}
+    .soon-box .ico{width:56px;height:56px;border-radius:16px;background:#EEF4FF;color:#2166FF;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
+    .soon-box h4{margin:0 0 6px;color:#0F244A;font-size:16px;font-weight:800}
+    .soon-tag{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;font-size:11px;font-weight:700}
+  
+  .table-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #E2E8F0;
+}
+.table-header-title-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ws-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.ws-table th {
+  padding: 14px 20px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #64748B;
+  background: #F8FAFC;
+  white-space: nowrap;
+}
+.ws-table td {
+  padding: 16px 20px;
+  font-size: 13.5px;
+  color: #0F172A;
+  border-top: 1px solid #F1F5F9;
+  vertical-align: middle;
+}
+.ws-table tbody tr:hover { background: #F8FAFC; }
+
+.ws-table .ws-sub {
+  font-size: 12px;
+  color: #64748B;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+  
+  
+  
+  
+  
   </style>
 </head>
 <body data-page="centers">
@@ -94,22 +157,42 @@
       {{-- المؤشرات --}}
       <section class="kpi-stats-grid">
         <div class="kpi-card-item">
-          <div class="kpi-card-head"><span class="kpi-card-label">إجمالي الدورات</span><div class="kpi-icon-box kpi-icon-blue"></div></div>
+          <div class="kpi-card-head">
+            <span class="kpi-card-label">إجمالي الدورات</span>
+            <div class="kpi-icon-box kpi-icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </div>
+          </div>
           <div class="kpi-value-row"><span class="kpi-number-big">{{ $courseStats->total }}</span></div>
           <div class="kpi-footer-note"><span>{{ $courseStats->published }} منشورة • {{ $courseStats->draft }} مسودة</span></div>
         </div>
         <div class="kpi-card-item">
-          <div class="kpi-card-head"><span class="kpi-card-label">بانتظار المراجعة</span><div class="kpi-icon-box kpi-icon-cyan"></div></div>
+          <div class="kpi-card-head">
+            <span class="kpi-card-label">بانتظار المراجعة</span>
+            <div class="kpi-icon-box kpi-icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+          </div>
           <div class="kpi-value-row"><span class="kpi-number-big">{{ $courseStats->pending }}</span></div>
           <div class="kpi-footer-note"><span>تحتاج موافقتك</span></div>
         </div>
         <div class="kpi-card-item">
-          <div class="kpi-card-head"><span class="kpi-card-label">عدد الطلاب</span><div class="kpi-icon-box kpi-icon-mint"></div></div>
+          <div class="kpi-card-head">
+            <span class="kpi-card-label">عدد الطلاب</span>
+            <div class="kpi-icon-box kpi-icon-mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+          </div>
           <div class="kpi-value-row"><span class="kpi-number-big">{{ $studentStats->students }}</span></div>
           <div class="kpi-footer-note"><span>طلاب مسجلون بدورات المركز</span></div>
         </div>
         <div class="kpi-card-item">
-          <div class="kpi-card-head"><span class="kpi-card-label">إجمالي التسجيلات</span><div class="kpi-icon-box kpi-icon-purple"></div></div>
+          <div class="kpi-card-head">
+            <span class="kpi-card-label">إجمالي التسجيلات</span>
+            <div class="kpi-icon-box kpi-icon-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+          </div>
           <div class="kpi-value-row"><span class="kpi-number-big">{{ $studentStats->enrollments }}</span></div>
           <div class="kpi-footer-note"><span>تسجيلات في كل الدورات</span></div>
         </div>
@@ -128,69 +211,326 @@
         </div>
       </section>
 
-      {{-- دورات المركز --}}
-      <section class="table-card-container">
-        <div class="table-card-header">
-          <div class="table-header-title-box">
-            <h3 class="table-main-title">دورات المركز</h3>
-            <span class="table-count-tag">{{ $courseStats->total }} دورة</span>
+      {{-- التبويبات --}}
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="courses">الدورات <span class="tab-count">{{ $courseStats->total }}</span></button>
+        <button type="button" class="tab-btn" data-tab="students">الطلاب <span class="tab-count">{{ $studentStats->students }}</span></button>
+        <button type="button" class="tab-btn" data-tab="workshops">الورشات <span class="tab-count">0</span></button>
+     <button type="button" class="tab-btn" data-tab="admins">فريق الإدارة <span class="tab-count">{{ $centerAdmins->count() }}</span></button>
+    </div>
+
+      @if (session('status'))<div class="flash-ok">{{ session('status') }}</div>@endif
+      @error('reason')<div class="flash-err">{{ $message }}</div>@enderror
+@error('member')<div class="flash-err">{{ $message }}</div>@enderror
+      {{-- تبويب الدورات --}}
+      <div class="tab-panel active" id="tab-courses">
+        <section class="table-card-container">
+          <div class="table-card-header">
+            <div class="table-header-title-box">
+              <h3 class="table-main-title">دورات المركز</h3>
+              <span class="table-count-tag">{{ $courseStats->total }} دورة</span>
+            </div>
           </div>
-        </div>
-
-        @if (session('status'))<div class="flash-ok">{{ session('status') }}</div>@endif
-        @error('reason')<div class="flash-err">{{ $message }}</div>@enderror
-
-        <div class="table-responsive-wrap">
-          <table class="students-data-table admin-data-table">
-            <thead>
-              <tr>
-                <th>الدورة</th>
-                <th style="text-align:center;">السعر</th>
-                <th style="text-align:center;">المسجلون</th>
-                <th style="text-align:center;">الحالة</th>
-                <th style="text-align:center;">الإجراءات</th>
-              </tr>
-            </thead>
-            <tbody>
-              @php
-                $statusMap = [
-                  'published'      => ['منشورة', 'pill-published'],
-                  'pending_review' => ['بانتظار الموافقة', 'pill-pending'],
-                  'draft'          => ['مسودة', 'pill-draft'],
-                  'archived'       => ['مؤرشفة', 'pill-archived'],
-                ];
-              @endphp
-              @forelse ($courses as $course)
-                @php [$label, $cls] = $statusMap[$course->status] ?? [$course->status, 'pill-draft']; @endphp
+          <div class="table-responsive-wrap">
+            <table class="students-data-table admin-data-table">
+              <thead>
                 <tr>
-                  <td>
-                    <div style="font-weight:700;color:#0F172A;">{{ $course->title }}</div>
-                    <div style="font-size:12px;color:#64748B;">#{{ $course->id }} • {{ $course->category ?: 'غير مصنف' }}</div>
-                  </td>
-                  <td style="text-align:center;">{{ (float) $course->price > 0 ? number_format((float) $course->price, 2) . ' ' . $course->currency : 'مجانية' }}</td>
-                  <td style="text-align:center;font-weight:700;">{{ $course->enrollment_count }}</td>
-                  <td style="text-align:center;"><span class="pill {{ $cls }}">{{ $label }}</span></td>
-                  <td style="text-align:center;">
-                    @if ($course->status === 'pending_review')
-                      <form class="row-form" method="POST" action="{{ route('admin.courses.approve', $course->id) }}">
-                        @csrf @method('PATCH')
-                        <button type="submit" class="btn-approve">موافقة</button>
-                      </form>
-                      <button type="button" class="btn-reject" onclick="openReject({{ $course->id }})">رفض</button>
-                    @elseif ($course->status === 'published')
-                      <span style="font-size:11px;color:#64748B;">منشورة {{ $course->published_at ? \Carbon\Carbon::parse($course->published_at)->diffForHumans() : '' }}</span>
-                    @else
-                      <span style="font-size:11px;color:#94A3B8;">—</span>
-                    @endif
-                  </td>
+                  <th>الدورة</th>
+                  <th style="text-align:center;">السعر</th>
+                  <th style="text-align:center;">المسجلون</th>
+                  <th style="text-align:center;">الحالة</th>
+                  <th style="text-align:center;">الإجراءات</th>
                 </tr>
-              @empty
-                <tr><td colspan="5" style="text-align:center;padding:32px;color:#64748B;">لا توجد دورات لهذا المركز بعد.</td></tr>
-              @endforelse
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                @php
+                  $statusMap = [
+                    'published'      => ['منشورة', 'pill-published'],
+                    'pending_review' => ['بانتظار الموافقة', 'pill-pending'],
+                    'draft'          => ['مسودة', 'pill-draft'],
+                    'archived'       => ['مؤرشفة', 'pill-archived'],
+                  ];
+                @endphp
+                @forelse ($courses as $course)
+                  @php [$label, $cls] = $statusMap[$course->status] ?? [$course->status, 'pill-draft']; @endphp
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:#0F172A;">{{ $course->title }}</div>
+                      <div style="font-size:12px;color:#64748B;">#{{ $course->id }} • {{ $course->category ?: 'غير مصنف' }}</div>
+                    </td>
+                    <td style="text-align:center;">{{ (float) $course->price > 0 ? number_format((float) $course->price, 2) . ' ' . $course->currency : 'مجانية' }}</td>
+                    <td style="text-align:center;font-weight:700;">{{ $course->enrollment_count }}</td>
+                    <td style="text-align:center;"><span class="pill {{ $cls }}">{{ $label }}</span></td>
+                    <td style="text-align:center;">
+                      @if ($course->status === 'pending_review')
+                        <form class="row-form" method="POST" action="{{ route('admin.courses.approve', $course->id) }}">
+                          @csrf @method('PATCH')
+                          <button type="submit" class="btn-approve">موافقة</button>
+                        </form>
+                        <button type="button" class="btn-reject" onclick="openReject({{ $course->id }})">رفض</button>
+                      @elseif ($course->status === 'published')
+                        <span style="font-size:11px;color:#64748B;">منشورة {{ $course->published_at ? \Carbon\Carbon::parse($course->published_at)->diffForHumans() : '' }}</span>
+                      @else
+                        <span style="font-size:11px;color:#94A3B8;">—</span>
+                      @endif
+                    </td>
+                  </tr>
+                @empty
+                  <tr><td colspan="5" style="text-align:center;padding:32px;color:#64748B;">لا توجد دورات لهذا المركز بعد.</td></tr>
+                @endforelse
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      {{-- تبويب الطلاب --}}
+      <div class="tab-panel" id="tab-students">
+        <section class="table-card-container">
+          <div class="table-card-header">
+            <div class="table-header-title-box">
+              <h3 class="table-main-title">الطلاب المسجلون</h3>
+              <span class="table-count-tag">{{ $studentStats->students }} طالب • {{ $studentStats->enrollments }} تسجيل</span>
+            </div>
+          </div>
+          <div class="table-responsive-wrap">
+            <table class="students-data-table admin-data-table">
+              <thead>
+                <tr>
+                  <th>الطالب</th>
+                  <th>الدورة</th>
+                  <th style="text-align:center;">حالة التسجيل</th>
+                  <th style="text-align:center;">تاريخ التسجيل</th>
+                  <th style="text-align:center;">التقدم</th>
+                  <th style="text-align:center;">الدرجة النهائية</th>
+                </tr>
+              </thead>
+              <tbody>
+                @php
+                  $enrollMap = [
+                    'enrolled'  => ['قيد الدراسة', 'pill-pending'],
+                    'completed' => ['أتمّ الدورة', 'pill-published'],
+                  ];
+                @endphp
+                @forelse ($enrolledStudents as $row)
+                  @php [$eLabel, $eCls] = $enrollMap[$row->enrollment_status] ?? [$row->enrollment_status ?: 'غير محدد', 'pill-draft']; @endphp
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:#0F172A;">{{ $row->student_name }}</div>
+                      <div style="font-size:12px;color:#64748B;">{{ $row->student_number ? '#' . $row->student_number . ' • ' : '' }}{{ $row->student_email ?: '—' }}{{ $row->student_phone ? ' • ' . $row->student_phone : '' }}</div>
+                    </td>
+                    <td><span style="font-weight:600;">{{ $row->course_title }}</span></td>
+                    <td style="text-align:center;"><span class="pill {{ $eCls }}">{{ $eLabel }}</span></td>
+                    <td style="text-align:center;">{{ $row->enrolled_at ? \Carbon\Carbon::parse($row->enrolled_at)->format('Y-m-d') : '—' }}</td>
+                    <td style="text-align:center;font-family:'Poppins',sans-serif;font-weight:700;">{{ $row->progress_percentage !== null ? round($row->progress_percentage) . '%' : '—' }}</td>
+                    <td style="text-align:center;">{{ $row->final_grade ?? '—' }}</td>
+                  </tr>
+                @empty
+                  <tr><td colspan="6" style="text-align:center;padding:32px;color:#64748B;">لا يوجد طلاب مسجلون بعد.</td></tr>
+                @endforelse
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      {{-- تبويب الورشات (فرونت فقط) --}}
+@php
+  $wsStatus = [
+    'draft'          => ['مسودة',        '#F1F5F9', '#475569'],
+    'pending_review' => ['قيد المراجعة', '#FFFBEB', '#B45309'],
+    'published'      => ['منشورة',       '#ECFDF5', '#047857'],
+    'cancelled'      => ['ملغاة',        '#FEF2F2', '#B91C1C'],
+  ];
+  $wsModes = ['onsite' => 'حضوري', 'online' => 'أونلاين', 'hybrid' => 'هجين'];
+@endphp
+
+{{-- تبويب الورشات --}}
+
+{{-- تبويب الورشات --}}
+<div class="tab-panel" id="tab-workshops">
+  <section class="table-card-container">
+    <div class="table-card-header">
+      <div class="table-header-title-box">
+        <h3 class="table-main-title">ورشات المركز</h3>
+        <span class="table-count-tag">{{ $workshops->count() }} ورشة</span>
+      </div>
+    </div>
+
+    @if ($workshops->isEmpty())
+      <div class="soon-box">
+        <h4>لا توجد ورشات</h4>
+        <p style="margin:0;font-size:13px;">لم يقم هذا المركز بإضافة أي ورشة بعد.</p>
+      </div>
+    @else
+      <div style="overflow-x:auto;">
+        <table class="ws-table">
+          <thead>
+            <tr>
+              <th>الورشة</th>
+              <th>الموعد</th>
+              <th>النمط</th>
+              <th>المسجلون</th>
+              <th>الحالة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach ($workshops as $w)
+              @php
+                [$label, $bg, $fg] = $wsStatus[$w->status] ?? [$w->status, '#F1F5F9', '#475569'];
+                $start = $w->starts_at ? \Carbon\Carbon::parse($w->starts_at)->locale('ar') : null;
+              @endphp
+              <tr>
+                <td>
+                  <strong>{{ $w->title }}</strong>
+                  @if ($w->category)<div class="ws-sub">{{ $w->category }}</div>@endif
+                  @if ($w->instructor_name)<div class="ws-sub">👨‍🏫 {{ $w->instructor_name }}</div>@endif
+                </td>
+                <td>{{ $start ? $start->translatedFormat('j F Y • h:i A') : '—' }}</td>
+                <td>{{ $wsModes[$w->delivery_mode] ?? '—' }}</td>
+                <td>
+                  <bdi dir="ltr" style="font-weight:700;">{{ $w->registered_count }}@if ($w->capacity)<span style="color:#94A3B8;font-weight:500;"> / {{ $w->capacity }}</span>@endif</bdi>
+                </td>
+                <td>
+                  <span class="ws-status-pill" style="background:{{ $bg }};color:{{ $fg }};">{{ $label }}</span>
+                </td>
+                <td>
+ <div class="ws-actions">
+  @switch($w->status)
+
+    @case('pending_review')
+      <form method="POST" action="{{ route('admin.workshops.approve', $w->id) }}">
+        @csrf @method('PATCH')
+        <button type="submit" class="ws-btn primary">قبول ونشر</button>
+      </form>
+      <form method="POST" action="{{ route('admin.workshops.reject', $w->id) }}"
+            onsubmit="return confirm('رفض الورشة وإعادتها للمركز؟')">
+        @csrf @method('PATCH')
+        <button type="submit" class="ws-btn">رفض</button>
+      </form>
+      <form method="POST" action="{{ route('admin.workshops.cancel', $w->id) }}"
+            onsubmit="return confirm('إلغاء هذه الورشة؟')">
+        @csrf @method('PATCH')
+        <button type="submit" class="ws-btn danger">إلغاء</button>
+      </form>
+      @break
+
+    @case('published')
+      <form method="POST" action="{{ route('admin.workshops.cancel', $w->id) }}"
+            onsubmit="return confirm('إلغاء هذه الورشة؟ ستختفي من صفحة الورشات للطلاب.')">
+        @csrf @method('PATCH')
+        <button type="submit" class="ws-btn danger">إلغاء الورشة</button>
+      </form>
+      @break
+
+    @case('cancelled')
+      <form method="POST" action="{{ route('admin.workshops.approve', $w->id) }}"
+            onsubmit="return confirm('إعادة نشر هذه الورشة؟')">
+        @csrf @method('PATCH')
+        <button type="submit" class="ws-btn primary">إعادة النشر</button>
+      </form>
+      @break
+
+    @case('draft')
+      <form method="POST" action="{{ route('admin.workshops.approve', $w->id) }}">
+        @csrf @method('PATCH')
+        <button type="submit" class="ws-btn primary">نشر</button>
+      </form>
+      @break
+
+    @default
+      <span style="color:#94A3B8;font-size:12px;">—</span>
+  @endswitch
+</div>
+                </td>
+              </tr>
+            @endforeach
+          </tbody>
+        </table>
+      </div>
+    @endif
+  </section>
+</div>
+
+      {{-- تبويب فريق الإدارة --}}
+<div class="tab-panel" id="tab-admins">
+  <section class="table-card-container">
+    <div class="table-card-header">
+      <div class="table-header-title-box">
+        <h3 class="table-main-title">فريق إدارة المركز</h3>
+        <span class="table-count-tag">{{ $centerAdmins->count() }} حساب</span>
+      </div>
+    </div>
+    <div class="table-responsive-wrap">
+      <table class="students-data-table admin-data-table">
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th style="text-align:center;">الدور</th>
+            <th style="text-align:center;">حالة العضوية</th>
+            <th style="text-align:center;">تاريخ الإنشاء</th>
+            <th style="text-align:center;">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @php
+            $roleMap = [
+              'owner' => 'مالك', 'admin' => 'مدير', 'manager' => 'مدير',
+              'editor' => 'محرر', 'viewer' => 'مشاهد',
+              'center' => 'مالك', 'center_admin' => 'مدير', 'center_manager' => 'مدير', 'center_viewer' => 'مشاهد',
+            ];
+          @endphp
+          @forelse ($centerAdmins as $adm)
+            @php $roleKey = $adm->center_role ?: $adm->account_role; @endphp
+            <tr>
+              <td>
+                <div style="font-weight:700;color:#0F172A;">{{ $adm->name }}</div>
+                <div style="font-size:12px;color:#64748B;">{{ $adm->email }}</div>
+              </td>
+              <td style="text-align:center;"><span class="pill pill-draft">{{ $roleMap[$roleKey] ?? $roleKey }}</span></td>
+              <td style="text-align:center;">
+                @if ($adm->member_status === 'active')
+                  <span class="pill pill-published">نشط</span>
+                @elseif ($adm->member_status)
+                  <span class="pill pill-pending">{{ $adm->member_status }}</span>
+                @else
+                  <span class="pill pill-draft">حساب أساسي</span>
+                @endif
+              </td>
+              <td style="text-align:center;">{{ \Carbon\Carbon::parse($adm->created_at)->format('Y-m-d') }}</td>
+
+
+           <td style="text-align:center;">
+  @if ($adm->center_role)
+    <form class="row-form" method="POST" action="{{ route('admin.admin-centers.members.role', [$center->id, $adm->id]) }}">
+      @csrf @method('PATCH')
+      <select name="center_role" onchange="this.form.submit()" style="border:1px solid #CBD5E1;border-radius:8px;padding:4px 8px;font-family:inherit;font-size:12px;">
+        @foreach (['owner' => 'مالك', 'admin' => 'مدير', 'manager' => 'مدير فرعي', 'editor' => 'محرر', 'viewer' => 'مشاهد'] as $val => $lbl)
+          <option value="{{ $val }}" @selected($adm->center_role === $val)>{{ $lbl }}</option>
+        @endforeach
+      </select>
+    </form>
+    <form class="row-form" method="POST" action="{{ route('admin.admin-centers.members.toggle', [$center->id, $adm->id]) }}" onsubmit="return confirm('تأكيد تغيير حالة العضو؟')">
+      @csrf @method('PATCH')
+      <button type="submit" class="{{ $adm->member_status === 'active' ? 'btn-reject' : 'btn-approve' }}">
+        {{ $adm->member_status === 'active' ? 'إيقاف' : 'تفعيل' }}
+      </button>
+    </form>
+  @else
+    <span style="font-size:11px;color:#94A3B8;">حساب أساسي</span>
+  @endif
+</td>
+            </tr>
+          @empty
+            <tr><td colspan="4" style="text-align:center;padding:32px;color:#64748B;">لا توجد حسابات مرتبطة بهذا المركز.</td></tr>
+          @endforelse
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
     </main>
   </div>
 
@@ -213,6 +553,19 @@
       document.getElementById('rejectBox').classList.add('active');
     }
     function closeReject(){ document.getElementById('rejectBox').classList.remove('active'); }
+
+    (function () {
+      var buttons = document.querySelectorAll('.tab-btn');
+      var panels  = document.querySelectorAll('.tab-panel');
+      function showTab(name) {
+        buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+        panels.forEach(function (p) { p.classList.toggle('active', p.id === 'tab-' + name); });
+        try { history.replaceState(null, '', '#' + name); } catch (e) {}
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
+      var initial = (location.hash || '').replace('#', '');
+      if (['courses', 'students', 'workshops', 'admins' ].indexOf(initial) !== -1) showTab(initial);
+    })();
   </script>
   <script src="{{ asset('js/admin-sidebar.js') }}"></script>
 </body>

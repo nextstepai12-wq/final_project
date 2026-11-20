@@ -11,4 +11,13 @@ class CenterCourse extends Model
 
     protected $table = 'center_courses';
     protected $guarded = [];
+
+
+
+
+
+    public function center(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+{
+    return $this->belongsTo(Center::class, 'center_id');
+}
 }

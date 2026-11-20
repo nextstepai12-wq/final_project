@@ -1,6 +1,5 @@
 @extends('layouts.student')
 
-
 @section('title', 'الاستبيان الذكي | NextStep AI')
 
 @push('styles')
@@ -12,7 +11,6 @@
 <!-- ======================= QUIZ ======================= -->
 <div class="quiz-wrap">
 
-  <!-- عنصر الروبوت الإرشادي على أقصى اليسار -->
   <div class="robot-assistant">
     <div class="robot-speech-bubble">
       نحن هنا لمساعدتك على اكتشاف أفضل مستقبل لك
@@ -22,10 +20,8 @@
     </div>
   </div>
 
-  <!-- حاوية الاستبيان المركزية -->
   <div class="quiz-container-center">
 
-    <!-- عنوان ووصف الصفحة المضاف -->
     <div class="quiz-page-header">
       <h1>الاستبيان الذكي</h1>
       <p>أجب بصدق للحصول على نتائج أدق</p>
@@ -72,16 +68,25 @@
           </a>
         </div>
 
+        <!-- Locked state (إعادة الاختبار غير متاحة الآن) -->
+        <div class="quiz-done" id="lockedView" style="display:none;">
+          <div class="done-icon" style="background:#FEF3C7;color:#B45309;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h2>إعادة الاختبار غير متاحة الآن</h2>
+          <p id="lockedMsg"></p>
+          <a href="{{ route('student.results') }}" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;">
+            العودة للنتائج
+          </a>
+        </div>
+
       </div>
     </div>
   </div>
 </div>
 @endsection
-<!-- ======================= FOOTER ======================= -->
-
 
 @push('scripts')
-
 <script>
 /* ======================= QUIZ DATA ======================= */
 let questions = [];
@@ -92,37 +97,6 @@ let current = 0;
 let answers = [];
 let attemptToken = '';
 let interestId = null;
-
-async function loadQuestions() {
-  try {
-    const res = await fetch('/student/quiz/questions', {
-      headers: { 'Accept': 'application/json' }
-    });
-      if (res.status === 401) {
-        window.location.href = '/login';
-        return;
-      }
-      const data = await res.json();
-      if (data.status === 'success') {
-        questions = data.questions;
-        attemptToken = data.attempt_token;
-        interestId = data.interest_id;
-        answers = new Array(questions.length).fill(null);
-
-        document.getElementById('qTotal').textContent = questions.length;
-        document.getElementById('qNum').textContent = "1";
-
-        buildMiniPath();
-        renderQuestion();
-        updateFinishState();
-      } else {
-        alert('خطأ في تحميل الأسئلة: ' + data.message);
-      }
-  } catch (err) {
-    console.error(err);
-    alert('تعذر تحميل الأسئلة. يرجى تحديث الصفحة.');
-  }
-}
 
 /* ======================= DOM ======================= */
 const ringWrap = document.getElementById('ringWrap');
@@ -135,7 +109,55 @@ const btnNext = document.getElementById('btnNext');
 const btnFinish = document.getElementById('btnFinish');
 const questionView = document.getElementById('questionView');
 const doneView = document.getElementById('doneView');
+const lockedView = document.getElementById('lockedView');
 const quizCard = document.getElementById('quizCard');
+
+function showLocked(message) {
+  questionView.style.display = 'none';
+  doneView.style.display = 'none';
+  document.getElementById('lockedMsg').textContent =
+    message || 'يمكنك إعادة الاختبار لاحقاً.';
+  lockedView.style.display = 'block';
+}
+
+async function loadQuestions() {
+  try {
+    const res = await fetch('/student/quiz/questions', {
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (res.status === 401) {
+      window.location.href = '/login';
+      return;
+    }
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.status === 429) {
+      showLocked(data.message);
+      return;
+    }
+
+    if (data.status === 'success') {
+      questions = data.questions;
+      attemptToken = data.attempt_token;
+      interestId = data.interest_id;
+      answers = new Array(questions.length).fill(null);
+
+      document.getElementById('qTotal').textContent = questions.length;
+      document.getElementById('qNum').textContent = "1";
+
+      buildMiniPath();
+      renderQuestion();
+      updateFinishState();
+    } else {
+      alert('خطأ في تحميل الأسئلة: ' + (data.message || ''));
+    }
+  } catch (err) {
+    console.error(err);
+    alert('تعذر تحميل الأسئلة. يرجى تحديث الصفحة.');
+  }
+}
 
 function buildMiniPath(){
   miniPath.innerHTML = '';
@@ -171,7 +193,7 @@ function renderQuestion(){
     const el = document.createElement('div');
     el.className = 'quiz-option' + (answers[current] === i ? ' selected' : '');
     el.innerHTML = '<span>' + opt.text + '</span><span class="opt-check"></span>';
-    el.addEventListener('click', (e) => {
+    el.addEventListener('click', () => {
       answers[current] = i;
       spawnBurst(el);
       renderQuestion();
@@ -238,6 +260,12 @@ btnPrev.addEventListener('click', () => {
 btnNext.addEventListener('click', () => {
   if (current < questions.length - 1){ current++; renderQuestion(); }
 });
+
+function resetFinishBtn() {
+  btnFinish.disabled = false;
+  btnFinish.textContent = "إنهاء الاختبار";
+}
+
 btnFinish.addEventListener('click', async () => {
   if (btnFinish.disabled) return;
 
@@ -255,48 +283,50 @@ btnFinish.addEventListener('click', async () => {
 
   try {
     const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+    const headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'X-CSRF-TOKEN': csrfToken
+    };
+
+    // 1) حفظ الإجابات
     const res = await fetch('/student/quiz/responses', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'X-CSRF-TOKEN': csrfToken
-      },
+      headers,
       body: JSON.stringify(payload)
     });
-    if (res.ok) {
-      const gen = await fetch('/quiz/generate-recommendations', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'X-CSRF-TOKEN': csrfToken
-        }
-      });
 
-      if (!gen.ok) {
-        const g = await gen.json().catch(() => ({}));
-        alert(g.message || 'تعذر احتساب النتائج، حاول مرة أخرى.');
-        btnFinish.disabled = false;
-        btnFinish.textContent = "إنهاء الاختبار";
-        return;
-      }
-
-      questionView.style.display = 'none';
-      doneView.style.display = 'block';
-      ringWrap.classList.add('complete');
-      spawnConfetti();
-    } else {
+    if (!res.ok) {
       const data = await res.json().catch(() => ({}));
+      if (res.status === 429) { showLocked(data.message); return; }
       alert(data.message || 'خطأ في إرسال الإجابات');
-      btnFinish.disabled = false;
-      btnFinish.textContent = "إنهاء الاختبار";
+      resetFinishBtn();
+      return;
     }
-  } catch(err) {
+
+    // 2) احتساب التوصيات (لازم نتأكد من نجاحه)
+    const gen = await fetch('/quiz/generate-recommendations', {
+      method: 'POST',
+      headers
+    });
+
+    if (!gen.ok) {
+      const g = await gen.json().catch(() => ({}));
+      if (gen.status === 429) { showLocked(g.message); return; }
+      alert(g.message || 'تعذر احتساب النتائج، حاول مرة أخرى.');
+      resetFinishBtn();
+      return;
+    }
+
+    questionView.style.display = 'none';
+    doneView.style.display = 'block';
+    ringWrap.classList.add('complete');
+    spawnConfetti();
+
+  } catch (err) {
     console.error(err);
     alert('تعذر إرسال الإجابات');
-    btnFinish.disabled = false;
-    btnFinish.textContent = "إنهاء الاختبار";
+    resetFinishBtn();
   }
 });
 

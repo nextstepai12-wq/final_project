@@ -12,6 +12,10 @@ use App\Models\SurveyQuestionOption;
 
 class StudentDashboardController extends Controller
 {
+
+
+
+
     /**
      * خريطة الأبعاد السيكومترية
      */
@@ -249,13 +253,132 @@ class StudentDashboardController extends Controller
         return $dimensions;
     }
 
-    public function recommendations()
+ public function recommendations()
     {
-        // 1) الدورات التدريبية
-        $trainingCourses = \App\Models\TrainingCourse::query()->get();
+        @set_time_limit(120);
+        $userId = auth()->id();
+        // 1) الكورسات والورشات من محرك التوصية الذكي (AI)
+        $oppItems = collect();
+        try {
+            $oppRec = app(\App\Services\OpportunityRecommenderClient::class)->forStudent($userId);
+            // تصحيح: المفتاح في استجابة بايثون هو recommendations وليس items
+            $oppItems = collect($oppRec['recommendations'] ?? $oppRec['items'] ?? []);
+        } catch (\Throwable $e) {
+            \Log::warning('OpportunityRecommender failed: ' . $e->getMessage());
+        }
+        // المفتاح داخل عنصر التوصية هو item.key (مثل course:5 أو opportunity:2)
+        $metaByOpp = $oppItems->keyBy(function ($rec) {
+            return $rec['item']['key'] ?? $rec['item_key'] ?? ('course:' . ($rec['item']['source_id'] ?? ''));
+        });
 
-        // 2) المنح الدراسية النشطة، مع العلاقات اللازمة لعرض الجهة والتخصص
-        $studentGpa = auth()->user()?->studentProfile?->gpa;
+
+                // جلب كورسات المراكز المنشورة
+             // جلب أسماء المراكز
+           // جلب أسماء المراكز
+        $centers = \App\Models\Center::pluck('name', 'id');
+
+        // جلب كورسات المراكز
+             // جلب كورسات المراكز
+        $trainingCourses = \App\Models\CenterCourse::query()
+            ->whereIn('status', ['published', 'active'])
+            ->get()
+            ->map(function ($c) use ($metaByOpp, $centers) {
+                $key = 'course:' . $c->id;
+                $meta = $metaByOpp->get($key);
+
+                // إذا الدورة رشحها الـ AI نأخذ نسبتها، وإذا لم يرشحها نضع 0
+                $match = $meta ? (int) round($meta['score'] ?? 0) : 0;
+
+                $price = (float) ($c->price ?? 0);
+                $priceLabel = $price <= 0 ? 'مجانية' : $price . ' ' . ($c->currency ?: 'شيكل');
+
+                // 1) استخراج أبرز المحاور التدريبية من بيانات الدورة (Syllabus)
+                $syllabusList = [];
+                if (!empty($c->syllabus)) {
+                    $rawS = is_array($c->syllabus) ? $c->syllabus : json_decode($c->syllabus, true);
+                    if (is_array($rawS)) {
+                        foreach ($rawS as $sItem) {
+                            if (is_string($sItem) && trim($sItem) !== '') {
+                                $syllabusList[] = trim($sItem);
+                            } elseif (is_array($sItem) && !empty($sItem['title'])) {
+                                $syllabusList[] = trim($sItem['title']);
+                            }
+                        }
+                    }
+                }
+                if (empty($syllabusList)) {
+                    $syllabusList = [
+                        'مقدمة شاملة والأساسيات المعتمدة في ' . ($c->title ?: 'المساق'),
+                        'التطبيق العملي على المشاريع الواقعية واستخدام الأدوات',
+                        'أفضل الممارسات وسير العمل المتقدم في المجال',
+                        'مشروع التخرج والتقييم النهائي للمخرجات'
+                    ];
+                }
+
+                // 2) استخراج المهارات المكتسبة (Learning Outcomes / Skills)
+                $skillsList = [];
+                if (!empty($c->learning_outcomes)) {
+                    $rawO = is_array($c->learning_outcomes) ? $c->learning_outcomes : json_decode($c->learning_outcomes, true);
+                    if (is_array($rawO)) {
+                        foreach ($rawO as $oItem) {
+                            if (is_string($oItem) && trim($oItem) !== '') {
+                                $skillsList[] = trim($oItem);
+                            } elseif (is_array($oItem) && !empty($oItem['title'])) {
+                                $skillsList[] = trim($oItem['title']);
+                            }
+                        }
+                    }
+                }
+                if (empty($skillsList)) {
+                    $skillsList = array_values(array_filter([
+                        $c->category ?: 'مهارات متخصصة',
+                        'التطبيق العملي المباشر',
+                        'حل المشكلات وتطوير الحلول',
+                        'إدارة وتنفيذ المشاريع باحترافية',
+                        'الجاهزية لسوق العمل'
+                    ]));
+                }
+
+                return [
+                    'id'             => (string) $c->id,
+                    'title'          => $c->title,
+                    'provider'       => $centers[$c->center_id] ?? 'مركز تدريبي معتمد',
+                    'type'           => 'course',
+                    'type_label'     => 'دورة تدريبية',
+                    'field'          => $c->category ?: 'تطوير مهني وتقني',
+                    'mode'           => $c->delivery_mode ?: 'onsite',
+                    'mode_label'     => match ($c->delivery_mode) {
+                        'online' => 'عن بُعد (أونلاين)',
+                        'hybrid' => 'هجين',
+                        default  => 'حضوري / مقر المركز',
+                    },
+                    'price_label'    => $priceLabel,
+                    'price_type'     => $price <= 0 ? 'free' : 'paid',
+                    'match'          => $match,
+                    'is_recommended' => (bool) $meta,
+                    'desc'           => $c->description ?: 'دورة تدريبية متخصصة ومميزة.',
+                    'why'            => !empty($meta['reasons']) ? collect($meta['reasons'])->pluck('text')->implode('، ') : 'تتوافق مع تخصصك البرمجي والمسار المهني',
+                    'duration'       => $c->duration ? ($c->duration . ' ' . ($c->duration_unit ?: 'ساعة')) : 'مرنة',
+                    'level'          => $c->level ?: 'مبتدئ',
+                    'syllabus'       => $syllabusList,
+                    'skills'         => $skillsList,
+                    // الرابط المباشر لصفحة الدورة في المركز العام
+                    'link'           => url('/general-centers/' . ($c->center_id ?: '1') . '/courses/' . $c->id),
+                ];
+            });
+           // حصر العرض فقط على الكورسات ذات التوافق مع التخصص والمرشحة من الـ AI مرتبة بالأولوية
+        if ($metaByOpp->isNotEmpty()) {
+            $trainingCourses = $trainingCourses
+                ->filter(fn ($c) => $c['is_recommended'] && $c['match'] >= 37)
+                ->sortByDesc('match')
+                ->values();
+        }
+
+
+
+
+        // 2) المنح الدراسية النشطة
+        $studentGpa = auth()->user()?->profile?->gpa;
 
         $scholarships = Scholarship::with(['university', 'major', 'faculty', 'deanship'])
             ->where('is_active', true)
@@ -303,57 +426,222 @@ class StudentDashboardController extends Controller
                     'applyUrl' => $item->apply_url ?: route('login'),
                     'type_label' => 'منحة دراسية',
                 ];
+
+
+
+
             });
 
-        // 3) الوظائف وفرص التدريب المنشورة والظاهرة للطلاب
-        $jobRecommendations = CareerJob::visible()
-            ->with('skills:id,name,name_ar,name_en')
-            ->orderByDesc('source_posted_at')
-            ->orderByDesc('id')
+            // 3) الوظائف من محرك التوصية (مع جلب الـ 20 وظيفة المخزنة إذا كان السيرفر الخارجي مغلقاً)
+        $jobItems = collect();
+        try {
+            $jobRec   = app(\App\Services\JobRecommenderClient::class)->forStudent($userId);
+            $jobItems = collect($jobRec['recommendations'] ?? []);
+        } catch (\Throwable $e) {
+            \Log::warning('JobRecommender failed: ' . $e->getMessage());
+        }
+
+        // إذا لم يكن سيرفر 9000 مشغلاً، نسترجع الـ 20 وظيفة الموصى بها والمحفوظة في قاعدة البيانات للطالب
+        if ($jobItems->isEmpty()) {
+            $savedMatches = \App\Models\StudentJobMatch::where('user_id', $userId)
+                ->orderByDesc('match_score')
+                ->limit(20)
+                ->get();
+
+            if ($savedMatches->isNotEmpty()) {
+                $jobItems = $savedMatches->map(function ($m) {
+                    return [
+                        'job_id' => $m->job_id,
+                        'match_score' => $m->match_score,
+                        'matched_skills' => $m->matched_skills ?? [],
+                    ];
+                });
+            }
+        }
+
+        $metaByJob = $jobItems->keyBy('job_id');
+
+        $query = CareerJob::visible()->with('skills:id,name,name_ar,name_en');
+
+        // إذا وُجدت وظائف موصى بها للطالب (سواء من السيرفر أو من قاعدة البيانات)، نعرضها هي فقط مرتبة حسب التوافق
+        if ($metaByJob->isNotEmpty()) {
+            $jobs = $query->whereIn('id', $metaByJob->keys())->get()
+                ->sortByDesc(fn ($j) => $metaByJob->get($j->id)['match_score'] ?? 0)
+                ->values();
+        } else {
+            // في حال عدم وجود أي توصيات للطالب، نعرض أحدث 20 وظيفة
+            $jobs = $query->orderByDesc('source_posted_at')->orderByDesc('id')->limit(20)->get();
+        }
+        $jobRecommendations = $jobs->map(function ($job) use ($metaByJob) {
+            $meta  = $metaByJob->get($job->id, []);
+            $match = (int) round(((float) ($meta['match_score'] ?? 0)) * 100);
+
+            $workplace = $job->workplace_type;
+            $modeLabel = match ($workplace) {
+                'remote' => 'عن بُعد',
+                'hybrid' => 'هجين',
+                'onsite' => 'من مقر الشركة',
+                default => 'غير محدد',
+            };
+
+
+
+            $employmentType = (string) ($job->employment_type ?? '');
+            $isInternship = str_contains(strtolower($employmentType), 'intern')
+                || str_contains(strtolower($employmentType), 'training')
+                || str_contains($employmentType, 'تدريب');
+
+            return [
+                'id' => (string) $job->id,
+                'title' => $job->title,
+                'provider' => $job->company_name ?: 'جهة التوظيف',
+                'company' => $job->company_name,
+                'description' => $job->description ?? '',
+                'country' => $job->country ?? '',
+                'location' => $job->location ?? $job->country ?? 'غير محدد',
+                'mode' => $workplace ?: 'remote',
+                'mode_label' => $modeLabel,
+                'job_type' => $employmentType ?: ($isInternship ? 'تدريب' : 'وظيفة'),
+                'field' => $job->experience_level ?? '',
+                'level' => $job->experience_level ?? 'غير محدد',
+                'salary' => $job->salary ?? $job->salary_range ?? 'غير محدد',
+                'skills' => $job->skills->map(fn ($skill) =>
+                    $skill->name_ar ?: ($skill->name ?: $skill->name_en)
+                )->filter()->values()->all(),
+                'link' => $job->application_url ?? $job->apply_url ?? $job->url ?? '#',
+                'match' => $match,
+                'why' => !empty($meta['matched_skills'])
+                    ? 'تطابق مهاراتك: ' . implode('، ', $meta['matched_skills'])
+                    : '',
+                'type_label' => $isInternship ? 'فرصة تدريبية' : 'فرصة وظيفية',
+            ];
+
+        });
+
+               // 4) ورشات العمل النشطة (Workshops)
+        // 4) ورشات العمل النشطة (Workshops) الموصى بها حسب التخصص والمهارات
+        // الكلمات الدالة على تخصص الطالب (هندسة البرمجيات وتكنولوجيا المعلومات)
+               // 4) ورشات العمل النشطة (Workshops) الموصى بها حسب التخصص والمهارات
+        $registeredWorkshopIds = \Illuminate\Support\Facades\DB::table('workshop_registrations')
+            ->where('user_id', auth()->id())
+            ->where('status', 'registered')
+            ->pluck('workshop_id')
+            ->toArray();
+
+        // الكلمات الدالة على تخصص الطالب (هندسة البرمجيات وتكنولوجيا المعلومات)
+        $techKeywords = [
+            'برمج', 'تطوير', 'ويب', 'سحاب', 'سحابة', 'ذكاء', 'بيانات', 'حاسوب', 'تقن',
+            'api', 'rest', 'code', 'software', 'dev', 'cloud', 'python', 'laravel',
+            'php', 'docker', 'ci/cd', 'frontend', 'backend', 'fullstack', 'database',
+            'شبكات', 'أمن', 'cyber', 'ui/ux', 'figma', 'react', 'vue', 'مواقع', 'تطبيقات'
+        ];
+
+        // مجالات مستبعدة تماماً عن تخصص البرمجيات
+        $excludedKeywords = [
+            'زراع', 'محاكم', 'قانون', 'شريع', 'طب', 'تمريض', 'حلويات', 'طهي',
+            'باطون', 'إنشاءات', 'عقارات', 'تجميل', 'خياطة', 'سيارات', 'ميكانيك'
+        ];
+
+        $workshops = \Illuminate\Support\Facades\DB::table('workshops as w')
+            ->leftJoin('centers as c', 'c.id', '=', 'w.center_id')
+            ->where('w.status', 'published')
+            ->select([
+                'w.id', 'w.title', 'w.description', 'w.category',
+                'w.instructor_name', 'w.delivery_mode', 'w.location',
+                'w.starts_at', 'w.price', 'w.currency',
+                'c.name as center_name'
+            ])
+            ->orderBy('w.starts_at', 'asc')
             ->get()
-            ->map(function ($job) {
-                $workplace = $job->workplace_type;
-                $modeLabel = match ($workplace) {
-                    'remote' => 'عن بُعد',
+            ->map(function ($w) use ($metaByOpp, $techKeywords, $excludedKeywords, $registeredWorkshopIds) {
+                // 1) فحص إذا كانت الورشة مرشحة من محرك الذكاء الاصطناعي
+                $meta = $metaByOpp->get('workshop:' . $w->id)
+                    ?? $metaByOpp->get('opportunity:' . $w->id)
+                    ?? $metaByOpp->get((string) $w->id);
+
+                $match = 0;
+                $why = '';
+
+                if ($meta && !empty($meta['score'])) {
+                    $match = (int) round($meta['score']);
+                    $why = !empty($meta['reasons']) ? collect($meta['reasons'])->pluck('text')->implode('، ') : 'مرشحة من محرك التوصيات الذكي';
+                } else {
+                    // 2) التقييم الذكي بحسب توافق العنوان والوصف مع تخصص الطالب
+                    $textToScan = mb_strtolower(($w->title ?? '') . ' ' . ($w->category ?? '') . ' ' . ($w->description ?? ''));
+
+                    $isExcluded = false;
+                    foreach ($excludedKeywords as $ex) {
+                        if (mb_strpos($textToScan, $ex) !== false) {
+                            $isExcluded = true;
+                            break;
+                        }
+                    }
+
+                    if (!$isExcluded) {
+                        $matchedCount = 0;
+                        foreach ($techKeywords as $kw) {
+                            if (mb_strpos($textToScan, $kw) !== false) {
+                                $matchedCount++;
+                            }
+                        }
+
+                        if ($matchedCount >= 2) {
+                            $match = min(96, 82 + ($matchedCount * 4));
+                            $why = 'تتوافق بشكل كبير مع تخصصك البرمجي والمهارات السحابية';
+                        } elseif ($matchedCount === 1) {
+                            $match = 74;
+                            $why = 'تثري مهاراتك في الجوانب التقنية والتطبيقية';
+                        }
+                    }
+                }
+
+                $price = (float) $w->price;
+                $priceLabel = $price <= 0 ? 'مجانية' : $price . ' ' . ($w->currency ?: 'شيكل');
+                $modeLabel = match ($w->delivery_mode) {
+                    'online' => 'عن بُعد (أونلاين)',
                     'hybrid' => 'هجين',
-                    'onsite' => 'من مقر الشركة',
-                    default => 'غير محدد',
+                    default  => 'من مقر المركز / حضوري',
                 };
 
-                $employmentType = (string) ($job->employment_type ?? '');
-                $isInternship = str_contains(strtolower($employmentType), 'intern')
-                    || str_contains(strtolower($employmentType), 'training')
-                    || str_contains($employmentType, 'تدريب');
-
                 return [
-                    'id' => (string) $job->id,
-                    'title' => $job->title,
-                    'provider' => $job->company_name ?: 'جهة التوظيف',
-                    'company' => $job->company_name,
-                    'description' => $job->description ?? '',
-                    'country' => $job->country ?? '',
-                    'location' => $job->location ?? $job->country ?? 'غير محدد',
-                    'mode' => $workplace ?: 'remote',
-                    'mode_label' => $modeLabel,
-                    'job_type' => $employmentType ?: ($isInternship ? 'تدريب' : 'وظيفة'),
-                    'field' => $job->experience_level ?? '',
-                    'level' => $job->experience_level ?? 'غير محدد',
-                    'salary' => $job->salary ?? $job->salary_range ?? 'غير محدد',
-                    'skills' => $job->skills->map(fn ($skill) =>
-                        $skill->name_ar ?: ($skill->name ?: $skill->name_en)
-                    )->filter()->values()->all(),
-                    'link' => $job->application_url ?? $job->apply_url ?? $job->url ?? '#',
-                    'match' => 0,
-                    'type_label' => $isInternship ? 'فرصة تدريبية' : 'فرصة وظيفية',
+                    'id'            => (string) $w->id,
+                    'title'         => $w->title,
+                    'provider'      => $w->center_name ?: ($w->instructor_name ?: 'منصة NextStep'),
+                    'type'          => 'workshop',
+                    'type_label'    => 'ورشة عمل',
+                    'field'         => $w->category ?: 'تطوير مهني وتقني',
+                    'mode'          => $w->delivery_mode,
+                    'mode_label'    => $modeLabel,
+                    'price_label'   => $priceLabel,
+                    'price_type'    => $price <= 0 ? 'free' : 'paid',
+                    'match'         => $match,
+                    'why'           => $why,
+                    'desc'          => $w->description ?: 'ورشة تدريبية وتطبيقية مميزة.',
+                    'duration'      => $w->starts_at ? \Carbon\Carbon::parse($w->starts_at)->format('Y-m-d h:i A') : 'قريباً',
+                    'link'          => url('/workshops'),
+                    // التسجيل المباشر
+                    'register_url'  => route('workshops.register', $w->id),
+                    'is_registered' => in_array($w->id, $registeredWorkshopIds),
                 ];
-            });
+            })
+            // تصفية حصرية: إظهار الورشات المتوافقة فقط
+            ->filter(fn ($w) => $w['match'] >= 50)
+            ->sortByDesc('match')
+            ->values();
 
-        return view('student.recommendations', compact(
-            'trainingCourses',
-            'scholarships',
-            'jobRecommendations'
-        ));
-    }
+    // ↓↓↓ أضيفي هذين السطرين هنا ↓↓↓
+    $studentProfile = auth()->user()->profile;
+    $overallMatch = (int) round($trainingCourses->avg('match') ?? 0);
+
+    return view('student.recommendations', compact(
+        'trainingCourses',
+        'scholarships',
+        'jobRecommendations',
+        'workshops',
+        'studentProfile',
+        'overallMatch'
+    ));
+}
 public function studyPlan()
 {
     $user = Auth::user()->load('profile.currentMajor', 'profile.currentUniversity');

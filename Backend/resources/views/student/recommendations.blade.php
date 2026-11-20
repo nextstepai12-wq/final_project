@@ -1,84 +1,33 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>التوصيات الذكية الشاملة — NextStep AI</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/header-dashboard-account.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/studentdashboard.css') }}">
+
+
+@extends('layouts.student')
+
+@section('title', 'التوصيات الذكية الشاملة | NextStep AI')
+
+@push('styles')
+
     <link rel="stylesheet" href="{{ asset('css/course-modal.css') }}?v=2.0">
-    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-</head>
-<body>
-    <script src="{{ asset('js/header-dashboard.js') }}"></script>
+
+@endpush
+
+@section('content')
+
+
+@if (session('status') || session('success'))
+    <div style="background:#ECFDF5; border:1px solid #10B981; color:#065F46; padding:14px 18px; border-radius:12px; margin-bottom:20px; font-weight:700; display:flex; align-items:center; gap:10px;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>{{ session('status') ?? session('success') }}</span>
+    </div>
+@endif
+@if (session('error'))
+    <div style="background:#FEF2F2; border:1px solid #EF4444; color:#991B1B; padding:14px 18px; border-radius:12px; margin-bottom:20px; font-weight:700; display:flex; align-items:center; gap:10px;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <span>{{ session('error') }}</span>
+    </div>
+@endif
+
     <!-- Main Page Layout (Responsive Grid with Sidebar) -->
-    <div class="layout">
 
-            <!-- ================= 2. القائمة الجانبية (SIDEBAR - جهة اليمين) ================= -->
-    <aside class="sidebar">
-      <div class="group-label">القائمة الرئيسية</div>
-      <nav>
-        <a href="{{ url('/student/dashboard') }}" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-          لوحة الطالب
-        </a>
-        <a href="{{ url('/student/recommendations') }}" class="nav-item active">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          التوصيات
-        </a>
-        <a href="{{ url('/chatbot') }}" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-          المساعد الذكي
-        </a>
-        <a href="{{ url('/scholarships') }}" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
-          المنح
-        </a>
-        <a href="{{ url('/student/study-plan') }}" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          الخطة الدراسية
-        </a>
-
-      </nav>
-
-      <div class="group-label">أدواتي</div>
-      <nav>
-        <a href="{{ url('/student/favorites') }}" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>
-          المفضلة
-        </a>
-        <a href="{{ url('/student/articles/create') }}" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          إضافة مقال
-        </a>
-      </nav>
-
-      <div class="group-label">حسابي</div>
-      <nav>
-        <a href="{{ url('/student/profile') }}" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.87 3.13-6 7-6s7 2.13 7 6"/></svg>
-          ملفي الشخصي
-        </a>
-        <a href="{{ url('/student/settings') }}" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          الإعدادات
-        </a>
-        <hr>
-        <a href="{{ url('/logout') }}" class="nav-item logout">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-          تسجيل الخروج
-        </a>
-      </nav>
-    </aside>
-
-        <!-- ===== MAIN CONTENT ===== -->
-        <main class="main">
 
             <!-- شريط فتح القائمة الجانبية للشاشات الصغيرة (Mobile Drawer Trigger) -->
             <div class="mobile-sidebar-toggle-bar">
@@ -131,8 +80,8 @@
                         <div class="student-meta">
                             <h2>{{ auth()->user()->name ?? 'الطالب' }} • احتياجاتك المستهدفة المعتمدة في التوصيات</h2>
                             <p>
-                                <span class="student-track-badge">{{ $studentProfile->major ?? 'مسارك الأكاديمي' }}</span>
-                                <span>{{ $studentProfile->academic_level ?? 'بياناتك الأكاديمية' }}</span>
+                               <span class="student-track-badge">{{ $studentProfile?->currentMajor?->title ?? 'مسارك الأكاديمي' }}</span>
+                                <span>{{ $studentProfile?->academic_level ?? 'بياناتك الأكاديمية' }}</span>
                             </p>
                         </div>
                     </div>
@@ -196,7 +145,7 @@
                     <button class="rec-tab-btn active" data-type="all" type="button" role="tab" aria-selected="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                         <span>الكل (جميع التوصيات)</span>
-                        <span class="rec-tab-count" id="countTabAll">{{ count($recommendations ?? []) ?: count($trainingCourses ?? []) + count($scholarships ?? []) + count($jobRecommendations ?? $jobs ?? []) }}</span>
+                   <span class="rec-tab-count" id="countTabAll">{{ count($recommendations ?? []) ?: count($trainingCourses ?? []) + count($scholarships ?? []) + count($jobRecommendations ?? $jobs ?? []) + count($workshops ?? []) }}</span>
                     </button>
 
                     <button class="rec-tab-btn" data-type="course" type="button" role="tab" aria-selected="false">
@@ -211,11 +160,20 @@
                         <span class="rec-tab-count" id="countTabScholarships">{{ count($scholarships ?? []) }}</span>
                     </button>
 
-                    <button class="rec-tab-btn" data-type="job" type="button" role="tab" aria-selected="false">
+
+                    <button class="rec-tab-btn" data-type="workshop" type="button" role="tab" aria-selected="false">
+    <span>ورشات العمل</span>
+    <span class="rec-tab-count" id="countTabWorkshops">{{ count($workshops ?? []) }}</span>
+</button>
+
+             <button class="rec-tab-btn" data-type="job" type="button" role="tab" aria-selected="false">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                         <span>الوظائف والتدريب</span>
                         <span class="rec-tab-count" id="countTabJobs">{{ count($jobRecommendations ?? $jobs ?? []) }}</span>
                     </button>
+
+
+
                 </div>
 
                 <!-- تصفية حسب احتياجات الطالب المحددة -->
@@ -300,7 +258,7 @@
                 </div>
             </footer>
 
-        </main>
+   
 
     </div>
 
@@ -346,11 +304,17 @@
         </div>
     </div>
 
-    <!-- Floating Action Widgets -->
-    <script src="{{ asset('js/floating-widgets.js') }}"></script>
+
+     <div class="rec-toast-container" id="recToastContainer"></div>
+@endsection
+
+
+@push('scripts')
+
+
 
     <!-- Toast Notification Container -->
-    <div class="rec-toast-container" id="recToastContainer"></div>
+
 
     <!-- ======================= Page Logic & Data Engine ======================= -->
   <script>
@@ -361,6 +325,7 @@ const rawRecommendations = @json($recommendations ?? []);
 const rawCourses = @json($trainingCourses ?? []);
 const rawScholarships = @json($scholarships ?? []);
 const rawJobs = @json($jobRecommendations ?? $jobs ?? []);
+const rawWorkshops = @json($workshops ?? []);
 // المفضلات من السيرفر: مصفوفة عناصر {type, id} أو نصوص بصيغة "course:5"
 const rawFavorites = @json($favorites ?? $favoriteIds ?? []);
 
@@ -376,11 +341,9 @@ const normalizeRecommendation = (item, type, index) => {
     const priceType = textValue(item.priceType ?? item.price_type ?? item.cost_type, /مجاني|free|ممولة بالكامل/i.test(priceLabel) ? 'free' : 'paid');
     return {
         id: textValue(item.id, `${type}-${index}`), type,
-        typeLabel: textValue(item.typeLabel ?? item.type_label, type === 'course' ? 'دورة تدريبية' : type === 'scholarship' ? 'منحة دراسية' : 'فرصة وظيفية / تدريبية'),
-        title: textValue(item.title ?? item.name, 'بدون عنوان'), provider,
+        typeLabel: textValue(item.typeLabel ?? item.type_label, type === 'course' ? 'دورة تدريبية' : type === 'scholarship' ? 'منحة دراسية' : type === 'workshop' ? 'ورشة عمل' : 'فرصة وظيفية / تدريبية'),        title: textValue(item.title ?? item.name, 'بدون عنوان'), provider,
         logoText: textValue(item.logoText ?? item.logo_text, provider.slice(0, 3).toUpperCase()),
-        logoBg: textValue(item.logoBg ?? item.logo_bg, type === 'course' ? '#2563EB' : type === 'scholarship' ? '#059669' : '#7C3AED'),
-        duration: textValue(item.duration ?? item.duration_label, 'غير محددة'),
+        logoBg: textValue(item.logoBg ?? item.logo_bg, type === 'course' ? '#2563EB' : type === 'scholarship' ? '#059669' : type === 'workshop' ? '#D97706' : '#7C3AED'),        duration: textValue(item.duration ?? item.duration_label, 'غير محددة'),
         level: textValue(item.level ?? item.academic_level, 'مبتدئ'),
         mode: textValue(item.mode, 'remote'),
         modeLabel: textValue(item.modeLabel ?? item.mode_label, 'عن بُعد'),
@@ -396,8 +359,12 @@ const normalizeRecommendation = (item, type, index) => {
         jobType: textValue(item.jobType ?? item.job_type ?? item.contract_type),
         location: textValue(item.location ?? item.location_label), salary: textValue(item.salary ?? item.compensation, 'غير محدد'),
         field: textValue(item.field ?? item.category),
-        benefits: toArray(item.benefits), eligibility: toArray(item.eligibility ?? item.requirements),
-        documents: toArray(item.documents), responsibilities: toArray(item.responsibilities)
+
+            benefits: toArray(item.benefits), eligibility: toArray(item.eligibility ?? item.requirements),
+        documents: toArray(item.documents), responsibilities: toArray(item.responsibilities),
+        // ↓↓↓ أضيفي هذين السطرين هنا ↓↓↓
+        is_registered: Boolean(item.is_registered),
+        register_url: `/student/workshops/${item.id}/register`
     };
 };
 
@@ -406,7 +373,8 @@ const recommendationsData = toArray(rawRecommendations).length
     : [
         ...toArray(rawCourses).map((item, i) => normalizeRecommendation(item, 'course', i)),
         ...toArray(rawScholarships).map((item, i) => normalizeRecommendation(item, 'scholarship', i)),
-        ...toArray(rawJobs).map((item, i) => normalizeRecommendation(item, 'job', i))
+        ...toArray(rawJobs).map((item, i) => normalizeRecommendation(item, 'job', i)),
+        ...toArray(rawWorkshops).map((item, i) => normalizeRecommendation(item, 'workshop', i))
     ];
 
 const findItem = id => recommendationsData.find(r => String(r.id) === String(id));
@@ -428,7 +396,8 @@ const state = {
     all: { level: 'all', mode: 'all', cost: 'all', sort: 'match-desc' },
     course: { level: 'all', price: 'all', provider: 'all', duration: 'all', sort: 'match-desc' },
     scholarship: { degree: 'all', coverage: 'all', country: 'all', deadline: 'all', sort: 'match-desc' },
-    job: { contract: 'all', mode: 'all', field: 'all', sort: 'match-desc' }
+    job: { contract: 'all', mode: 'all', field: 'all', sort: 'match-desc' },
+    workshop: { mode: 'all', cost: 'all', sort: 'match-desc' }
 };
 
 const isSaved = item => state.savedKeys.has(favKey(item.type, item.id));
@@ -479,6 +448,12 @@ const filterDefs = {
         { key: 'mode', id: 'df_job_mode', label: 'نمط العمل', opts: [['all','نمط العمل: الكل'],['remote','عن بُعد بالكامل (Remote)'],['hybrid','هجين مرن (Hybrid)'],['onsite','حضوري في المقر (On-site)']] },
         { key: 'field', id: 'df_job_field', label: 'المجال', opts: [['all','المجال: جميع المجالات التقنية'],['ai','الذكاء الاصطناعي وتعلّم الآلة'],['web','تطوير الويب والواجهات'],['data','علم وتحليل البيانات'],['security','الأمن السيبراني'],['cloud','السحابة والبايثون']] },
         { key: 'sort', id: 'df_job_sort', label: 'الترتيب', opts: [['match-desc','الأعلى تطابقاً مع مهاراتك'],['title-asc','المسمى الوظيفي (أ - ي)']] }
+    ],
+
+        workshop: [
+        { key: 'mode', id: 'df_ws_mode', label: 'طبيعة الحضور', opts: [['all','طبيعة الحضور: الكل'],['online','عن بُعد (Online)'],['hybrid','هجين (Hybrid)'],['onsite','حضوري (On-site)']] },
+        { key: 'cost', id: 'df_ws_cost', label: 'التكلفة', opts: [['all','التكلفة: الكل'],['free','ورشات مجانية'],['paid','مدفوعة']] },
+        { key: 'sort', id: 'df_ws_sort', label: 'الترتيب', opts: [['match-desc','الأعلى توافقاً'],['title-asc','الاسم (أ - ي)']] }
     ]
 };
 
@@ -584,7 +559,7 @@ function getFilteredRecommendations() {
         return true;
     });
 
-    const sort = state[state.category].sort;
+    const sort = state[state.category]?.sort || 'match-desc';
     if (sort === 'match-desc') list.sort((a, b) => b.match - a.match);
     else if (sort === 'match-asc') list.sort((a, b) => a.match - b.match);
     else if (sort === 'title-asc') list.sort((a, b) => a.title.localeCompare(b.title, 'ar'));
@@ -599,6 +574,7 @@ const ICONS = {
     scholarship: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>',
     job: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>'
 };
+ICONS.workshop = ICONS.course;
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 
 function buildTags(item) {
@@ -608,6 +584,12 @@ function buildTags(item) {
             <span class="rec-meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>مستوى ${esc(item.level)}</span>
             <span class="rec-meta-chip">${PIN}${esc(item.modeLabel)}</span>`;
     }
+
+    if (item.type === 'workshop') {
+    return `
+        <span class="rec-meta-chip">${PIN}${esc(item.modeLabel)}</span>
+        <span class="rec-meta-chip">${esc(item.duration)}</span>`;
+}
     if (item.type === 'scholarship') {
         return `
             <span class="rec-meta-chip">${PIN}${esc(item.country)}</span>
@@ -675,11 +657,11 @@ function renderRecommendations() {
         : `عرض <b>0</b> من أصل <b>${recommendationsData.length}</b> توصية`;
     savedBookmarksCount.textContent = state.savedKeys.size;
 
-    if (filtered.length === 0) {
-        renderPagination(0);
-        // ... كود الـ empty state كما هو، مع الـ return
-    }
-
+if (filtered.length === 0) {
+    renderPagination(0);
+    recCardsGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#64748B;">لا توجد توصيات مطابقة للفلاتر الحالية.</div>';
+    return;
+}
 
 
 
@@ -731,8 +713,24 @@ function renderRecommendations() {
                 <div class="rec-match-progress-wrap"><div class="rec-match-progress-fill" style="width:${match}%;"></div></div>
                 <span class="rec-match-score">${match}%</span>
             </div>
-
             <div class="rec-card-actions">
+                ${item.type === 'workshop' ? (
+                    item.is_registered ? `
+                        <span style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            مسجّل بالورشة
+                        </span>
+                    ` : `
+                                           <form method="POST" action="/student/workshops/${item.id}/register" style="display:inline;margin:0;">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn-rec-primary" style="background:#059669;border-color:#059669;" title="حجز مقعد فوري">
+                            <span>حجز مقعد فوري</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        </button>
+                    </form>
+                    `
+                ) : ''}
+
                 <button type="button" class="btn-rec-primary btn-open-modal" data-id="${esc(item.id)}">
                     <span>عرض التفاصيل الكاملة</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
@@ -930,9 +928,8 @@ function openDetailModal(id) {
     modalTypeBadgeContainer.innerHTML = `<span class="rec-type-badge" style="${badgeStyle}">${esc(item.typeLabel)} • توافق مع احتياجاتك ${item.match}%</span>`;
 
     modalActionBtn.href = safeLink(item.link);
-
     if (item.type === 'course') {
-        modalActionBtnText.textContent = 'سجّل بالدورة عبر المنصة الآن';
+modalActionBtnText.textContent = 'شاهد التفاصيل وسجّل';
         modalDynamicBody.innerHTML = `
             <div class="rec-modal-meta-grid">
                 ${metaBox('المدة الزمنية', item.duration)}
@@ -958,7 +955,32 @@ function openDetailModal(id) {
             <div><h4 class="rec-modal-section-title">المزايا والتمويل المشمول</h4><ul class="rec-modal-bullets">${bullets(item.benefits)}</ul></div>
             <div><h4 class="rec-modal-section-title">شروط الأهلية والقبول</h4><ul class="rec-modal-bullets">${bullets(item.eligibility)}</ul></div>
             <div><h4 class="rec-modal-section-title">المستندات المطلوبة للتقديم</h4><div class="rec-skills-wrap">${tags(item.documents, '📄 ')}</div></div>`;
-    } else {
+    }      else if (item.type === 'workshop') {
+          if (item.is_registered) {
+              modalActionBtn.style.background = '#059669';
+              modalActionBtn.style.pointerEvents = 'none';
+              modalActionBtnText.textContent = 'أنت مسجّل بالفعل في الورشة ✓';
+          } else {
+              modalActionBtn.style.background = '';
+              modalActionBtn.style.pointerEvents = '';
+              modalActionBtn.removeAttribute('target');
+              modalActionBtn.href = 'javascript:void(0);';
+              modalActionBtnText.textContent = 'سجّل في الورشة الآن (حجز فوري)';
+                         modalActionBtn.onclick = function(e) {
+                  e.preventDefault();
+                  submitWorkshopRegister('/student/workshops/' + item.id + '/register');
+              };
+          }
+          modalDynamicBody.innerHTML = `
+              <div class="rec-modal-meta-grid">
+                  ${metaBox('طبيعة الحضور', item.modeLabel)}
+                  ${metaBox('الموعد', item.duration)}
+                  ${metaBox('الرسوم', item.priceLabel, true)}
+              </div>
+              ${needBox(item)}
+              ${descBox('عن الورشة', item)}
+              ${whyBox('لماذا نوصي بها؟', item)}`;
+      }else {
         modalActionBtnText.textContent = 'التقديم على الوظيفة / التدريب';
         modalDynamicBody.innerHTML = `
             <div class="rec-modal-meta-grid">
@@ -1017,7 +1039,7 @@ const btnOpenMobileDrawer = document.getElementById('btnOpenMobileDrawer');
 const btnCloseMobileDrawer = document.getElementById('btnCloseMobileDrawer');
 const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
 const mobileDrawerBody = document.getElementById('mobileDrawerBody');
-const desktopSidebar = document.querySelector('.layout > .sidebar');
+const desktopSidebar = document.querySelector('.sidebar');
 
 if (desktopSidebar && mobileDrawerBody) mobileDrawerBody.innerHTML = desktopSidebar.innerHTML;
 
@@ -1034,6 +1056,9 @@ function closeMobileDrawer() {
 if (btnOpenMobileDrawer) btnOpenMobileDrawer.addEventListener('click', openMobileDrawer);
 if (btnCloseMobileDrawer) btnCloseMobileDrawer.addEventListener('click', closeMobileDrawer);
 if (mobileDrawerOverlay) mobileDrawerOverlay.addEventListener('click', e => { if (e.target === mobileDrawerOverlay) closeMobileDrawer(); });
+if (document.getElementById('countTabWorkshops')) {
+    document.getElementById('countTabWorkshops').textContent = recommendationsData.filter(i => i.type === 'workshop').length;
+}
 
 // ============================================================================
 // 10. التشغيل
@@ -1044,8 +1069,22 @@ renderDynamicFiltersUI();
 renderRecommendations();
 
 if (directRecId) setTimeout(() => openDetailModal(directRecId), 300);
+
+
+
+function submitWorkshopRegister(url) {
+    if (!url) return;
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = url;
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = '_token';
+    input.value = '{{ csrf_token() }}';
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+}
 </script>
 
-
-</body>
-</html>
+@endpush

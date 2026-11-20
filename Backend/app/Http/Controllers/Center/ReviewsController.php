@@ -10,6 +10,7 @@ use App\Services\CenterMetricsService;
 use App\Models\CenterReview;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\Request;
 
 class ReviewsController extends CenterController
 {
@@ -82,4 +83,30 @@ class ReviewsController extends CenterController
 
         return back()->with('status', 'تم حفظ الرد على التقييم.');
     }
+
+
+
+
+    public function reply(Request $request, int $reviewId): RedirectResponse
+{
+    $center = $this->center();
+
+    $data = $request->validate([
+        'response' => ['required', 'string', 'max:2000'],
+    ]);
+
+    $updated = DB::table('center_reviews')
+        ->where('id', $reviewId)
+        ->where('center_id', $center->id)
+        ->whereNull('response')
+        ->update([
+            'response'     => $data['response'],
+            'responded_at' => now(),
+            'updated_at'   => now(),
+        ]);
+
+    return back()->with('status', $updated
+        ? 'تم نشر الرد الرسمي.'
+        : 'تعذّر إضافة الرد: التقييم غير موجود أو تم الرد عليه مسبقاً.');
+}
 }

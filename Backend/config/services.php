@@ -48,4 +48,23 @@ return [
     'base_url' => env('API_BASE_URL', 'http://127.0.0.1:8000/api'),
 ],
 
+
+'recommender' => [
+    'url' => env('RECOMMENDER_URL', 'http://127.0.0.1:8001'),
+    'key' => env('RECOMMENDER_KEY'),
+],
+'job_recommender' => [
+    'url' => env('JOB_RECOMMENDER_URL', 'http://127.0.0.1:9000'),
+    'key' => env('RECOMMENDATION_ENGINE_API_KEY'),
+],
+
+
+
+
+
+
+    'opportunity_recommender' => [
+        'url' => env('OPPORTUNITY_RECOMMENDER_URL', 'http://127.0.0.1:8005'),
+        'key' => env('OPPORTUNITY_RECOMMENDER_API_KEY', 'sDptMDpkH2n9syn_Y4qqBKFKKt6a7HHSJKFeQJ8sIG8'),
+    ],
 ];

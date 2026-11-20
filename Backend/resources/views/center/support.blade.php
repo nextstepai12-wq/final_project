@@ -1,160 +1,9 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>مركز الدعم الفني والمساعدة | مركز التدريب — NextStep AI</title>
+@extends('layouts.center')
 
-  <!-- Google Fonts: Cairo & Poppins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+@section('title', 'التقييمات والمراجعات')
+@section('active', 'reviews')
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="../assets/logo.png">
-
-  <!-- Tailwind CSS CDN & NextStep Config -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            'brand-navy': '#16233D',
-            'brand-blue': '#2F6BFF',
-            'brand-cyan': '#35D0FF',
-            'brand-mint': '#16C088',
-            'surface-light': '#F8FAFC',
-            'card-border': '#E2E8F0',
-            primary: '#16233D',
-            secondary: '#2F6BFF',
-            background: '#F8FAFC',
-            surface: '#FFFFFF',
-            'surface-container': '#F1F5F9',
-            'surface-container-low': '#F8FAFC',
-            'surface-container-lowest': '#FFFFFF',
-            'surface-container-high': '#E2E8F0',
-            'surface-container-highest': '#CBD5E1',
-            'on-surface': '#16233D',
-            'on-surface-variant': '#64748B',
-            'outline-variant': '#E2E8F0',
-            'secondary-container': '#EEF4FF',
-            'on-secondary-container': '#2F6BFF',
-            error: '#EF4444',
-            'error-container': '#FEE2E2',
-            'on-error': '#FFFFFF',
-            'on-error-container': '#991B1B'
-          },
-          fontFamily: {
-            sans: ['Cairo', 'Poppins', 'sans-serif'],
-            cairo: ['Cairo', 'sans-serif'],
-            poppins: ['Poppins', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Portal Master Stylesheets -->
-  <link rel="stylesheet" href="../css/center-portal.css">
-  <link rel="stylesheet" href="../css/center-sidebar.css">
-</head>
-<body>
-
-  <!-- ======================================================================
-       1. الهيدر الموحد لمنصة NextStep AI
-       ====================================================================== -->
-  <header class="site-header" dir="ltr">
-    <div class="nav-inner">
-      <a href="{{ route('center.dashboard') }}" class="brand-mark">
-        <span class="brand-logo-box">
-          <img src="../assets/logo.png" alt="NextStep AI" class="brand-logo">
-        </span>
-        <div class="brand-text">NextStep<span>AI</span></div>
-      </a>
-
-      <div class="nav-actions">
-        <button class="icon-btn" id="topbarRefreshBtn" title="تحديث البيانات" type="button" onclick="location.reload();">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M23 4v6h-6"></path>
-            <path d="M1 20v-6h6"></path>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
-        </button>
-
-        <a href="{{ route('center.support') }}" class="icon-btn" id="topbarNotifBtn" title="الإشعارات والتنبيهات">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
-          <span class="notif-badge"></span>
-        </a>
-
-        <div class="account-wrap">
-          <button type="button" class="account-trigger" id="accountTrigger" aria-haspopup="true" aria-expanded="false">
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>
-            <span class="account-meta">
-              <span class="name">أكاديمية رواد المستقبل</span>
-              <span class="role">مركز تدريب معتمد</span>
-            </span>
-            <span class="user-avatar">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            </span>
-          </button>
-
-          <div class="dropdown" id="accountDropdown">
-            <div class="dd-head">
-              <span class="user-avatar">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              </span>
-              <div>
-                <div class="name">أكاديمية رواد المستقبل</div>
-                <div class="role">باقة التميز الأكاديمي</div>
-              </div>
-            </div>
-            <div class="dd-list">
-              <a href="{{ route('center.dashboard') }}" class="dd-item"><span>لوحة التحكم الرئيسية</span></a>
-              <a href="{{ route('center.profile') }}" class="dd-item"><span>الملف التعريفي</span></a>
-              <a href="{{ route('center.subscriptions') }}" class="dd-item"><span>الاشتراك والباقات</span></a>
-              <a href="{{ route('center.settings') }}" class="dd-item"><span>إعدادات الفريق</span></a>
-              <div class="dd-divider"></div>
-              <a href="{{ url('/') }}" class="dd-item logout"><span>تسجيل الخروج</span></a>
-            </div>
-          </div>
-        </div>
-
-        <button class="topbar-hamburger-btn" id="mobileNavToggle" aria-label="فتح القائمة" type="button">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ======================================================================
-       2. هيكل الصفحة المتجاوب (Layout Wrap)
-       ====================================================================== -->
-  <div class="center-layout-wrap" id="mainCenterLayout">
-    <!-- القائمة الجانبية الموحدة بعرض 280 بكسل -->
-    <aside
-      class="sidebar center-sidebar"
-      id="centerSidebar"
-      data-active="support"
-      data-center-name="{{ $center->name }}"
-      data-center-status="{{ $center->status ?? 'active' }}"
-      data-course-count="{{ $sidebarCourseCount }}"
-      data-student-count="{{ $sidebarStudentCount }}"
-      data-certificate-count="{{ $sidebarCertificateCount }}"
-    ></aside>
-
-    <!-- المحتوى الرئيسي الفسيح والمكتمل بالبيانات -->
-    <main class="center-content-panel flex flex-col gap-6">
-
+@section('content')
       <!-- 1. بنر البطل الموحد (Hero Banner) -->
       <section class="dash-hero">
         <div class="hero-header-row">
@@ -369,6 +218,7 @@
     </main>
   </div>
 
+
   <!-- ======================================================================
        3. نافذة منبثقة: فتح تذكرة دعم فني جديدة (Modal)
        ====================================================================== -->
@@ -428,7 +278,9 @@
       </form>
     </div>
   </div>
+@endsection
 
+@push('modals')
   <!-- نافذة منبثقة: الرد على التذكرة -->
   <div class="center-modal-backdrop hidden" id="replyTicketModal">
     <div class="center-modal-box">
@@ -459,16 +311,18 @@
         </div>
       </form>
     </div>
+    @endpush
   </div>
 
-  <script src="{{ asset('js/center-sidebar.js') }}"></script>
-  <script>
-    function openReplyTicketModal(ticketId, ticketSubject) {
-      const form = document.getElementById('replyTicketForm');
-      form.action = `/center/support/${ticketId}/reply`;
-      document.getElementById('replyTicketSubjectTitle').innerText = ticketSubject || '';
-      openCenterModal('replyTicketModal');
-    }
-  </script>
-</body>
-</html>
+
+@push('scripts')
+<script>
+  function openReplyModal(reviewId, reviewerName, courseTitle) {
+    var form = document.getElementById('replyForm');
+    if (form) form.action = '/center/reviews/' + reviewId + '/reply';
+    var info = document.getElementById('replyReviewerInfo');
+    if (info) info.value = reviewerName + ' — ' + (courseTitle || 'بدون دورة');
+    openCenterModal('replyModal');
+  }
+</script>
+@endpush

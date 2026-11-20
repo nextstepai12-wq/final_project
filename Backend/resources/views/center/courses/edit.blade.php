@@ -31,7 +31,7 @@
   </button>
 
   @if ($course->status === 'draft')
-    @centerCan('courses.update')
+@centerCan('courses.submit')
     <button type="submit" form="submitReviewForm"
             onclick="return confirm('سيتم إرسال الدورة للإدارة للمراجعة. هل تريد المتابعة؟')"
             class="px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">

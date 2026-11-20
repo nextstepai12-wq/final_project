@@ -37,19 +37,22 @@ enum CenterRole: string
     public function permissions(): array
     {
         return match($this) {
-            self::OWNER => [
-                'courses.view', 'courses.create', 'courses.edit', 'courses.delete', 'courses.publish',
-                'students.view', 'students.enroll', 'students.edit', 'students.delete', 'courses.submit',
-                'certs.view', 'certs.issue', 'certs.revoke',
-                'reviews.view', 'reviews.respond',
-                'discounts.view', 'discounts.create', 'discounts.delete',
-                'support.view', 'support.reply',
-                'billing.view', 'billing.manage',
-                'team.view', 'team.invite', 'team.edit_role', 'team.remove',
-                'settings.view', 'settings.update',
-                'reports.view', 'qualifications.view', 'qualifications.create',
-                'promotions.view', 'promotions.create',
-            ],
+   self::OWNER => [
+    'courses.view', 'courses.create', 'courses.edit', 'courses.delete', 'courses.submit',
+    'students.view', 'students.enroll', 'students.edit', 'students.delete',
+    'certs.view', 'certs.issue', 'certs.revoke',
+    'reviews.view', 'reviews.respond', 'reviews.reply', 'reviews.delete',
+    'discounts.view', 'discounts.create', 'discounts.delete', 'discounts.manage',
+    'support.view', 'support.reply', 'support.create',
+    'billing.view', 'billing.manage',
+    'team.view', 'team.invite', 'team.edit_role', 'team.remove',
+    'settings.view', 'settings.update', 'settings.edit',
+    'profile.view', 'profile.edit',
+    'reports.view', 'qualifications.view', 'qualifications.create',
+    'promotions.view', 'promotions.create', 'promotions.manage',
+
+    'workshops.view', 'workshops.create', 'workshops.edit', 'workshops.delete', 'workshops.submit',
+],
             self::ACADEMIC => [
                 'courses.view', 'courses.create', 'courses.edit', 'courses.publish','courses.submit',
                 'students.view', 'students.enroll', 'students.edit',
@@ -58,9 +61,10 @@ enum CenterRole: string
                 'discounts.view', 'discounts.create',
                 'support.view', 'support.reply',
                 'reports.view',
-                'qualifications.view', 'qualifications.create',
+                'qualifications.view',  'qualifications.create',
                 'promotions.view',
                 'team.view',
+                'workshops.view', 'workshops.create', 'workshops.edit', 'workshops.submit',
             ],
             self::FINANCE => [
                 'courses.view',

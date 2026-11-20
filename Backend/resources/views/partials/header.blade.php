@@ -38,9 +38,15 @@
     <a href="{{ url('/articles') }}">المقالات</a>
 </li>
                     <li>
-
-                         <a href="{{ route('center.dashboard') }}">المراكز</a>
+    <a href="{{ route('centers.general.index') }}">المراكز</a>
                     </li>
+
+
+                   <li>
+    <a href="{{ route('workshops.index') }}">الورشات </a>
+                    </li>
+
+
 
                     @auth
                         <li>
