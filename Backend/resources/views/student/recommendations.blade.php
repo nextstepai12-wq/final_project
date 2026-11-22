@@ -258,7 +258,7 @@
                 </div>
             </footer>
 
-   
+
 
     </div>
 
@@ -362,12 +362,30 @@ const normalizeRecommendation = (item, type, index) => {
 
             benefits: toArray(item.benefits), eligibility: toArray(item.eligibility ?? item.requirements),
         documents: toArray(item.documents), responsibilities: toArray(item.responsibilities),
-        // ↓↓↓ أضيفي هذين السطرين هنا ↓↓↓
-        is_registered: Boolean(item.is_registered),
-        register_url: `/student/workshops/${item.id}/register`
+       is_registered: Boolean(item.is_registered),
+is_cancelled:  Boolean(item.is_cancelled),
+is_ended:      Boolean(item.is_ended),
+is_full:       Boolean(item.is_full),
+can_register:  Boolean(item.can_register),
+cancel_reason: textValue(item.cancel_reason),
+phase_label:   textValue(item.phase_label),
+register_url:  textValue(item.register_url)
     };
 };
-
+function workshopAction(item) {
+    const pill = (bg, fg, bd, txt) =>
+        `<span style="background:${bg};color:${fg};border:1px solid ${bd};padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;">${txt}</span>`;
+    if (item.is_cancelled)
+        return pill('#FEF2F2', '#B91C1C', '#FECACA', 'ملغاة' + (item.cancel_reason ? ' • ' + esc(item.cancel_reason) : ''));
+    if (item.is_registered)
+        return pill('#ECFDF5', '#047857', '#A7F3D0', item.is_ended ? 'انتهت (كنتِ مسجلة)' : 'مسجّل بالورشة ✓');
+    if (item.can_register)
+        return `<form method="POST" action="${esc(item.register_url)}" style="display:inline;margin:0;">
+            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn-rec-primary" style="background:#059669;border-color:#059669;"><span>حجز مقعد فوري</span></button>
+        </form>`;
+    return pill('#F1F5F9', '#475569', '#E2E8F0', item.is_full ? 'اكتمل العدد' : esc(item.phase_label || 'التسجيل مغلق'));
+}
 const recommendationsData = toArray(rawRecommendations).length
     ? toArray(rawRecommendations).map((item, i) => normalizeRecommendation(item, item.type || 'course', i))
     : [
@@ -714,22 +732,7 @@ if (filtered.length === 0) {
                 <span class="rec-match-score">${match}%</span>
             </div>
             <div class="rec-card-actions">
-                ${item.type === 'workshop' ? (
-                    item.is_registered ? `
-                        <span style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            مسجّل بالورشة
-                        </span>
-                    ` : `
-                                           <form method="POST" action="/student/workshops/${item.id}/register" style="display:inline;margin:0;">
-                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="btn-rec-primary" style="background:#059669;border-color:#059669;" title="حجز مقعد فوري">
-                            <span>حجز مقعد فوري</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-                        </button>
-                    </form>
-                    `
-                ) : ''}
+          ${item.type === 'workshop' ? workshopAction(item) : ''}
 
                 <button type="button" class="btn-rec-primary btn-open-modal" data-id="${esc(item.id)}">
                     <span>عرض التفاصيل الكاملة</span>
@@ -870,8 +873,9 @@ function resetAllFilters() {
     state.all = { level: 'all', mode: 'all', cost: 'all', sort: 'match-desc' };
     state.course = { level: 'all', price: 'all', provider: 'all', duration: 'all', sort: 'match-desc' };
     state.scholarship = { degree: 'all', coverage: 'all', country: 'all', deadline: 'all', sort: 'match-desc' };
-    state.job = { contract: 'all', mode: 'all', field: 'all', sort: 'match-desc' };
-state.page = 1;
+  state.job = { contract: 'all', mode: 'all', field: 'all', sort: 'match-desc' };
+state.workshop = { mode: 'all', cost: 'all', sort: 'match-desc' };
+  state.page = 1;
     recCategoryTabs.querySelectorAll('.rec-tab-btn').forEach(b => {
         const on = b.dataset.type === 'all';
         b.classList.toggle('active', on);
@@ -955,22 +959,21 @@ modalActionBtnText.textContent = 'شاهد التفاصيل وسجّل';
             <div><h4 class="rec-modal-section-title">المزايا والتمويل المشمول</h4><ul class="rec-modal-bullets">${bullets(item.benefits)}</ul></div>
             <div><h4 class="rec-modal-section-title">شروط الأهلية والقبول</h4><ul class="rec-modal-bullets">${bullets(item.eligibility)}</ul></div>
             <div><h4 class="rec-modal-section-title">المستندات المطلوبة للتقديم</h4><div class="rec-skills-wrap">${tags(item.documents, '📄 ')}</div></div>`;
-    }      else if (item.type === 'workshop') {
-          if (item.is_registered) {
-              modalActionBtn.style.background = '#059669';
-              modalActionBtn.style.pointerEvents = 'none';
-              modalActionBtnText.textContent = 'أنت مسجّل بالفعل في الورشة ✓';
-          } else {
-              modalActionBtn.style.background = '';
-              modalActionBtn.style.pointerEvents = '';
-              modalActionBtn.removeAttribute('target');
-              modalActionBtn.href = 'javascript:void(0);';
-              modalActionBtnText.textContent = 'سجّل في الورشة الآن (حجز فوري)';
-                         modalActionBtn.onclick = function(e) {
-                  e.preventDefault();
-                  submitWorkshopRegister('/student/workshops/' + item.id + '/register');
-              };
-          }
+    } else if (item.type === 'workshop') {
+    modalActionBtn.removeAttribute('target');
+    modalActionBtn.href = '#';
+    const lock = (txt, green) => {
+        modalActionBtn.style.pointerEvents = 'none';
+        if (green) modalActionBtn.style.background = '#059669'; else modalActionBtn.style.opacity = '.6';
+        modalActionBtnText.textContent = txt;
+    };
+    if (item.is_cancelled)        lock('الورشة ملغاة');
+    else if (item.is_registered)  lock('أنت مسجّل بالفعل في الورشة ✓', true);
+    else if (item.can_register) {
+        modalActionBtnText.textContent = 'سجّل في الورشة الآن (حجز فوري)';
+        modalActionBtn.onclick = e => { e.preventDefault(); submitWorkshopRegister(item.register_url); };
+    } else lock(item.is_full ? 'اكتمل العدد' : (item.phase_label || 'التسجيل مغلق'));
+
           modalDynamicBody.innerHTML = `
               <div class="rec-modal-meta-grid">
                   ${metaBox('طبيعة الحضور', item.modeLabel)}

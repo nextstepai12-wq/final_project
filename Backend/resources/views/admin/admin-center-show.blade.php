@@ -42,7 +42,7 @@
     .soon-box .ico{width:56px;height:56px;border-radius:16px;background:#EEF4FF;color:#2166FF;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
     .soon-box h4{margin:0 0 6px;color:#0F244A;font-size:16px;font-weight:800}
     .soon-tag{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;font-size:11px;font-weight:700}
-  
+
   .table-card-header {
   display: flex;
   align-items: center;
@@ -87,11 +87,11 @@
   align-items: center;
   gap: 6px;
 }
-  
-  
-  
-  
-  
+
+
+
+
+
   </style>
 </head>
 <body data-page="centers">
@@ -215,13 +215,16 @@
       <div class="tabs-bar" role="tablist">
         <button type="button" class="tab-btn active" data-tab="courses">الدورات <span class="tab-count">{{ $courseStats->total }}</span></button>
         <button type="button" class="tab-btn" data-tab="students">الطلاب <span class="tab-count">{{ $studentStats->students }}</span></button>
-        <button type="button" class="tab-btn" data-tab="workshops">الورشات <span class="tab-count">0</span></button>
+        <button type="button" class="tab-btn" data-tab="workshops">الورشات <span class="tab-count">{{ $workshops->count() }}</span></button>
      <button type="button" class="tab-btn" data-tab="admins">فريق الإدارة <span class="tab-count">{{ $centerAdmins->count() }}</span></button>
     </div>
 
       @if (session('status'))<div class="flash-ok">{{ session('status') }}</div>@endif
       @error('reason')<div class="flash-err">{{ $message }}</div>@enderror
-@error('member')<div class="flash-err">{{ $message }}</div>@enderror
+      @error('member')<div class="flash-err">{{ $message }}</div>@enderror
+@if (session('error'))<div class="flash-err">{{ session('error') }}</div>@endif
+@error('youtube')<div class="flash-err">{{ $message }}</div>@enderror
+
       {{-- تبويب الدورات --}}
       <div class="tab-panel active" id="tab-courses">
         <section class="table-card-container">
@@ -396,52 +399,55 @@
                   <span class="ws-status-pill" style="background:{{ $bg }};color:{{ $fg }};">{{ $label }}</span>
                 </td>
                 <td>
- <div class="ws-actions">
-  @switch($w->status)
+@php $phase = \App\Services\WorkshopPhase::of($w); @endphp
+<div class="ws-actions">
+@switch($w->status)
 
-    @case('pending_review')
-      <form method="POST" action="{{ route('admin.workshops.approve', $w->id) }}">
-        @csrf @method('PATCH')
-        <button type="submit" class="ws-btn primary">قبول ونشر</button>
-      </form>
-      <form method="POST" action="{{ route('admin.workshops.reject', $w->id) }}"
-            onsubmit="return confirm('رفض الورشة وإعادتها للمركز؟')">
-        @csrf @method('PATCH')
-        <button type="submit" class="ws-btn">رفض</button>
-      </form>
-      <form method="POST" action="{{ route('admin.workshops.cancel', $w->id) }}"
-            onsubmit="return confirm('إلغاء هذه الورشة؟')">
-        @csrf @method('PATCH')
-        <button type="submit" class="ws-btn danger">إلغاء</button>
-      </form>
-      @break
+  @case('pending_review')
+    <form method="POST" action="{{ route('admin.workshops.approve', $w->id) }}">
+      @csrf @method('PATCH')
+      <button type="submit" class="ws-btn primary">قبول ونشر</button>
+    </form>
+    <button type="button" class="ws-btn"
+            onclick="openReason('{{ route('admin.workshops.reject', $w->id) }}','سبب رفض الورشة')">رفض</button>
+    <button type="button" class="ws-btn danger"
+            onclick="openReason('{{ route('admin.workshops.cancel', $w->id) }}','سبب إلغاء الورشة')">إلغاء</button>
+    @break
 
-    @case('published')
-      <form method="POST" action="{{ route('admin.workshops.cancel', $w->id) }}"
-            onsubmit="return confirm('إلغاء هذه الورشة؟ ستختفي من صفحة الورشات للطلاب.')">
-        @csrf @method('PATCH')
-        <button type="submit" class="ws-btn danger">إلغاء الورشة</button>
+  @case('published')
+    @if ($phase === 'ended')
+      <form method="POST" action="{{ route('admin.workshops.recording', $w->id) }}" style="display:flex;gap:6px;">
+        @csrf
+        <input name="youtube" value="{{ $w->youtube_id ? 'https://youtu.be/'.$w->youtube_id : '' }}"
+               placeholder="رابط يوتيوب" dir="ltr" required
+               style="border:1px solid #CBD5E1;border-radius:8px;padding:4px 8px;font-size:12px;">
+        <button type="submit" class="ws-btn primary">{{ $w->youtube_id ? 'تحديث التسجيل' : 'إضافة التسجيل' }}</button>
       </form>
-      @break
+      @if ($w->youtube_id)
+        <form method="POST" action="{{ route('admin.workshops.recording.remove', $w->id) }}" onsubmit="return confirm('حذف رابط التسجيل؟')">
+          @csrf @method('DELETE')
+          <button type="submit" class="ws-btn danger">حذف التسجيل</button>
+        </form>
+      @endif
+    @else
+      <button type="button" class="ws-btn danger"
+              onclick="openReason('{{ route('admin.workshops.cancel', $w->id) }}','سبب إلغاء الورشة')">إلغاء الورشة</button>
+    @endif
+    @break
 
-    @case('cancelled')
-      <form method="POST" action="{{ route('admin.workshops.approve', $w->id) }}"
-            onsubmit="return confirm('إعادة نشر هذه الورشة؟')">
-        @csrf @method('PATCH')
-        <button type="submit" class="ws-btn primary">إعادة النشر</button>
-      </form>
-      @break
+  @case('cancelled')
+    <form method="POST" action="{{ route('workshops.reactivate', $w->id) }}" onsubmit="return confirm('إعادة تفعيلها؟ ترجع للمراجعة.')">
+      @csrf
+      <button type="submit" class="ws-btn primary">إعادة تفعيل</button>
+    </form>
+    <div class="ws-sub">ألغاها {{ $w->cancelled_by_type === 'admin' ? 'الأدمن' : 'المركز' }}{{ $w->cancellation_reason ? ': '.$w->cancellation_reason : '' }}</div>
+    @break
 
-    @case('draft')
-      <form method="POST" action="{{ route('admin.workshops.approve', $w->id) }}">
-        @csrf @method('PATCH')
-        <button type="submit" class="ws-btn primary">نشر</button>
-      </form>
-      @break
-
-    @default
-      <span style="color:#94A3B8;font-size:12px;">—</span>
-  @endswitch
+  @case('draft')
+    <span style="color:#94A3B8;font-size:12px;">عند المركز</span>
+    @if ($w->rejection_reason)<div class="ws-sub">سبب الرفض: {{ $w->rejection_reason }}</div>@endif
+    @break
+@endswitch
 </div>
                 </td>
               </tr>
@@ -537,7 +543,7 @@
   <div class="reject-box" id="rejectBox">
     <form class="reject-card" id="rejectForm" method="POST">
       @csrf @method('PATCH')
-      <h3 style="margin:0;font-weight:800;color:#0F244A;">سبب رفض الدورة</h3>
+      <h3   id="rejectTitle" style="margin:0;font-weight:800;color:#0F244A;">سبب رفض الدورة</h3>
       <textarea name="reason" required maxlength="500" placeholder="اكتبي سبب الرفض ليظهر للمركز..."></textarea>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button type="button" class="btn-outline-action" onclick="closeReject()">إلغاء</button>
@@ -563,9 +569,17 @@
         try { history.replaceState(null, '', '#' + name); } catch (e) {}
       }
       buttons.forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
-      var initial = (location.hash || '').replace('#', '');
+var initial = (location.hash || '').replace('#','') || sessionStorage.getItem('centerTab') || '';
       if (['courses', 'students', 'workshops', 'admins' ].indexOf(initial) !== -1) showTab(initial);
     })();
+
+function openReason(url, title){
+  document.getElementById('rejectForm').action = url;
+  document.getElementById('rejectTitle').textContent = title;
+  document.getElementById('rejectBox').classList.add('active');
+}
+function openReject(id){ openReason(base + '/' + id + '/reject', 'سبب رفض الدورة'); }
+try { sessionStorage.setItem('centerTab', name); } catch (e) {}
   </script>
   <script src="{{ asset('js/admin-sidebar.js') }}"></script>
 </body>

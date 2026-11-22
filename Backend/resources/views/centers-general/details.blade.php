@@ -89,10 +89,14 @@
                                         @endif
                                         @if($item->starts_at)<span class="accreditation-pill">📅 {{ \Illuminate\Support\Carbon::parse($item->starts_at)->format('Y-m-d') }}</span>@endif
                                     </div>
-                                    <div class="center-card-footer">
-                                        <strong class="program-price">{{ $item->price > 0 ? number_format($item->price, 2) . ' ' . ($item->currency ?: 'USD') : 'مجاني' }}</strong>
-                                        <a href="{{ route('centers.general.course', [$center, $item]) }}" class="btn-center-programs" style="text-decoration:none;">عرض الدورة</a>
-                                    </div>
+<div class="center-card-footer">
+    <strong class="program-price">{{ $item->price > 0 ? number_format($item->price, 2) . ' ' . ($item->currency ?: 'شيكل') : 'مجاني' }}</strong>
+    @if($key === 'courses')
+        <a href="{{ route('centers.general.course', [$center, $item->id]) }}" class="btn-center-programs" style="text-decoration:none;">عرض تفاصيل الدورة</a>
+    @else
+        <a href="{{ url('/workshops/' . $item->id) }}" class="btn-center-programs" style="text-decoration:none; background:#059669;">عرض الورشة والتسجيل</a>
+    @endif
+</div>
                                 </article>
                             @empty
                                 <div class="centers-empty">لا توجد {{ $key === 'courses' ? 'دورات' : 'ورشات' }} متاحة حالياً.</div>

@@ -511,9 +511,29 @@
                 <th>الإجراءات</th>
               </tr>
             </thead>
-            <tbody id="usersTableBody">
-              <!-- يتم ملء الصفوف تلقائياً عبر admin-UserManagement.js -->
-            </tbody>
+         <tbody id="usersTableBody">
+  @forelse($users as $user)
+    <tr>
+      <td>
+        <div style="font-weight: 800; color: #0F244A;">{{ $user->name }}</div>
+        <div style="font-size: 11px; color: #64748B;">{{ $user->email }}</div>
+      </td>
+      <td>
+        <span style="background: #EFF6FF; color: #1D4ED8; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;">
+          {{ $user->role }}
+        </span>
+      </td>
+      <td>{{ $user->created_at ? $user->created_at->format('Y/m/d') : '—' }}</td>
+      <td>
+        <span style="background: #DCFCE7; color: #166534; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;">● نشط</span>
+      </td>
+    </tr>
+  @empty
+    <tr>
+      <td colspan="4" style="text-align: center; color: #94A3B8; padding: 30px;">لا يوجد مستخدمون مسجلون.</td>
+    </tr>
+  @endforelse
+</tbody>
           </table>
         </div>
 

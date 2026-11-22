@@ -12,7 +12,11 @@
     <div class="flex items-center justify-between mb-4">
       <h1 class="text-base font-bold text-slate-900">المسجلون ({{ $registrations->count() }}{{ $workshop->capacity ? ' / ' . $workshop->capacity : '' }})</h1>
     </div>
-
+@if ($workshop->status === 'cancelled')
+  <div class="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 font-bold">
+    هذه الورشة ملغاة{{ $workshop->cancellation_reason ? ': ' . $workshop->cancellation_reason : '' }}. التسجيلات محفوظة للمرجعية.
+  </div>
+@endif
     <div class="overflow-x-auto">
       <table class="w-full text-xs text-right">
         <thead>
@@ -36,7 +40,9 @@
           @empty
             <tr><td colspan="5" class="p-8 text-center text-slate-500">لا يوجد مسجلون بعد.</td></tr>
           @endforelse
+
         </tbody>
+
       </table>
     </div>
   </div>

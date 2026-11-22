@@ -60,11 +60,31 @@ class StudentTrainingController extends Controller
                 return $w;
             });
 
+
+
+                    // ---------- الشهادات الصادرة للطالب ----------
+        $certificates = DB::table('center_certificates as cert')
+            ->join('center_enrollments as e', 'e.id', '=', 'cert.center_enrollment_id')
+            ->join('center_students as s', 's.id', '=', 'e.center_student_id')
+            ->join('center_courses as c', 'c.id', '=', 'e.center_course_id')
+            ->join('centers as ct', 'ct.id', '=', 'c.center_id')
+            ->where('s.user_id', $user->id)
+            ->where('cert.status', 'approved')
+            ->select(
+                'cert.id as cert_id', 'cert.certificate_number', 'cert.issued_at',
+                'c.title as course_title', 'ct.name as center_name', 'ct.logo_path as center_logo'
+            )
+            ->orderByDesc('cert.issued_at')
+            ->get();
+
         return view('student.training', [
             'activeCourses'    => $courses->where('is_completed', false)->values(),
             'doneCourses'      => $courses->where('is_completed', true)->values(),
             'upcomingWorkshops'=> $workshops->where('is_upcoming', true)->reverse()->values(),
             'pastWorkshops'    => $workshops->where('is_upcoming', false)->values(),
+            'certificates'     => $certificates,
         ]);
     }
+
+
 }

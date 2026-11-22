@@ -101,7 +101,7 @@ class CenterGeneralController extends Controller
         return view('centers-general.index', compact('centers', 'stats', 'countries', 'cities', 'categories'));
     }
 
-    public function details(Center $center)
+     public function details(Center $center)
     {
         abort_unless($center->status === 'active', 404);
 
@@ -110,14 +110,23 @@ class CenterGeneralController extends Controller
             $center->loadAvg('reviews as rating', 'rating');
         }
 
-        $base = $this->published($center->courses());
+        // 1) الدورات المنشورة التابعة للمركز
+        $courses = $center->courses()
+            ->whereIn('status', ['published', 'active'])
+            ->orderByRaw('starts_at asc nulls last')
+            ->get();
 
-        $courses   = $this->onlyCourses(clone $base)->orderByRaw('starts_at asc nulls last')->get();
-        $workshops = $this->onlyWorkshops(clone $base)->orderByRaw('starts_at asc nulls last')->get();
-        $reviews   = $center->reviews()->latest()->take(6)->get();
+        // 2) الورشات المنشورة التابعة للمركز من جدول workshops مباشرة
+        $workshops = DB::table('workshops')
+            ->where('center_id', $center->id)
+            ->where('status', 'published')
+            ->orderByRaw('starts_at asc nulls last')
+            ->get();
 
-        // المدرب = المستخدم اللي أنشأ الدورة (created_by)
-        $instructors = User::whereIn('id', $courses->merge($workshops)->pluck('created_by')->filter()->unique())
+        $reviews = $center->reviews()->latest()->take(6)->get();
+
+        // أسماء المدربين
+        $instructors = User::whereIn('id', $courses->pluck('created_by')->filter()->unique())
                            ->pluck('name', 'id');
 
         return view('centers-general.details', compact('center', 'courses', 'workshops', 'reviews', 'instructors'));

@@ -957,5 +957,23 @@ class AdminDashboardController extends Controller
             ]
         );
     }
+
+
+
+        public function reports()
+    {
+        $stats = [
+            'students_count'     => \App\Models\User::where('role', 'student')->count(),
+            'universities_count' => \App\Models\University::count(),
+            'centers_count'      => \App\Models\Center::count(),
+            'courses_count'      => \Illuminate\Support\Facades\DB::table('center_courses')->count(),
+            'workshops_count'    => \Illuminate\Support\Facades\DB::table('workshops')->count(),
+            'scholarships_count' => \App\Models\Scholarship::count(),
+            'jobs_count'         => \App\Models\CareerJob::count(),
+            'completed_surveys'  => \Illuminate\Support\Facades\DB::table('student_survey_responses')->distinct('user_id')->count('user_id'),
+        ];
+
+        return view('admin.admin-reports', compact('stats'));
+    }
 }
 

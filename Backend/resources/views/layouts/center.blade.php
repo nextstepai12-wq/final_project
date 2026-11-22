@@ -71,7 +71,7 @@
   </div>
 
   @stack('modals')
-
+<script src="{{ asset('js/notifications-bell.js') }}"></script>
   <script src="{{ asset('js/center-sidebar.js') }}"></script>
   @stack('scripts')
 </body>

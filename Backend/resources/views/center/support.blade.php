@@ -1,9 +1,8 @@
 @extends('layouts.center')
-
-@section('title', 'التقييمات والمراجعات')
-@section('active', 'reviews')
-
+@section('title', 'مركز الدعم الفني والمساعدة')
+@section('active', 'support')
 @section('content')
+
       <!-- 1. بنر البطل الموحد (Hero Banner) -->
       <section class="dash-hero">
         <div class="hero-header-row">

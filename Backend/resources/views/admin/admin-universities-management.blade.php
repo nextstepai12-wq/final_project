@@ -439,9 +439,38 @@
                 <th style="text-align: center;">الإجراءات</th>
               </tr>
             </thead>
-            <tbody id="universitiesTableBody">
-              <!-- يتم ملؤها ديناميكياً بواسطة admin-universitiesManagement.js -->
-            </tbody>
+     <tbody id="universitiesTableBody">
+  @forelse($universities as $uni)
+    <tr>
+      <td>
+        <div style="font-weight: 800; color: #0F244A;">{{ $uni->name }}</div>
+        <div style="font-size: 11px; color: #64748B;">{{ $uni->name_en ?? '' }} • كود: {{ $uni->code ?? '—' }}</div>
+      </td>
+      <td>{{ $uni->location ?? 'المملكة العربية السعودية' }}</td>
+      <td>{{ $uni->sector ?? 'حكومي' }}</td>
+      <td>
+        <span style="font-weight: 700; color: #2563EB;">{{ $uni->faculties_count ?? 0 }}</span> كليات
+      </td>
+      <td>
+        <span style="font-weight: 700; color: #10B981;">{{ $uni->majors_count ?? 0 }}</span> تخصص
+      </td>
+      <td>
+        @if($uni->status === 'active')
+          <span style="background: #DCFCE7; color: #166534; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700;">● نشطة</span>
+        @else
+          <span style="background: #FEE2E2; color: #991B1B; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700;">● معطلة</span>
+        @endif
+      </td>
+      <td style="text-align: center;">
+        <a href="{{ route('admin.admin-universities-management', ['edit' => $uni->id]) }}" class="btn-table-action" style="color: #2563EB; font-weight: 700; text-decoration: underline;">تعديل</a>
+      </td>
+    </tr>
+  @empty
+    <tr>
+      <td colspan="7" style="text-align: center; color: #94A3B8; padding: 30px;">لا توجد جامعات مسجلة في قاعدة البيانات حالياً.</td>
+    </tr>
+  @endforelse
+</tbody>
           </table>
         </div>
 

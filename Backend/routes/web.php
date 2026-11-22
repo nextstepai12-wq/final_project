@@ -62,6 +62,7 @@ use App\Http\Controllers\University\UniversityProfileController;
 use App\Http\Controllers\UserNotificationController;
 use App\Models\OrganizationInvitation;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminScholarshipsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -105,6 +106,27 @@ Route::prefix('general-centers')->name('centers.general.')->group(function () {
         // تسجيل مباشر (إذا ما في فورم)
         Route::post('/{center}/courses/{course}/enroll', [CenterGeneralController::class, 'enrollCourse'])
             ->middleware('throttle:10,1')->name('course.enroll');
+
+       Route::post('/admin/jobs/{job}/toggle-visibility', function (\App\Models\CareerJob $job) {
+    $review = \App\Models\JobAdminReview::firstOrNew(['job_id' => $job->id]);
+
+    if ($review->status === 'hidden') {
+        $review->status = 'approved';
+        $review->note = 'تم إعادة التفعيل بواسطة الأدمن';
+    } else {
+        $review->status = 'hidden';
+        $review->note = 'تم إخفاء الوظيفة من المنصة';
+    }
+
+    $review->reviewed_by = auth()->id();
+    $review->reviewed_at = now();
+    $review->save();
+    return back()->with('status', $review->status === 'hidden' ? 'تم إخفاء الوظيفة عن الطلاب بنجاح.' : 'تمت إعادة إظهار الوظيفة للطلاب.');
+})->name('admin.jobs.toggle-visibility');
+
+
+
+            Route::post('/certificates/issue', [\App\Http\Controllers\Center\CertificatesController::class, 'issue'])->name('center.certificates.issue');
     });
 });
 
@@ -381,7 +403,15 @@ Route::post('/favorites/{type}/{id}/toggle', [FavoritesController::class, 'toggl
 
 ///// نهاية الطالب
 
+// -------------------------------------------------------------
+// 2. مسارات أدمن المنح (Scholarship Admin Portal)
+// -------------------------------------------------------------
 
+// مسارات أدمن المنح محمية بالـ auth وبالميدل وير scholarship_admin
+Route::middleware(['auth', 'scholarship_admin'])->prefix('scholarship-admin')->group(function () {
+    Route::get('/create', [AdminScholarshipsController::class, 'create'])->name('scholarship-admin.create');
+    Route::post('/store', [AdminScholarshipsController::class, 'store'])->name('scholarship-admin.store');
+});
 /*
 |--------------------------------------------------------------------------
 | Admin Routes
@@ -408,21 +438,43 @@ Route::delete('/articles/{article}', [AdminArticleController::class, 'destroy'])
     ->name('admin.admin-articles.destroy');
 
 
+Route::post('workshops/{workshop}/reactivate', [AdminCentersController::class, 'reactivateWorkshop'])->name('workshops.reactivate');
 
+ Route::post('workshops/{workshop}/recording', [AdminCentersController::class, 'attachRecording'])
+     ->name('admin.workshops.recording');
+ Route::delete('workshops/{workshop}/recording', [AdminCentersController::class, 'removeRecording'])
+     ->name('admin.workshops.recording.remove');
 
-    Route::view('/reports', 'admin.admin-reports')->name('admin.admin-reports');
+Route::get('/reports', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'reports'])->name('admin.admin-reports');
     Route::view('/courses', 'admin.admin-courses')->name('admin.admin-courses');
     Route::view('/course-dashboard', 'admin.admin-course-dashboard')->name('admin.admin-course-dashboard');
-    Route::view('/jobs', 'admin.admin-jobs')->name('admin.admin-jobs');
+Route::get('/jobs', [\App\Http\Controllers\Admin\AdminJobsController::class, 'index'])->name('admin.admin-jobs');
     Route::view('/questions', 'admin.admin-questions')->name('admin.admin-questions');
-    Route::view('/scholarships', 'admin.admin-scholarships')->name('admin.admin-scholarships');
+
+
+
+// -------------------------------------------------------------
+// 1. مسارات أدمن المنصة العام (Admin Portal)
+// -------------------------------------------------------------
+
+    Route::get('/scholarships', [AdminScholarshipsController::class, 'adminIndex'])->name('admin.admin-scholarships');
+    Route::patch('/scholarships/{scholarship}/toggle', [AdminScholarshipsController::class, 'toggleStatus'])->name('admin.scholarships.toggle');
+    Route::delete('/scholarships/{scholarship}', [AdminScholarshipsController::class, 'destroy'])->name('admin.scholarships.destroy');
+
+
+
+
+
     Route::view('/partners', 'admin.admin-partners-analytics')->name('admin.admin-partners-analytics');
-    Route::view('/support', 'admin.admin-technical-support')->name('admin.admin-technical-support');
-    Route::view('/notifications', 'admin.admin-notifications')->name('admin.admin-notifications');
-    Route::view('/users', 'admin.admin-user-management')->name('admin.admin-user-management');
+Route::get('/support', [\App\Http\Controllers\Admin\AdminSupportController::class, 'index'])->name('admin.admin-technical-support');
+Route::patch('/support/{ticket}/toggle', [\App\Http\Controllers\Admin\AdminSupportController::class, 'toggleStatus'])->name('admin.support.toggle');
+Route::get('/notifications', [\App\Http\Controllers\Admin\AdminNotificationController::class, 'index'])->name('admin.admin-notifications');
+Route::post('/notifications/read-all', [\App\Http\Controllers\Admin\AdminNotificationController::class, 'markAllAsRead'])->name('admin.notifications.read-all');
+Route::get('/users', [\App\Http\Controllers\Admin\AdminUserManagementController::class, 'index'])->name('admin.admin-user-management');
 
 
-
+Route::get('/workshops', [\App\Http\Controllers\Admin\AdminCentersController::class, 'allWorkshops'])->name('admin.admin-workshops');
+Route::get('/all-courses', [\App\Http\Controllers\Admin\AdminCentersController::class, 'allCourses'])->name('admin.admin-all-courses');
 
 
 Route::get('/dashboard', [AdminDashboardController::class, 'index'])
@@ -481,11 +533,8 @@ Route::prefix('universities')->name('admin.universities.')->group(function () {
     Route::view('/question-management', 'admin.admin-question-management')
         ->name('admin.admin-question-management');
 
-    Route::view('/scholarships', 'admin.admin-scholarships')
-        ->name('admin.admin-scholarships');
 
-    Route::view('/jobs', 'admin.admin-jobs')
-        ->name('admin.admin-jobs');
+Route::get('/jobs', [\App\Http\Controllers\Admin\AdminJobsController::class, 'index'])->name('admin.admin-jobs');
 Route::get('/centers', [AdminCentersController::class, 'index'])
     ->name('admin.admin-centers');
 

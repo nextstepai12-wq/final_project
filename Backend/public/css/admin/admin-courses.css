@@ -1,0 +1,25 @@
+/* ==========================================================================
+   admin-courses.css — NextStep AI (صفحة الدورات التدريبية)
+   إضافات صغيرة فوق admin-dashboard.css و admin-workshops.css
+   ========================================================================== */
+
+.course-price {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  font-family: 'Poppins', 'Cairo', sans-serif;
+}
+.course-price.paid { color: #2F68FF; }
+.course-price.free {
+  color: #059669;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+}
+
+/* زر المعاينة كرابط */
+a.ws-btn { text-decoration: none; display: inline-block; }

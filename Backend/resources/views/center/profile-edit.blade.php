@@ -13,7 +13,7 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="../assets/logo.png">
-  
+
   <!-- Tailwind CSS CDN & NextStep Config -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
@@ -176,7 +176,7 @@
       </div>
 
       <!-- Main Form Container -->
-      <form id="profileEditForm" method="POST" action="{{ route('center.profile.update') }}" class="space-y-6">
+      <form id="profileEditForm" method="POST" action="{{ route('center.profile.update') }}" enctype="multipart/form-data" class="space-y-6">
         @csrf
         @method('PATCH')
         @if (session('status'))
@@ -203,7 +203,7 @@
                     تغيير صورة الغلاف
                   </button>
                 </div>
-                <input type="file" id="coverFileInput" accept="image/*" class="hidden" onchange="showCenterToast('تم تحديد صورة غلاف جديدة بنجاح', 'info')">
+            <input type="file" id="logoFileInput" name="logo" accept="image/*" class="hidden">
               </div>
               <p class="text-[11px] text-slate-400 mt-1.5">المقاس الموصى به: 1200×400 بكسل، بتنسيق JPG أو PNG (الحد الأقصى 5 ميغابايت).</p>
             </div>
@@ -211,7 +211,11 @@
             <!-- شعار المركز (Logo) -->
             <div class="flex items-center gap-5 pt-2">
               <div class="relative w-24 h-24 rounded-2xl overflow-hidden border-2 border-slate-200 bg-white shadow-sm flex-shrink-0 flex items-center justify-center group">
-                <img src="../assets/logo.png" alt="شعار المركز" class="w-16 h-16 object-contain">
+              @if($center->logo_path)
+    <img src="{{ asset('storage/' . $center->logo_path) }}" alt="{{ $center->name }}" class="w-16 h-16 object-cover rounded-xl">
+@else
+    <img src="{{ asset('assets/logo.png') }}" alt="شعار المركز" class="w-16 h-16 object-contain">
+@endif
                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <button type="button" class="p-1.5 bg-white text-slate-900 rounded-lg shadow hover:bg-slate-50" onclick="document.getElementById('logoFileInput').click()">
                     <span class="material-symbols-outlined text-[16px]">edit</span>

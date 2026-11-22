@@ -177,40 +177,42 @@
 
       <div class="workshop-card-footer">
   <span class="ws-certificate-indicator"><span>مجانية</span></span>
-  <div class="ws-card-actions">
-    <button type="button" class="btn-ws-details" onclick="openDetails({{ $w->id }})">تفاصيل الورشة</button>
+<button type="button" class="btn-ws-details" onclick="openDetails({{ $w->id }})">تفاصيل الورشة</button>
 
-    @if (! $w->is_upcoming)
-      <button type="button" class="btn-ws-primary" onclick="openVideo({{ $w->id }})"><span>مشاهدة التسجيل</span></button>
-    @else
-      @guest
-        <a href="{{ route('login') }}" class="btn-ws-primary"><span>سجّل دخولك للتسجيل</span></a>
-      @else
-     @if ($isReg)
-
-  @if (!empty($w->meeting_url))
-    <a href="{{ $w->meeting_url }}" target="_blank" rel="noopener noreferrer" class="btn-ws-primary">
-      <span>رابط الورشة</span>
-    </a>
+@if ($w->phase === 'ended')
+  @if ($w->video_id)
+    <button type="button" class="btn-ws-primary" onclick="openVideo({{ $w->id }})"><span>مشاهدة التسجيل</span></button>
   @endif
-
-  <form method="POST" action="{{ route('workshops.cancel', $w->id) }}" style="display:inline">
-    @csrf @method('DELETE')
-    <button type="submit" class="btn-ws-details">إلغاء التسجيل</button>
-  </form>
-
-@elseif ($full)
-        @elseif ($full)
-          <span class="btn-ws-details" style="opacity:.6">اكتمل العدد</span>
-        @else
-          <form method="POST" action="{{ route('workshops.register', $w->id) }}" style="display:inline">
-            @csrf
-            <button type="submit" class="btn-ws-primary"><span>حجز مقعد مجاني</span></button>
-          </form>
-        @endif
-      @endguest
+@else
+  @guest
+    @if ($w->phase === 'upcoming')
+      <a href="{{ route('login') }}" class="btn-ws-primary"><span>سجّل دخولك للتسجيل</span></a>
+    @else
+      <span class="btn-ws-details" style="opacity:.6">جارية الآن</span>
     @endif
-  </div>
+  @else
+    @if ($w->is_registered)
+      @if ($w->join_url)
+        <a href="{{ $w->join_url }}" target="_blank" rel="noopener noreferrer" class="btn-ws-primary">
+          <span>{{ $w->phase === 'ongoing' ? 'انضم الآن' : 'رابط الورشة' }}</span>
+        </a>
+      @endif
+      <form method="POST" action="{{ route('workshops.cancel', $w->id) }}" style="display:inline">
+        @csrf @method('DELETE')
+        <button type="submit" class="btn-ws-details">إلغاء التسجيل</button>
+      </form>
+    @elseif ($w->is_full)
+      <span class="btn-ws-details" style="opacity:.6">اكتمل العدد</span>
+    @elseif ($w->can_register)
+      <form method="POST" action="{{ route('workshops.register', $w->id) }}" style="display:inline">
+        @csrf
+        <button type="submit" class="btn-ws-primary"><span>حجز مقعد مجاني</span></button>
+      </form>
+    @else
+      <span class="btn-ws-details" style="opacity:.6">التسجيل مغلق</span>
+    @endif
+  @endguest
+@endif
 </div>
 </article>
 @endforeach
@@ -338,24 +340,29 @@
     }).join('');
   }
 
-  function actionHtml(w) {
-    if (!w.upcoming) {
-      return w.video_id
-        ? '<button type="button" class="btn-ws-primary" style="padding:10px 24px;" onclick="closeDetails();openVideo(' + w.id + ')">مشاهدة التسجيل الكامل</button>'
-        : '';
-    }
-    if (!LOGGED_IN) return '<a href="' + LOGIN_URL + '" class="btn-ws-primary" style="padding:10px 24px;">سجّل دخولك للتسجيل</a>';
-    if (w.is_registered) {
-      return '<form method="POST" action="' + w.cancel_url + '" style="display:inline">' +
-        '<input type="hidden" name="_token" value="' + CSRF + '"><input type="hidden" name="_method" value="DELETE">' +
-        '<button type="submit" class="btn-ws-details">إلغاء التسجيل</button></form>';
-    }
-    if (w.full) return '<span class="btn-ws-details" style="opacity:.6">اكتمل العدد</span>';
+ function actionHtml(w) {
+  if (w.phase === 'ended') {
+    return w.video_id
+      ? '<button type="button" class="btn-ws-primary" style="padding:10px 24px;" onclick="closeDetails();openVideo(' + w.id + ')">مشاهدة التسجيل الكامل</button>'
+      : '';
+  }
+  if (w.is_registered) {
+    var join = w.join_url
+      ? '<a href="' + esc(w.join_url) + '" target="_blank" rel="noopener noreferrer" class="btn-ws-primary" style="padding:10px 24px;">' + (w.phase === 'ongoing' ? 'انضمي الآن' : 'رابط الورشة') + '</a> '
+      : '';
+    return join + '<form method="POST" action="' + w.cancel_url + '" style="display:inline">' +
+      '<input type="hidden" name="_token" value="' + CSRF + '"><input type="hidden" name="_method" value="DELETE">' +
+      '<button type="submit" class="btn-ws-details">إلغاء التسجيل</button></form>';
+  }
+  if (!LOGGED_IN) return w.phase === 'upcoming' ? '<a href="' + LOGIN_URL + '" class="btn-ws-primary" style="padding:10px 24px;">سجّل دخولك للتسجيل</a>' : '';
+  if (w.full) return '<span class="btn-ws-details" style="opacity:.6">اكتمل العدد</span>';
+  if (w.can_register) {
     return '<form method="POST" action="' + w.register_url + '" style="display:inline">' +
       '<input type="hidden" name="_token" value="' + CSRF + '">' +
       '<button type="submit" class="btn-ws-primary" style="padding:10px 24px;">حجز مقعد مجاني</button></form>';
   }
-
+  return '<span class="btn-ws-details" style="opacity:.6">التسجيل مغلق</span>';
+}
   function openDetails(id) {
     var w = WS[id]; if (!w) return;
     document.getElementById('dtModalTitle').textContent = w.title;

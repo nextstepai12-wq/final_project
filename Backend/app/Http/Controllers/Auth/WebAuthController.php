@@ -145,6 +145,19 @@ class WebAuthController extends Controller
                 return redirect()->route('admin.admin-dashboard');
 
 
+
+ /*
+            |--------------------------------------------------------------------------
+            | حساب الادمن للمنح
+            |--------------------------------------------------------------------------
+            */
+
+         case 'scholarship_admin':
+                return redirect()->route('scholarship-admin.create');
+
+
+
+
             /*
             |--------------------------------------------------------------------------
             | نوع حساب غير معروف

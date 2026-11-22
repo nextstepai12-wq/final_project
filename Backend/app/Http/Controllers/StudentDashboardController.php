@@ -9,7 +9,8 @@ use App\Models\CareerJob;
 use App\Models\Scholarship;
 use App\Models\StudentSurveyResponse;
 use App\Models\SurveyQuestionOption;
-
+use Illuminate\Support\Facades\DB;
+use App\Services\WorkshopPhase;
 class StudentDashboardController extends Controller
 {
 
@@ -522,112 +523,98 @@ class StudentDashboardController extends Controller
         // 4) ورشات العمل النشطة (Workshops) الموصى بها حسب التخصص والمهارات
         // الكلمات الدالة على تخصص الطالب (هندسة البرمجيات وتكنولوجيا المعلومات)
                // 4) ورشات العمل النشطة (Workshops) الموصى بها حسب التخصص والمهارات
-        $registeredWorkshopIds = \Illuminate\Support\Facades\DB::table('workshop_registrations')
-            ->where('user_id', auth()->id())
-            ->where('status', 'registered')
-            ->pluck('workshop_id')
-            ->toArray();
+   $registeredWorkshopIds = DB::table('workshop_registrations')
+    ->where('user_id', $userId)->where('status', 'registered')
+    ->pluck('workshop_id')->toArray();
 
-        // الكلمات الدالة على تخصص الطالب (هندسة البرمجيات وتكنولوجيا المعلومات)
-        $techKeywords = [
-            'برمج', 'تطوير', 'ويب', 'سحاب', 'سحابة', 'ذكاء', 'بيانات', 'حاسوب', 'تقن',
-            'api', 'rest', 'code', 'software', 'dev', 'cloud', 'python', 'laravel',
-            'php', 'docker', 'ci/cd', 'frontend', 'backend', 'fullstack', 'database',
-            'شبكات', 'أمن', 'cyber', 'ui/ux', 'figma', 'react', 'vue', 'مواقع', 'تطبيقات'
+$studentStems = $this->studentStems($userId);
+
+$workshops = DB::table('workshops as w')
+    ->join('centers as c', 'c.id', '=', 'w.center_id')
+    ->where('c.status', 'active')
+    ->where(function ($q) use ($registeredWorkshopIds) {
+        $q->where('w.status', 'published')
+          ->orWhere(fn ($x) => $x->whereIn('w.status', ['cancelled', 'pending_review'])
+                                  ->whereIn('w.id', $registeredWorkshopIds));
+    })
+    ->select([
+        'w.id', 'w.title', 'w.description', 'w.category', 'w.instructor_name',
+        'w.delivery_mode', 'w.location', 'w.starts_at', 'w.ends_at', 'w.capacity',
+        'w.price', 'w.currency', 'w.status', 'w.cancellation_reason', 'w.cancelled_by_type',
+        'c.name as center_name',
+        DB::raw("(select count(*) from workshop_registrations r
+                  where r.workshop_id = w.id and r.status = 'registered') as registered_count"),
+    ])
+    ->orderBy('w.starts_at', 'asc')
+    ->get()
+    ->map(function ($w) use ($metaByOpp, $studentStems, $registeredWorkshopIds) {
+        $meta = $metaByOpp->get('workshop:' . $w->id)
+            ?? $metaByOpp->get('opportunity:' . $w->id)
+            ?? $metaByOpp->get((string) $w->id);
+
+        $match = 0;
+        $why = '';
+
+        if ($meta && !empty($meta['score'])) {
+            $match = (int) round($meta['score']);
+            $why = !empty($meta['reasons'])
+                ? collect($meta['reasons'])->pluck('text')->implode('، ')
+                : 'مرشحة من محرك التوصيات الذكي';
+        } elseif ($studentStems) {
+            $text = mb_strtolower(($w->title ?? '') . ' ' . ($w->category ?? '') . ' ' . ($w->description ?? ''));
+            $hits = collect($studentStems)->filter(fn ($s) => mb_strpos($text, $s) !== false)->count();
+
+            if ($hits >= 2) {
+                $match = min(95, 70 + $hits * 5);
+                $why = 'تتوافق مع تخصصك ومهاراتك';
+            } elseif ($hits === 1) {
+                $match = 58;
+                $why = 'لها علاقة بمجال تخصصك';
+            }
+        }
+
+        $price       = (float) $w->price;
+        $isCancelled = $w->status === 'cancelled';
+        $phase       = WorkshopPhase::of($w);
+        $isFull      = $w->capacity !== null && $w->registered_count >= $w->capacity;
+        $isReg       = in_array($w->id, $registeredWorkshopIds);
+
+        return [
+            'id'            => (string) $w->id,
+            'title'         => $w->title,
+            'provider'      => $w->center_name ?: ($w->instructor_name ?: 'منصة NextStep'),
+            'type'          => 'workshop',
+            'type_label'    => 'ورشة عمل',
+            'field'         => $w->category ?: 'تطوير مهني وتقني',
+            'mode'          => $w->delivery_mode,
+            'mode_label'    => match ($w->delivery_mode) {
+                'online' => 'عن بُعد (أونلاين)',
+                'hybrid' => 'هجين',
+                default  => 'من مقر المركز / حضوري',
+            },
+            'price_label'   => $price <= 0 ? 'مجانية' : $price . ' ' . ($w->currency ?: 'شيكل'),
+            'price_type'    => $price <= 0 ? 'free' : 'paid',
+            'match'         => $match,
+            'why'           => $why,
+            'desc'          => $w->description ?: 'ورشة تدريبية وتطبيقية مميزة.',
+            'duration'      => $w->starts_at ? \Carbon\Carbon::parse($w->starts_at)->format('Y-m-d h:i A') : 'قريباً',
+            'link'          => url('/workshops'),
+            'status'        => $w->status,
+            'phase'         => $phase,
+            'phase_label'   => WorkshopPhase::label($phase),
+            'is_ended'      => $phase === 'ended',
+            'is_full'       => $isFull,
+            'seats_left'    => $w->capacity !== null ? max(0, $w->capacity - $w->registered_count) : null,
+            'is_registered' => $isReg,
+            'is_cancelled'  => $isCancelled,
+            'cancel_reason' => $isCancelled ? $w->cancellation_reason : null,
+            'can_register'  => $w->status === 'published' && $phase === 'upcoming' && ! $isFull && ! $isReg,
+            'register_url'  => $isCancelled ? null : route('workshops.register', $w->id),
         ];
-
-        // مجالات مستبعدة تماماً عن تخصص البرمجيات
-        $excludedKeywords = [
-            'زراع', 'محاكم', 'قانون', 'شريع', 'طب', 'تمريض', 'حلويات', 'طهي',
-            'باطون', 'إنشاءات', 'عقارات', 'تجميل', 'خياطة', 'سيارات', 'ميكانيك'
-        ];
-
-        $workshops = \Illuminate\Support\Facades\DB::table('workshops as w')
-            ->leftJoin('centers as c', 'c.id', '=', 'w.center_id')
-            ->where('w.status', 'published')
-            ->select([
-                'w.id', 'w.title', 'w.description', 'w.category',
-                'w.instructor_name', 'w.delivery_mode', 'w.location',
-                'w.starts_at', 'w.price', 'w.currency',
-                'c.name as center_name'
-            ])
-            ->orderBy('w.starts_at', 'asc')
-            ->get()
-            ->map(function ($w) use ($metaByOpp, $techKeywords, $excludedKeywords, $registeredWorkshopIds) {
-                // 1) فحص إذا كانت الورشة مرشحة من محرك الذكاء الاصطناعي
-                $meta = $metaByOpp->get('workshop:' . $w->id)
-                    ?? $metaByOpp->get('opportunity:' . $w->id)
-                    ?? $metaByOpp->get((string) $w->id);
-
-                $match = 0;
-                $why = '';
-
-                if ($meta && !empty($meta['score'])) {
-                    $match = (int) round($meta['score']);
-                    $why = !empty($meta['reasons']) ? collect($meta['reasons'])->pluck('text')->implode('، ') : 'مرشحة من محرك التوصيات الذكي';
-                } else {
-                    // 2) التقييم الذكي بحسب توافق العنوان والوصف مع تخصص الطالب
-                    $textToScan = mb_strtolower(($w->title ?? '') . ' ' . ($w->category ?? '') . ' ' . ($w->description ?? ''));
-
-                    $isExcluded = false;
-                    foreach ($excludedKeywords as $ex) {
-                        if (mb_strpos($textToScan, $ex) !== false) {
-                            $isExcluded = true;
-                            break;
-                        }
-                    }
-
-                    if (!$isExcluded) {
-                        $matchedCount = 0;
-                        foreach ($techKeywords as $kw) {
-                            if (mb_strpos($textToScan, $kw) !== false) {
-                                $matchedCount++;
-                            }
-                        }
-
-                        if ($matchedCount >= 2) {
-                            $match = min(96, 82 + ($matchedCount * 4));
-                            $why = 'تتوافق بشكل كبير مع تخصصك البرمجي والمهارات السحابية';
-                        } elseif ($matchedCount === 1) {
-                            $match = 74;
-                            $why = 'تثري مهاراتك في الجوانب التقنية والتطبيقية';
-                        }
-                    }
-                }
-
-                $price = (float) $w->price;
-                $priceLabel = $price <= 0 ? 'مجانية' : $price . ' ' . ($w->currency ?: 'شيكل');
-                $modeLabel = match ($w->delivery_mode) {
-                    'online' => 'عن بُعد (أونلاين)',
-                    'hybrid' => 'هجين',
-                    default  => 'من مقر المركز / حضوري',
-                };
-
-                return [
-                    'id'            => (string) $w->id,
-                    'title'         => $w->title,
-                    'provider'      => $w->center_name ?: ($w->instructor_name ?: 'منصة NextStep'),
-                    'type'          => 'workshop',
-                    'type_label'    => 'ورشة عمل',
-                    'field'         => $w->category ?: 'تطوير مهني وتقني',
-                    'mode'          => $w->delivery_mode,
-                    'mode_label'    => $modeLabel,
-                    'price_label'   => $priceLabel,
-                    'price_type'    => $price <= 0 ? 'free' : 'paid',
-                    'match'         => $match,
-                    'why'           => $why,
-                    'desc'          => $w->description ?: 'ورشة تدريبية وتطبيقية مميزة.',
-                    'duration'      => $w->starts_at ? \Carbon\Carbon::parse($w->starts_at)->format('Y-m-d h:i A') : 'قريباً',
-                    'link'          => url('/workshops'),
-                    // التسجيل المباشر
-                    'register_url'  => route('workshops.register', $w->id),
-                    'is_registered' => in_array($w->id, $registeredWorkshopIds),
-                ];
-            })
-            // تصفية حصرية: إظهار الورشات المتوافقة فقط
-            ->filter(fn ($w) => $w['match'] >= 50)
-            ->sortByDesc('match')
-            ->values();
+    })
+    ->filter(fn ($w) => $w['is_registered'] || (! $w['is_ended'] && $w['match'] >= 50))
+    ->sortBy([['is_ended', 'asc'], ['match', 'desc']])
+    ->values();
 
     // ↓↓↓ أضيفي هذين السطرين هنا ↓↓↓
     $studentProfile = auth()->user()->profile;
@@ -728,5 +715,45 @@ public function studyPlan()
         'currentGpa', 'gradeLabel', 'remainingSemesters', 'gradSeason',
         'curYear', 'curSem'
     ));
+
+
+
 }
+
+
+
+/** كلمات مأخوذة من بيانات الطالب نفسه (جذور 4 أحرف لتغطية التصريفات: برمجة/برمجيات) */
+private function studentStems(int $userId): array
+{
+    $texts = [auth()->user()->profile?->currentMajor?->title];
+
+    $texts = array_merge($texts,
+        RecommendationResult::where('user_id', $userId)
+            ->with('major:id,title')
+            ->orderByDesc('match_percentage')
+            ->take(3)->get()
+            ->pluck('major.title')->all()
+    );
+
+    \App\Models\StudentJobMatch::where('user_id', $userId)
+        ->orderByDesc('match_score')->limit(20)->get()
+        ->each(function ($m) use (&$texts) {
+            foreach ((array) ($m->matched_skills ?? []) as $s) {
+                $texts[] = is_string($s) ? $s : '';
+            }
+        });
+
+ $tokens = preg_split('/[\s,،\-\/()]+/u', mb_strtolower(implode(' ', array_filter($texts))));
+
+return collect($tokens)
+    ->filter(fn ($t) => $t !== '' && mb_strlen($t) >= 3)
+    ->map(function ($t) {
+        $t = preg_replace('/^ال/u', '', $t);
+        return mb_substr($t, 0, 4);
+    })
+    ->filter(fn ($s) => mb_strlen($s) >= 3)
+    ->unique()->values()->all();
+}
+
+
 }

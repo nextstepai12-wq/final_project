@@ -10,7 +10,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use App\Http\Middleware\EnsureCenterAccess;
 use App\Http\Middleware\EnsureCenterPermission;
-
+use App\Http\Middleware\ScholarshipAdminMiddleware;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
@@ -34,7 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
         'center' => CenterMiddleware::class,
         'center.access' => EnsureCenterAccess::class,
         'center.permission' => EnsureCenterPermission::class,
-
+  'scholarship_admin' => ScholarshipAdminMiddleware::class,
     ]);
 })
     ->withExceptions(function (Exceptions $exceptions): void {

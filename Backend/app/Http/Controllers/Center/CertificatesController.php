@@ -60,4 +60,56 @@ class CertificatesController extends CenterController
         });
         return back()->with('status', 'تم اعتماد الشهادة.');
     }
+
+
+
+    /** إصدار شهادة جديدة لطالب مسجل في دورة */
+    public function issue(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'center_enrollment_id' => ['required', 'exists:center_enrollments,id'],
+            'final_grade'          => ['nullable', 'numeric', 'min:0', 'max:100'],
+        ]);
+
+        $enrollment = DB::table('center_enrollments')->where('id', $data['center_enrollment_id'])->first();
+
+        // توليد رقم شهادة مميز
+        $certNumber = 'CERT-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(3)));
+
+        DB::table('center_certificates')->updateOrInsert(
+            ['center_enrollment_id' => $enrollment->id],
+            [
+                'certificate_number' => $certNumber,
+                'status'             => 'approved',
+                'issued_at'          => now(),
+                'updated_at'         => now(),
+                'created_at'         => now(),
+            ]
+        );
+
+        // تحديث حالة التسجيل لمكتمل
+        DB::table('center_enrollments')->where('id', $enrollment->id)->update([
+            'status'       => 'completed',
+            'completed_at' => now(),
+            'final_grade'  => $data['final_grade'] ?? $enrollment->final_grade,
+        ]);
+
+        // إرسال إشعار فوري للطالب بأن شهادته صدرت
+        $student = DB::table('center_students')->where('id', $enrollment->center_student_id)->first();
+        if ($student && $student->user_id) {
+            \App\Models\UserNotification::notify(
+                $student->user_id,
+                'center',
+                'مبروك! تم إصدار شهادتك التدريبية 🎓',
+                'أصدر لك المركز شهادة إتمام الدورة بنجاح. يمكنك استعراضها الآن من نشاطك التدريبي.',
+                url('/student/training')
+            );
+        }
+
+        return back()->with('status', 'تم إصدار الشهادة بنجاح وإشعار الطالب.');
+    }
+
+
+
+
 }

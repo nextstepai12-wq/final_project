@@ -156,21 +156,57 @@
         <!-- ----------------------------------------------------
              قسم شهادات الطالب (Certificates Section)
              ---------------------------------------------------- -->
+        <!-- قسم شهادات الطالب المعتمدة من المراكز -->
         <section id="certificatesSection">
-          <div class="section-sub-header">
-            <h2 class="section-sub-title">
-              <span class="accent-bar"></span>
-              <span>مستودع شهادات ورشات العمل والدورات المعتمدة</span>
-            </h2>
-            <span style="font-size: 13px; color: var(--gray); font-weight: 600;">
-              موثقة برقم تحقق إلكتروني معتمد • متاحة للسحب والتحميل بأي وقت
-            </span>
-          </div>
+            <div class="section-sub-header">
+              <h2 class="section-sub-title">
+                <span class="accent-bar"></span>
+                <span>مستودع الشهادات المعتمدة من المراكز التدريبية</span>
+              </h2>
+              <span style="font-size: 13px; color: var(--gray); font-weight: 600;">
+                موثقة برقم تسلسلي معتمد رسمياً
+              </span>
+            </div>
 
-          <!-- شبكة الشهادات الديناميكية -->
-          <div class="certificates-grid" id="certificatesGrid">
-            <!-- تُملأ ديناميكياً عبر الجافاسكريبت من localStorage والبيانات المعتمدة -->
-          </div>
+            <div class="certificates-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:20px; margin-top:16px;">
+              @forelse($certificates as $cert)
+                <div class="cert-card" style="background:#FFF; border:1px solid #E2E8F0; border-radius:16px; padding:20px; position:relative; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+                    <span style="background:#ECFDF5; color:#047857; border:1px solid #A7F3D0; font-size:11px; font-weight:800; padding:4px 10px; border-radius:8px;">
+                      معتمدة رسمياً ✓
+                    </span>
+                    <span style="font-size:11px; color:#94A3B8; font-family:monospace; font-weight:700;">
+                      {{ $cert->certificate_number }}
+                    </span>
+                  </div>
+
+                  <h3 style="font-size:15px; font-weight:800; color:#1E293B; margin-bottom:6px;">
+                    {{ $cert->course_title }}
+                  </h3>
+
+                  <p style="font-size:12px; color:#64748B; margin-bottom:16px; display:flex; align-items:center; gap:6px;">
+                    <span>🏛️ الجهة المانحة:</span>
+                    <strong style="color:#334155;">{{ $cert->center_name }}</strong>
+                  </p>
+
+                  <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #F1F5F9; padding-top:14px;">
+                    <span style="font-size:11px; color:#94A3B8;">
+                      تاريخ الإصدار: {{ \Carbon\Carbon::parse($cert->issued_at)->format('Y-m-d') }}
+                    </span>
+                    <button type="button" onclick="openCertModal('{{ $cert->certificate_number }}', '{{ $cert->course_title }}', '{{ $cert->center_name }}', '{{ \Carbon\Carbon::parse($cert->issued_at)->format('Y-m-d') }}')" 
+                            style="background:#2563EB; color:#FFF; font-size:12px; font-weight:700; border:none; border-radius:8px; padding:6px 14px; cursor:pointer;">
+                      عرض الشهادة
+                    </button>
+                  </div>
+                </div>
+              @empty
+                <div style="grid-column:1/-1; text-align:center; padding:40px; background:#F8FAFC; border:1px dashed #CBD5E1; border-radius:16px;">
+                  <span style="font-size:36px;">📜</span>
+                  <p style="font-size:13px; color:#64748B; font-weight:700; margin-top:8px;">لا توجد شهادات صادرة لك حتى الآن.</p>
+                  <p style="font-size:11px; color:#94A3B8;">ستظهر شهاداتك هنا تلقائياً بمجرد إتمام متطلبات أي دورة واعتمادها من المركز.</p>
+                </div>
+              @endforelse
+            </div>
         </section>
 
         <!-- ----------------------------------------------------

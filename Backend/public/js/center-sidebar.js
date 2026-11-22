@@ -5,35 +5,23 @@
  * NextStep AI — دليل الهوية البصرية الرسمية
  * ==============================================================================
  */
-
 (function () {
   'use strict';
 
-  // 1. مسارات صفحات المركز
+  // 1. مسارات صفحات المركز النشطة فقط
   function resolveCenterPaths() {
     return {
-      overview: '/center/dashboard',
-      courses: '/center/courses',
-      courseCreate: '/center/courses/create',
-      archive: '/center/courses/archive',
-      students: '/center/students',
+      overview:     '/center/dashboard',
+      courses:      '/center/courses',
+      workshops:    '/center/workshops',
+      students:     '/center/students',
       certificates: '/center/certificates',
-      discounts: '/center/discounts',
-      promotions: '/center/promotions',
-      reports: '/center/reports',
-      reviews: '/center/reviews',
-      billing: '/center/billing',
-      subscriptions: '/center/subscriptions',
-      profile: '/center/profile',
-      profileEdit: '/center/profile/edit',
-      qualification: '/center/qualification',
-      settings: '/center/settings',
-      support: '/center/support',
-      workshops: '/center/workshops',
+      profileEdit:  '/center/profile/edit',
+      support:      '/center/support'
     };
   }
 
-  // 2. كشف الصفحة النشطة تلقائياً
+  // 2. كشف ذكي وتلقائي للصفحة النشطة في المركز
   function detectActiveItem() {
     var sidebarEl = document.getElementById('centerSidebar') || document.querySelector('aside.center-sidebar');
     if (sidebarEl && sidebarEl.getAttribute('data-active')) {
@@ -41,41 +29,27 @@
     }
 
     var path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
-    if (path.endsWith('/courses/create')) return 'course-create';
-    if (path.endsWith('/courses/archive')) return 'archive';
-
     var filename = path.split('/').pop();
-    if (!filename || filename === 'index' || filename.includes('dashboard')) return 'overview';
-    if (filename.includes('archive')) return 'archive';
+    if (!filename || filename === 'dashboard') return 'overview';
+    if (filename.includes('workshop')) return 'workshops';
     if (filename.includes('course')) return 'courses';
     if (filename.includes('student')) return 'students';
     if (filename.includes('certificate')) return 'certificates';
-    if (filename.includes('discount')) return 'discounts';
-    if (filename.includes('promotion')) return 'promotions';
-    if (filename.includes('report') || filename.includes('analytic')) return 'reports';
-    if (filename.includes('review')) return 'reviews';
-    if (filename.includes('bill') || filename.includes('invoice')) return 'billing';
-    if (filename.includes('subscript') || filename.includes('package')) return 'subscriptions';
-    if (filename.includes('profile-edit')) return 'profile-edit';
-    if (filename.includes('profile')) return 'profile';
-    if (filename.includes('qualification') || filename.includes('verif')) return 'qualification';
-    if (filename.includes('setting') || filename.includes('team')) return 'settings';
+    if (filename.includes('profile')) return 'profile-edit';
     if (filename.includes('support') || filename.includes('help')) return 'support';
 
     return 'overview';
   }
-  // 3. بناء هيكل HTML للقائمة الجانبية — مصممة لتظهر كاملة بدون أي سكرول
+
+  // 3. بناء هيكل HTML للقائمة الجانبية للمركز (خفيفة ونظيفة 100%)
   function generateSidebarHTML(activeKey) {
     var p = resolveCenterPaths();
     var sidebar = document.getElementById('centerSidebar') || document.querySelector('aside.center-sidebar');
     var centerName = sidebar ? (sidebar.getAttribute('data-center-name') || 'المركز التدريبي') : 'المركز التدريبي';
-    var centerStatus = sidebar ? (sidebar.getAttribute('data-center-status') || 'غير محدد') : 'غير محدد';
+    var centerStatus = sidebar ? (sidebar.getAttribute('data-center-status') || 'معتمد') : 'معتمد';
     var courseCount = sidebar ? (sidebar.getAttribute('data-course-count') || '0') : '0';
     var studentCount = sidebar ? (sidebar.getAttribute('data-student-count') || '0') : '0';
     var certificateCount = sidebar ? (sidebar.getAttribute('data-certificate-count') || '0') : '0';
-
-    // يظهر رابط "إضافة دورة" إلا إذا الـ Blade صرّح صراحة إنه ممنوع (data-can-create-course="0")
-    var canCreateCourse = !sidebar || sidebar.getAttribute('data-can-create-course') !== '0';
 
     function item(key, href, iconSvg, label, badge) {
       var isActive = activeKey === key;
@@ -106,52 +80,29 @@
 
     var iconOverview = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>';
     var iconCourses = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>';
-    var iconAdd = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>';
-    var iconArchive = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5" rx="1"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>';
     var iconWorkshop = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
     var iconStudents = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
     var iconCert = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>';
-    var iconDiscounts = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>';
-    var iconPromo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>';
-    var iconReports = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>';
-    var iconReviews = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
-    var iconBilling = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>';
-    var iconSubs = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>';
     var iconProfile = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>';
-    var iconQual = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
-    var iconSettings = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>';
     var iconSupport = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>';
 
     return closeBtn +
       centerProfileCard +
       '<nav class="sidebar-nav">' +
-        '<div class="group-label">إدارة الدورات والمتدربين</div>' +
+        '<div class="group-label">إدارة البرامج والمتدربين</div>' +
         item('overview', p.overview, iconOverview, 'لوحة التحكم') +
-        item('courses', p.courses, iconCourses, 'قائمة الدورات', courseCount) +
-        (canCreateCourse ? item('course-create', p.courseCreate, iconAdd, 'إضافة دورة') : '') +
-        item('archive', p.archive, iconArchive, 'أرشيف الدورات') +
-        item('workshops', p.workshops, iconWorkshop, 'ورشات المركز') +
+        item('courses', p.courses, iconCourses, 'الدورات التدريبية', courseCount) +
+        item('workshops', p.workshops, iconWorkshop, 'ورشات العمل') +
         item('students', p.students, iconStudents, 'الطلاب المسجلون', studentCount) +
 
-        '<div class="group-label">الشهادات والتسويق</div>' +
+        '<div class="group-label">الشهادات والاعتمادات</div>' +
         item('certificates', p.certificates, iconCert, 'إدارة الشهادات', certificateCount) +
-        item('discounts', p.discounts, iconDiscounts, 'العروض والخصومات') +
-        item('promotions', p.promotions, iconPromo, 'الترويج والظهور') +
-
-        '<div class="group-label">التقارير والمالية</div>' +
-        item('reports', p.reports, iconReports, 'التقارير والتحليلات', 'AI') +
-        item('reviews', p.reviews, iconReviews, 'التقييمات والمراجعات') +
-        item('billing', p.billing, iconBilling, 'الفوترة والفواتير') +
-        item('subscriptions', p.subscriptions, iconSubs, 'الاشتراك والباقات') +
 
         '<div class="group-label">بيانات المركز والدعم</div>' +
-        item('profile', p.profile, iconProfile, 'الملف التعريفي') +
-        item('qualification', p.qualification, iconQual, 'حالة التأهيل') +
-        item('settings', p.settings, iconSettings, 'فريق العمل والإعدادات') +
-        item('support', p.support, iconSupport, 'المساعدة والدعم') +
+        item('profile-edit', p.profileEdit, iconProfile, 'الملف التعريفي والهوية') +
+        item('support', p.support, iconSupport, 'المساعدة والدعم الفني') +
       '</nav>';
   }
-
   // ==============================================================================
   // 4. نظام الإشعارات المنبثقة التفاعلية (Toast Notification System)
   // ==============================================================================

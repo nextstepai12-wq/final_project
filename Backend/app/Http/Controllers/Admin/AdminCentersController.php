@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Services\WorkshopPhase;
 
 class AdminCentersController extends Controller
 {
@@ -93,8 +94,12 @@ class AdminCentersController extends Controller
     }
 
     /** موافقة ← تظهر للطلاب (فقط إذا مركزها active) */
-    public function approve(int $course): RedirectResponse
+       public function approve(int $course): RedirectResponse
     {
+        // 1) جلب بيانات الدورة قبل التحديث لمعرفة صاحب المركز
+        $c = DB::table('center_courses')->where('id', $course)->first();
+
+        // 2) تحديث حالة الدورة إلى منشورة
         $updated = DB::table('center_courses')
             ->where('id', $course)
             ->where('status', 'pending_review')
@@ -105,9 +110,20 @@ class AdminCentersController extends Controller
                 'updated_at'   => now(),
             ]);
 
+        // 3) إرسال إشعار فوري لأدمن المركز بنجاح نشر الدورة
+        if ($updated && $c && !empty($c->created_by)) {
+            \App\Models\UserNotification::notify(
+                $c->created_by,
+                'center',
+                'تهانينا! تمت الموافقة على نشر دورتك 🚀',
+                'تمت مراجعة دورة «' . $c->title . '» وهي الآن معتمدة ومتاحة للطلاب في الصفحة العامة والتوصيات.',
+                url('/center/courses')
+            );
+        }
+
         return back()->with('status', $updated
-            ? 'تم نشر الدورة.'
-            : 'تعذّر النشر: تأكد أن مركز الدورة معتمد (active).');
+            ? 'تم نشر الدورة واعتمادها بنجاح.'
+            : 'تعذّر النشر: الدورة ليست قيد المراجعة أو المركز غير معتمد.');
     }
 
     /** رفض ← ترجع مسودة للمركز */
@@ -225,7 +241,7 @@ return view('admin.admin-center-show', [
     'courses'          => $courses,
     'enrolledStudents' => $enrolledStudents,
     'centerAdmins'     => $centerAdmins,
-    'workshops'        => $workshops,   
+    'workshops'        => $workshops,
 ]);
 
 }
@@ -322,39 +338,215 @@ private function activeTopCount(int $center): int
 /** موافقة على ورشة ← تُنشر */
 public function approveWorkshop(int $workshop): RedirectResponse
 {
+
+
     $updated = DB::table('workshops')
         ->where('id', $workshop)
-        ->whereIn('status', ['pending_review', 'draft', 'cancelled'])
+        ->where('status', 'pending_review')   // فقط
         ->whereIn('center_id', DB::table('centers')->where('status', 'active')->select('id'))
         ->update([
-            'status'       => 'published',
-            'published_at' => now(),
-            'updated_at'   => now(),
+            'status' => 'published', 'published_at' => now(),
+            'rejection_reason' => null, 'updated_at' => now(),
         ]);
 
-    return back()->with('status', $updated
-        ? 'تم نشر الورشة.'
-        : 'تعذّر النشر: تأكد أن مركز الورشة معتمد (active).');
+        
+
+    return back()->with('status', $updated ? 'تم نشر الورشة.' : 'تعذّر النشر: الورشة ليست قيد المراجعة أو المركز غير معتمد.');
 }
 
+
+
 /** رفض ← ترجع مسودة */
-public function rejectWorkshop(int $workshop): RedirectResponse
+public function rejectWorkshop(Request $request, int $workshop): RedirectResponse
 {
-    DB::table('workshops')
-        ->where('id', $workshop)
-        ->where('status', 'pending_review')
-        ->update(['status' => 'draft', 'updated_at' => now()]);
+    $data = $request->validate(['reason' => 'required|string|max:500']);
+
+    DB::table('workshops')->where('id', $workshop)->where('status', 'pending_review')
+        ->update([
+            'status' => 'draft',
+            'rejection_reason' => $data['reason'],
+            'rejected_at' => now(),
+            'rejected_by' => auth()->id(),
+            'updated_at' => now(),
+        ]);
 
     return back()->with('status', 'تم رفض الورشة وإعادتها للمركز.');
 }
+
+
+
 /** إلغاء ورشة منشورة */
-public function cancelWorkshop(int $workshop): RedirectResponse
+/** إلغاء ورشة (منشورة أو قيد المراجعة) بسبب */
+public function cancelWorkshop(Request $request, int $workshop): RedirectResponse
 {
-    DB::table('workshops')
+    $data = $request->validate(['reason' => 'required|string|max:500']);
+
+    $updated = DB::table('workshops')
         ->where('id', $workshop)
         ->whereIn('status', ['published', 'pending_review'])
-        ->update(['status' => 'cancelled', 'updated_at' => now()]);
+        ->update([
+            'status'              => 'cancelled',
+            'cancelled_by_type'   => 'admin',
+            'cancellation_reason' => $data['reason'],
+            'cancelled_at'        => now(),
+            'updated_at'          => now(),
+        ]);
 
-    return back()->with('status', 'تم إلغاء الورشة.');
+    return back()->with('status', $updated ? 'تم إلغاء الورشة.' : 'تعذّر الإلغاء: حالة الورشة لا تسمح.');
 }
+
+
+
+
+
+
+
+/** إعادة تفعيل ورشة ملغاة (من المركز أو الأدمن) ← ترجع للمراجعة */
+public function reactivateWorkshop(int $workshop): RedirectResponse
+{
+    $updated = DB::table('workshops')
+        ->where('id', $workshop)
+        ->where('status', 'cancelled')
+        ->whereIn('center_id', DB::table('centers')->where('status', 'active')->select('id'))
+        ->update([
+            'status'              => 'pending_review',
+            'cancelled_by_type'   => null,
+            'cancellation_reason' => null,
+            'cancelled_at'        => null,
+            'updated_at'          => now(),
+        ]);
+
+    return back()->with('status', $updated
+        ? 'تمت إعادة تفعيل الورشة وهي الآن قيد المراجعة.'
+        : 'تعذّر التفعيل: الورشة ليست ملغاة أو المركز غير معتمد.');
+}
+
+
+
+
+
+
+
+
+
+
+/** إضافة رابط تسجيل يوتيوب لورشة منتهية ← تصير "ورشة مسجلة" (تبقى published) */
+public function attachRecording(Request $request, int $workshop): RedirectResponse
+{
+    $data = $request->validate(['youtube' => ['required', 'string', 'max:200']]);
+
+    $raw = trim($data['youtube']);
+    if (preg_match('~(?:v=|youtu\.be/|embed/|shorts/)([A-Za-z0-9_-]{11})~', $raw, $m)) {
+        $id = $m[1];
+    } elseif (preg_match('/^[A-Za-z0-9_-]{11}$/', $raw)) {
+        $id = $raw;
+    } else {
+        return back()->withErrors(['youtube' => 'رابط يوتيوب غير صالح.']);
+    }
+
+    $w = DB::table('workshops')->where('id', $workshop)->where('status', 'published')->first();
+    abort_if(! $w, 404);
+
+    if (WorkshopPhase::of($w) !== 'ended') {
+        return back()->with('error', 'لا يمكن إضافة التسجيل قبل انتهاء الورشة.');
+    }
+
+    // جلب جميع الطلاب المسجلين بالورشة وإرسال إشعار جماعي لهم
+$attendeeIds = DB::table('workshop_registrations')
+    ->where('workshop_id', $w->id)
+    ->where('status', 'registered')
+    ->pluck('user_id');
+
+\App\Models\UserNotification::notifyMany(
+    $attendeeIds,
+    'workshop',
+    'تم رفع تسجيل ورشة: ' . $w->title . ' 🎥',
+    'أصبح بإمكانك الآن مشاهدة التسجيل الكامل للورشة عبر يوتيوب مباشرة.',
+    url('/workshops/' . $w->id)
+);
+
+    DB::table('workshops')->where('id', $w->id)
+        ->update(['youtube_id' => $id, 'updated_at' => now()]);
+
+    return back()->with('status', 'تمت إضافة التسجيل، الورشة الآن تظهر كورشة مسجلة.');
+}
+
+
+
+
+/** حذف رابط التسجيل (اختياري) */
+public function removeRecording(int $workshop): RedirectResponse
+{
+    DB::table('workshops')->where('id', $workshop)
+        ->update(['youtube_id' => null, 'updated_at' => now()]);
+
+    return back()->with('status', 'تم حذف رابط التسجيل.');
+}
+
+
+
+
+
+
+
+ /** صفحة عرض وإدارة جميع ورشات العمل بالمنصة */
+    public function allWorkshops(Request $request)
+    {
+        $status = $request->query('status', 'all');
+        $search = $request->query('search');
+        $query = DB::table('workshops as w')
+            ->leftJoin('centers as c', 'c.id', '=', 'w.center_id')
+            ->select([
+                'w.*',
+                'c.name as center_name'
+            ])
+            ->orderByDesc('w.created_at');
+        if ($status !== 'all') {
+            $query->where('w.status', $status);
+        }
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('w.title', 'like', "%{$search}%")
+                  ->orWhere('c.name', 'like', "%{$search}%");
+            });
+        }
+        $workshops = $query->paginate(20)->withQueryString();
+        $counts = [
+            'all'       => DB::table('workshops')->count(),
+            'published' => DB::table('workshops')->where('status', 'published')->count(),
+            'pending'   => DB::table('workshops')->where('status', 'pending_review')->count(),
+            'cancelled' => DB::table('workshops')->where('status', 'cancelled')->count(),
+        ];
+        return view('admin.admin-workshops', compact('workshops', 'counts', 'status', 'search'));
+    }
+    /** صفحة عرض وإدارة جميع الدورات التدريبية بالمنصة */
+    public function allCourses(Request $request)
+    {
+        $status = $request->query('status', 'all');
+        $search = $request->query('search');
+        $query = DB::table('center_courses as c')
+            ->join('centers as ct', 'ct.id', '=', 'c.center_id')
+            ->select([
+                'c.*',
+                'ct.name as center_name'
+            ])
+            ->orderByDesc('c.created_at');
+        if ($status !== 'all') {
+            $query->where('c.status', $status);
+        }
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('c.title', 'like', "%{$search}%")
+                  ->orWhere('ct.name', 'like', "%{$search}%");
+            });
+        }
+        $courses = $query->paginate(20)->withQueryString();
+        $counts = [
+            'all'       => DB::table('center_courses')->count(),
+            'published' => DB::table('center_courses')->where('status', 'published')->count(),
+            'pending'   => DB::table('center_courses')->where('status', 'pending_review')->count(),
+            'draft'     => DB::table('center_courses')->where('status', 'draft')->count(),
+        ];
+        return view('admin.admin-courses', compact('courses', 'counts', 'status', 'search'));
+    } 
 }
